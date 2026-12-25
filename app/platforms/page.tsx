@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate } from "@/components/Lesson";
 import { SignedUp } from "@/components/SignedUp";
-import { hasReferrals, platforms } from "@/content/platforms";
+import { hasReferrals, platforms, roleSample } from "@/content/platforms";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Platforms() {
+  const sample = platforms.find((p) => p.id === roleSample.platform)!;
   return (
     <div className="platforms wrap">
       <header>
@@ -57,7 +58,22 @@ export default function Platforms() {
             </li>
           ))}
         </ul>
-        <p className="muted">Pay is not listed because it changes by project, country and field. Check the rate before you start. Rules change often, so <a href={`${site.repo}/issues/new`}>tell us</a> if something here is out of date.</p>
+        <p className="muted">Pay is not listed here because it changes by project, country and field. Check the rate before you start. Rules change often, so <a href={`${site.repo}/issues/new`}>tell us</a> if something here is out of date.</p>
+      </section>
+
+      <section aria-labelledby="roles-open">
+        <h2 id="roles-open">What the work looks like</h2>
+        <p className="sample-intro">A small sample of the {roleSample.total} roles on {sample.name} on {formatDate(roleSample.checked)}, with the hourly pay each listing advertised. Roles close quickly, some accept only certain countries, and what you earn depends on the hours you are given.</p>
+        <div className="sample">
+          {roleSample.fields.map((f) => (
+            <div key={f.field}>
+              <h3>{f.field}</h3>
+              <ul>{f.roles.map(([title, pay]) => <li key={title}><span>{title}</span><span>{pay}</span></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <a className="button quiet" href={sample.referral ?? sample.url} target="_blank" rel={sample.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>See all {sample.name} roles<span className="sr-only"> (opens in a new tab)</span></a>
+        {sample.referral && <p className="paid sample-paid">Referral link. I may be paid if you join.</p>}
       </section>
     </div>
   );
