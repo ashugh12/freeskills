@@ -589,4 +589,6 @@ article a { overflow-wrap: anywhere; }
   .doors a { width: 100%; } .doors li { width: 100%; }
 }
 .doors svg { flex: none; }
-.site-footer a { white-space: nowrap; }
+.site-footer a { display: inline-block; white-space: nowrap; }
+.site-footer p { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site-footer p a { margin: 0; }
