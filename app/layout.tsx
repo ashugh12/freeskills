@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import { Menu } from "@/components/Menu";
 import { Mark } from "@/components/Mark";
 import { site } from "@/lib/site";
 
@@ -22,12 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header className="site-header">
           <div className="wrap">
             <Link className="brand" href="/"><Mark />FreeSkills</Link>
-            <nav aria-label="Main">
-              <Link href="/learn/">Learn</Link>
-              <Link href="/roles/open-source/">Open source</Link>
-              <Link href="/earn/">Earn</Link>
-              <Link href="/about/">About</Link>
-            </nav>
+            <Menu />
           </div>
         </header>
         <main id="main">{children}</main>

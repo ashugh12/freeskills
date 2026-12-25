@@ -30,6 +30,9 @@ export default function About() {
         <li>If part of a resource may cost money, the module says so.</li>
       </ul>
 
+      <h2>Company names</h2>
+      <p>The names on the front page are examples of programmes and companies that pay for skills like these. FreeSkills is not connected to them, and they do not endorse it.</p>
+
       <h2>Referral links</h2>
       <p>The <Link href="/platforms/">platforms page</Link> may use referral links. Some platforms pay the person who referred you, and each of those links is labelled. Platforms are listed in alphabetical order, whether they pay or not, and their problems are listed too.</p>
 
