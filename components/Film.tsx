@@ -2,13 +2,13 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createLetters, type Letters } from "@/lib/letters";
-import { CHAPTER, END, HOPS, INTRO, LEAP, ON_BUTTON } from "@/lib/film-times";
+import { CHAPTER, END, INTRO, LEAP } from "@/lib/film-times";
 import { play, rest as hush, setSound, wake } from "@/lib/sound";
 import type { Places, Stage } from "@/lib/stage";
 import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
-const PARTS: [string, number][] = [["lead", HOPS[3] + 0.2], ["button", ON_BUTTON - 0.02], ["logo", 4.2], ["foot", 6.4], ["key", 7]];
+const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["foot", 8], ["key", 8.4]];
 const rest = "Free skills for people who want to make things. No login, no sign-up.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -40,23 +40,37 @@ export function Film() {
 
     const measure = (): Places => {
       const o = el.getBoundingClientRect(), box = (q: string) => root.querySelector(q)!.getBoundingClientRect();
-      const lines = [...root.querySelectorAll("h1 button > span")].map((n): [number, number] => { const r = n.getBoundingClientRect(); return [r.right - o.left, r.bottom - o.top - r.height * 0.16]; });
+      const lines = [...root.querySelectorAll("h1 button > span")].map((n) => { const r = n.getBoundingClientRect(); return { a: r.left - o.left, b: r.right - o.left, floor: r.bottom - o.top - r.height * 0.17 }; });
       const b = box(".film .button"), key = box(".film-key"), beside = matchMedia("(min-width: 961px), (max-height: 500px) and (min-width: 561px)").matches;
-      const left = beside ? Math.max(400, Math.max(...lines.map((l) => l[0]))) : 0, top = beside ? 64 : b.bottom - o.top + 4, bottom = key.top - o.top - 4;
+      const left = beside ? Math.max(400, Math.max(...lines.map((l) => l.b))) : 0, top = beside ? 64 : b.bottom - o.top + 4, bottom = key.top - o.top - 4;
       root.style.setProperty("--cut", `${beside ? left - 20 : top}px`); root.dataset.side = String(beside);
-      return { lines, button: [b.left - o.left + b.width / 2, b.top - o.top], size: Math.min(84, (lines[1][1] - lines[0][1]) * 0.82), region: { x: left, y: top, w: o.width - left, h: Math.max(120, bottom - top) } };
+      const size = Math.min(48, (lines[1].floor - lines[0].floor) * 0.6), lead = box(".film .lead"), acts = box(".film-actions"), end = box(".film-control:last-child").right - o.left;
+      const row = (from: number, to: number, floor: number) => ({ from, to, floor });
+      return {
+        rolls: [
+          row(-size, lines[0].a, Math.max(size * 1.2, lines[0].floor - (lines[1].floor - lines[0].floor) * 1.5)),
+          ...lines.map((l, i) => (i % 2 ? row(l.b + size * 0.6, l.a, l.floor) : row(l.a, l.b + size * 0.6, l.floor))),
+          row(lead.left - o.left, Math.min(lead.right - o.left, lines[1].b + size * 2), lead.top - o.top + 52), row(end, acts.left - o.left + size / 2, acts.bottom - o.top - 2),
+        ],
+        button: [b.left - o.left + size / 2, b.bottom - o.top - 2], size, region: { x: left, y: top, w: o.width - left, h: Math.max(120, bottom - top) },
+      };
     };
 
     (async () => {
       try {
         const [{ createStage }] = await Promise.all([import("@/lib/stage"), document.fonts.load('600 40px "Instrument Sans Variable"')]);
         if (gone) return;
-        let ticks = 0;
-        const type = (letters.current = createLetters(root, (n) => { if (ticks++ % 3 === 0) play("tick", 1, n + ticks); }));
+        const type = (letters.current = createLetters(root));
         const s = (stage.current = createStage(el, innerWidth < 700, matchMedia("(pointer: coarse)").matches, (name, power = 1, n = 0, x, y) => {
           play(name, power, n);
-          if (x !== undefined && !quiet()) { const o = el.getBoundingClientRect(), f = root.getBoundingClientRect(); type.shock(x + o.left - f.left, y! + o.top - f.top, power * (c.t < INTRO ? 0.55 : 0.8)); }
-        }));
+          if (x !== undefined && !quiet()) { const o = el.getBoundingClientRect(), f = root.getBoundingClientRect(); type.shock(x + o.left - f.left, y! + o.top - f.top, power * (c.t < INTRO ? 0.3 : 0.7)); }
+        }, (row, x, right) => trace(row, x + el.getBoundingClientRect().left, right)));
+        /** Everything the cube has passed exists. */
+        const trace = (row: number, x: number, right: boolean) => {
+          if (row >= 1) type.trace(Math.min(row, 5) - 1, x - root.getBoundingClientRect().left, row > 4 || right);
+          if (row >= 5) root.querySelectorAll<HTMLElement>(".lead span:not(.on)").forEach((w) => { if (row > 5 || w.getBoundingClientRect().left < x) w.classList.add("on"); });
+          if (row >= 6) { const a = root.querySelector<HTMLElement>(".film-actions")!, r = a.getBoundingClientRect(); a.style.setProperty("--made", `${Math.max(-20, x - r.left)}px`); }
+        };
         const on = <K extends keyof WindowEventMap>(name: K, f: (e: WindowEventMap[K]) => void, passive = true) => { addEventListener(name, f, { passive }); off.push(() => removeEventListener(name, f)); };
         const fit = () => { s.resize(measure()); type.measure(); };
         fit();
@@ -83,7 +97,7 @@ export function Film() {
           // The whole opening once per visit. After that, start from the leap.
           let again = false;
           try { again = !!sessionStorage.getItem("freeskills-opening"); sessionStorage.setItem("freeskills-opening", "seen"); } catch {}
-          if (again) { c.t = LEAP - 0.1; type.settle(); } else type.drop(HOPS);
+          if (again) { c.t = LEAP - 0.1; type.settle(); } else type.hide();
         }
         show(c.t);
         const frame = (ms: number) => {
@@ -92,7 +106,7 @@ export function Film() {
           if (seen < 90 && dt) { seen++; if (dt > 0.036) slow++; if (seen === 90 && slow > 50) s.lighten(); }
           if (c.playing) { if (!s.holding() && c.t < END) c.t = Math.min(END, c.t + dt); if (c.t >= END) c.idle += dt; }
           if (c.t < INTRO) show(c.t); else if (c.t < INTRO + 0.5) show(99);
-          type.step(dt, c.t);
+          type.step(dt);
           s.draw(c.t, c.idle, c.playing || s.holding() || quiet() ? dt : 0);
           setInside(c.t < INTRO + 0.15 || c.t >= END ? -1 : Math.min(3, Math.floor((c.t - INTRO) / CHAPTER)));
         };
@@ -113,7 +127,7 @@ export function Film() {
   const control = (e: MouseEvent<HTMLButtonElement>) => {
     if (e.detail) e.currentTarget.blur();
     const c = clock.current;
-    if (!c.playing && c.t >= END && !quiet()) { Object.assign(c, { t: 0, idle: 0 }); stage.current?.reset(); letters.current?.drop(HOPS); }
+    if (!c.playing && c.t >= END && !quiet()) { Object.assign(c, { t: 0, idle: 0 }); stage.current?.reset(); letters.current?.hide(); film.current?.querySelectorAll(".lead span").forEach((w) => w.classList.remove("on")); }
     c.playing = !c.playing; setMode(c.playing ? "play" : "pause");
   };
   const toggleSound = (e: MouseEvent<HTMLButtonElement>) => {
@@ -143,7 +157,7 @@ export function Film() {
             </button>
           ))}
         </h1>
-        <p className="lead" key={inside}>
+        <p className="lead" key={inside} data-new={inside >= 0 || undefined}>
           {(inside < 0 ? rest : chapters[inside].text).split(" ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w} </span>)}
         </p>
         <div className="film-actions">
