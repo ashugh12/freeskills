@@ -49,7 +49,7 @@ jobs:
       - run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Run every code sample
         run: |
-          for file in content/code/*.py content/code/tracks/*.py; do
+          for file in content/code/*.py content/code/tracks/*.py content/code/repos/*.py; do
             echo "== $file"
             timeout 120 python "$file" < /dev/null
           done

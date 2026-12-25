@@ -35,7 +35,7 @@ Open http://localhost:3000.
 |---|---|
 | `content/tracks/` | Roles, one file each. Copy one to add a role |
 | `content/platforms.ts` | AI training platforms. Add a referral link here and the site labels it |
-| `content/repos.ts` | GitHub repos worth reading, with the file to open first |
+| `content/repos.ts`, `content/repo-guides.ts` | GitHub repos and our guides to them |
 | `examples/harbor/` | A complete Harbor task, tested on every push |
 | `content/*.ts` | Foundation modules, one file per stage |
 | `content/code/` | One Python sample per lesson |

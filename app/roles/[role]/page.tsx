@@ -62,7 +62,7 @@ export default async function RolePage({ params }: Props) {
 
         <li id="code">
           <h2>Read real code</h2>
-          <p>{t.slug === "ai-trainer" ? "Optional unless you want coding projects. " : ""}Open only the first file, answer the question, then move on.</p>
+          <p>{t.slug === "ai-trainer" ? "Optional unless you want coding projects. " : ""}Each guide explains a real project here, before you open its code.</p>
           <Repos repos={repoGroups.find((g) => g.id === t.slug)!.repos} />
         </li>
 
