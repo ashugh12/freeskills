@@ -620,3 +620,5 @@ article a { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .film * { animation: none !important; transition: none !important; } }
 .page .mtile h2 { margin: 0; font-size: 23px; }
 .page .mtile p { margin-bottom: 0; }
+/* The front page has no menu, so the logo stands in the middle. */
+.site-header .wrap:not(:has(nav)) { justify-content: center; }
