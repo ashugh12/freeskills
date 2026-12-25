@@ -1,10 +1,15 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import type { Stage } from "@/lib/stage";
+import { createLetters, type Letters } from "@/lib/letters";
+import { play, rest as hush, setSound, wake } from "@/lib/sound";
+import type { Places, Stage } from "@/lib/stage";
 import { site } from "@/lib/site";
 
-const INTRO = 2.6, CHAPTER = 6.5, END = INTRO + CHAPTER * 4;
+const INTRO = 4.7, CHAPTER = 6.5, END = INTRO + CHAPTER * 4;
+const HOPS = [0.8, 1.25, 1.7, 2.15];
+/** Parts of the page, and the moment each one arrives. */
+const PARTS: [string, number][] = [["lead", 2.45], ["button", 2.73], ["logo", 3.62], ["foot", 4.3], ["key", 4.5]];
 const rest = "Free skills for people who want to make things. No login, no sign-up.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -13,83 +18,145 @@ const chapters = [
   { line: "Earn from it.", text: "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee." },
 ];
 const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(([name]) => name).join(" "); if (document.documentElement.dataset.shown !== now) document.documentElement.dataset.shown = now; };
 
 export function Film() {
   const router = useRouter();
+  const film = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
-  const clock = useRef({ t: 0, idle: 0, playing: true, stopAt: END });
+  const letters = useRef<Letters | null>(null);
+  const clock = useRef({ t: 0, idle: 0, playing: true });
   const [inside, setInside] = useState(-1);
-  const [mode, setMode] = useState<"play" | "pause" | "end">("play");
+  const [mode, setMode] = useState<"play" | "pause">("play");
   const [look, setLook] = useState<"wait" | "ready" | "still">("wait");
+  const [sound, setSoundOn] = useState(true);
+  const [down, setDown] = useState(false);
 
   useEffect(() => {
-    let raf = 0, gone = false, before = 0;
-    const el = canvas.current!, c = clock.current, off: (() => void)[] = [];
+    let raf = 0, gone = false, before = 0, slow = 0, seen = 0;
+    const root = film.current!, el = canvas.current!, c = clock.current, off: (() => void)[] = [];
+    const still = quiet();
+    const setQuiet = setTimeout(() => { if (localStorage.getItem("freeskills-sound") === "off") { setSoundOn(false); setSound(false); } }, 0);
+
+    const measure = (): Places => {
+      const o = el.getBoundingClientRect(), box = (q: string) => root.querySelector(q)!.getBoundingClientRect();
+      const lines = [...root.querySelectorAll("h1 button > span")].map((n): [number, number] => { const r = n.getBoundingClientRect(); return [r.right - o.left, r.bottom - o.top - r.height * 0.16]; });
+      const b = box(".film .button"), key = box(".film-key"), beside = matchMedia("(min-width: 961px), (max-height: 500px) and (min-width: 561px)").matches;
+      const left = beside ? Math.max(400, Math.max(...lines.map((l) => l[0]))) : 0, top = beside ? 64 : b.bottom - o.top + 4, bottom = key.top - o.top - 4;
+      root.style.setProperty("--cut", `${beside ? left - 20 : top}px`); root.dataset.side = String(beside);
+      root.style.setProperty("--key", beside ? `${left + (o.width - left) / 2}px` : "50%");
+      return { lines, button: [b.left - o.left + b.width / 2, b.top - o.top], size: Math.min(84, (lines[1][1] - lines[0][1]) * 0.82), region: { x: left, y: top, w: o.width - left, h: Math.max(120, bottom - top) } };
+    };
+
     (async () => {
       try {
         const [{ createStage }] = await Promise.all([import("@/lib/stage"), document.fonts.load('600 40px "Instrument Sans Variable"')]);
         if (gone) return;
-        const s = (stage.current = createStage(el, innerWidth < 700));
-        const on = <K extends keyof WindowEventMap>(name: K, f: (e: WindowEventMap[K]) => void) => { addEventListener(name, f, { passive: true }); off.push(() => removeEventListener(name, f)); };
-        on("resize", () => { s.resize(); s.draw(c.t, c.idle); });
-        on("pointermove", (e) => { if (!quiet()) s.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); });
-        if (quiet()) { c.t = END; c.idle = 2; c.playing = false; setMode("end"); }
-        let slow = 0, seen = 0;
+        let ticks = 0;
+        const type = (letters.current = createLetters(root, (n) => { if (ticks++ % 3 === 0) play("tick", 1, n + ticks); }));
+        const s = (stage.current = createStage(el, innerWidth < 700, matchMedia("(pointer: coarse)").matches, (name, power = 1, n = 0, x, y) => {
+          play(name, power, n);
+          if (x !== undefined && !quiet()) { const o = el.getBoundingClientRect(), f = root.getBoundingClientRect(); type.shock(x + o.left - f.left, y! + o.top - f.top, power * (c.t < INTRO ? 0.55 : 0.8)); }
+        }));
+        const on = <K extends keyof WindowEventMap>(name: K, f: (e: WindowEventMap[K]) => void, passive = true) => { addEventListener(name, f, { passive }); off.push(() => removeEventListener(name, f)); };
+        const fit = () => { s.resize(measure()); type.measure(); };
+        fit();
+        on("resize", () => { fit(); s.draw(c.t, c.idle, 0); });
+        let lx = 0, ly = 0;
+        on("pointermove", (e) => {
+          if (quiet()) return;
+          s.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+          const f = root.getBoundingClientRect();
+          if (e.pointerType === "mouse") type.push(e.clientX - f.left, e.clientY - f.top, Math.max(-30, Math.min(30, e.clientX - lx)), Math.max(-30, Math.min(30, e.clientY - ly)));
+          lx = e.clientX; ly = e.clientY;
+        });
+        on("keydown", (e) => {
+          if (e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey) return;
+          // A focused button or link keeps its own Space.
+          if (e.target instanceof Element && e.target.closest("a, button:not(.film-key), input, textarea")) return;
+          e.preventDefault(); setDown(true);
+          if (!e.repeat) { wake(); s.jump(); }
+        }, false);
+        on("keyup", (e) => { if (e.code === "Space") setDown(false); });
+        on("blur", () => setDown(false));
+
+        if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else type.drop(HOPS);
+        show(c.t);
         const frame = (ms: number) => {
           raf = requestAnimationFrame(frame);
           const dt = Math.min(0.05, (ms - (before || ms)) / 1000); before = ms;
           if (seen < 90 && dt) { seen++; if (dt > 0.036) slow++; if (seen === 90 && slow > 50) s.lighten(); }
-          if (c.playing) { if (c.t < c.stopAt) c.t = Math.min(c.stopAt, c.t + dt); if (c.t >= END) c.idle += dt; }
-          s.draw(c.t, c.idle);
-          const at = c.t < INTRO + 0.15 || c.t >= END ? -1 : Math.min(3, Math.floor((c.t - INTRO) / CHAPTER));
-          setInside(at);
-          if (c.t >= END) setMode((m) => (m === "play" ? "end" : m));
+          if (c.playing) { if (!s.holding() && c.t < END) c.t = Math.min(END, c.t + dt); if (c.t >= END) c.idle += dt; }
+          if (c.t < INTRO) show(c.t); else if (c.t < INTRO + 0.5) show(99);
+          type.step(dt, c.t);
+          s.draw(c.t, c.idle, c.playing || s.holding() || quiet() ? dt : 0);
+          setInside(c.t < INTRO + 0.15 || c.t >= END ? -1 : Math.min(3, Math.floor((c.t - INTRO) / CHAPTER)));
         };
         raf = requestAnimationFrame(frame);
         setLook("ready");
-      } catch { setLook("still"); }
+      } catch { show(99); setLook("still"); root.querySelectorAll<HTMLElement>("[data-l]").forEach((n) => { n.style.opacity = "1"; n.style.transform = ""; }); }
     })();
-    return () => { gone = true; cancelAnimationFrame(raf); off.forEach((f) => f()); stage.current?.dispose(); stage.current = null; };
+    return () => { gone = true; clearTimeout(setQuiet); cancelAnimationFrame(raf); off.forEach((f) => f()); hush(); stage.current?.dispose(); stage.current = null; delete document.documentElement.dataset.shown; };
   }, []);
 
-  const jump = (i: number) => {
+  const jump = (i: number, e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail) e.currentTarget.blur(); // so that Space belongs to the cube again
     const c = clock.current;
-    if (quiet()) { c.t = INTRO + CHAPTER * (i + 1) - 0.01; setMode("pause"); return; }
+    wake(); letters.current?.settle(); show(99); stage.current?.reset();
+    if (quiet()) { c.t = INTRO + CHAPTER * (i + 1) - 0.01; return; }
     Object.assign(c, { t: INTRO + CHAPTER * i + 0.16, idle: 0, playing: true }); setMode("play");
   };
-  const control = () => {
+  const control = (e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail) e.currentTarget.blur();
     const c = clock.current;
-    if (mode === "end" && c.playing) { c.playing = false; setMode("pause"); return; }
-    if (c.t >= END) Object.assign(c, { t: 0, idle: 0 });
-    c.playing = mode !== "play"; setMode(c.playing ? "play" : "pause");
+    if (!c.playing && c.t >= END && !quiet()) { Object.assign(c, { t: 0, idle: 0 }); stage.current?.reset(); letters.current?.drop(HOPS); }
+    c.playing = !c.playing; setMode(c.playing ? "play" : "pause");
+  };
+  const toggleSound = (e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail) e.currentTarget.blur();
+    setSoundOn(!sound); setSound(!sound); if (!sound) setTimeout(() => play("join"), 60);
+    try { localStorage.setItem("freeskills-sound", sound ? "off" : "on"); } catch {}
   };
   const enter = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || quiet() || !stage.current) return;
-    e.preventDefault(); stage.current.dive();
+    e.preventDefault(); wake(); play("merge"); stage.current.dive();
     setTimeout(() => router.push("/learn/"), 620);
   };
+  const press = () => { wake(); stage.current?.jump(); };
 
   return (
-    <section className="film">
+    <section className="film" ref={film} data-inside={inside >= 0}>
       <div className="film-stage" data-look={look} aria-hidden="true">
-        <canvas ref={canvas} onPointerDown={() => stage.current?.poke()} />
+        <canvas ref={canvas} />
         {look === "still" && <img src={`${site.basePath}/front.webp`} alt="" />}
       </div>
+      <div className="film-touch" onPointerDown={press} aria-hidden="true" />
       <div className="wrap film-words">
         <h1>
           {chapters.map((c, i) => (
-            <button key={c.line} type="button" aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={() => jump(i)}><span>{c.line}</span></button>
+            <button key={c.line} type="button" aria-label={c.line} aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={(e) => jump(i, e)}>
+              <span aria-hidden="true">{[...c.line].map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
+            </button>
           ))}
         </h1>
-        <p className="lead" key={inside}>{inside < 0 ? rest : chapters[inside].text}</p>
+        <p className="lead" key={inside}>
+          {(inside < 0 ? rest : chapters[inside].text).split(" ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w} </span>)}
+        </p>
         <div className="film-actions">
           <a className="button" href={`${site.basePath}/learn/`} onClick={enter}>Start free</a>
-          <button type="button" className="film-control" onClick={control} aria-label={mode === "play" || (mode === "end") ? "Pause the animation" : "Play the animation"}>
+          <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? "Pause the animation" : "Play the animation"}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{mode === "pause" ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}</svg>
+          </button>
+          <button type="button" className="film-control" onClick={toggleSound} aria-pressed={sound} aria-label="Sound">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" /><path className="wave" d={sound ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M16.5 9.5l5 5M21.5 9.5l-5 5"} /></svg>
           </button>
         </div>
       </div>
+      <button type="button" className="film-key" data-down={down} onPointerDown={() => { setDown(true); press(); }} onPointerUp={() => setDown(false)} onPointerLeave={() => setDown(false)}
+        onClick={(e) => { if (!e.detail) press(); else e.currentTarget.blur(); }} onKeyDown={(e) => { if (e.code === "Space") e.preventDefault(); }}>
+        <span className="on-keys">Space</span><span className="on-touch">Jump</span>
+      </button>
     </section>
   );
 }
