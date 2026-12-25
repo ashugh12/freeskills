@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
+import { BigMark } from "@/components/BigMark";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,6 +19,8 @@ export default function About() {
       <h1>About FreeSkills</h1>
       <p className="lead">There is plenty of free material. The hard part is knowing what matters, what to learn next and where it can take you.</p>
       <p>FreeSkills starts with your field: tech, business, humanities, law or medicine. It teaches the 20% that matters first, then the depth, and shows where the work is. A skill does not guarantee a job, so we say what each role asks for. It is made by Ashutosh and is <a href={site.repo}>open source on GitHub</a>.</p>
+
+      <div className="about-mark"><BigMark /></div>
 
       <h2>How sources are chosen</h2>
       <ul>
