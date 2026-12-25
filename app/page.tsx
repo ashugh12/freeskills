@@ -1,68 +1,56 @@
 import Link from "next/link";
 import { Figure } from "@/components/Figures";
-import { DoneMark, PathMap, StartButton } from "@/components/Progress";
-import { modules, outline, stages, totalHours } from "@/content";
+import { DoneMark, PathMap } from "@/components/Progress";
+import { modules, outline } from "@/content";
+import { tracks } from "@/content/tracks";
 
 export default function Home() {
-  const number = new Map(modules.map((m) => [m.slug, m.number]));
   return (
     <>
-      <section className="hero wrap">
-        <div>
-          <h1>Become a frontier AI engineer</h1>
-          <p className="lead">
-            {modules.length} modules in the right order, from your first neuron to an agent running in production. Free, with something to build at every step.
-          </p>
-          <StartButton outline={outline} />
-          <p className="fine">You need basic Python. No account needed.</p>
+      <section className="home-hero wrap">
+        <h1>Learn a skill people are hiring for</h1>
+        <p className="lead">Pick a role. Learn the 20% that matters first, go deeper step by step, then find the opportunity. Free, with no account.</p>
+      </section>
+
+      <section className="roles wrap" id="roles" aria-labelledby="roles-title">
+        <div className="roles-head">
+          <h2 id="roles-title">Agentic AI roles</h2>
+          <p>We start with four narrow jobs behind AI agents. More professions will follow the same format.</p>
         </div>
-        <PathMap outline={outline} />
+        <ul>
+          {tracks.map((track) => (
+            <li key={track.slug}>
+              <Link href={`/roles/${track.slug}/`}>
+                <strong>{track.title}</strong>
+                <span>{track.job}</span>
+                <span className="role-tiles">{track.lessons.map((l) => <DoneMark key={l.id} slug={l.id} />)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="try wrap" aria-labelledby="try">
         <div>
-          <h2 id="try">You learn it by using it</h2>
-          <p>This is from module 1. Drag the slider until training breaks, and you will remember what a learning rate does.</p>
-          <p>Every module then gives you code to run, a video and a reading, something to build, and three questions to check yourself.</p>
+          <h2 id="try">Small pieces, in the right order</h2>
+          <ol className="method">
+            <li><b>The 20%.</b> Twelve keywords let you follow most conversations about the job.</li>
+            <li><b>The depth.</b> Four short lessons, with <mark>the line to remember</mark> highlighted.</li>
+            <li><b>The proof.</b> One project you can show.</li>
+            <li><b>The opportunity.</b> Which titles to search for, and what employers ask.</li>
+          </ol>
+          <p>You also learn by moving things. Try this one from the eval role.</p>
         </div>
-        <Figure slug="introduction-to-deep-learning" />
+        <Figure slug="eval-engineer/agent-evals" />
       </section>
 
-      <section className="syllabus wrap" id="syllabus" aria-labelledby="syllabus-title">
-        <h2 id="syllabus-title">Syllabus</h2>
-        <p className="muted">About {totalHours} hours in total, including projects. Hours are estimates, and the long video courses are extra.</p>
-        {stages.map((stage) => (
-          <section className="stage" key={stage.id} id={stage.id} aria-labelledby={`${stage.id}-title`}>
-            <div className="stage-head">
-              <h3 id={`${stage.id}-title`}>{stage.title}</h3>
-              <p>{stage.summary}</p>
-              <p className="muted">{stage.modules.reduce((n, m) => n + m.hours, 0)} hours</p>
-            </div>
-            <div className="rows">
-              {stage.modules.map((m) => (
-                <details key={m.slug}>
-                  <summary>
-                    <DoneMark slug={m.slug} />
-                    <span className="row-number">{number.get(m.slug)}</span>
-                    <span className="row-title">{m.title}</span>
-                    <span className="row-hours">{m.hours} h</span>
-                  </summary>
-                  <div className="row-body">
-                    <p><b>You will be able to</b> {m.outcome.charAt(0).toLowerCase() + m.outcome.slice(1)}</p>
-                    <p><b>Your task:</b> {m.build.task}</p>
-                    <Link className="button small" href={`/learn/${m.slug}/`}>Open module</Link>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        ))}
-      </section>
-
-      <section className="finale wrap">
-        <h2>Finish with one project worth showing</h2>
-        <p>Combine search, tools, memory, tracing and tests into a single agent, with a report that proves it works.</p>
-        <Link className="button quiet" href="/project/">See the final project</Link>
+      <section className="base wrap" aria-labelledby="base">
+        <div>
+          <h2 id="base">Missing the basics?</h2>
+          <p>The foundations cover {modules.length} modules, from your first neuron to an agent in production. Each role tells you which ones it needs.</p>
+          <Link className="button quiet" href="/foundations/">Open the foundations</Link>
+        </div>
+        <PathMap outline={outline} />
       </section>
     </>
   );

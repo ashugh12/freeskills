@@ -1,0 +1,83 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { ReactNode } from "react";
+import { Code } from "@/components/Code";
+import { Figure } from "@/components/Figures";
+import { Finish } from "@/components/Progress";
+import { Quiz } from "@/components/Quiz";
+import { Rich } from "@/components/Rich";
+import type { Link as Source, Piece, Question, Source as Resource } from "@/content/types";
+import { site } from "@/lib/site";
+
+export const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const checkedLabel = (item: Source) => (item.checked ? `Page checked ${formatDate(item.checked)}` : "Not checked recently");
+
+function ResourceRow({ item, kind }: { item: Resource; kind: string }) {
+  return (
+    <li>
+      <span className="kind">{kind}</span>
+      <div>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<span className="sr-only"> (opens in a new tab)</span></a>
+        <p className="by">{item.by}</p>
+        <p>{item.why}</p>
+        <p className="by">{checkedLabel(item)}</p>
+      </div>
+    </li>
+  );
+}
+
+type Body = { lesson: Piece[]; mistake: string; watch?: Resource; read: Resource[]; build: { task: string; done: string[] }; quiz: Question[] };
+
+/** Shared by foundation modules and role lessons. */
+export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
+  id: string; codeFile: string; body: Body; first: ReactNode; siblings: string[];
+  next: { href: string; label: string }; figure: string;
+}) {
+  const code = readFileSync(path.join(process.cwd(), "content/code", codeFile), "utf8").trim();
+  return (
+    <>
+      <section aria-labelledby="first" className="first">
+        <h2 id="first">The 20% to know first</h2>
+        {first}
+      </section>
+
+      <section aria-labelledby="deeper">
+        <h2 id="deeper">Go deeper</h2>
+        <ol className="pieces">
+          {body.lesson.map((piece) => <li key={piece.title}><h3>{piece.title}</h3><p><Rich text={piece.text} /></p></li>)}
+        </ol>
+        <Figure slug={figure} />
+        <p className="mistake"><b>Common mistake.</b> {body.mistake}</p>
+      </section>
+
+      <section aria-labelledby="run">
+        <h2 id="run">Run</h2>
+        <Code code={code} />
+        <p className="fine">All samples share one <a href={`${site.repo}/blob/main/requirements.txt`}>list of packages to install</a>.</p>
+      </section>
+
+      <section aria-labelledby="study">
+        <h2 id="study">Study</h2>
+        <ul className="resources">
+          {body.watch && <ResourceRow item={body.watch} kind="Watch" />}
+          {body.read.map((r) => <ResourceRow key={r.url} item={r} kind="Read" />)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="build">
+        <h2 id="build">Build</h2>
+        <p>{body.build.task}</p>
+        <p>You are finished when:</p>
+        <ul className="criteria">{body.build.done.map((d) => <li key={d}>{d}</li>)}</ul>
+      </section>
+
+      <section aria-labelledby="check">
+        <h2 id="check">Check</h2>
+        <Quiz key={id} questions={body.quiz} />
+      </section>
+
+      <Finish id={id} siblings={siblings} next={next} />
+    </>
+  );
+}

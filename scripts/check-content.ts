@@ -1,6 +1,7 @@
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
+import { tracks } from "../content/tracks/index";
 
 const problems: string[] = [];
 const slugs = new Set<string>();
@@ -15,7 +16,19 @@ for (const m of modules) {
   for (const q of m.quiz) if (!q.options[q.answer]) say(`bad answer index in "${q.q}"`);
   for (const l of [...(m.watch ? [m.watch] : []), ...m.read]) if (new URL(l.url).protocol !== "https:") say(`not https: ${l.url}`);
 }
+for (const m of modules) if (m.keys.length < 4) problems.push(`${m.slug}: needs at least four keywords`);
+for (const l of [...modules, ...tracks.flatMap((t) => t.lessons)])
+  for (const p of l.lesson) if (p.text.split("**").length !== 3) problems.push(`${l.slug}: "${p.title}" needs exactly one highlight`);
+for (const t of tracks) {
+  if (t.keys.length !== 12) problems.push(`${t.slug}: needs 12 keywords`);
+  for (const b of t.basics) if (!slugs.has(b)) problems.push(`${t.slug}: unknown module ${b}`);
+  for (const l of t.lessons) {
+    if (!existsSync(`content/code/tracks/${t.slug}-${l.slug}.py`)) problems.push(`${l.id}: code sample is missing`);
+    if (l.build.done.length < 3 || l.quiz.length !== 2 || !l.read.length) problems.push(`${l.id}: is incomplete`);
+    for (const q of l.quiz) if (!q.options[q.answer]) problems.push(`${l.id}: bad answer index`);
+  }
+}
 const samples = readdirSync("content/code").filter((f) => f.endsWith(".py")).length;
 if (samples !== modules.length) problems.push(`${samples} samples for ${modules.length} modules`);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`${modules.length} modules are complete`);
+console.log(`${modules.length} modules and ${tracks.length} roles are complete`);

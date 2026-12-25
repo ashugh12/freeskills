@@ -46,9 +46,9 @@ function LearningRate() {
   );
 }
 
-function Bars({ rows }: { rows: { name: string; value: number; shown: string }[] }) {
+function Bars({ rows, wide }: { wide?: boolean; rows: { name: string; value: number; shown: string }[] }) {
   return (
-    <ul className="bars">
+    <ul className={wide ? "bars wide" : "bars"}>
       {rows.map((r) => (
         <li key={r.name}><span>{r.name}</span><i><b style={{ width: `${r.value * 100}%` }} /></i><span>{r.shown}</span></li>
       ))}
@@ -146,7 +146,60 @@ function Compounding() {
   );
 }
 
+function Reliability() {
+  const [rate, setRate] = useState(75);
+  const [k, setK] = useState(3);
+  const p = rate / 100;
+  const any = 1 - (1 - p) ** k;
+  const all = p ** k;
+  const show = (n: number) => `${Math.round(n * 100)}%`;
+  return (
+    <>
+      <Bars wide rows={[
+        { name: "At least one works", value: any, shown: show(any) },
+        { name: "Every one works", value: all, shown: show(all) },
+      ]} />
+      <Slider label="One attempt works" value={rate} shown={`${rate}%`} min={10} max={100} step={1} onChange={setRate} />
+      <Slider label="Attempts" value={k} shown={String(k)} min={1} max={10} step={1} onChange={setK} />
+      <p className="verdict" aria-live="polite">
+        {k === 1 ? "With one attempt, both numbers are the same."
+          : `The same agent looks like ${show(any)} or ${show(all)}. The first is pass@${k}, the second is pass^${k}.`}
+      </p>
+    </>
+  );
+}
+
+function ErrorBars() {
+  const [n, setN] = useState(50);
+  const systems: [string, number][] = [["System A", 0.7], ["System B", 0.74]];
+  const spans = systems.map(([name, score]) => {
+    const margin = 1.96 * Math.sqrt((score * (1 - score)) / n);
+    return { name, score, low: score - margin, high: Math.min(1, score + margin) };
+  });
+  const apart = spans[0].high < spans[1].low;
+  const at = (v: number) => `${((v - 0.5) / 0.5) * 100}%`;
+  return (
+    <>
+      <ul className="bars spans">
+        {spans.map((s) => (
+          <li key={s.name}>
+            <span>{s.name}</span>
+            <i><b style={{ left: at(Math.max(0.5, s.low)), width: `${((s.high - Math.max(0.5, s.low)) / 0.5) * 100}%` }} /><em style={{ left: at(s.score) }} /></i>
+            <span>{Math.round(s.score * 100)}%</span>
+          </li>
+        ))}
+      </ul>
+      <Slider label="Number of tasks" value={n} shown={n.toLocaleString("en")} min={50} max={4000} step={50} onChange={setN} />
+      <p className="verdict" aria-live="polite">
+        {apart ? "The ranges no longer touch, so B really does look better." : "The ranges overlap. You cannot call a winner from these two scores alone."}
+      </p>
+    </>
+  );
+}
+
 const figures = {
+  "eval-engineer/agent-evals": { title: "One agent, two very different scores", Body: Reliability },
+  "benchmark-engineer/error-bars": { title: "How many tasks until B is clearly better?", Body: ErrorBars },
   "introduction-to-deep-learning": { title: "Find the learning rate that works", Body: LearningRate },
   "introduction-to-nlp": { title: "Turn the temperature up", Body: Temperature },
   "text-embeddings": { title: "Change the angle, then the length", Body: Cosine },

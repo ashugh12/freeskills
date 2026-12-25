@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Final project",
+  title: "Foundation project",
   description: "Build one agent that searches, acts, remembers and proves it works.",
 };
 
@@ -18,7 +18,7 @@ const parts = [
 export default function Project() {
   return (
     <div className="page wrap">
-      <h1>Final project</h1>
+      <h1>Foundation project</h1>
       <p className="lead">Build a support agent for an open source project you use. It answers questions from the docs, looks things up, and drafts replies a person approves.</p>
       <p>The documents are public, the questions are real and anyone can check your work. You can choose another subject if it has those three qualities.</p>
 
