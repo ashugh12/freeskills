@@ -2,14 +2,13 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createLetters, type Letters } from "@/lib/letters";
+import { CHAPTER, END, HOPS, INTRO, LEAP, ON_BUTTON } from "@/lib/film-times";
 import { play, rest as hush, setSound, wake } from "@/lib/sound";
 import type { Places, Stage } from "@/lib/stage";
 import { site } from "@/lib/site";
 
-const INTRO = 4.7, CHAPTER = 6.5, END = INTRO + CHAPTER * 4;
-const HOPS = [0.8, 1.25, 1.7, 2.15];
 /** Parts of the page, and the moment each one arrives. */
-const PARTS: [string, number][] = [["lead", 2.45], ["button", 2.73], ["logo", 3.62], ["foot", 4.3], ["key", 4.5]];
+const PARTS: [string, number][] = [["lead", HOPS[3] + 0.2], ["button", ON_BUTTON - 0.02], ["logo", 4.2], ["foot", 6.4], ["key", 7]];
 const rest = "Free skills for people who want to make things. No login, no sign-up.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -45,7 +44,6 @@ export function Film() {
       const b = box(".film .button"), key = box(".film-key"), beside = matchMedia("(min-width: 961px), (max-height: 500px) and (min-width: 561px)").matches;
       const left = beside ? Math.max(400, Math.max(...lines.map((l) => l[0]))) : 0, top = beside ? 64 : b.bottom - o.top + 4, bottom = key.top - o.top - 4;
       root.style.setProperty("--cut", `${beside ? left - 20 : top}px`); root.dataset.side = String(beside);
-      root.style.setProperty("--key", beside ? `${left + (o.width - left) / 2}px` : "50%");
       return { lines, button: [b.left - o.left + b.width / 2, b.top - o.top], size: Math.min(84, (lines[1][1] - lines[0][1]) * 0.82), region: { x: left, y: top, w: o.width - left, h: Math.max(120, bottom - top) } };
     };
 
@@ -81,7 +79,12 @@ export function Film() {
         on("keyup", (e) => { if (e.code === "Space") setDown(false); });
         on("blur", () => setDown(false));
 
-        if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else type.drop(HOPS);
+        if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else {
+          // The whole opening once per visit. After that, start from the leap.
+          let again = false;
+          try { again = !!sessionStorage.getItem("freeskills-opening"); sessionStorage.setItem("freeskills-opening", "seen"); } catch {}
+          if (again) { c.t = LEAP - 0.1; type.settle(); } else type.drop(HOPS);
+        }
         show(c.t);
         const frame = (ms: number) => {
           raf = requestAnimationFrame(frame);
