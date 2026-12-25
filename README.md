@@ -4,16 +4,19 @@ Learn a skill people are hiring for. Pick a role, learn the 20% that matters fir
 
 **[Open FreeSkills](https://ashugh12.github.io/freeskills/)**
 
-Each role is a short roadmap: 12 keywords, four lessons with runnable code, one project, and what employers ask for.
+Each role is a short roadmap: 12 keywords, short lessons with runnable code, one project, and what employers ask for.
 
-The first roles are in agentic AI:
+The first roles are in AI:
 
+- AI trainer, open to experts in any profession
 - RL environment engineer
 - Eval engineer
 - Benchmark engineer
 - Agent harness engineer
 
-They build on 21 foundation modules, from a first neuron to an agent in production. Progress is saved in your browser.
+The [platforms page](https://ashugh12.github.io/freeskills/platforms/) compares places that pay for AI training work.
+
+The engineering roles build on 21 foundation modules, from a first neuron to an agent in production. Progress is saved in your browser.
 
 ## Run it locally
 
@@ -31,6 +34,8 @@ Open http://localhost:3000.
 | Folder | What it holds |
 |---|---|
 | `content/tracks/` | Roles, one file each. Copy one to add a role |
+| `content/platforms.ts` | AI training platforms. Add a referral link here and the site labels it |
+| `examples/harbor/` | A complete Harbor task, tested on every push |
 | `content/*.ts` | Foundation modules, one file per stage |
 | `content/code/` | One Python sample per lesson |
 | `app/` | Pages |
