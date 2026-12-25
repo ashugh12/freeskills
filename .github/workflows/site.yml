@@ -2,14 +2,6 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths:
-      - 'website/**'
-      - 'catalog/resources.json'
-      - 'catalog/readings.json'
-      - 'catalog/quick-lessons.json'
-      - 'catalog/credentials.json'
-      - 'scripts/**'
-      - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,14 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - run: python3 scripts/build_site.py
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /freeskills
+      - run: npm run check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: out
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

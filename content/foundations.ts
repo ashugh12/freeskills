@@ -1,0 +1,116 @@
+import type { Stage } from "./types";
+
+const c = "2026-12-25";
+
+export const foundations: Stage = {
+  id: "foundations",
+  title: "Foundations",
+  summary: "How models learn, and how text becomes numbers.",
+  modules: [
+    {
+      slug: "introduction-to-deep-learning",
+      title: "Introduction to deep learning",
+      hours: 4,
+      outcome: "Explain how a network learns, and train one neuron by hand.",
+      lesson: [
+        "A neural network is a function with adjustable numbers inside it, called weights. You give it an input, it produces a prediction, and a loss function scores how wrong that prediction was. Learning means changing the weights so the loss goes down.",
+        "The change comes from the gradient. For each weight, the gradient says which direction makes the loss larger, and how sharply. Step a little the opposite way and the loss usually falls. Repeat this thousands of times and you have gradient descent. The size of each step is the learning rate: too small and training crawls, too large and it overshoots and never settles.",
+        "One neuron can only draw a straight line. Stacking layers with a non-linear function between them, such as ReLU or tanh, lets the network bend that line into almost any shape. Without the non-linear part, ten layers collapse into one.",
+        "Low loss on training data proves little, because a network can memorise its examples. Always hold some data back and judge the model on that. If training loss keeps falling while held-out loss rises, the model is overfitting.",
+      ],
+      mistake: "Judging a model by its training loss. Check data the model has never seen.",
+      watch: { title: "But what is a neural network?", by: "3Blue1Brown", url: "https://www.3blue1brown.com/lessons/neural-networks", checked: c, why: "Clear pictures of what layers and weights do, with a written version on the same page." },
+      read: [{ title: "Gradient descent, how neural networks learn", by: "3Blue1Brown", url: "https://www.3blue1brown.com/lessons/gradient-descent", checked: c, why: "The follow-on lesson. It covers the training step the sample above performs." }],
+      build: { task: "Change the one-neuron sample to learn y = 3x − 2, then find the learning rate at which training breaks.", done: ["It recovers a weight near 3 and a bias near −2", "You have noted one learning rate that works and one that diverges", "You can say in a sentence why the large one fails"] },
+      quiz: [
+        { q: "What does the gradient of the loss tell you?", options: ["How accurate the model is on new data", "Which way each weight pushes the loss up, and how strongly", "How many layers the network needs"], answer: 1, why: "The gradient points uphill on the loss, so training steps the other way." },
+        { q: "Why put a non-linear function between layers?", options: ["It makes training use less memory", "It keeps weights between 0 and 1", "Without it, stacked layers behave like one linear layer"], answer: 2, why: "A chain of linear functions is still linear, so depth would add nothing." },
+        { q: "Training loss falls but held-out loss rises. What is happening?", options: ["Overfitting", "The learning rate is zero", "The model is too small to learn"], answer: 0, why: "The model is memorising its training examples instead of learning a pattern that generalises." },
+      ],
+    },
+    {
+      slug: "deep-learning-for-developers",
+      title: "Deep learning for developers",
+      hours: 8,
+      outcome: "Write a two-layer network and its backpropagation in NumPy.",
+      lesson: [
+        "Frameworks hide backpropagation. Writing it once by hand makes later errors readable, because you will know what every tensor shape should be.",
+        "The forward pass runs input to output and remembers the values in between. The backward pass starts from the error at the output and uses the chain rule to work out each layer's share of the blame. In the sample, d2 is the error at the output and d1 is that error passed back through the second layer's weights.",
+        "Shapes are your best debugging tool. A weight's gradient must have exactly the same shape as the weight. When it does not, you have usually forgotten a transpose or summed over the wrong axis.",
+        "To check your maths, use a numerical gradient: nudge one weight by a tiny amount, measure how the loss changes, and compare that slope with the gradient you computed. If they agree to several decimal places, your backward pass is right.",
+      ],
+      mistake: "Starting every weight at zero. All hidden units then receive the same update and never become different from each other.",
+      watch: { title: "Neural Networks: Zero to Hero", by: "Andrej Karpathy", url: "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ", why: "Builds backpropagation from an empty file. Watch the first video for this module." },
+      read: [{ title: "Neural networks lesson series", by: "3Blue1Brown", url: "https://3blue1brown.com/neural-networks", checked: c, why: "Read the two backpropagation lessons in the list if the chain rule feels shaky." }],
+      build: { task: "Add a numerical gradient check to the XOR network for every weight in W1.", done: ["Numerical and computed gradients agree to at least 5 decimal places", "Deliberately breaking the backward pass makes the check fail", "The network still solves XOR"] },
+      quiz: [
+        { q: "What shape must the gradient of a weight matrix have?", options: ["The same shape as the matrix", "One number", "The shape of the input batch"], answer: 0, why: "Every weight needs its own update, so the shapes must match." },
+        { q: "What does the backward pass need from the forward pass?", options: ["Only the final loss", "The intermediate values of each layer", "The learning rate"], answer: 1, why: "The chain rule uses the activations at each layer, which is also why training takes more memory than inference." },
+        { q: "What is wrong with starting all weights at zero?", options: ["The loss becomes negative", "NumPy raises an error", "Hidden units get identical updates and stay identical"], answer: 2, why: "Random starting values break the symmetry so units can specialise." },
+      ],
+    },
+    {
+      slug: "introduction-to-nlp",
+      title: "Introduction to natural language processing",
+      hours: 5,
+      outcome: "Explain tokens and next-word prediction, and build a tiny language model.",
+      lesson: [
+        "A model cannot read letters. Text is first cut into tokens, and each token becomes a number. Modern systems use subword tokens, so common words stay whole while rare ones split into pieces. That is why there is no such thing as an unknown word, and why pricing and limits are counted in tokens, not words.",
+        "A language model does one job: given the tokens so far, it gives a probability to every possible next token. The bigram model in the sample does this by counting which word follows which. A large language model does the same job with a far better way of using context.",
+        "Generating text is just sampling from those probabilities, adding the result, and asking again. Temperature reshapes the probabilities before sampling. Low values favour the top choice, and high values spread the chances out.",
+        "Counting breaks down quickly. Most five-word sequences never appear in any dataset, so their count is zero. Neural models get around this by representing similar words with similar numbers, so what they learn about one carries over to another.",
+      ],
+      mistake: "Assuming one word equals one token. Code, numbers and many non-English languages often take more tokens than you expect.",
+      watch: { title: "CS224N: Natural Language Processing with Deep Learning (2024)", by: "Stanford Online", url: "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D", why: "A full university course. The first lecture is enough here, and you can return for the rest." },
+      read: [{ title: "Words and tokens (chapter 2)", by: "Jurafsky and Martin", url: "https://web.stanford.edu/~jurafsky/slp3/2.pdf", checked: c, why: "The standard textbook, free online. Covers Unicode and byte-pair encoding." }, { title: "N-gram language models (chapter 3)", by: "Jurafsky and Martin", url: "https://web.stanford.edu/~jurafsky/slp3/3.pdf", why: "Goes deeper on the counting model you are about to extend." }],
+      build: { task: "Train the bigram model on a public-domain book and generate ten sentences.", done: ["It generates text by sampling, not by always taking the top word", "You added a temperature setting and compared two values", "You wrote down one failure that more context would fix"] },
+      quiz: [
+        { q: "What does a language model output at each step?", options: ["A complete sentence", "A probability for every possible next token", "The meaning of the text"], answer: 1, why: "Text is generated by sampling from these probabilities over and over." },
+        { q: "Why do modern systems use subword tokens?", options: ["They let the model handle words it has never seen whole", "They remove spelling mistakes", "They keep every sentence the same length"], answer: 0, why: "A rare word is broken into known pieces, so nothing is out of vocabulary." },
+        { q: "What does a lower temperature do?", options: ["Shortens the reply", "Speeds up the model", "Favours the most likely tokens"], answer: 2, why: "It sharpens the distribution, so output becomes more predictable. It does not make it more truthful." },
+      ],
+    },
+    {
+      slug: "nlp-for-developers",
+      title: "Natural language processing for developers",
+      hours: 6,
+      outcome: "Build and measure a text classifier, and know when you do not need an LLM.",
+      lesson: [
+        "Many text problems are classification: spam or not, which team should get this ticket, is this review positive. A simple model trained on a few hundred good examples can be fast, cheap and easy to explain.",
+        "TF-IDF turns a document into numbers by counting its words and turning down the ones that appear everywhere. Logistic regression then learns a weight for each word. It ignores word order completely, yet it makes a strong baseline.",
+        "Choose your metric before you train. If 95% of tickets are not urgent, a model that always says 'not urgent' scores 95% accuracy and is useless. Precision asks how many flagged items were right. Recall asks how many of the real ones you caught. Decide which mistake costs you more.",
+        "Build the baseline first, even when you plan to use an LLM. If the LLM cannot clearly beat it on the same test set, you have saved yourself money, latency and a dependency.",
+      ],
+      mistake: "Fitting the vectoriser on all the data before splitting. Information leaks from the test set and your score looks better than it is.",
+      watch: { title: "Hugging Face crash course: sentiment analysis, Model Hub, fine-tuning", by: "Patrick Loeber", url: "https://www.youtube.com/watch?v=GSt00_-0ncQ", why: "Shows the next step up from this baseline: using a pretrained model for the same task." },
+      read: [{ title: "Working with text data", by: "scikit-learn", url: "https://scikit-learn.org/1.4/tutorial/text_analytics/working_with_text_data.html", checked: c, why: "The official walk-through from raw text to a tuned classifier. It is for version 1.4, and the ideas still apply." }],
+      build: { task: "Classify a public dataset of at least 1,000 texts and report results on a held-out test set.", done: ["The split happens before any fitting", "You report precision and recall per class, not only accuracy", "You read 20 mistakes and grouped them by cause"] },
+      quiz: [
+        { q: "What does TF-IDF turn down?", options: ["Long documents", "Words that appear in most documents", "Misspelled words"], answer: 1, why: "A word that is everywhere tells you little about any single document." },
+        { q: "Missing a fraud case is very costly. Which metric matters most?", options: ["Accuracy", "Training loss", "Recall"], answer: 2, why: "Recall measures how many of the real cases you caught." },
+        { q: "Why build a simple baseline before trying an LLM?", options: ["It gives you a score the LLM has to beat", "LLMs cannot classify text", "It is required to train the LLM"], answer: 0, why: "Without a baseline you cannot tell whether the extra cost buys anything." },
+      ],
+    },
+    {
+      slug: "pytorch",
+      title: "PyTorch",
+      hours: 8,
+      outcome: "Write a full training loop and move it to a GPU.",
+      lesson: [
+        "PyTorch gives you three things: tensors that run on a GPU, automatic gradients, and ready-made layers. You already wrote the hard part by hand. Now autograd does it for you.",
+        "Every training loop has the same four lines. Predict and compute the loss, clear the old gradients, call backward, and step the optimiser. Learn that order until it is automatic, because nearly every fine-tuning script you meet is this loop with extras around it.",
+        "Gradients add up by default. If you forget zero_grad, each step mixes in every earlier gradient and training goes wrong with no error message. That behaviour is also useful: adding gradients over several small batches imitates one large batch when memory is short.",
+        "For evaluation, call model.eval() to switch off dropout, and wrap the code in torch.no_grad() to save memory. They do different jobs, so you usually want both.",
+      ],
+      mistake: "Leaving the model on one device and the data on another. Move both to the same device at the start of the loop.",
+      watch: { title: "Introduction to PyTorch", by: "PyTorch", url: "https://www.youtube.com/watch?v=IC0_FRiX-sw", why: "The first video in PyTorch's own series. The official docs page embeds the same video." },
+      read: [{ title: "Optimizing model parameters", by: "PyTorch docs", url: "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html", checked: c, why: "The official explanation of the training loop, with train and test functions you can reuse." }, { title: "All official beginner tutorials", by: "PyTorch docs", url: "https://docs.pytorch.org/tutorials/intro.html", checked: c, why: "Use it as a reference for tensors, datasets and saving models." }],
+      build: { task: "Train an image classifier on FashionMNIST, save it, load it in a new script and predict one image.", done: ["Test accuracy is printed after every epoch", "The same code runs on CPU or GPU without edits", "The loaded model gives the same prediction as the original"] },
+      quiz: [
+        { q: "What happens if you forget zero_grad?", options: ["Training stops with an error", "Gradients from earlier steps keep adding up", "The model resets to random weights"], answer: 1, why: "PyTorch accumulates gradients by default and will not warn you." },
+        { q: "What does model.eval() do?", options: ["Switches layers such as dropout to inference behaviour", "Turns off gradient tracking", "Computes accuracy"], answer: 0, why: "Gradient tracking is separate. Use torch.no_grad() for that." },
+        { q: "What does loss.backward() do?", options: ["Updates the weights", "Undoes the last step", "Computes gradients and stores them on the parameters"], answer: 2, why: "The weights only change when you call optimizer.step()." },
+      ],
+    },
+  ],
+};
