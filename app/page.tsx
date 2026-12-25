@@ -14,8 +14,8 @@ export default function Home() {
 
       <section className="roles wrap" id="roles" aria-labelledby="roles-title">
         <div className="roles-head">
-          <h2 id="roles-title">Agentic AI roles</h2>
-          <p>We start with four narrow jobs behind AI agents. More professions will follow the same format.</p>
+          <h2 id="roles-title">Pick a role</h2>
+          <p>AI training is open to experts in any field. The other four are engineering jobs behind AI agents.</p>
         </div>
         <ul>
           {tracks.map((track) => (
@@ -34,8 +34,8 @@ export default function Home() {
         <div>
           <h2 id="try">Small pieces, in the right order</h2>
           <ol className="method">
-            <li><b>The 20%.</b> Twelve keywords let you follow most conversations about the job.</li>
-            <li><b>The depth.</b> Four short lessons, with <mark>the line to remember</mark> highlighted.</li>
+            <li><b>The 20%.</b> Twelve keywords help you follow most conversations about the job.</li>
+            <li><b>The depth.</b> A few short lessons, with <mark>the line to remember</mark> highlighted.</li>
             <li><b>The proof.</b> One project you can show.</li>
             <li><b>The opportunity.</b> Which titles to search for, and what employers ask.</li>
           </ol>

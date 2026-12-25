@@ -276,3 +276,29 @@ th, td { text-align: left; vertical-align: top; padding: 13px 20px 13px 0; borde
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile, .bars b { transition: none; } }
 .bars.wide { --label: 136px; }
+.callout { margin: 14px 0 26px; padding: 20px 22px; border: 2px solid var(--ink); border-radius: 14px; }
+.code + p, .code + .code { margin-top: 18px; }
+.code + p { margin-bottom: 14px; }
+.platforms { padding-block: 64px 96px; }
+.platforms h1 { font-size: clamp(38px, 6vw, 66px); letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 18px; }
+.platforms header, .before { max-width: 760px; }
+.platforms h2 { font-size: 26px; margin: 48px 0 16px; }
+.before { padding-left: 1.3em; margin: 0; }
+.before li { margin-bottom: 10px; padding-left: 4px; }
+.disclosure { background: #ffec9e; border-radius: 10px; padding: 14px 18px; }
+.platform-list { list-style: none; margin: 0 0 24px; padding: 0; border-top: 2px solid var(--ink); }
+.platform-list > li { display: grid; grid-template-columns: 1fr 1.7fr 200px; gap: 6px 40px; padding: 26px 0 20px; border-bottom: 1px solid var(--line); }
+.platform-list h3 { font-size: 22px; margin-bottom: 6px; }
+.platform-list > li > div:first-child p { color: var(--soft); font-size: 16px; }
+.platform-list dl { margin: 0; display: grid; gap: 8px; font-size: 16px; line-height: 1.45; }
+.platform-list dl div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; }
+.platform-list dt { color: var(--soft); }
+.platform-list dd { margin: 0; }
+.platform-actions { display: flex; flex-direction: column; align-items: start; gap: 8px; }
+.paid { font-size: 14px; line-height: 1.4; margin: 0; }
+.signed-up { display: flex; align-items: center; gap: 9px; min-height: 40px; font-size: 16px; cursor: pointer; }
+.signed-up input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.platform-source { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--soft); }
+.role-tiles:has(> :nth-child(5)) { grid-template-columns: repeat(3, 16px); }
+@media (max-width: 960px) { .platform-list > li { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 560px) { .platforms { padding-top: 44px; } nav { gap: 18px; } nav a { font-size: 15px; } .platform-list dl div { grid-template-columns: 1fr; gap: 0; } }

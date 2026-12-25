@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export function Code({ code }: { code: string }) {
+export function Code({ code, label = "Python code sample" }: { code: string; label?: string }) {
   const [status, setStatus] = useState("Copy code");
   async function copy() {
     try {
@@ -15,7 +15,7 @@ export function Code({ code }: { code: string }) {
   return (
     <div className="code">
       <button type="button" onClick={copy} aria-live="polite">{status}</button>
-      <pre tabIndex={0} aria-label="Python code sample"><code>{code.split("\n").map((line, i) => {
+      <pre tabIndex={0} aria-label={label}><code>{code.split("\n").map((line, i) => {
         const at = line.search(/(^|\s)#/);
         return <span key={i}>{at < 0 ? line : <>{line.slice(0, at)}<i>{line.slice(at)}</i></>}{"\n"}</span>;
       })}</code></pre>

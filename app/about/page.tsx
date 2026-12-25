@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
 import { site } from "@/lib/site";
@@ -16,15 +17,18 @@ export default function About() {
     <div className="page wrap">
       <h1>About FreeSkills</h1>
       <p className="lead">There is plenty of free material. The hard part is knowing what matters, what to learn next and where it can take you.</p>
-      <p>FreeSkills picks one role at a time, teaches the 20% that matters first, then the depth, and ends with where the work is. The first roles are in agentic AI. The aim is to do the same for many professions. It is made by Ashutosh and is <a href={site.repo}>open source on GitHub</a>.</p>
+      <p>FreeSkills picks one role at a time, teaches the 20% that matters first, then the depth, and ends with where the work is. The first roles are in AI. The aim is to do the same for many professions. It is made by Ashutosh and is <a href={site.repo}>open source on GitHub</a>.</p>
 
       <h2>How sources are chosen</h2>
       <ul>
         <li>Official docs, original papers and university material come first.</li>
         <li>A lesson gets at most one main video and at most two readings. More choice is not more help.</li>
-        <li>No one can pay to be listed, and there are no affiliate links.</li>
+        <li>No one can pay to be listed, or to be placed higher. Learning sources never use referral links.</li>
         <li>If part of a resource may cost money, the module says so.</li>
       </ul>
+
+      <h2>Referral links</h2>
+      <p>The <Link href="/platforms/">platforms page</Link> may use referral links. Some platforms pay the person who referred you, and each of those links is labelled. Platforms are listed in alphabetical order, whether they pay or not, and their problems are listed too.</p>
 
       <h2>About the job information</h2>
       <p>Titles and requirements come from reading real job listings, and each role links to one. They show what some employers ask for. They are not a promise of a job, and some of these roles ask for years of experience.</p>

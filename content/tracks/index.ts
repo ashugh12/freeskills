@@ -1,10 +1,11 @@
+import { trainer } from "./ai-trainer";
 import { harness } from "./agent-harness-engineer";
 import { benchmarks } from "./benchmark-engineer";
 import { evals } from "./eval-engineer";
 import { rl } from "./rl-environment-engineer";
 import { shuffleQuiz } from "../shuffle";
 
-export const tracks = [rl, evals, benchmarks, harness].map((track, t) => ({
+export const tracks = [trainer, rl, evals, benchmarks, harness].map((track, t) => ({
   ...track,
   lessons: track.lessons.map((lesson, i) => ({
     ...lesson,

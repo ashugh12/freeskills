@@ -37,13 +37,21 @@ export type Module = {
 
 export type Stage = { id: string; title: string; summary: string; modules: Module[] };
 
-export type TrackLesson = Omit<Module, "hours" | "keys" | "watch"> & { gist: string };
+export type TrackLesson = Omit<Module, "hours" | "keys" | "watch"> & {
+  gist: string;
+  /** Shell commands to show before the Python sample. */
+  terminal?: string;
+  /** Path in the repository to a full worked example. */
+  example?: string;
+};
 
 export type Track = {
   slug: string;
   title: string;
   short: string;
   job: string;
+  /** Replaces the default line about needing Python. */
+  needs?: string;
   /** Foundation modules worth finishing first. */
   basics: string[];
   keys: Key[];

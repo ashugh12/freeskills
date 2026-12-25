@@ -15,6 +15,30 @@ jobs:
       - run: npm run build
       - run: npm run check
       - run: python3 scripts/catalog.py --check
+  harbor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install harbor
+      - run: harbor lint examples/harbor/fix-empty-average
+      - name: The reference solution must score 1 and doing nothing must score 0
+        run: |
+          for agent in oracle nop; do
+            harbor run -p examples/harbor/fix-empty-average -a $agent -o jobs/$agent -y -q
+          done
+          python3 - <<'PY'
+          import json, pathlib
+          for agent, expected in (("oracle", 1), ("nop", 0)):
+              files = [f for f in pathlib.Path("jobs", agent).rglob("reward.json")]
+              assert files, f"no reward for {agent}"
+              for f in files:
+                  reward = json.loads(f.read_text())
+                  print(agent, reward)
+                  assert reward["reward"] == expected
+          PY
   samples:
     runs-on: ubuntu-latest
     steps:

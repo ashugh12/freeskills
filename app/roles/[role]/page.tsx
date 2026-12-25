@@ -4,6 +4,7 @@ import { Keys } from "@/components/Keys";
 import { checkedLabel } from "@/components/Lesson";
 import { DoneMark, RoleButton } from "@/components/Progress";
 import { modules } from "@/content";
+import { platforms } from "@/content/platforms";
 import { tracks } from "@/content/tracks";
 import { site } from "@/lib/site";
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = find((await params).role);
   return {
     title: `${t.title} roadmap`,
-    description: `${t.job} A short roadmap: 12 keywords, four lessons, one project and where to find the work.`,
+    description: `${t.job} A short roadmap: 12 keywords, ${t.lessons.length} lessons, one project and where to find the work.`,
     alternates: { canonical: `${site.url}/roles/${t.slug}/` },
   };
 }
@@ -35,12 +36,12 @@ export default async function RolePage({ params }: Props) {
       <ol className="roadmap">
         <li>
           <h2>Know the basics</h2>
-          <p>You need basic Python and these foundation modules. Skip any you already know.</p>
-          <ul className="branches">
+          <p>{t.needs ?? "You need basic Python and these foundation modules. Skip any you already know."}</p>
+          {t.basics.length > 0 && <ul className="branches">
             {t.basics.map((slug) => (
               <li key={slug}><Link href={`/learn/${slug}/`}><DoneMark slug={slug} />{modules.find((m) => m.slug === slug)!.title}</Link></li>
             ))}
-          </ul>
+          </ul>}
         </li>
 
         <li id="first">
@@ -65,6 +66,12 @@ export default async function RolePage({ params }: Props) {
 
         <li id="opportunity">
           <h2>Find the opportunity</h2>
+          {t.slug === "ai-trainer" && (
+            <div className="callout">
+              <p>We checked the public pages of {platforms.length} platforms: what the work is, how to start, and which countries they accept.</p>
+              <Link className="button" href="/platforms/">Compare platforms and sign up</Link>
+            </div>
+          )}
           <div className="opportunity">
             <div>
               <h3>Search for these titles</h3>

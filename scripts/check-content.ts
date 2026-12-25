@@ -1,6 +1,7 @@
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
+import { platforms } from "../content/platforms";
 import { tracks } from "../content/tracks/index";
 
 const problems: string[] = [];
@@ -28,6 +29,9 @@ for (const t of tracks) {
     for (const q of l.quiz) if (!q.options[q.answer]) problems.push(`${l.id}: bad answer index`);
   }
 }
+const names = platforms.map((p) => p.name);
+if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");
+for (const p of platforms) for (const u of [p.url, p.referral, p.source]) if (u && new URL(u).protocol !== "https:") problems.push(`${p.id}: not https`);
 const samples = readdirSync("content/code").filter((f) => f.endsWith(".py")).length;
 if (samples !== modules.length) problems.push(`${samples} samples for ${modules.length} modules`);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
