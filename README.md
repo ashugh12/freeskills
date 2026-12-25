@@ -33,7 +33,7 @@ Open http://localhost:3000.
 
 | Folder | What it holds |
 |---|---|
-| `content/fields.ts` | The five fields: game rounds, example prompts, rubrics and resources |
+| `content/fields.ts` | The five fields: examples, sample prompts, rubrics and resources |
 | `content/jobs.ts` | Roles by field and platform. Update the dates when you refresh it |
 | `content/tracks/` | Roles, one file each. Copy one to add a role |
 | `content/platforms.ts` | AI training platforms. Add a referral link here and the site labels it |

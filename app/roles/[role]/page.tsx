@@ -42,7 +42,7 @@ export default async function RolePage({ params }: Props) {
         <QuestMap mapId={t.slug} steps={trackSteps(t)} />
       </section>
 
-      <h2 className="detail-title">The details</h2>
+      <h2 className="detail-title">Around the lessons</h2>
       <ol className="roadmap">
         <li>
           <h2>Know the basics</h2>
@@ -56,17 +56,9 @@ export default async function RolePage({ params }: Props) {
 
         <li id="first">
           <h2>Learn the 20%</h2>
-          <p>Twelve words that come up all the time in this job. Learn these before anything else.</p>
+          <p>Twelve words to know before anything else.</p>
           <Keys keys={t.keys} />
         </li>
-
-        {t.lessons.map((l) => (
-          <li key={l.id} className="step">
-            <h2><Link href={`/roles/${t.slug}/${l.slug}/`}>{l.title}</Link><DoneMark slug={l.id} /></h2>
-            <p><mark>{l.gist}</mark></p>
-            <ul className="branches">{l.lesson.map((p) => <li key={p.title}>{p.title}</li>)}</ul>
-          </li>
-        ))}
 
         <li id="code">
           <h2>Read real code</h2>

@@ -2,10 +2,11 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FieldIcon } from "@/components/FieldIcon";
 import { DoneMark } from "@/components/Progress";
-import { Mission } from "@/components/Mission";
+import { Continue } from "@/components/HomeMap";
 import { fields } from "@/content/fields";
-import { jobs, jobSources } from "@/content/jobs";
+import { jobs } from "@/content/jobs";
 import { repoGroups } from "@/content/repos";
+import { fieldSteps, trackSteps } from "@/lib/steps";
 import { tracks } from "@/content/tracks";
 
 export default function Home() {
@@ -16,8 +17,13 @@ export default function Home() {
     <>
       <section className="home-hero wrap">
         <h1>Start with what you know</h1>
-        <p className="lead">AI needs people who can teach it and catch its mistakes. Pick your field, follow the map, and see real roles on {Object.keys(jobSources).length} platforms.</p>
+        <p className="lead">Learn to teach and test AI in your own field, then see who pays for it.</p>
       </section>
+
+      <Continue maps={[
+        ...fields.map((f) => ({ id: f.id as string, name: f.name, color: f.color, steps: fieldSteps(f).map(({ id, title, href }) => ({ id, title, href })) })),
+        ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
+      ]} />
 
       <section className="fields wrap" id="fields" aria-label="Fields">
         <ul>
@@ -27,27 +33,18 @@ export default function Home() {
                 <span className="field-tile"><FieldIcon id={f.id} /></span>
                 <strong>{f.name}</strong>
                 <span>{f.examples}</span>
-                <span className="field-count">{count(f.id)} roles to explore</span>
+                <span className="field-count">{count(f.id)} roles</span>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="promise">A skill does not guarantee a job. It gives you a better chance, and everything here is free.</p>
-      </section>
-
-      <section className="try wrap" aria-labelledby="try">
-        <div>
-          <h2 id="try">Try the job in one minute</h2>
-          <p>This is the heart of the work: read what the AI wrote, and catch the part that is wrong.</p>
-          <p>If you enjoy it, choose your field and do the harder ones.</p>
-        </div>
-        <Mission id="mission/home" rounds={[fields[1].rounds[0], fields[3].rounds[1]]} />
+        <p className="promise">Free. A skill does not guarantee a job, but it improves your chances.</p>
       </section>
 
       <section className="roles wrap" id="roles" aria-labelledby="roles-title">
         <div className="roles-head">
           <h2 id="roles-title">Engineering roles</h2>
-          <p>For people who code. Each has a map, 12 keywords, short lessons and a project.</p>
+          <p>For people who code.</p>
         </div>
         <ul>
           {engineers.map((track) => (

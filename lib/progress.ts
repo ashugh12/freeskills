@@ -43,8 +43,4 @@ export function toggleDone(slug: string) {
   notify();
 }
 
-export function markDone(id: string) {
-  if (!read().includes(id)) toggleDone(id);
-}
-
 export const useDone = () => useSyncExternalStore(subscribe, read, () => NONE);

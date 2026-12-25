@@ -5,7 +5,7 @@ import { Code } from "@/components/Code";
 import { Figure } from "@/components/Figures";
 import { Finish } from "@/components/Progress";
 import { Quiz } from "@/components/Quiz";
-import { Rich } from "@/components/Rich";
+import { Pieces } from "@/components/Pieces";
 import type { Link as Source, Piece, Question, Source as Resource } from "@/content/types";
 import { site } from "@/lib/site";
 
@@ -43,10 +43,7 @@ export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
       </section>
 
       <section aria-labelledby="deeper">
-        <h2 id="deeper">Go deeper</h2>
-        <ol className="pieces">
-          {body.lesson.map((piece) => <li key={piece.title}><h3>{piece.title}</h3><p><Rich text={piece.text} /></p></li>)}
-        </ol>
+        <Pieces id={id} pieces={body.lesson} />
         <Figure slug={figure} />
         <p className="mistake"><b>Common mistake.</b> {body.mistake}</p>
       </section>
