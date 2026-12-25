@@ -40,3 +40,12 @@ for (const item of quick) {
   }
 }
 console.log(quick.length+' quick lessons checked');
+
+const credentials = JSON.parse(fs.readFileSync('catalog/credentials.json','utf8'));
+assert.equal(new Set(credentials.map(x=>x.url)).size,credentials.length,'Duplicate course URL');
+for (const c of credentials) {
+  for (const key of ['provider','title','kind','cost','description']) assert.ok(c[key]?.trim(),'Missing credential '+key);
+  for (const key of ['url','source']) assert.equal(new URL(c[key]).protocol,'https:','Invalid credential link');
+}
+for (const provider of ['Anthropic','OpenAI','Google']) assert.ok(credentials.some(c=>c.provider===provider && c.cost==='Free'),'Missing free provider');
+console.log(credentials.length+' courses and credentials checked');

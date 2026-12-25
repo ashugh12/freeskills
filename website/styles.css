@@ -156,3 +156,19 @@ progress{width:100%;height:8px;accent-color:#0071e3}
 .prompt-box{font-family:inherit;font-size:14px}
 @media(max-width:800px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.quick-grid{grid-template-columns:1fr}.quick-card{min-height:140px}.quick-section{padding-top:30px}.quick-tools .search{flex-basis:100%}}
+
+.credential-section{padding-top:48px;scroll-margin-top:75px}
+.credential-section>.muted{margin:0 0 18px;max-width:800px}
+.credential-card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.credential-tags{display:flex;gap:6px;flex-wrap:wrap}
+.credential-tags small,.credential-kind{font-size:12px;border-radius:20px;background:#edf2ff;color:#3459a6;padding:5px 9px}
+.credential-tags small+small{background:#e7f5ed;color:#256343}
+.credential-card h3{font-size:20px;letter-spacing:-.035em;line-height:1.25;margin:0}
+.credential-title:hover{color:var(--blue)}
+.credential-card .muted{font-size:14px;line-height:1.45}
+.credential-card .small-action{margin-top:auto}
+.credential-card .text-action{margin:0}
+#credential-count{margin:12px 0}
+#credential-more[hidden]{display:none}
+.credential-note{padding-top:15px}
+@media(max-width:560px){.credential-section{padding-top:30px}.nav nav{flex-wrap:wrap;justify-content:flex-start;gap:8px 12px}}

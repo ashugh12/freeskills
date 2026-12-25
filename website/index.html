@@ -11,12 +11,14 @@
   <script src="./guides.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./quick.js" defer></script>
+  <script src="./credentials.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="nav wrap">
       <a class="brand" href="#top" aria-label="FreeSkills home"><img src="./mark.svg" alt="" width="30" height="30">FreeSkills</a>
       <nav aria-label="Main navigation">
+        <a href="#credentials">Certificates</a>
         <a href="#quick">Quick lessons</a>
         <a href="#fields">Fields</a>
         <a href="#paths">Learning paths</a>
@@ -35,9 +37,24 @@
         <div class="eyebrow"><span class="dot"></span> THE TECHNOLOGY LEARNING LIBRARY</div>
         <h1 id="hero-title">Build your next skill.</h1>
         <p>Explore software, design, research and AI through curated videos and free articles.</p>
-        <a class="primary" href="#quick">Quick lessons <span aria-hidden="true">↓</span></a>
+        <a class="primary" href="#credentials">Explore certificates <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true"><img src="./orb.svg" alt=""></div>
+    </section>
+    <section id="credentials" class="credential-section" aria-labelledby="credential-title">
+      <div class="section-heading"><div><div class="overline">OFFICIAL TRAINING</div><h2 id="credential-title">Courses & credentials</h2></div></div>
+      <p class="muted">Explore provider courses, free completion badges and certificates. Professional certification exams may have separate fees or eligibility rules.</p>
+      <div class="quick-tools">
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Search courses</span><input id="credential-search" type="search" placeholder="Search courses or skills"></label>
+        <label><span class="sr-only">Provider</span><select id="credential-provider"><option value="all">All providers</option></select></label>
+        <label><span class="sr-only">Cost</span><select id="credential-cost"><option value="Free">Free only</option><option value="all">All costs</option></select></label>
+        <label><span class="sr-only">Credential type</span><select id="credential-kind"><option value="all">All credential types</option></select></label>
+      </div>
+      <div class="library-tabs"><button id="credential-all" aria-pressed="true">All courses</button><button id="credential-saved" aria-pressed="false">Saved</button></div>
+      <p id="credential-count" class="muted" aria-live="polite">Loading courses…</p>
+      <div id="credential-grid" class="quick-grid"></div>
+      <button id="credential-more" class="more" hidden>Show more courses</button>
+      <p class="muted credential-note">Availability and fees can change. Check the provider page before enrolling. A course badge or completion certificate is different from a professional certification.</p>
     </section>
     <section id="quick" class="quick-section" aria-labelledby="quick-title">
       <div class="section-heading"><div><div class="overline">QUICK LEARNING</div><h2 id="quick-title">Learn in minutes</h2></div><p class="muted">Short lessons · Copyable prompts</p></div>

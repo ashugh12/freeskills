@@ -12,6 +12,12 @@ Each learning step links to YouTube and a free article. The site includes learni
 
 Future research topics such as AGI and superintelligence are presented as speculative areas of study.
 
+## Courses and credentials
+
+The website includes a searchable [course and credential directory](catalog/credentials.json) covering Anthropic, OpenAI, Google, Microsoft, Hugging Face, IBM, AWS and NVIDIA. Filter by provider, cost and credential type, and save courses locally. Free entries are shown by default. The directory also flags paid or access-dependent options.
+
+Completion badges, course certificates and professional certifications have different requirements. Check the linked provider page for current availability and fees. The directory includes individual courses where available and links to broader catalogs through their provider pages.
+
 ## Quick lessons and prompts
 
 The website includes 71 short lessons, each with three plain-language steps and a source link. Estimated reading times range from 5 to 8 minutes. Search by topic, filter by field or time, and save or mark lessons learned.

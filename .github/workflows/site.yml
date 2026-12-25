@@ -7,6 +7,7 @@ on:
       - 'catalog/resources.json'
       - 'catalog/readings.json'
       - 'catalog/quick-lessons.json'
+      - 'catalog/credentials.json'
       - 'scripts/**'
       - '.github/workflows/site.yml'
   workflow_dispatch:
