@@ -312,20 +312,23 @@ th, td { text-align: left; vertical-align: top; padding: 13px 20px 13px 0; borde
 @media (max-width: 960px) { .sample { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .sample { grid-template-columns: 1fr; gap: 24px; } }
 .repos { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.repos > li { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.repo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
-.repo-head a { font-weight: 600; font-size: 19px; color: var(--ink); overflow-wrap: anywhere; }
-.repo-head span:not(.sr-only) { color: var(--soft); font-size: 15px; }
-.repos p { margin: 4px 0 10px; }
-.repos dl { margin: 0; display: grid; gap: 6px; font-size: 16px; line-height: 1.5; }
-.repos dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
-.repos dt { color: var(--soft); }
-.repos dd { margin: 0; overflow-wrap: anywhere; }
-.repos .repo-note { margin: 8px 0 0; font-size: 15px; color: var(--soft); }
-.repos .repo-note + .repo-note { margin-top: 2px; }
+.repos li { border-bottom: 1px solid var(--line); margin: 0; }
+.repos a { display: flex; gap: 14px; padding: 17px 8px; color: var(--ink); text-decoration: none; }
+.repos a:hover { background: var(--mist); }
+.repos .mark { margin-top: 5px; }
+.repos strong { display: block; font-weight: 600; font-size: 19px; line-height: 1.35; }
+.repos strong + span { color: var(--soft); font-size: 16px; }
+.file-map { margin: 0 0 12px; border-top: 1px solid var(--line); }
+.file-map div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.file-map dt { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.file-map dd { margin: 0; font-size: 16px; color: var(--soft); }
+.answer label { display: block; font-weight: 600; font-size: 19px; line-height: 1.4; margin-bottom: 12px; }
+.answer textarea { display: block; width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #8b8d98; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; resize: vertical; }
+.our-answer { background: var(--mist); border-radius: 10px; padding: 16px 18px; margin: 14px 0 0; }
 .repos-page { padding-block: 64px 96px; }
 .repos-page > * { max-width: 820px; }
 .repos-page h1 { font-size: clamp(38px, 6vw, 66px); letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 18px; }
 .repos-page h2 { font-size: 26px; margin: 56px 0 0; }
 .repos-page > .muted { margin-top: 32px; }
-@media (max-width: 560px) { .site-header .wrap > nav { gap: 6px 15px; flex-wrap: wrap; } .site-header nav a { font-size: 14.5px; } .repos dl div { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 560px) { .site-header .wrap > nav { gap: 6px 15px; flex-wrap: wrap; } .site-header nav a { font-size: 14.5px; } .file-map div { grid-template-columns: 1fr; } }
+article a { overflow-wrap: anywhere; }

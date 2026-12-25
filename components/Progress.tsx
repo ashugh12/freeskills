@@ -62,14 +62,14 @@ export function DoneMark({ slug }: { slug: string }) {
   );
 }
 
-export function Finish({ id, siblings, next }: { id: string; siblings: string[]; next: { href: string; label: string } }) {
+export function Finish({ id, siblings, next, kind = "build" }: { id: string; kind?: "build" | "read"; siblings: string[]; next: { href: string; label: string } }) {
   const done = useDone();
   const isDone = done.includes(id);
   return (
     <div className={`finish${isDone ? " is-done" : ""}`}>
       <div role="status">
-        <p className="finish-title">{isDone ? "Finished" : "Built it and passed the check?"}</p>
-        <p>{isDone ? `That is ${siblings.filter((s) => done.includes(s)).length} of ${siblings.length}. Next up: ${next.label}.` : "Mark it as finished and its tile fills in on your roadmap."}</p>
+        <p className="finish-title">{isDone ? "Finished" : kind === "read" ? "Understood it?" : "Built it and passed the check?"}</p>
+        <p>{isDone ? `That is ${siblings.filter((s) => done.includes(s)).length} of ${siblings.length}. Next up: ${next.label}.` : "Mark it as finished and its tile fills in."}</p>
       </div>
       <div className="finish-actions">
         {isDone ? <Link className="button invert" href={next.href}>Continue</Link>
