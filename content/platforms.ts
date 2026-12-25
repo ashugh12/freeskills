@@ -24,7 +24,8 @@ export const platforms: Platform[] = [
     start: "Create a profile in the expert portal and apply to matching work.",
     where: "No public country list found. Check the payout countries in the portal.",
     know: "It was called Ethos until 24 November 2026. Old Ethos links still lead to it for now.",
-    url: "https://app.begun.com", source: "https://app.begun.com/news/begun", checked,
+    url: "https://app.begun.com", referral: "https://app.begun.com/refer/qqum3tpr7drp",
+    source: "https://app.begun.com/news/begun", checked,
   },
   {
     id: "dataannotation", name: "DataAnnotation", work: "Writing, coding, languages and specialist fields.",
@@ -45,14 +46,17 @@ export const platforms: Platform[] = [
     start: "Create a profile, then take a short evaluation and an AI interview.",
     where: "It gives no country list on its expert page. Each role shows its own locations.",
     know: "It had a data breach in March 2026 that exposed contractors' information, and lawsuits followed.",
-    url: "https://work.mercor.com/explore", source: "https://www.mercor.com/experts/", checked,
+    url: "https://work.mercor.com/explore", referral: "https://t.mercor.com/l0DEA",
+    source: "https://www.mercor.com/experts/", checked,
   },
   {
     id: "micro1", name: "micro1", work: "Expert projects in engineering, finance, health, languages and more.",
     start: "Apply to a role or prove a skill in an AI interview.",
     where: "It hires in most countries and publishes a list of the ones it cannot.",
     know: "Being certified does not guarantee that you will get a project.",
-    url: "https://www.micro1.ai/experts", source: "https://www.micro1.ai/experts", checked,
+    url: "https://www.micro1.ai/experts",
+    referral: "https://refer.micro1.ai/referral/jobs?referralCode=e8d2f950-f3de-4e55-a983-c3cb39d786fc&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+    source: "https://www.micro1.ai/experts", checked,
   },
   {
     id: "outlier", name: "Outlier, by Scale AI", work: "Writing prompts, ranking answers and improving them.",
@@ -76,5 +80,20 @@ export const platforms: Platform[] = [
     url: "https://work.turing.com/jobs", source: "https://work.turing.com/jobs", checked,
   },
 ];
+
+/** A dated sample of real listings, to show how wide the work is. Refresh it or remove it when it gets old. */
+export const roleSample = {
+  platform: "micro1",
+  checked,
+  total: 347,
+  fields: [
+    { field: "Health", roles: [["Family medicine physician", "$100 to $120"], ["Clinical psychologist", "$50 to $70"], ["Medical coder", "$50 to $70"]] },
+    { field: "Law and finance", roles: [["Funds attorney", "$90 to $150"], ["Senior accounting expert", "$35 to $60"]] },
+    { field: "Science and maths", roles: [["Materials science expert", "$60 to $120"], ["AI trainer, mathematics and statistics", "$60 to $120"], ["Math programmer, Lean 4", "$60 to $120"]] },
+    { field: "Software and AI", roles: [["AI trainer, ML engineering", "$60 to $120"], ["Cybersecurity expert", "$60 to $120"], ["GPU programming engineer", "$50 to $120"]] },
+    { field: "Making and media", roles: [["Manufacturing specialist, Fusion 360", "$60 to $100"], ["Media programmer, audio and video", "$60 to $120"]] },
+    { field: "Everyday skills", roles: [["Professional shopper", "$20 to $44"], ["Home video recorder, in Portuguese", "$6"]] },
+  ],
+};
 
 export const hasReferrals = platforms.some((p) => p.referral);
