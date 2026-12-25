@@ -3,7 +3,8 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Code } from "@/components/Code";
-import { CompleteButton, DoneMark } from "@/components/Progress";
+import { Figure } from "@/components/Figures";
+import { DoneMark, Finish } from "@/components/Progress";
 import { Quiz } from "@/components/Quiz";
 import { modules, stages } from "@/content";
 import type { Link as Source } from "@/content/types";
@@ -41,6 +42,27 @@ function Resource({ item, kind }: { item: Source & { why: string }; kind: string
   );
 }
 
+function ModuleList({ current }: { current: string }) {
+  return (
+    <>
+        {stages.map((stage) => (
+          <div key={stage.id}>
+            <p>{stage.title}</p>
+            <ul>
+              {stage.modules.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/learn/${x.slug}/`} aria-current={x.slug === current ? "page" : undefined}>
+                    <DoneMark slug={x.slug} />{x.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+    </>
+  );
+}
+
 export default async function ModulePage({ params }: Props) {
   const m = find((await params).slug);
   const file = `${String(m.number).padStart(2, "0")}-${m.slug}.py`;
@@ -51,22 +73,11 @@ export default async function ModulePage({ params }: Props) {
 
   return (
     <div className="lesson wrap">
-      <aside aria-label="All modules">
-        {stages.map((stage) => (
-          <div key={stage.id}>
-            <p>{stage.title}</p>
-            <ul>
-              {stage.modules.map((x) => (
-                <li key={x.slug}>
-                  <Link href={`/learn/${x.slug}/`} aria-current={x.slug === m.slug ? "page" : undefined}>
-                    <DoneMark slug={x.slug} />{x.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </aside>
+      <aside aria-label="All modules"><ModuleList current={m.slug} /></aside>
+      <details className="mobile-list">
+        <summary>All modules</summary>
+        <ModuleList current={m.slug} />
+      </details>
 
       <article>
         <p className="crumb"><Link href="/#syllabus">{m.stage}</Link>, module {m.number} of {modules.length}</p>
@@ -77,6 +88,7 @@ export default async function ModulePage({ params }: Props) {
         <section aria-labelledby="understand">
           <h2 id="understand">Understand</h2>
           {m.lesson.map((p) => <p key={p}>{p}</p>)}
+          <Figure slug={m.slug} />
           <p className="mistake"><b>Common mistake.</b> {m.mistake}</p>
         </section>
 
@@ -106,11 +118,11 @@ export default async function ModulePage({ params }: Props) {
           <Quiz key={m.slug} questions={m.quiz} />
         </section>
 
-        <div className="complete">
-          <CompleteButton slug={m.slug} />
-          {next ? <Link className="button quiet" href={`/learn/${next.slug}/`}>Next: {next.title}</Link>
-                : <Link className="button quiet" href="/project/">Next: final project</Link>}
-        </div>
+        <Finish
+          slug={m.slug}
+          total={modules.length}
+          next={next ? { href: `/learn/${next.slug}/`, label: next.title } : { href: "/project/", label: "the final project" }}
+        />
         {previous && <p className="previous"><Link href={`/learn/${previous.slug}/`}>Back to {previous.title}</Link></p>}
       </article>
     </div>
