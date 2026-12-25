@@ -62,11 +62,21 @@ export function DoneMark({ slug }: { slug: string }) {
   );
 }
 
-export function CompleteButton({ slug }: { slug: string }) {
-  const isDone = useDone().includes(slug);
+export function Finish({ slug, total, next }: { slug: string; total: number; next: { href: string; label: string } }) {
+  const done = useDone();
+  const isDone = done.includes(slug);
   return (
-    <button className={isDone ? "button quiet" : "button"} type="button" aria-pressed={isDone} onClick={() => toggleDone(slug)}>
-      {isDone ? "Finished. Undo" : "Mark as finished"}
-    </button>
+    <div className={`finish${isDone ? " is-done" : ""}`}>
+      <div role="status">
+        <p className="finish-title">{isDone ? "Module finished" : "Built it and passed the check?"}</p>
+        <p>{isDone ? `That is ${done.length} of ${total}. Next up: ${next.label}.` : "Mark it as finished and its tile fills in on your map."}</p>
+      </div>
+      <div className="finish-actions">
+        {isDone ? <Link className="button invert" href={next.href}>Continue</Link>
+                : <button className="button" type="button" onClick={() => toggleDone(slug)}>Mark as finished</button>}
+        {isDone ? <button className="text-button" type="button" onClick={() => toggleDone(slug)}>Undo</button>
+                : <Link href={next.href}>Skip to {next.label}</Link>}
+      </div>
+    </div>
   );
 }

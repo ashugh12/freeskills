@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Figure } from "@/components/Figures";
 import { DoneMark, PathMap, StartButton } from "@/components/Progress";
 import { modules, outline, stages, totalHours } from "@/content";
 
@@ -18,15 +19,13 @@ export default function Home() {
         <PathMap outline={outline} />
       </section>
 
-      <section className="how wrap" aria-labelledby="how">
-        <h2 id="how">Every module works the same way</h2>
-        <dl>
-          <div><dt>Understand</dt><dd>A short lesson in plain language, with the mistake people usually make.</dd></div>
-          <div><dt>Run</dt><dd>A small Python sample that has been run and checked. None needs a paid API key.</dd></div>
-          <div><dt>Study</dt><dd>One video and one or two readings, mostly from the people who made the thing.</dd></div>
-          <div><dt>Build</dt><dd>A task with clear conditions for when it is finished.</dd></div>
-          <div><dt>Check</dt><dd>Three questions that explain the answer.</dd></div>
-        </dl>
+      <section className="try wrap" aria-labelledby="try">
+        <div>
+          <h2 id="try">You learn it by using it</h2>
+          <p>This is from module 1. Drag the slider until training breaks, and you will remember what a learning rate does.</p>
+          <p>Every module then gives you code to run, a video and a reading, something to build, and three questions to check yourself.</p>
+        </div>
+        <Figure slug="introduction-to-deep-learning" />
       </section>
 
       <section className="syllabus wrap" id="syllabus" aria-labelledby="syllabus-title">
