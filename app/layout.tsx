@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  title: { default: "FreeSkills: become a frontier AI engineer", template: "%s | FreeSkills" },
+  title: { default: "FreeSkills: learn a skill people are hiring for", template: "%s | FreeSkills" },
   description: site.description,
   openGraph: { siteName: site.name, type: "website" },
   twitter: { card: "summary_large_image" },
@@ -23,8 +23,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="wrap">
             <Link className="brand" href="/"><Mark />FreeSkills</Link>
             <nav aria-label="Main">
-              <Link href="/#syllabus">Syllabus</Link>
-              <Link href="/project/">Final project</Link>
+              <Link href="/#roles">Roles</Link>
+              <Link href="/foundations/">Foundations</Link>
               <Link href="/about/">About</Link>
             </nav>
           </div>

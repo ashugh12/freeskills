@@ -1,10 +1,19 @@
 # FreeSkills
 
-Become a frontier AI engineer, free. One path, 21 modules in order, from your first neuron to an agent running in production.
+Learn a skill people are hiring for. Pick a role, learn the 20% that matters first, go deeper step by step, then find the opportunity.
 
 **[Open FreeSkills](https://ashugh12.github.io/freeskills/)**
 
-Every module has a short lesson, a Python sample that runs without a paid API key, one main video, one or two readings, a build task and three questions. Progress is saved in your browser.
+Each role is a short roadmap: 12 keywords, four lessons with runnable code, one project, and what employers ask for.
+
+The first roles are in agentic AI:
+
+- RL environment engineer
+- Eval engineer
+- Benchmark engineer
+- Agent harness engineer
+
+They build on 21 foundation modules, from a first neuron to an agent in production. Progress is saved in your browser.
 
 ## Run it locally
 
@@ -21,8 +30,9 @@ Open http://localhost:3000.
 
 | Folder | What it holds |
 |---|---|
-| `content/*.ts` | Lessons, sources, tasks and questions, one file per stage |
-| `content/code/` | One Python sample per module |
+| `content/tracks/` | Roles, one file each. Copy one to add a role |
+| `content/*.ts` | Foundation modules, one file per stage |
+| `content/code/` | One Python sample per lesson |
 | `app/` | Pages |
 | `components/` | Progress, quiz and code blocks |
 | `catalog/`, `docs/` | The earlier video catalog, kept for future paths. Not shown on the site |

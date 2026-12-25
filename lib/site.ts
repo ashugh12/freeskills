@@ -5,5 +5,5 @@ export const site = {
   url: "https://ashugh12.github.io/freeskills",
   repo: "https://github.com/ashugh12/freeskills",
   description:
-    "Become a frontier AI engineer, free. 21 modules in order, each with a lesson, runnable code, a project and a quick check.",
+    "Pick a role, learn the 20% that matters first, go deeper step by step, then find the opportunity. Free.",
 };

@@ -6,3 +6,4 @@ langgraph>=1
 mcp>=2
 langfuse>=4
 langsmith
+gymnasium

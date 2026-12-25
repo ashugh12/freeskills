@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Keys } from "@/components/Keys";
+import { checkedLabel } from "@/components/Lesson";
+import { DoneMark, RoleButton } from "@/components/Progress";
+import { modules } from "@/content";
+import { tracks } from "@/content/tracks";
+import { site } from "@/lib/site";
+
+type Props = { params: Promise<{ role: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => tracks.map(({ slug }) => ({ role: slug }));
+const find = (slug: string) => tracks.find((t) => t.slug === slug)!;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = find((await params).role);
+  return {
+    title: `${t.title} roadmap`,
+    description: `${t.job} A short roadmap: 12 keywords, four lessons, one project and where to find the work.`,
+    alternates: { canonical: `${site.url}/roles/${t.slug}/` },
+  };
+}
+
+export default async function RolePage({ params }: Props) {
+  const t = find((await params).role);
+  const others = tracks.filter((x) => x !== t);
+  return (
+    <div className="role wrap">
+      <header>
+        <h1>{t.title}</h1>
+        <p className="lead">{t.job}</p>
+        <RoleButton steps={t.lessons.map((l) => ({ id: l.id, title: l.title, href: `/roles/${t.slug}/${l.slug}/` }))} />
+      </header>
+
+      <ol className="roadmap">
+        <li>
+          <h2>Know the basics</h2>
+          <p>You need basic Python and these foundation modules. Skip any you already know.</p>
+          <ul className="branches">
+            {t.basics.map((slug) => (
+              <li key={slug}><Link href={`/learn/${slug}/`}><DoneMark slug={slug} />{modules.find((m) => m.slug === slug)!.title}</Link></li>
+            ))}
+          </ul>
+        </li>
+
+        <li id="first">
+          <h2>Learn the 20%</h2>
+          <p>Twelve words that come up all the time in this job. Learn these before anything else.</p>
+          <Keys keys={t.keys} />
+        </li>
+
+        {t.lessons.map((l) => (
+          <li key={l.id} className="step">
+            <h2><Link href={`/roles/${t.slug}/${l.slug}/`}>{l.title}</Link><DoneMark slug={l.id} /></h2>
+            <p><mark>{l.gist}</mark></p>
+            <ul className="branches">{l.lesson.map((p) => <li key={p.title}>{p.title}</li>)}</ul>
+          </li>
+        ))}
+
+        <li id="project">
+          <h2>Build the proof</h2>
+          <p>{t.project.task}</p>
+          <ul className="criteria">{t.project.done.map((d) => <li key={d}>{d}</li>)}</ul>
+        </li>
+
+        <li id="opportunity">
+          <h2>Find the opportunity</h2>
+          <div className="opportunity">
+            <div>
+              <h3>Search for these titles</h3>
+              <ul>{t.opportunity.titles.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div>
+              <h3>What employers ask for</h3>
+              <ul>{t.opportunity.asks.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <div>
+              <h3>Ways in</h3>
+              <ul>{t.opportunity.waysIn.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+          <p className="listing">
+            <b>A real listing:</b>{" "}
+            <a href={t.opportunity.example.url} target="_blank" rel="noopener noreferrer">{t.opportunity.example.title}, {t.opportunity.example.by}</a>. {t.opportunity.example.note}
+            <span>{checkedLabel(t.opportunity.example)}. Listings close quickly, so search for the titles too.</span>
+          </p>
+        </li>
+      </ol>
+
+      <nav className="others" aria-label="Other roles">
+        <h2>Other roles</h2>
+        <ul>{others.map((x) => <li key={x.slug}><Link href={`/roles/${x.slug}/`}>{x.title}</Link></li>)}</ul>
+      </nav>
+    </div>
+  );
+}
