@@ -2,7 +2,7 @@
 
 Start with what you know. Pick a field, follow the map, learn to teach and test AI, and see real roles by platform.
 
-**[Open FreeSkills](https://ashugh12.github.io/freeskills/)**
+**[Open FreeSkills](https://thefreeskills.com/)**
 
 Each role is a short roadmap: 12 keywords, short lessons with runnable code, one project, and what employers ask for.
 
@@ -14,7 +14,7 @@ The first roles are in AI:
 - Benchmark engineer
 - Agent harness engineer
 
-The [platforms page](https://ashugh12.github.io/freeskills/platforms/) compares places that pay for AI training work.
+The [platforms page](https://thefreeskills.com/platforms/) compares places that pay for AI training work.
 
 The engineering roles build on 21 foundation modules, from a first neuron to an agent in production. Progress is saved in your browser.
 

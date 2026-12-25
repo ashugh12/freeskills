@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  title: { default: "FreeSkills: teach and test AI with what you know", template: "%s | FreeSkills" },
+  title: { default: "FreeSkills: learn new skills free, with no login", template: "%s | FreeSkills" },
   description: site.description,
   openGraph: { siteName: site.name, type: "website" },
   twitter: { card: "summary_large_image" },
@@ -23,9 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="wrap">
             <Link className="brand" href="/"><Mark />FreeSkills</Link>
             <nav aria-label="Main">
-              <Link href="/#fields">Fields</Link>
-              <Link href="/jobs/">Roles</Link>
-              <Link href="/repos/">Repos</Link>
+              <Link href="/learn/">Learn</Link>
               <Link href="/roles/open-source/">Open source</Link>
               <Link href="/earn/">Earn</Link>
               <Link href="/about/">About</Link>
@@ -36,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="site-footer">
           <div className="wrap">
             <p>FreeSkills is free and open source. Your progress stays in this browser.</p>
-            <p><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>Report a problem</a></p>
+            <p><Link href="/jobs/">Role board</Link><Link href="/repos/">Repos</Link><Link href="/platforms/">Platforms</Link><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>Report a problem</a></p>
           </div>
         </footer>
       </body>

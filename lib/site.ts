@@ -1,9 +1,12 @@
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const origin = (process.env.NEXT_PUBLIC_ORIGIN || "https://thefreeskills.com").replace("http://", "https://");
+
 export const site = {
   name: "FreeSkills",
-  origin: "https://ashugh12.github.io",
-  basePath: "/freeskills",
-  url: "https://ashugh12.github.io/freeskills",
+  origin,
+  basePath,
+  url: origin + basePath,
   repo: "https://github.com/ashugh12/freeskills",
   description:
-    "Pick your field, learn to teach and test AI, and see real roles by platform. Free, for tech, business, humanities, law and medicine.",
+    "Learn AI skills for free, in small steps. Clear maps for tech, business, humanities, law and medicine. No login and no sign-up.",
 };

@@ -554,3 +554,32 @@ article a { overflow-wrap: anywhere; }
 .ways dd { margin: 0; }
 @media (max-width: 960px) { .ways li { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 560px) { .ways dl div { grid-template-columns: 1fr; gap: 0; } .site-header .wrap > nav { gap: 2px 14px; } }
+
+/* Front page: the logo at full size, one question in each tile */
+.front { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px; align-items: center; padding-block: 40px; min-height: calc(100svh - 150px); }
+.front h1 { font-size: clamp(46px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 24px; }
+.front .lead { max-width: 20em; margin-bottom: 30px; }
+.bigmark { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 34px; border-radius: 28% / 28%; border-radius: 92px; background: var(--ink); }
+.mtile { position: relative; aspect-ratio: 1; border-radius: 26%; border-radius: 60px; background: #fff; padding: 28px 28px 24px; display: flex; flex-direction: column; transition: background .25s; }
+.mtile[data-seen="true"] { background: #fff3c2; }
+.mtile h2 { font-size: 23px; line-height: 1.15; }
+.mtile button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.mtile button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mtile button:focus-visible { outline: none; }
+.mtile:has(button:focus-visible) { outline: 4px solid #8fb2ff; outline-offset: 3px; }
+.tile-art { margin-top: auto; }
+.tile-art svg { display: block; width: 100%; max-width: 190px; margin-inline: auto; transition: transform .35s cubic-bezier(.2, 1.5, .4, 1); }
+.mtile:hover .tile-art svg { transform: translateY(-5px); }
+.mtile[data-open="true"] .tile-art { display: none; }
+.mtile p { margin: 12px 0 0; font-size: 16px; line-height: 1.5; animation: rise .3s both; }
+.mtile p a { position: relative; z-index: 1; font-weight: 600; color: var(--ink); }
+@media (max-width: 960px) { .front { grid-template-columns: 1fr; gap: 36px; } .front { padding-block: 44px 56px; min-height: 0; } }
+@media (max-width: 560px) {
+  .bigmark { grid-template-columns: 1fr; gap: 10px; padding: 14px; border-radius: 40px; }
+  .mtile { aspect-ratio: auto; border-radius: 28px; padding: 18px 20px; min-height: 104px; display: grid; grid-template-columns: 1fr 112px; align-items: center; }
+  .mtile[data-open="true"] { display: block; }
+  .tile-art { margin: 0; }
+}
+.site-footer a { display: inline-block; white-space: nowrap; }
+.site-footer p { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site-footer p a { margin: 0; }
