@@ -1,0 +1,245 @@
+[
+  {
+    "category": "Programming",
+    "title": "CS50 Introduction to Programming with Python",
+    "provider": "Harvard CS50",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
+    "language": "English"
+  },
+  {
+    "category": "Programming",
+    "title": "CS50 Python Shorts",
+    "provider": "Harvard CS50",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T381eWtNm274cXo8zxUFX-lyn",
+    "language": "English"
+  },
+  {
+    "category": "Computer Science",
+    "title": "CS50x Sections",
+    "provider": "Harvard CS50",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T3839iqxqUdw7NWOCboh00vsV",
+    "language": "English"
+  },
+  {
+    "category": "Web Development",
+    "title": "Flutter Tutorial for Beginners",
+    "provider": "The Net Ninja",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9jLYyp2Aoh6hcWuxFDX6PBJ",
+    "language": "English"
+  },
+  {
+    "category": "Programming",
+    "title": "C++ Course (Hindi)",
+    "provider": "Saurabh Shukla",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLLYz8uHU480j37APNXBdPz7YzAi4XlQUF",
+    "language": "Hindi"
+  },
+  {
+    "category": "Artificial Intelligence",
+    "title": "Artificial Intelligence (Hindi)",
+    "provider": "CodeWithHarry",
+    "level": "Intermediate",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9agpFUAlPFe_VNSlXW5uE0YL",
+    "language": "Hindi"
+  },
+  {
+    "category": "Computer Science",
+    "title": "Computer Organization and Architecture",
+    "provider": "Neso Academy",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjC2nTHdeUtWFkoiPVespkc",
+    "language": "English"
+  },
+  {
+    "category": "Computer Science",
+    "title": "Compiler Design",
+    "provider": "Gate Smashers",
+    "level": "Intermediate",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc",
+    "language": "English"
+  },
+  {
+    "category": "Project Management",
+    "title": "Project Planning for Beginners",
+    "provider": "Google Career Certificates",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=hHPAc0LFfZA",
+    "language": "English"
+  },
+  {
+    "category": "Communication",
+    "title": "How to Speak So That People Want to Listen",
+    "provider": "TED / Julian Treasure",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=eIho2S0ZahI",
+    "language": "English"
+  },
+  {
+    "category": "Leadership",
+    "title": "How Great Leaders Inspire Action",
+    "provider": "TED / Simon Sinek",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=qp0HIF3SfI4",
+    "language": "English"
+  },
+  {
+    "category": "Economics",
+    "title": "Intro to Economics",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=3ez10ADR_gM",
+    "language": "English"
+  },
+  {
+    "category": "Economics",
+    "title": "Specialization and Trade",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=NI9TLDIPVcs",
+    "language": "English"
+  },
+  {
+    "category": "Psychology",
+    "title": "Intro to Psychology",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M",
+    "language": "English"
+  },
+  {
+    "category": "Psychology",
+    "title": "Psychological Research",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=hFV71QPvX2I",
+    "language": "English"
+  },
+  {
+    "category": "History",
+    "title": "The Agricultural Revolution",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Yocja_N5s1I",
+    "language": "English"
+  },
+  {
+    "category": "Design",
+    "title": "How to Use Principles of Design",
+    "provider": "Canva",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Jg0DjhGXHbg",
+    "language": "English"
+  },
+  {
+    "category": "Business",
+    "title": "How to Develop a Business Idea",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=iywvlUk2Wfg",
+    "language": "English"
+  },
+  {
+    "category": "Finance",
+    "title": "Compound Interest Introduction",
+    "provider": "Khan Academy",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Rm6UdfRs3gw",
+    "language": "English"
+  },
+  {
+    "category": "Science",
+    "title": "The Nucleus",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=FSyAehMdpyI",
+    "language": "English"
+  },
+  {
+    "category": "Science",
+    "title": "Introduction to Biology",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=tZE_fQFK8EY",
+    "language": "English"
+  },
+  {
+    "category": "Philosophy",
+    "title": "What Is Philosophy?",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=1A_CAkYt3GY",
+    "language": "English"
+  },
+  {
+    "category": "UX Design",
+    "title": "Intro to UX",
+    "provider": "Google Career Certificates",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=2QQQtiFwXjU",
+    "language": "English"
+  },
+  {
+    "category": "Sociology",
+    "title": "Crash Course Sociology Preview",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ylXVn-wh9eQ",
+    "language": "English"
+  },
+  {
+    "category": "Literature",
+    "title": "How and Why We Read",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=MSYw502dJNY",
+    "language": "English"
+  },
+  {
+    "category": "Writing",
+    "title": "How to Write Descriptively",
+    "provider": "TED-Ed / Nalo Hopkinson",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=RSoRzTtwgP4",
+    "language": "English"
+  },
+  {
+    "category": "Learning Skills",
+    "title": "Memory",
+    "provider": "Crash Course",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=SZbdK9e9bxs",
+    "language": "English"
+  }
+]
