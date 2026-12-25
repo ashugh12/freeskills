@@ -108,8 +108,8 @@ function Sheet({ sheet, step, number, total, done, celebrate, onToggle, onNext }
         <p><mark>{step.hint}</mark></p>
         <ul>{step.points.map((p) => <li key={p}>{p}</li>)}</ul>
         <div className="sheet-actions">
-          <Link className="button" href={step.href} onClick={close}>{done ? "Open it again" : step.action}</Link>
-          {step.id !== "applied" && <button type="button" className="button quiet" aria-pressed={done} onClick={onToggle}>{done ? "Done. Undo" : "I know this already"}</button>}
+          {step.href && <Link className="button" href={step.href} onClick={close}>{done ? "Open it again" : step.action}</Link>}
+          {step.id !== "applied" && <button type="button" className="button quiet" aria-pressed={done} onClick={onToggle}>{done ? "Done. Undo" : step.href ? "I know this already" : step.action}</button>}
           {celebrate && done && <Burst />}
         </div>
         {onNext && <button type="button" className="text-button" onClick={onNext}>Look at the next step</button>}

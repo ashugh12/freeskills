@@ -83,22 +83,22 @@ export default async function RolePage({ params }: Props) {
           )}
           <div className="opportunity">
             <div>
-              <h3>Search for these titles</h3>
+              <h3>{t.opportunity.labels?.titles ?? "Search for these titles"}</h3>
               <ul>{t.opportunity.titles.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
             <div>
-              <h3>What employers ask for</h3>
+              <h3>{t.opportunity.labels?.asks ?? "What employers ask for"}</h3>
               <ul>{t.opportunity.asks.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
             <div>
-              <h3>Ways in</h3>
+              <h3>{t.opportunity.labels?.waysIn ?? "Ways in"}</h3>
               <ul>{t.opportunity.waysIn.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           </div>
           <p className="listing">
-            <b>A real listing:</b>{" "}
+            <b>{t.opportunity.labels?.example ?? "A real listing"}:</b>{" "}
             <a href={t.opportunity.example.url} target="_blank" rel="noopener noreferrer">{t.opportunity.example.title}, {t.opportunity.example.by}</a>. {t.opportunity.example.note}
-            <span>{checkedLabel(t.opportunity.example)}. Listings close quickly, so search for the titles too.</span>
+            <span>{checkedLabel(t.opportunity.example)}.{t.opportunity.labels ? "" : " Listings close quickly, so search for the titles too."}</span>
           </p>
         </li>
       </ol>

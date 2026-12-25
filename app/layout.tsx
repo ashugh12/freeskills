@@ -26,7 +26,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link href="/#fields">Fields</Link>
               <Link href="/jobs/">Roles</Link>
               <Link href="/repos/">Repos</Link>
-              <Link href="/foundations/">Foundations</Link>
+              <Link href="/roles/open-source/">Open source</Link>
+              <Link href="/earn/">Earn</Link>
               <Link href="/about/">About</Link>
             </nav>
           </div>

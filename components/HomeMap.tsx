@@ -25,7 +25,7 @@ export function Continue({ maps }: { maps: (Named & { steps: Pick<Step, "id" | "
           <p>{map.name}, {count} of {map.steps.length} steps done</p>
           <p className="continue-next">Next: {next.title}</p>
         </div>
-        <Link className="button invert" href={next.href}>Continue</Link>
+        <Link className="button invert" href={next.href ?? "/"}>Continue</Link>
         <span className="continue-bar" aria-hidden="true"><i style={{ width: `${(count / map.steps.length) * 100}%` }} /></span>
       </div>
     </section>

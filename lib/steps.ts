@@ -4,7 +4,8 @@ import { tracks } from "@/content/tracks";
 export type Step = {
   id: string;
   title: string;
-  href: string;
+  /** Missing when the step happens away from the site. */
+  href?: string;
   hint: string;
   /** What is inside, shown in the preview. */
   points: string[];
@@ -20,10 +21,12 @@ const apply = (field: string): Step => ({
   points: ["Check which roles fit your degree and country", "Read what to know about each platform", "Mark a platform as applied to finish this step"], action: "See the roles",
 });
 
+const earn: Step = { id: "earn/look", title: "Get paid for it", href: "/earn/", hint: "Turn what you built and learned into income.", points: ["Paid programmes with real dates", "Six ways to earn, and a first step for each", "A plan for your first paying customer"], action: "See the ways" };
+
 export function fieldSteps(field: Field): Step[] {
   const trainer = tracks.find((t) => t.slug === "ai-trainer")!;
   const lessons = trainer.lessons.filter((l) => field.id === "tech" || l.slug !== "harbor-tasks");
   return [...lessons.map(lesson), project(trainer, "/roles/ai-trainer/#project"), apply(field.id)];
 }
 
-export const trackSteps = (t: Track): Step[] => [...t.lessons.map(lesson), project(t, "#project"), apply(t.slug === "ai-trainer" ? "all" : "tech")];
+export const trackSteps = (t: Track): Step[] => [...t.lessons.map(lesson), project(t, "#project"), t.slug === "open-source" ? earn : apply(t.slug === "ai-trainer" ? "all" : "tech")];
