@@ -556,7 +556,7 @@ article a { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .ways dl div { grid-template-columns: 1fr; gap: 0; } .site-header .wrap > nav { gap: 2px 14px; } }
 
 /* Front page: the logo at full size, one question in each tile */
-.front { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px; align-items: center; padding-block: 48px 104px; }
+.front { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px; align-items: center; padding-block: 40px; min-height: calc(100svh - 150px); }
 .front h1 { font-size: clamp(46px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 24px; }
 .front .lead { max-width: 20em; margin-bottom: 30px; }
 .bigmark { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 34px; border-radius: 28% / 28%; border-radius: 92px; background: var(--ink); }
@@ -573,22 +573,13 @@ article a { overflow-wrap: anywhere; }
 .mtile[data-open="true"] .tile-art { display: none; }
 .mtile p { margin: 12px 0 0; font-size: 16px; line-height: 1.5; animation: rise .3s both; }
 .mtile p a { position: relative; z-index: 1; font-weight: 600; color: var(--ink); }
-.taste { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px; align-items: center; padding-block: 72px; border-top: 1px solid var(--line); }
-.taste h2, .doors h2 { font-size: 34px; letter-spacing: -0.03em; margin-bottom: 14px; }
-.doors { padding-block: 72px 104px; border-top: 1px solid var(--line); }
-.doors ul { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.doors a { display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 12px; border-radius: 18px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
-.doors a:hover { border-color: var(--accent); }
-.doors svg { width: 40px; height: 40px; padding: 8px; border-radius: 11px; background: var(--accent); color: #fff; }
-@media (max-width: 960px) { .front, .taste { grid-template-columns: 1fr; gap: 36px; } .front { padding-block: 44px 64px; } }
+@media (max-width: 960px) { .front { grid-template-columns: 1fr; gap: 36px; } .front { padding-block: 44px 56px; min-height: 0; } }
 @media (max-width: 560px) {
   .bigmark { grid-template-columns: 1fr; gap: 10px; padding: 14px; border-radius: 40px; }
   .mtile { aspect-ratio: auto; border-radius: 28px; padding: 18px 20px; min-height: 104px; display: grid; grid-template-columns: 1fr 112px; align-items: center; }
   .mtile[data-open="true"] { display: block; }
   .tile-art { margin: 0; }
-  .doors a { width: 100%; } .doors li { width: 100%; }
 }
-.doors svg { flex: none; }
 .site-footer a { display: inline-block; white-space: nowrap; }
 .site-footer p { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .site-footer p a { margin: 0; }
