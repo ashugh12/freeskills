@@ -1,6 +1,7 @@
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
+import { repoGroups } from "../content/repos";
 import { platforms } from "../content/platforms";
 import { tracks } from "../content/tracks/index";
 
@@ -29,6 +30,7 @@ for (const t of tracks) {
     for (const q of l.quiz) if (!q.options[q.answer]) problems.push(`${l.id}: bad answer index`);
   }
 }
+for (const t of tracks) if (!repoGroups.some((g) => g.id === t.slug && g.repos.length)) problems.push(`${t.slug}: needs at least one repo`);
 const names = platforms.map((p) => p.name);
 if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");
 for (const p of platforms) for (const u of [p.url, p.referral, p.source]) if (u && new URL(u).protocol !== "https:") problems.push(`${p.id}: not https`);
