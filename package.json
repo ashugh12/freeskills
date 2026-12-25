@@ -1,9 +1,11 @@
 {
   "name": "freeskills",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "links": "tsx scripts/check-links.ts",
     "check": "tsc --noEmit && tsx scripts/check-content.ts"
   },
   "dependencies": {

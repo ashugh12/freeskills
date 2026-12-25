@@ -4,7 +4,9 @@ import { Keys } from "@/components/Keys";
 import { checkedLabel } from "@/components/Lesson";
 import { DoneMark, RoleButton } from "@/components/Progress";
 import { modules } from "@/content";
+import { Repos } from "@/components/Repos";
 import { platforms } from "@/content/platforms";
+import { repoGroups } from "@/content/repos";
 import { tracks } from "@/content/tracks";
 import { site } from "@/lib/site";
 
@@ -57,6 +59,12 @@ export default async function RolePage({ params }: Props) {
             <ul className="branches">{l.lesson.map((p) => <li key={p.title}>{p.title}</li>)}</ul>
           </li>
         ))}
+
+        <li id="code">
+          <h2>Read real code</h2>
+          <p>{t.slug === "ai-trainer" ? "Optional unless you want coding projects. " : ""}Open only the first file, answer the question, then move on.</p>
+          <Repos repos={repoGroups.find((g) => g.id === t.slug)!.repos} />
+        </li>
 
         <li id="project">
           <h2>Build the proof</h2>

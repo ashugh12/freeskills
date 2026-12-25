@@ -24,6 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link className="brand" href="/"><Mark />FreeSkills</Link>
             <nav aria-label="Main">
               <Link href="/#roles">Roles</Link>
+              <Link href="/repos/">Repos</Link>
               <Link href="/platforms/">Platforms</Link>
               <Link href="/foundations/">Foundations</Link>
               <Link href="/about/">About</Link>
