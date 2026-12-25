@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check website/app.js && node scripts/check_website.cjs && node scripts/build_readings.cjs --check
+      - run: node --check website/app.js && node --check website/quick.js && node scripts/check_website.cjs && node scripts/build_readings.cjs --check

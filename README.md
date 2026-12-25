@@ -12,6 +12,14 @@ Each learning step links to YouTube and a free article. The site includes learni
 
 Future research topics such as AGI and superintelligence are presented as speculative areas of study.
 
+## Quick lessons and prompts
+
+The website includes 71 short lessons, each with three plain-language steps and a source link. Estimated reading times range from 5 to 8 minutes. Search by topic, filter by field or time, and save or mark lessons learned.
+
+Each lesson includes copyable prompts for teaching, comparison and troubleshooting. Choose a level and optional focus to customize the prompt for your own AI assistant. The prompts are available without an account or API key.
+
+The source material and lesson text live in [catalog/quick-lessons.json](catalog/quick-lessons.json). Most links point to official documentation or original research. Other topics use established educational sources.
+
 ## Catalog
 
 - [Resource index](docs/catalog.md) — videos and playlists grouped by topic

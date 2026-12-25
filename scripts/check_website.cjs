@@ -26,3 +26,17 @@ for (const [topic,pair] of Object.entries(readings)) {
   assert.equal(pair.article.access,'free','Article must be checked for free access: '+topic);
 }
 console.log(Object.keys(readings).length+' watch/read pairs, '+paths.length+' paths and '+guides.length+' guides checked');
+const quick = JSON.parse(fs.readFileSync('catalog/quick-lessons.json','utf8'));
+assert.equal(quick.length,topics.length,'Quick lesson count must match topics');
+assert.equal(new Set(quick.map(x=>x.topic)).size,topics.length,'Duplicate quick lesson');
+for (const item of quick) {
+  assert.ok(topics.includes(item.topic),'Unknown quick topic: '+item.topic);
+  assert.ok(Number.isInteger(item.minutes) && item.minutes > 0 && item.minutes < 10,'Invalid time: '+item.topic);
+  assert.equal(new URL(item.source).protocol,'https:','Invalid source: '+item.topic);
+  assert.equal(item.steps.length,3,'Expected three steps: '+item.topic);
+  assert.equal(new Set(item.steps.map(s=>s.title)).size,3,'Duplicate step: '+item.topic);
+  for (const step of item.steps) {
+    assert.ok(step.title.trim() && step.explanation.trim(),'Empty step: '+item.topic);
+  }
+}
+console.log(quick.length+' quick lessons checked');

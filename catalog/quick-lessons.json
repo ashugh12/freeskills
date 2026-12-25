@@ -1,0 +1,1351 @@
+[
+  {
+    "topic": "Frontend Development",
+    "minutes": 6,
+    "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+    "steps": [
+      {
+        "title": "HTML structure",
+        "explanation": "Elements describe the meaning of content, such as headings, links and forms."
+      },
+      {
+        "title": "CSS presentation",
+        "explanation": "Selectors target elements and declarations control their appearance."
+      },
+      {
+        "title": "JavaScript behavior",
+        "explanation": "Scripts respond to events and update the document when interaction is needed."
+      }
+    ]
+  },
+  {
+    "topic": "React",
+    "minutes": 6,
+    "source": "https://react.dev/learn/state-a-components-memory",
+    "steps": [
+      {
+        "title": "Components",
+        "explanation": "A component returns a description of the interface for its current inputs."
+      },
+      {
+        "title": "State",
+        "explanation": "useState stores values between renders. Updating state requests a new render."
+      },
+      {
+        "title": "Props",
+        "explanation": "A parent passes inputs down to a child. State can be lifted when siblings must share it."
+      }
+    ]
+  },
+  {
+    "topic": "Backend Development",
+    "minutes": 7,
+    "source": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "steps": [
+      {
+        "title": "Routes",
+        "explanation": "A route maps an HTTP method and path to a handler."
+      },
+      {
+        "title": "Validation",
+        "explanation": "FastAPI uses type annotations and models to validate incoming data."
+      },
+      {
+        "title": "Responses",
+        "explanation": "The handler returns data and a status code. Errors should describe the problem without exposing secrets."
+      }
+    ]
+  },
+  {
+    "topic": "System Design",
+    "minutes": 8,
+    "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/",
+    "steps": [
+      {
+        "title": "Requirements",
+        "explanation": "Identify users, workload and reliability goals before choosing components."
+      },
+      {
+        "title": "Scale out",
+        "explanation": "Add instances to handle more work and distribute traffic across them."
+      },
+      {
+        "title": "Trade-offs",
+        "explanation": "Caching and replication can improve availability or speed while adding consistency and operational costs."
+      }
+    ]
+  },
+  {
+    "topic": "Distributed Systems",
+    "minutes": 8,
+    "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/",
+    "steps": [
+      {
+        "title": "Partial failure",
+        "explanation": "One service can fail while other parts continue running."
+      },
+      {
+        "title": "Replication",
+        "explanation": "Copies improve resilience but may temporarily disagree."
+      },
+      {
+        "title": "Retries",
+        "explanation": "Retries need limits and idempotency to avoid duplicate effects."
+      }
+    ]
+  },
+  {
+    "topic": "Databases",
+    "minutes": 6,
+    "source": "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "steps": [
+      {
+        "title": "Tables",
+        "explanation": "Rows represent records and columns represent attributes."
+      },
+      {
+        "title": "Keys",
+        "explanation": "A primary key identifies a row. Foreign keys can enforce relationships."
+      },
+      {
+        "title": "Joins",
+        "explanation": "A join combines rows using a condition, such as matching customer IDs."
+      }
+    ]
+  },
+  {
+    "topic": "Algorithms and Data Structures",
+    "minutes": 7,
+    "source": "https://docs.python.org/3/tutorial/datastructures.html",
+    "steps": [
+      {
+        "title": "Lists",
+        "explanation": "Lists preserve order and support indexed access."
+      },
+      {
+        "title": "Dictionaries",
+        "explanation": "A dictionary maps hashable keys to values for efficient lookup on average."
+      },
+      {
+        "title": "Complexity",
+        "explanation": "A useful comparison considers how time and memory grow with input size."
+      }
+    ]
+  },
+  {
+    "topic": "Git and Collaboration",
+    "minutes": 6,
+    "source": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+    "steps": [
+      {
+        "title": "Commits",
+        "explanation": "A commit records a snapshot of tracked content and its history."
+      },
+      {
+        "title": "Branches",
+        "explanation": "A branch is a movable reference to a commit."
+      },
+      {
+        "title": "Merging",
+        "explanation": "A merge combines histories. Conflicts require a decision about overlapping changes."
+      }
+    ]
+  },
+  {
+    "topic": "Software Testing",
+    "minutes": 6,
+    "source": "https://docs.pytest.org/en/stable/getting-started.html",
+    "steps": [
+      {
+        "title": "Assertions",
+        "explanation": "An assertion states an expected result and fails when it is false."
+      },
+      {
+        "title": "Unit scope",
+        "explanation": "A unit test checks a small behavior with controlled inputs."
+      },
+      {
+        "title": "Integration",
+        "explanation": "Integration tests check whether components work together across boundaries."
+      }
+    ]
+  },
+  {
+    "topic": "Mobile Development",
+    "minutes": 6,
+    "source": "https://docs.flutter.dev/flutter-for/declarative",
+    "steps": [
+      {
+        "title": "Widgets",
+        "explanation": "Flutter describes the interface using a tree of widgets."
+      },
+      {
+        "title": "State",
+        "explanation": "The interface is rebuilt from current state when relevant state changes."
+      },
+      {
+        "title": "Composition",
+        "explanation": "Small widgets combine into layouts and interactions."
+      }
+    ]
+  },
+  {
+    "topic": "Containers and DevOps",
+    "minutes": 7,
+    "source": "https://docs.docker.com/learn/content/what-is-a-container/",
+    "steps": [
+      {
+        "title": "Images",
+        "explanation": "An image packages an application and its filesystem layers."
+      },
+      {
+        "title": "Containers",
+        "explanation": "A container runs an isolated process from an image."
+      },
+      {
+        "title": "Volumes",
+        "explanation": "Persistent data can live outside the container filesystem."
+      }
+    ]
+  },
+  {
+    "topic": "Cloud Engineering",
+    "minutes": 7,
+    "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/",
+    "steps": [
+      {
+        "title": "Compute",
+        "explanation": "Cloud compute runs workloads on managed services or virtual machines."
+      },
+      {
+        "title": "Reliability",
+        "explanation": "Design for failures through redundancy and recovery planning."
+      },
+      {
+        "title": "Cost",
+        "explanation": "Resource sizing and usage affect cost. Measure demand before scaling."
+      }
+    ]
+  },
+  {
+    "topic": "Cybersecurity",
+    "minutes": 7,
+    "source": "https://owasp.org/www-project-top-ten/",
+    "steps": [
+      {
+        "title": "Access control",
+        "explanation": "Enforce permissions on the server for each protected action."
+      },
+      {
+        "title": "Injection",
+        "explanation": "Untrusted input must stay separate from commands and queries."
+      },
+      {
+        "title": "Secrets",
+        "explanation": "Keep credentials out of source code and limit their scope."
+      }
+    ]
+  },
+  {
+    "topic": "UI and UX Design",
+    "minutes": 6,
+    "source": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "steps": [
+      {
+        "title": "Visibility",
+        "explanation": "Show users the current state and feedback after an action."
+      },
+      {
+        "title": "Consistency",
+        "explanation": "Use familiar labels and interaction patterns across screens."
+      },
+      {
+        "title": "Recovery",
+        "explanation": "Prevent common errors and provide clear ways to recover."
+      }
+    ]
+  },
+  {
+    "topic": "Figma",
+    "minutes": 6,
+    "source": "https://help.figma.com/hc/en-us/articles/31351261703063-FD4B-Auto-layout-fundamentals",
+    "steps": [
+      {
+        "title": "Frames",
+        "explanation": "Frames organize layers and can contain layout rules."
+      },
+      {
+        "title": "Auto layout",
+        "explanation": "Auto layout controls alignment, spacing and resizing as content changes."
+      },
+      {
+        "title": "Components",
+        "explanation": "Reusable components keep repeated interface elements consistent."
+      }
+    ]
+  },
+  {
+    "topic": "AI Product Design",
+    "minutes": 7,
+    "source": "https://learn.microsoft.com/en-us/agents/design-guidelines/human-centered-design",
+    "steps": [
+      {
+        "title": "User need",
+        "explanation": "Identify where assistance helps a real user goal."
+      },
+      {
+        "title": "Expectations",
+        "explanation": "Explain what the system can and cannot do."
+      },
+      {
+        "title": "Control",
+        "explanation": "Offer ways to correct, dismiss or recover from AI suggestions."
+      }
+    ]
+  },
+  {
+    "topic": "Product Management",
+    "minutes": 6,
+    "source": "https://www.svpg.com/product-discovery/",
+    "steps": [
+      {
+        "title": "Discovery",
+        "explanation": "Investigate user problems and test assumptions about value."
+      },
+      {
+        "title": "Outcomes",
+        "explanation": "An outcome describes a change for users or the business."
+      },
+      {
+        "title": "Prioritization",
+        "explanation": "Compare expected value, effort and risk when choosing work."
+      }
+    ]
+  },
+  {
+    "topic": "Research Skills",
+    "minutes": 6,
+    "source": "https://openstax.org/books/college-success/pages/a-conducting-and-presenting-research",
+    "steps": [
+      {
+        "title": "Question",
+        "explanation": "Find the paper's research question and scope."
+      },
+      {
+        "title": "Evidence",
+        "explanation": "Look for methods, data, baselines and reported results."
+      },
+      {
+        "title": "Limits",
+        "explanation": "Check assumptions and whether conclusions extend beyond the evidence."
+      }
+    ]
+  },
+  {
+    "topic": "Research Methods",
+    "minutes": 7,
+    "source": "https://openstax.org/books/introduction-sociology-3e/pages/2-1-approaches-to-sociological-research",
+    "steps": [
+      {
+        "title": "Hypothesis",
+        "explanation": "A hypothesis states a claim that evidence can challenge."
+      },
+      {
+        "title": "Comparison",
+        "explanation": "A baseline helps isolate the effect being studied."
+      },
+      {
+        "title": "Validity",
+        "explanation": "Consider confounders and whether the measurements match the question."
+      }
+    ]
+  },
+  {
+    "topic": "Research Proposals",
+    "minutes": 7,
+    "source": "https://www.nsf.gov/funding/preparing-proposal",
+    "steps": [
+      {
+        "title": "Question",
+        "explanation": "State the problem and why it matters."
+      },
+      {
+        "title": "Methods",
+        "explanation": "Explain the evidence, comparisons and analysis needed."
+      },
+      {
+        "title": "Scope",
+        "explanation": "Describe feasible milestones and acknowledge limitations."
+      }
+    ]
+  },
+  {
+    "topic": "Research Reproducibility",
+    "minutes": 6,
+    "source": "https://stanforddatascience.github.io/best-practices/",
+    "steps": [
+      {
+        "title": "Provenance",
+        "explanation": "Record where data and code came from."
+      },
+      {
+        "title": "Environment",
+        "explanation": "Record dependencies, configuration and random seeds."
+      },
+      {
+        "title": "Results",
+        "explanation": "Preserve the commands and outputs needed to repeat an analysis."
+      }
+    ]
+  },
+  {
+    "topic": "Research Fellowships",
+    "minutes": 6,
+    "source": "https://research.google/programs-and-events/phd-fellowship/",
+    "steps": [
+      {
+        "title": "Eligibility",
+        "explanation": "Each fellowship sets its own eligibility and nomination rules."
+      },
+      {
+        "title": "Research statement",
+        "explanation": "A statement connects prior work to a focused research question."
+      },
+      {
+        "title": "Evidence",
+        "explanation": "Applications may request publications, references or a proposal. Check the current call."
+      }
+    ]
+  },
+  {
+    "topic": "Claude Code",
+    "minutes": 7,
+    "source": "https://code.claude.com/docs/en/sub-agents",
+    "steps": [
+      {
+        "title": "Subagents",
+        "explanation": "A subagent handles a focused task in its own context and returns results."
+      },
+      {
+        "title": "Definitions",
+        "explanation": "Project subagents can be defined in .claude/agents with instructions and tool access."
+      },
+      {
+        "title": "Teams",
+        "explanation": "Experimental agent teams coordinate separate sessions. Review the official enablement and cost guidance."
+      }
+    ]
+  },
+  {
+    "topic": "AI IDEs",
+    "minutes": 6,
+    "source": "https://cursor.com/blog/agent-best-practices",
+    "steps": [
+      {
+        "title": "Context",
+        "explanation": "An editor agent uses selected files and instructions to understand a task."
+      },
+      {
+        "title": "Rules",
+        "explanation": "Project rules provide reusable guidance about conventions and commands."
+      },
+      {
+        "title": "Review",
+        "explanation": "Inspect proposed changes and command approvals before accepting results."
+      }
+    ]
+  },
+  {
+    "topic": "Hugging Face",
+    "minutes": 7,
+    "source": "https://huggingface.co/docs/transformers/quicktour",
+    "steps": [
+      {
+        "title": "Hub",
+        "explanation": "The Hub hosts model, dataset and Space repositories with cards and licenses."
+      },
+      {
+        "title": "Pipeline",
+        "explanation": "A pipeline combines preprocessing, model inference and postprocessing."
+      },
+      {
+        "title": "Tokenization",
+        "explanation": "A tokenizer converts text into model input IDs and decodes outputs."
+      }
+    ]
+  },
+  {
+    "topic": "Prompt Engineering",
+    "minutes": 6,
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+    "steps": [
+      {
+        "title": "Goal",
+        "explanation": "State the task and intended audience clearly."
+      },
+      {
+        "title": "Context",
+        "explanation": "Provide relevant input and examples, separating instructions from source material."
+      },
+      {
+        "title": "Format",
+        "explanation": "Specify the desired output and criteria for checking it."
+      }
+    ]
+  },
+  {
+    "topic": "AI Content Workflows",
+    "minutes": 6,
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "steps": [
+      {
+        "title": "Brief",
+        "explanation": "Define audience, purpose and source material before drafting."
+      },
+      {
+        "title": "Draft",
+        "explanation": "A model can organize or revise text using a clear outline and style constraints."
+      },
+      {
+        "title": "Verification",
+        "explanation": "Check claims against sources and review attribution before publishing."
+      }
+    ]
+  },
+  {
+    "topic": "Agentic AI",
+    "minutes": 7,
+    "source": "https://www.anthropic.com/research/building-effective-agents",
+    "steps": [
+      {
+        "title": "Workflow",
+        "explanation": "A workflow follows a predefined sequence of model and tool calls."
+      },
+      {
+        "title": "Agent",
+        "explanation": "An agent chooses actions based on feedback from its environment."
+      },
+      {
+        "title": "Boundaries",
+        "explanation": "Limit available tools and define stopping conditions for reliable operation."
+      }
+    ]
+  },
+  {
+    "topic": "Agent Frameworks",
+    "minutes": 6,
+    "source": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "steps": [
+      {
+        "title": "State",
+        "explanation": "A graph carries shared state between steps."
+      },
+      {
+        "title": "Nodes",
+        "explanation": "Nodes perform work such as calling a model or tool."
+      },
+      {
+        "title": "Edges",
+        "explanation": "Edges determine which step runs next, including conditional branches."
+      }
+    ]
+  },
+  {
+    "topic": "Agent Harness Engineering",
+    "minutes": 8,
+    "source": "https://docs.langchain.com/oss/javascript/concepts/products",
+    "steps": [
+      {
+        "title": "Harness",
+        "explanation": "The runtime around a model supplies tools, context and execution controls."
+      },
+      {
+        "title": "Permissions",
+        "explanation": "Limit tool access to the actions needed for the task."
+      },
+      {
+        "title": "Verification",
+        "explanation": "Tests and review signals help determine whether the run should stop."
+      }
+    ]
+  },
+  {
+    "topic": "Agent Skills",
+    "minutes": 6,
+    "source": "https://code.claude.com/docs/en/skills",
+    "steps": [
+      {
+        "title": "Skill files",
+        "explanation": "A skill packages instructions and supporting resources for a recurring task."
+      },
+      {
+        "title": "Discovery",
+        "explanation": "A short description helps the agent decide when the skill applies."
+      },
+      {
+        "title": "Scope",
+        "explanation": "Keep instructions focused and review bundled scripts before use."
+      }
+    ]
+  },
+  {
+    "topic": "Multi-Agent Systems",
+    "minutes": 7,
+    "source": "https://code.claude.com/docs/en/agent-teams",
+    "steps": [
+      {
+        "title": "Subagents",
+        "explanation": "Focused workers return results to the parent session."
+      },
+      {
+        "title": "Teams",
+        "explanation": "Experimental teams coordinate separate sessions and can exchange messages."
+      },
+      {
+        "title": "Coordination",
+        "explanation": "Separate ownership reduces conflicting edits. More agents can increase token use."
+      }
+    ]
+  },
+  {
+    "topic": "Context Engineering",
+    "minutes": 7,
+    "source": "https://docs.langchain.com/langsmith/context-engineering-concepts",
+    "steps": [
+      {
+        "title": "Selection",
+        "explanation": "Include information relevant to the current task."
+      },
+      {
+        "title": "Memory",
+        "explanation": "Store durable information separately and retrieve it when useful."
+      },
+      {
+        "title": "Compaction",
+        "explanation": "Summarize long histories while preserving constraints and important decisions."
+      }
+    ]
+  },
+  {
+    "topic": "Model Context Protocol",
+    "minutes": 7,
+    "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+    "steps": [
+      {
+        "title": "Host",
+        "explanation": "The host application connects to MCP servers through clients."
+      },
+      {
+        "title": "Tools",
+        "explanation": "A server can expose tools and other capabilities through a common protocol."
+      },
+      {
+        "title": "Trust",
+        "explanation": "Review server identity and permissions. Tool output can contain untrusted instructions."
+      }
+    ]
+  },
+  {
+    "topic": "Tool Calling",
+    "minutes": 6,
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    "steps": [
+      {
+        "title": "Schema",
+        "explanation": "A tool definition describes its purpose and expected inputs."
+      },
+      {
+        "title": "Request",
+        "explanation": "The model can request a tool call with structured arguments."
+      },
+      {
+        "title": "Result",
+        "explanation": "The application executes approved calls and returns results to the model."
+      }
+    ]
+  },
+  {
+    "topic": "Structured Outputs",
+    "minutes": 6,
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "steps": [
+      {
+        "title": "Schema",
+        "explanation": "A JSON schema describes fields and allowed types."
+      },
+      {
+        "title": "Validation",
+        "explanation": "Structured output constrains the response format. Check application-level meaning separately."
+      },
+      {
+        "title": "Errors",
+        "explanation": "Handle refusals and incomplete responses before parsing or acting."
+      }
+    ]
+  },
+  {
+    "topic": "Loop Engineering",
+    "minutes": 7,
+    "source": "https://www.anthropic.com/research/building-effective-agents",
+    "steps": [
+      {
+        "title": "Feedback",
+        "explanation": "A loop passes observations from an action back into the next decision."
+      },
+      {
+        "title": "Stopping",
+        "explanation": "Set a success condition and a maximum number of attempts."
+      },
+      {
+        "title": "Verification",
+        "explanation": "Independent checks help detect when an agent's answer is incomplete."
+      }
+    ]
+  },
+  {
+    "topic": "Agent Evaluation",
+    "minutes": 7,
+    "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "steps": [
+      {
+        "title": "Tasks",
+        "explanation": "Define representative tasks and expected outcomes."
+      },
+      {
+        "title": "Trajectory",
+        "explanation": "Inspect actions and tool results as well as the final answer."
+      },
+      {
+        "title": "Reliability",
+        "explanation": "Repeat trials to see how often an agent succeeds."
+      }
+    ]
+  },
+  {
+    "topic": "ML Engineering",
+    "minutes": 7,
+    "source": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+    "steps": [
+      {
+        "title": "Training",
+        "explanation": "Training fits model parameters using examples."
+      },
+      {
+        "title": "Serving",
+        "explanation": "A production system transforms new inputs and runs the model."
+      },
+      {
+        "title": "Monitoring",
+        "explanation": "Track quality and input changes after deployment."
+      }
+    ]
+  },
+  {
+    "topic": "ML Foundations",
+    "minutes": 6,
+    "source": "https://developers.google.com/machine-learning/crash-course",
+    "steps": [
+      {
+        "title": "Examples",
+        "explanation": "A dataset contains inputs and often labels."
+      },
+      {
+        "title": "Loss",
+        "explanation": "A loss measures the model's error during training."
+      },
+      {
+        "title": "Generalization",
+        "explanation": "Evaluate on held-out data to estimate performance on new examples."
+      }
+    ]
+  },
+  {
+    "topic": "Math for ML",
+    "minutes": 7,
+    "source": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+    "steps": [
+      {
+        "title": "Vectors",
+        "explanation": "A vector represents an ordered set of features or weights."
+      },
+      {
+        "title": "Dot product",
+        "explanation": "Multiply corresponding entries and sum them to combine features."
+      },
+      {
+        "title": "Gradient",
+        "explanation": "A gradient indicates how a loss changes with parameters."
+      }
+    ]
+  },
+  {
+    "topic": "Programming Foundations",
+    "minutes": 5,
+    "source": "https://docs.python.org/3/tutorial/controlflow.html",
+    "steps": [
+      {
+        "title": "Functions",
+        "explanation": "A function groups reusable behavior and can return a value."
+      },
+      {
+        "title": "Conditions",
+        "explanation": "An if statement selects behavior based on a condition."
+      },
+      {
+        "title": "Loops",
+        "explanation": "A loop repeats work over a sequence or while a condition holds."
+      }
+    ]
+  },
+  {
+    "topic": "Feature Engineering",
+    "minutes": 6,
+    "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "steps": [
+      {
+        "title": "Scaling",
+        "explanation": "Transform numeric values to a suitable range for a model."
+      },
+      {
+        "title": "Encoding",
+        "explanation": "Represent categories numerically using a method suited to the estimator."
+      },
+      {
+        "title": "Leakage",
+        "explanation": "Fit preprocessing on training data only, then apply it to held-out data."
+      }
+    ]
+  },
+  {
+    "topic": "Data Engineering",
+    "minutes": 7,
+    "source": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
+    "steps": [
+      {
+        "title": "Sources",
+        "explanation": "Pipelines read data from upstream systems."
+      },
+      {
+        "title": "Tasks",
+        "explanation": "A workflow describes units of processing and their dependencies."
+      },
+      {
+        "title": "Retries",
+        "explanation": "Make repeated tasks safe and monitor failed runs."
+      }
+    ]
+  },
+  {
+    "topic": "Data Versioning",
+    "minutes": 6,
+    "source": "https://dvc.org/doc/start/data-management/data-versioning",
+    "steps": [
+      {
+        "title": "Pointers",
+        "explanation": "DVC tracks metadata that points to data stored outside Git."
+      },
+      {
+        "title": "Versions",
+        "explanation": "A Git revision can identify the corresponding data revision."
+      },
+      {
+        "title": "Remotes",
+        "explanation": "A remote store shares data artifacts needed to reproduce a version."
+      }
+    ]
+  },
+  {
+    "topic": "MLOps",
+    "minutes": 7,
+    "source": "https://mlflow.org/docs/latest/ml/tracking/",
+    "steps": [
+      {
+        "title": "Runs",
+        "explanation": "An experiment run records parameters, metrics and artifacts."
+      },
+      {
+        "title": "Versions",
+        "explanation": "Track code and data versions alongside model results."
+      },
+      {
+        "title": "Monitoring",
+        "explanation": "Compare production behavior with expectations and investigate drift."
+      }
+    ]
+  },
+  {
+    "topic": "Reinforcement Learning",
+    "minutes": 7,
+    "source": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+    "steps": [
+      {
+        "title": "Agent",
+        "explanation": "An agent chooses actions based on observations."
+      },
+      {
+        "title": "Reward",
+        "explanation": "A reward scores a transition. A policy aims to maximize expected return."
+      },
+      {
+        "title": "Policy",
+        "explanation": "A policy maps states or observations to actions or action probabilities."
+      }
+    ]
+  },
+  {
+    "topic": "RL Environments",
+    "minutes": 6,
+    "source": "https://gymnasium.farama.org/api/env/",
+    "steps": [
+      {
+        "title": "Reset",
+        "explanation": "Reset starts an episode and returns an initial observation and information."
+      },
+      {
+        "title": "Step",
+        "explanation": "A step returns an observation, reward, termination flags and information."
+      },
+      {
+        "title": "Spaces",
+        "explanation": "Observation and action spaces describe the valid inputs and choices."
+      }
+    ]
+  },
+  {
+    "topic": "RL for Language Models",
+    "minutes": 8,
+    "source": "https://huggingface.co/docs/trl/index",
+    "steps": [
+      {
+        "title": "Feedback",
+        "explanation": "Preference data can compare alternative model responses."
+      },
+      {
+        "title": "Reward",
+        "explanation": "A reward model can score responses using learned preferences."
+      },
+      {
+        "title": "Policy update",
+        "explanation": "Methods such as PPO or DPO use feedback differently to adjust a language model."
+      }
+    ]
+  },
+  {
+    "topic": "LLM Engineering",
+    "minutes": 7,
+    "source": "https://developers.openai.com/api/docs/guides/production-best-practices",
+    "steps": [
+      {
+        "title": "Requests",
+        "explanation": "A service sends instructions and context to a model."
+      },
+      {
+        "title": "Quality",
+        "explanation": "Evaluate outputs on representative inputs before changing prompts or models."
+      },
+      {
+        "title": "Operations",
+        "explanation": "Track latency, cost and errors while protecting sensitive inputs."
+      }
+    ]
+  },
+  {
+    "topic": "LLM Foundations",
+    "minutes": 7,
+    "source": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "steps": [
+      {
+        "title": "Tokens",
+        "explanation": "Text is split into units represented by numeric IDs."
+      },
+      {
+        "title": "Attention",
+        "explanation": "A transformer combines information across token positions."
+      },
+      {
+        "title": "Generation",
+        "explanation": "An autoregressive model predicts the next token repeatedly."
+      }
+    ]
+  },
+  {
+    "topic": "RAG Pipelines",
+    "minutes": 7,
+    "source": "https://developers.openai.com/api/docs/guides/retrieval",
+    "steps": [
+      {
+        "title": "Ingestion",
+        "explanation": "Split and index documents so relevant passages can be found."
+      },
+      {
+        "title": "Retrieval",
+        "explanation": "A query selects passages using text or vector search."
+      },
+      {
+        "title": "Generation",
+        "explanation": "A model uses retrieved passages as context. Check that answers cite supporting evidence."
+      }
+    ]
+  },
+  {
+    "topic": "RAG Evaluation",
+    "minutes": 7,
+    "source": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "steps": [
+      {
+        "title": "Retrieval quality",
+        "explanation": "Check whether the retrieved context contains information needed for the answer."
+      },
+      {
+        "title": "Faithfulness",
+        "explanation": "Measure whether claims are supported by the retrieved context."
+      },
+      {
+        "title": "Answer quality",
+        "explanation": "Compare answers with reference expectations and review errors."
+      }
+    ]
+  },
+  {
+    "topic": "Retrieval and Reranking",
+    "minutes": 7,
+    "source": "https://www.elastic.co/guide/en/elasticsearch/reference/current/semantic-reranking.html",
+    "steps": [
+      {
+        "title": "Candidates",
+        "explanation": "A first search retrieves a manageable set of passages."
+      },
+      {
+        "title": "Reranking",
+        "explanation": "A second model scores candidates for relevance to the query."
+      },
+      {
+        "title": "Trade-off",
+        "explanation": "Reranking can improve order while adding latency and compute."
+      }
+    ]
+  },
+  {
+    "topic": "Vector Search",
+    "minutes": 6,
+    "source": "https://www.elastic.co/guide/en/elasticsearch/reference/current/knn-search.html",
+    "steps": [
+      {
+        "title": "Embeddings",
+        "explanation": "A model represents an item as a numeric vector."
+      },
+      {
+        "title": "Similarity",
+        "explanation": "A distance or similarity measure compares query and item vectors."
+      },
+      {
+        "title": "Index",
+        "explanation": "An approximate nearest-neighbor index trades some recall for speed."
+      }
+    ]
+  },
+  {
+    "topic": "Fine-Tuning",
+    "minutes": 7,
+    "source": "https://huggingface.co/docs/transformers/training",
+    "steps": [
+      {
+        "title": "Dataset",
+        "explanation": "Training examples should match the task and have a separate evaluation split."
+      },
+      {
+        "title": "Trainer",
+        "explanation": "A training loop updates model parameters from a loss."
+      },
+      {
+        "title": "Evaluation",
+        "explanation": "Compare the tuned model against a baseline on held-out examples."
+      }
+    ]
+  },
+  {
+    "topic": "Inference and Serving",
+    "minutes": 7,
+    "source": "https://docs.vllm.ai/en/latest/serving/openai_compatible_server/",
+    "steps": [
+      {
+        "title": "Serving",
+        "explanation": "A model server accepts requests and returns generated tokens."
+      },
+      {
+        "title": "Batching",
+        "explanation": "Combining requests can improve throughput while affecting latency."
+      },
+      {
+        "title": "Metrics",
+        "explanation": "Track time to first token, token rate and resource use."
+      }
+    ]
+  },
+  {
+    "topic": "Model Optimization",
+    "minutes": 7,
+    "source": "https://huggingface.co/docs/transformers/quantization/overview",
+    "steps": [
+      {
+        "title": "Quantization",
+        "explanation": "Lower-precision representations can reduce memory use."
+      },
+      {
+        "title": "Calibration",
+        "explanation": "Some methods use representative data to preserve quality."
+      },
+      {
+        "title": "Trade-offs",
+        "explanation": "Compare quality, speed and hardware support with the original model."
+      }
+    ]
+  },
+  {
+    "topic": "Model Architecture",
+    "minutes": 7,
+    "source": "https://huggingface.co/docs/transformers/model_doc/llama",
+    "steps": [
+      {
+        "title": "Embeddings",
+        "explanation": "Token IDs are mapped to vectors."
+      },
+      {
+        "title": "Attention",
+        "explanation": "Attention combines information from context positions."
+      },
+      {
+        "title": "Layers",
+        "explanation": "Repeated attention and feed-forward layers transform representations."
+      }
+    ]
+  },
+  {
+    "topic": "Multimodal AI",
+    "minutes": 7,
+    "source": "https://huggingface.co/docs/transformers/tasks/image_text_to_text",
+    "steps": [
+      {
+        "title": "Inputs",
+        "explanation": "A multimodal model can process more than one kind of input."
+      },
+      {
+        "title": "Alignment",
+        "explanation": "A processor prepares images and text in the format expected by the model."
+      },
+      {
+        "title": "Outputs",
+        "explanation": "The task may generate text conditioned on the supplied image and prompt."
+      }
+    ]
+  },
+  {
+    "topic": "Synthetic Data",
+    "minutes": 7,
+    "source": "https://docs.nvidia.com/nemo/curator/latest/",
+    "steps": [
+      {
+        "title": "Generation",
+        "explanation": "Synthetic examples are generated from a model or simulation."
+      },
+      {
+        "title": "Filtering",
+        "explanation": "Remove low-quality or duplicate examples and check for sensitive information."
+      },
+      {
+        "title": "Evaluation",
+        "explanation": "Test on real held-out data to see whether synthetic data helps."
+      }
+    ]
+  },
+  {
+    "topic": "Evaluation",
+    "minutes": 7,
+    "source": "https://developers.openai.com/api/docs/guides/evals",
+    "steps": [
+      {
+        "title": "Dataset",
+        "explanation": "Collect representative inputs and define success criteria."
+      },
+      {
+        "title": "Grader",
+        "explanation": "A grader scores output using rules, humans or a model."
+      },
+      {
+        "title": "Iteration",
+        "explanation": "Compare results across changes and inspect failures."
+      }
+    ]
+  },
+  {
+    "topic": "Evaluation Harness",
+    "minutes": 7,
+    "source": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "steps": [
+      {
+        "title": "Tasks",
+        "explanation": "A benchmark specifies inputs and scoring rules."
+      },
+      {
+        "title": "Model adapter",
+        "explanation": "An adapter connects a model to the evaluation runner."
+      },
+      {
+        "title": "Results",
+        "explanation": "Record configurations and scores so comparisons can be repeated."
+      }
+    ]
+  },
+  {
+    "topic": "Observability",
+    "minutes": 6,
+    "source": "https://langfuse.com/docs/observability/overview",
+    "steps": [
+      {
+        "title": "Trace",
+        "explanation": "A trace connects events for one request or run."
+      },
+      {
+        "title": "Span",
+        "explanation": "A span records a timed operation such as retrieval or a model call."
+      },
+      {
+        "title": "Signals",
+        "explanation": "Inspect errors, latency and cost while redacting sensitive content."
+      }
+    ]
+  },
+  {
+    "topic": "Responsible AI",
+    "minutes": 7,
+    "source": "https://developers.google.com/machine-learning/crash-course/fairness",
+    "steps": [
+      {
+        "title": "Groups",
+        "explanation": "Consider which people may experience different outcomes."
+      },
+      {
+        "title": "Measurement",
+        "explanation": "Compare relevant metrics across groups and examine data limitations."
+      },
+      {
+        "title": "Mitigation",
+        "explanation": "Review trade-offs and monitor effects after changes."
+      }
+    ]
+  },
+  {
+    "topic": "AI Safety",
+    "minutes": 7,
+    "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "steps": [
+      {
+        "title": "Risk",
+        "explanation": "Identify potential harms and the conditions that make them more likely."
+      },
+      {
+        "title": "Testing",
+        "explanation": "Evaluate failure cases and document uncertainty."
+      },
+      {
+        "title": "Oversight",
+        "explanation": "Define human review and escalation for consequential uses."
+      }
+    ]
+  },
+  {
+    "topic": "AI Security",
+    "minutes": 7,
+    "source": "https://genai.owasp.org/llm-top-10/",
+    "steps": [
+      {
+        "title": "Injection",
+        "explanation": "Untrusted text can attempt to redirect a model's behavior."
+      },
+      {
+        "title": "Permissions",
+        "explanation": "Restrict tools and data access to the task's needs."
+      },
+      {
+        "title": "Defense",
+        "explanation": "Validate actions outside the model and monitor suspicious behavior."
+      }
+    ]
+  },
+  {
+    "topic": "AGI Research",
+    "minutes": 7,
+    "source": "https://deepmind.google/research/publications/60474/",
+    "steps": [
+      {
+        "title": "Definitions",
+        "explanation": "Artificial general intelligence has no single agreed measurement."
+      },
+      {
+        "title": "Benchmarks",
+        "explanation": "A benchmark measures performance on its specified tasks."
+      },
+      {
+        "title": "Limits",
+        "explanation": "Strong scores do not establish general capability across all settings."
+      }
+    ]
+  },
+  {
+    "topic": "Superintelligence Research",
+    "minutes": 7,
+    "source": "https://openai.com/index/introducing-superalignment/",
+    "steps": [
+      {
+        "title": "Scenario",
+        "explanation": "Superintelligence is a hypothetical level of capability beyond human performance."
+      },
+      {
+        "title": "Alignment",
+        "explanation": "Research examines how systems might follow human intentions as capabilities grow."
+      },
+      {
+        "title": "Uncertainty",
+        "explanation": "Forecasts depend on assumptions. Compare arguments and evidence."
+      }
+    ]
+  },
+  {
+    "topic": "World Models",
+    "minutes": 7,
+    "source": "https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/",
+    "steps": [
+      {
+        "title": "Representation",
+        "explanation": "A world model represents aspects of an environment."
+      },
+      {
+        "title": "Prediction",
+        "explanation": "It estimates how a state may change after an action."
+      },
+      {
+        "title": "Limits",
+        "explanation": "Generated environments can be useful simulations while remaining imperfect."
+      }
+    ]
+  },
+  {
+    "topic": "Embodied AI",
+    "minutes": 7,
+    "source": "https://deepmind.google/models/gemini-robotics/",
+    "steps": [
+      {
+        "title": "Sensing",
+        "explanation": "A robot receives observations from cameras and other sensors."
+      },
+      {
+        "title": "Actions",
+        "explanation": "A policy maps observations and instructions to physical actions."
+      },
+      {
+        "title": "Safety",
+        "explanation": "Physical deployment requires constraints, testing and human oversight."
+      }
+    ]
+  }
+]

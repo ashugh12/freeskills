@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="./styles.css">
   <script src="./guides.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./quick.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="nav wrap">
       <a class="brand" href="#top" aria-label="FreeSkills home"><img src="./mark.svg" alt="" width="30" height="30">FreeSkills</a>
       <nav aria-label="Main navigation">
+        <a href="#quick">Quick lessons</a>
         <a href="#fields">Fields</a>
         <a href="#paths">Learning paths</a>
         <a href="#tool-guides">Tool guides</a>
@@ -33,9 +35,26 @@
         <div class="eyebrow"><span class="dot"></span> THE TECHNOLOGY LEARNING LIBRARY</div>
         <h1 id="hero-title">Build your next skill.</h1>
         <p>Explore software, design, research and AI through curated videos and free articles.</p>
-        <a class="primary" href="#explore">Explore skills <span aria-hidden="true">↓</span></a>
+        <a class="primary" href="#quick">Quick lessons <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true"><img src="./orb.svg" alt=""></div>
+    </section>
+    <section id="quick" class="quick-section" aria-labelledby="quick-title">
+      <div class="section-heading"><div><div class="overline">QUICK LEARNING</div><h2 id="quick-title">Learn in minutes</h2></div><p class="muted">Short lessons · Copyable prompts</p></div>
+      <p class="quick-intro muted">Read three clear steps, explore the source, or copy a prompt for your AI assistant.</p>
+      <div class="quick-tools">
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Search quick lessons</span><input id="quick-search" type="search" placeholder="Search quick lessons and prompts"></label>
+        <label><span class="sr-only">Quick lesson field</span><select id="quick-field"><option value="all">All fields</option></select></label>
+        <label><span class="sr-only">Maximum lesson time</span><select id="quick-time"><option value="9">Under 10 min</option><option value="6">6 min or less</option><option value="7">7 min or less</option></select></label>
+      </div>
+      <div class="library-tabs" role="group" aria-label="Quick lesson view">
+        <button type="button" data-quick-view="all" aria-pressed="true">All lessons</button>
+        <button type="button" data-quick-view="saved" aria-pressed="false">Saved</button>
+        <button type="button" data-quick-view="done" aria-pressed="false">Learned</button>
+      </div>
+      <p id="quick-count" class="muted" aria-live="polite">Loading lessons…</p>
+      <div id="quick-grid" class="quick-grid"></div>
+      <button id="quick-more" class="more" hidden>Show more lessons</button>
     </section>
     <section id="fields" class="fields" aria-labelledby="fields-title">
       <div class="section-heading"><div><div class="overline">EXPLORE BY FIELD</div><h2 id="fields-title">Find your direction</h2></div></div>
