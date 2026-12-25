@@ -700,5 +700,671 @@
     "type": "video",
     "url": "https://www.youtube.com/watch?v=jBj_kFUg0Eg",
     "language": "English"
+  },
+  {
+    "category": "Frontend Development",
+    "title": "Frontend Web Development Bootcamp Course (JavaScript, HTML, CSS)",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=zJSY8tbf_ys",
+    "language": "English"
+  },
+  {
+    "category": "Frontend Development",
+    "title": "Web Development with HTML & CSS – Full Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=dX8396ZmSPk",
+    "language": "English"
+  },
+  {
+    "category": "React",
+    "title": "React JavaScript Framework for Beginners – Project-Based Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=u6gSSpfsoOQ",
+    "language": "English"
+  },
+  {
+    "category": "React",
+    "title": "React JS Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=nTeuhbP7wdE",
+    "language": "English"
+  },
+  {
+    "category": "Backend Development",
+    "title": "Intro to Backend Web Development – Node.js & Express Tutorial for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=KOutPbKc9UM",
+    "language": "English"
+  },
+  {
+    "category": "Backend Development",
+    "title": "FastAPI Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=tLKKmouUams",
+    "language": "English"
+  },
+  {
+    "category": "Backend Development",
+    "title": "Python API Development - Comprehensive Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA",
+    "language": "English"
+  },
+  {
+    "category": "System Design",
+    "title": "System Design for Beginners Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=m8Icp_Cid5o",
+    "language": "English"
+  },
+  {
+    "category": "System Design",
+    "title": "System Design Concepts Course and Interview Prep",
+    "provider": "freeCodeCamp.org",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=F2FmTdLtb_4",
+    "language": "English"
+  },
+  {
+    "category": "Distributed Systems",
+    "title": "Lecture 1: Introduction",
+    "provider": "MIT 6.824: Distributed Systems",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=cQP8WApzIQQ",
+    "language": "English"
+  },
+  {
+    "category": "Databases",
+    "title": "SQL Tutorial - Full Database Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+    "language": "English"
+  },
+  {
+    "category": "Databases",
+    "title": "Relational Database Design – Full Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=26ls5lNiijk",
+    "language": "English"
+  },
+  {
+    "category": "UI and UX Design",
+    "title": "Figma Tutorial for UI Design - Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=jwCmIBJ8Jtc",
+    "language": "English"
+  },
+  {
+    "category": "UI and UX Design",
+    "title": "UI / UX Design Tutorial – Wireframe, Mockup & Design in Figma",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+    "language": "English"
+  },
+  {
+    "category": "Figma",
+    "title": "Course overview: Figma Design for beginners [1 of 13]",
+    "provider": "Figma",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=zzhSFobLkYw",
+    "language": "English"
+  },
+  {
+    "category": "Figma",
+    "title": "Figma Design for Beginners",
+    "provider": "Figma",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=bYdyNEvr7ks",
+    "language": "English"
+  },
+  {
+    "category": "Figma",
+    "title": "Build it in Figma: Create a Design System — Components continued",
+    "provider": "Figma",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XCsVDvvlz4E",
+    "language": "English"
+  },
+  {
+    "category": "Figma",
+    "title": "Figma in 5: Design Systems: Components",
+    "provider": "Figma",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=gUQjMoW1N_s",
+    "language": "English"
+  },
+  {
+    "category": "Research Skills",
+    "title": "Building a Habit of Reading Research Papers | Ft. Anurag Ghosh(Microsoft Researcher)",
+    "provider": "Harshit Tyagi",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=FukV7n8ztT8",
+    "language": "English"
+  },
+  {
+    "category": "Research Skills",
+    "title": "How to Read a Research Paper",
+    "provider": "Siraj Raval",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=SHTOI0KtZnU",
+    "language": "English"
+  },
+  {
+    "category": "Research Skills",
+    "title": "3 ways to read an ML research paper | Explained by MIT PhD researcher",
+    "provider": "Vizuara",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=RjG689EwG5g",
+    "language": "English"
+  },
+  {
+    "category": "Research Proposals",
+    "title": "How to Write a Successful Research Proposal  | Scribbr 🎓",
+    "provider": "Scribbr",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=166FXhGd9T4",
+    "language": "English"
+  },
+  {
+    "category": "Research Proposals",
+    "title": "Writing the methods/METHODOLOGY sections in a research proposal",
+    "provider": "cecile badenhorst",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=dvwwMsOp-FY",
+    "language": "English"
+  },
+  {
+    "category": "Research Reproducibility",
+    "title": "MLOps Zoomcamp - Experiment Tracking with Weights and Biases - Soumik Rakshit",
+    "provider": "DataTalksClub ⬛",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=yNyqFMwEyL4",
+    "language": "English"
+  },
+  {
+    "category": "Research Reproducibility",
+    "title": "Architecting the ML Research Experiment | Reproducible & AI-Assisted Machine Learning Workflow",
+    "provider": "bongoDev",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XVGdDMZvl8M",
+    "language": "English"
+  },
+  {
+    "category": "Research Reproducibility",
+    "title": "Your First AI Research Experiment: Reproduce One Paper Result",
+    "provider": "Simply Machine Learning",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=8fgqHYQBeNk",
+    "language": "English"
+  },
+  {
+    "category": "Research Fellowships",
+    "title": "Microsoft Research Fellowship (Predoc) Program | IITian interviews",
+    "provider": "Sreemanti Dey",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ugV_To0XrSw",
+    "language": "English"
+  },
+  {
+    "category": "Research Fellowships",
+    "title": "Applied Science & Machine Learning - PhD Student Application & Interview Tips",
+    "provider": "Inside Amazon",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=3x2owgHRZ7o",
+    "language": "English"
+  },
+  {
+    "category": "Claude Code",
+    "title": "Claude Code best practices | Code w/ Claude",
+    "provider": "Anthropic",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=gv0WHhKelSE",
+    "language": "English"
+  },
+  {
+    "category": "Claude Code",
+    "title": "The Explore → Plan → Code → Commit workflow in Claude Code",
+    "provider": "Claude",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=xJQuF02NAK8",
+    "language": "English"
+  },
+  {
+    "category": "Claude Code",
+    "title": "Claude Code Agent Teams: Install, Build & Run Them in Parallel",
+    "provider": "Nuno Tavares | Automated Marketer",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=t5dpuXto-AM",
+    "language": "English"
+  },
+  {
+    "category": "Claude Code",
+    "title": "How to Use Subagents in Claude Code",
+    "provider": "Tim Warner",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=dk0kn2evY38",
+    "language": "English"
+  },
+  {
+    "category": "Claude Code",
+    "title": "Context Management in Claude Code",
+    "provider": "Claude",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=eW3oTyfeWZ0",
+    "language": "English"
+  },
+  {
+    "category": "AI IDEs",
+    "title": "Cursor 3.0 - Full Course for Beginners",
+    "provider": "Tech With Tim",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Tv8mLrLtyxo",
+    "language": "English"
+  },
+  {
+    "category": "AI IDEs",
+    "title": "Complete Cursor AI Tutorial (2027) - Learn by Building a Full Stack App 🔥",
+    "provider": "RoadsideCoder",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=k5x3pasUJPs",
+    "language": "English"
+  },
+  {
+    "category": "AI IDEs",
+    "title": "Copilot agent mode new features in Visual Studio Code | GitHub Checkout",
+    "provider": "GitHub",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=aKx5I0Mrr9g",
+    "language": "English"
+  },
+  {
+    "category": "AI IDEs",
+    "title": "Hands-On Lab: The Power of GitHub Copilot in VS Code",
+    "provider": "Visual Studio Code",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=dxDqelvVc2U",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "Hugging Face Crash Course | Learn Hugging Face in 1 hour | Amit Thinks | 2025",
+    "provider": "Amit Thinks",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=b665B04CWkI",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "Welcome to the Hugging Face course",
+    "provider": "Hugging Face",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=00GKzGyWFEs",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "Welcome To The Agents Course! Introduction to the Course and Q&A",
+    "provider": "Hugging Face",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=iLVyYDbdSmM",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "HuggingFace Crash Course - Sentiment Analysis, Model Hub, Fine Tuning",
+    "provider": "Patrick Loeber",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=GSt00_-0ncQ",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "Hugging Face Course and Pretrained Model Fine-Tuning",
+    "provider": "Andrej Baranovskij",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=VlW7WJi51Xk",
+    "language": "English"
+  },
+  {
+    "category": "Hugging Face",
+    "title": "Hands-On Introduction to Inference Endpoints (Hugging Face)",
+    "provider": "Nodematic Tutorials",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=J15u1Y2b4sw",
+    "language": "English"
+  },
+  {
+    "category": "Loop Engineering",
+    "title": "What Is Loop Engineering? Building Better AI Agents",
+    "provider": "IBM Technology",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=DQBqh6gcx7U",
+    "language": "English"
+  },
+  {
+    "category": "Loop Engineering",
+    "title": "Loops para Agentes de IA: Guía desde cero",
+    "provider": "AIPaths",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=WZGgyi6EwOE",
+    "language": "Spanish"
+  },
+  {
+    "category": "Prompt Engineering",
+    "title": "Prompt Engineering 101: Build a Real-World AI App Live | Anthropic",
+    "provider": "Myles",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=HKhwLTQlwwE",
+    "language": "English"
+  },
+  {
+    "category": "Prompt Engineering",
+    "title": "Prompt Engineering Full Course | From Beginner to Pro",
+    "provider": "The iScale",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=YhRfgYH_AoU",
+    "language": "English"
+  },
+  {
+    "category": "AI Content Workflows",
+    "title": "I Documented My Entire AI Writing Process—Here's What Works (40m FULL GUIDE)",
+    "provider": "AI Led Growth",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=qTzLlpJrKFU",
+    "language": "English"
+  },
+  {
+    "category": "AI Content Workflows",
+    "title": "Avoid These Mistakes When Using AI in Content Creation",
+    "provider": "RightBlogger",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=id6KlKk9Gpk",
+    "language": "English"
+  },
+  {
+    "category": "AI Content Workflows",
+    "title": "How I Use AI to Automate Content Creation - Step-by-Step (FULL GUIDE)",
+    "provider": "AI Master",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=duGOA6ZiGtE",
+    "language": "English"
+  },
+  {
+    "category": "AGI Research",
+    "title": "#58 Dr. Ben Goertzel - Artificial General Intelligence",
+    "provider": "Machine Learning Street Talk",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=sw8IE3MX1SY",
+    "language": "English"
+  },
+  {
+    "category": "AGI Research",
+    "title": "MIT AGI: Artificial General Intelligence",
+    "provider": "Lex Fridman",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=-GV_A9Js2nM",
+    "language": "English"
+  },
+  {
+    "category": "Superintelligence Research",
+    "title": "ASI Risks: Similar premises, opposite conclusions | Eliezer Yudkowsky vs Mark Miller",
+    "provider": "Foresight Institute",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=s-Eknqaksfg",
+    "language": "English"
+  },
+  {
+    "category": "Containers and DevOps",
+    "title": "Docker Containers and Kubernetes Fundamentals – Full Hands-On Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=kTp5xUtcalw",
+    "language": "English"
+  },
+  {
+    "category": "Cloud Engineering",
+    "title": "Intro to Cloud Computing and AWS",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=jWdEM6XLKqI",
+    "language": "English"
+  },
+  {
+    "category": "Cloud Engineering",
+    "title": "AWS Cloud Complete Bootcamp Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=zA8guDqfv40",
+    "language": "English"
+  },
+  {
+    "category": "Data Engineering",
+    "title": "Data Engineering Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=PHsC_t0j1dU",
+    "language": "English"
+  },
+  {
+    "category": "Data Engineering",
+    "title": "Data Engineering with Python and AI/LLMs – Data Loading Tutorial",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=T23Bs75F7ZQ",
+    "language": "English"
+  },
+  {
+    "category": "Software Testing",
+    "title": "Software Testing Course – Playwright, E2E, and AI Agents",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=jydYq7oAtD8",
+    "language": "English"
+  },
+  {
+    "category": "Software Testing",
+    "title": "Software Testing Tutorial - Learn Unit Testing and Integration Testing",
+    "provider": "Amigoscode",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Geq60OVyBPg",
+    "language": "English"
+  },
+  {
+    "category": "Cybersecurity",
+    "title": "Hands-On Cybersecurity and Ethical Hacking – Full Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ug8W0sFiVJo",
+    "language": "English"
+  },
+  {
+    "category": "Mobile Development",
+    "title": "Flutter Course for Beginners – 37-hour Cross Platform App Development Tutorial",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=VPvVD8t02U8",
+    "language": "English"
+  },
+  {
+    "category": "Product Management",
+    "title": "Product Management Fundamentals Tutorial | Free Online Course with Certificate",
+    "provider": "dezkr",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=3cHNFwLd51o",
+    "language": "English"
+  },
+  {
+    "category": "Algorithms and Data Structures",
+    "title": "Algorithms and Data Structures Tutorial - Full Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=8hly31xKli0",
+    "language": "English"
+  },
+  {
+    "category": "Git and Collaboration",
+    "title": "Git & GitHub Crash Course for Beginners [2026]",
+    "provider": "freeCodeCamp.org",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
+    "language": "English"
+  },
+  {
+    "category": "Math for ML",
+    "title": "How Math makes Machine Learning easy (and how you can learn it)",
+    "provider": "Infinite Codes",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=wOTFGRSUQ6Q",
+    "language": "English"
+  },
+  {
+    "category": "Research Methods",
+    "title": "[한국경영학회 특강] 인과추론을 위한 연구디자인",
+    "provider": "인과추론의 데이터과학",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Jjqw1bzTBrM",
+    "language": "English"
+  },
+  {
+    "category": "Embodied AI",
+    "title": "What is Embodied AI - Robotics Foundation (Pt.1 Complete)",
+    "provider": "The Robotics Club",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=2FYBaDzcm6k",
+    "language": "English"
+  },
+  {
+    "category": "World Models",
+    "title": "Yann LeCun: World Models: Enabling the next AI revolution",
+    "provider": "Computer Vision and Geometry Group, ETH Zurich",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=72Xj8k5WQX4",
+    "language": "English"
+  },
+  {
+    "category": "Model Architecture",
+    "title": "What is Mixture of Experts?",
+    "provider": "IBM Technology",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=sYDlVVyJYn4",
+    "language": "English"
+  },
+  {
+    "category": "Agent Harness Engineering",
+    "title": "Multi-agentowe kodowanie z AI: Subagents, Worktrees, Agent Teams i Ralph",
+    "provider": "Olaf Sulich",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Q6Td_bemptY",
+    "language": "English"
+  },
+  {
+    "category": "AI Product Design",
+    "title": "How to Design with Claude + Figma | Complete AI-Native Workflow",
+    "provider": "AI Design Professor | Nehmat Gereige",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=YPKAjTDz7Jc",
+    "language": "English"
+  },
+  {
+    "category": "Frontend Development",
+    "title": "PSD to Responsive Website Tutorial",
+    "provider": "Net Ninja",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9j-0YIv3EDq58-B1yZWvw8_",
+    "language": "English"
+  },
+  {
+    "category": "Frontend Development",
+    "title": "HTML Tutorials For Beginners",
+    "provider": "Net Ninja",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9ibZ2TSBaGGNrgh4ZgYE6Cc",
+    "language": "English"
   }
 ]

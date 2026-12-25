@@ -1,58 +1,44 @@
 # FreeSkills
 
-A community-maintained YouTube learning catalog focused on **ML engineering and AI systems**. The 2027 learning roadmap emphasizes building, evaluating and operating reliable models and agents.
+A community learning library for software engineering, design, research and AI systems.
 
 ## Website
 
-Visit [FreeSkills](https://ashugh12.github.io/freeskills/) to search the catalog, filter by skill or format, and explore learning paths. The site includes a link to this GitHub repository.
+**[Open FreeSkills](https://ashugh12.github.io/freeskills/)**
 
-To preview locally
+Explore fields, search videos and playlists, and follow guided projects. Save resources and track completed lessons and checklist steps in your browser. Progress is stored locally on that device.
+
+The site includes learning paths for full-stack development, UI/UX, research fellowship preparation, AI tools, agents, ML, RL, RAG, inference and responsible AI. Hands-on guides cover Claude Code, multiple agents, Cursor, VS Code, Hugging Face, Figma and research workflows.
+
+Future research topics such as AGI and superintelligence are presented as speculative areas of study.
+
+## Catalog
+
+- [Resource index](docs/catalog.md) — videos and playlists grouped by topic
+- [Study sequences](docs/learning-paths.md) — earlier AI engineering paths
+- [General learning archive](docs/general.md) — the original collection
+
+Availability and captions can change. Some creators also offer paid courses or certificates.
+
+## Local development
+
+Python 3 and Node.js are used for building and checking the site. No third-party packages are required.
 
 ```sh
 python3 scripts/build_site.py
 python3 -m http.server 8765 --directory _site
 ```
 
-Open http://localhost:8765. The [Pages workflow](.github/workflows/site.yml) publishes changes to the website or catalog on `main`.
-
-## Explore
-
-- [AI and ML resource catalog](docs/catalog.md) — videos and playlists grouped by skill
-- [Suggested learning paths](docs/learning-paths.md) — sequences for different engineering goals
-- [General learning archive](docs/general.md) — the original technical and nontechnical collection
-
-## Focus areas
-
-| Area | Topics |
-| --- | --- |
-| ML engineering | ML systems, feature stores, MLOps, data versioning and monitoring |
-| Reinforcement learning | Policies, Gymnasium environments, RLHF and language-model training |
-| Agent engineering | Agent harnesses, context, tool calling, MCP, multi-agent workflows and skills |
-| RAG | Ingestion and retrieval concepts, vector search, hybrid search and reranking |
-| Evaluation | LLM judges, retrieval evaluation, agent trajectories and evaluation harnesses |
-| Observability | Traces, spans, telemetry, latency and production monitoring |
-| Responsible AI | Fairness, risk management, red teaming and safety |
-| Model systems | Fine-tuning, multimodal models, inference serving and optimization |
-
-The roadmap reflects topics worth tracking into 2027. Resources include earlier foundational courses. Availability and captions can change, and some creators offer paid certificates separately.
+Open http://localhost:8765.
 
 ## Contribute
 
-Add an entry to [catalog/resources.json](catalog/resources.json), then run
+Add resources to [catalog/resources.json](catalog/resources.json), and update the field directory in [website/guides.js](website/guides.js) when adding a topic. Then run
 
 ```sh
 python3 scripts/catalog.py
 python3 scripts/catalog.py --check
+node scripts/check_website.cjs
 ```
 
-Commit the JSON and regenerated index. See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format and review guidance. GitHub Actions checks catalog structure and index consistency on pushes and pull requests.
-
-## Project layout
-
-- `catalog/resources.json` — focused catalog source
-- `docs/catalog.md` — generated resource index
-- `docs/learning-paths.md` — suggested study sequences
-- `catalog/general.json` and `docs/general.md` — archived original collection
-- `scripts/catalog.py` — validation and index generation
-
-The scripts require Python 3 and no third-party packages.
+Commit the JSON and regenerated index. See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format. GitHub Actions checks the catalog and website mappings. The [Pages workflow](.github/workflows/site.yml) publishes website and catalog changes on `main`.
