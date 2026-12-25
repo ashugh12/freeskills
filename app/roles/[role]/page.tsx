@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Keys } from "@/components/Keys";
 import { checkedLabel } from "@/components/Lesson";
-import { DoneMark, RoleButton } from "@/components/Progress";
+import { DoneMark, ProjectDone, RoleButton } from "@/components/Progress";
 import { modules } from "@/content";
 import { Repos } from "@/components/Repos";
+import { QuestMap } from "@/components/QuestMap";
 import { platforms } from "@/content/platforms";
 import { repoGroups } from "@/content/repos";
 import { tracks } from "@/content/tracks";
 import { site } from "@/lib/site";
+import { trackSteps } from "@/lib/steps";
 
 type Props = { params: Promise<{ role: string }> };
 export const dynamicParams = false;
@@ -35,6 +37,12 @@ export default async function RolePage({ params }: Props) {
         <RoleButton steps={t.lessons.map((l) => ({ id: l.id, title: l.title, href: `/roles/${t.slug}/${l.slug}/` }))} />
       </header>
 
+      <section aria-labelledby="map-title" className="role-map">
+        <h2 id="map-title">Your map</h2>
+        <QuestMap mapId={t.slug} steps={trackSteps(t)} />
+      </section>
+
+      <h2 className="detail-title">The details</h2>
       <ol className="roadmap">
         <li>
           <h2>Know the basics</h2>
@@ -70,6 +78,7 @@ export default async function RolePage({ params }: Props) {
           <h2>Build the proof</h2>
           <p>{t.project.task}</p>
           <ul className="criteria">{t.project.done.map((d) => <li key={d}>{d}</li>)}</ul>
+          <ProjectDone id={`project/${t.slug}`} />
         </li>
 
         <li id="opportunity">
@@ -77,7 +86,7 @@ export default async function RolePage({ params }: Props) {
           {t.slug === "ai-trainer" && (
             <div className="callout">
               <p>We checked the public pages of {platforms.length} platforms: what the work is, how to start, and which countries they accept.</p>
-              <Link className="button" href="/platforms/">Compare platforms and sign up</Link>
+              <Link className="button" href="/jobs/">See roles by field</Link> <Link className="button quiet" href="/platforms/">Compare platforms</Link>
             </div>
           )}
           <div className="opportunity">

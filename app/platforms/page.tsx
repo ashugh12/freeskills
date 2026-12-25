@@ -18,6 +18,7 @@ export default function Platforms() {
       <header>
         <h1>AI training platforms</h1>
         <p className="lead">These companies pay people to teach and test AI. Joining is not a job offer, and work comes and goes, so apply to two or three.</p>
+        <p><Link className="button" href="/jobs/">See roles on these platforms</Link></p>
         {hasReferrals && (
           <p className="disclosure"><b>Some links here are referral links.</b> If you join and work through one, the platform may pay me. Each one is labelled, and it does not affect the order.</p>
         )}

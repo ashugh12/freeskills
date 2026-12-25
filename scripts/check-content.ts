@@ -3,6 +3,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
+import { fields } from "../content/fields";
+import { jobs } from "../content/jobs";
 import { platforms } from "../content/platforms";
 import { tracks } from "../content/tracks/index";
 
@@ -36,6 +38,10 @@ for (const r of repoGroups.flatMap((g) => g.repos)) {
   const guide = repoGuides[r.repo];
   if (!guide) { problems.push(`${r.repo}: guide is missing`); continue; }
   for (const p of guide.ideas) if (p.text.split("**").length !== 3) problems.push(`${guide.slug}: "${p.title}" needs exactly one highlight`);
+}
+for (const f of fields) {
+  for (const r of f.rounds) if (!r.reply[r.wrong]) problems.push(`${f.id}: a round has a bad answer index`);
+  if (!jobs.some((j) => j.field === f.id)) problems.push(`${f.id}: has no roles`);
 }
 const names = platforms.map((p) => p.name);
 if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");

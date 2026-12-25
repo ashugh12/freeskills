@@ -1,6 +1,6 @@
 # FreeSkills
 
-Learn a skill people are hiring for. Pick a role, learn the 20% that matters first, go deeper step by step, then find the opportunity.
+Start with what you know. Pick a field, follow the map, learn to teach and test AI, and see real roles by platform.
 
 **[Open FreeSkills](https://ashugh12.github.io/freeskills/)**
 
@@ -33,6 +33,8 @@ Open http://localhost:3000.
 
 | Folder | What it holds |
 |---|---|
+| `content/fields.ts` | The five fields: game rounds, example prompts, rubrics and resources |
+| `content/jobs.ts` | Roles by field and platform. Update the dates when you refresh it |
 | `content/tracks/` | Roles, one file each. Copy one to add a role |
 | `content/platforms.ts` | AI training platforms. Add a referral link here and the site labels it |
 | `content/repos.ts`, `content/repo-guides.ts` | GitHub repos and our guides to them |
