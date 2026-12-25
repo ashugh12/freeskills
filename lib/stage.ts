@@ -140,7 +140,6 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
     for (let k = 0; k < 13; k++) put(-1.56 + k * 0.26, -1.55);
     for (let k = 0; k < 10; k++) put(-1.2 + k * 0.266, -1.83);
     for (let k = 0; k < 6; k++) { put(-1.88, -1.15 + k * 0.42); put(1.88, -1.15 + k * 0.42); }
-    if (c === 3) for (let k = 0; k < 5; k++) put(-0.1 + k * 0.29, 1.45 + (k % 2) * 0.16);
   });
   const crowd = (g: THREE.BufferGeometry, colors: (p: Person, i: number) => number) => {
     const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.75 }), folk.length);
@@ -226,17 +225,68 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   sets[2].add(summer, branch);
 
   // 4. Earn: steps, and the last one is your own
-  const names = ["Mercor", "micro1", "Google", "OpenAI", "Anthropic", "Yours"], LASTBAR = names.length - 1, WIDE = 0.64;
+  const names = ["Mercor", "micro1", "Google", "OpenAI", "Anthropic", "Yours"], LASTBAR = names.length - 1, WIDE = 0.68, FLOOR = 0.43, BAND = 0.23;
+  type Worker = { b: number; job: number; x: number; y: number; z: number; tall: number; at: number };
+  const staff: Worker[] = [];
+  const plain = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, g: THREE.Group) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; g.add(q); };
+  // Open offices. Each company has one more floor than the last, and the tallest is your own.
   const steps = names.map((name, i) => {
-    const h = 0.95 + i * 0.33, g = new THREE.Group(), last = i === LASTBAR, color = new THREE.Color(0xffffff).lerp(new THREE.Color(BLUE), (i + 1) / 5);
-    const b = box(WIDE - 0.14, h, 0.5, last ? yellow : paint(color.getHex(), 0.4));
-    b.position.y = h / 2;
-    const l = label(name, 1.3, 0.5, "#14151a", 0.62);
-    l.rotation.z = Math.PI / 2; l.scale.setScalar(Math.min(1, (h - 0.1) / 1.25)); l.position.set(0, h - 0.1 - 0.65 * l.scale.x, 0.256);
-    g.add(b, l); g.position.set((i - LASTBAR / 2) * WIDE, 0, 0.1);
+    const floors = i + 1, h = floors * FLOOR + BAND, g = new THREE.Group(), last = i === LASTBAR;
+    const color = new THREE.Color(0xffffff).lerp(new THREE.Color(BLUE), (i + 2) / 6), wall = last ? yellow : paint(color.getHex(), 0.3), w = WIDE - 0.06, d = 0.62;
+    plain(w, h, 0.04, wall, 0, h / 2, -d / 2, g);
+    plain(0.03, h, d, wall, w / 2 - 0.015, h / 2, 0, g);
+    plain(0.03, h, d, wall, -w / 2 + 0.015, h / 2, 0, g);
+    for (let f = 0; f < floors; f++) plain(w, 0.03, d - 0.01, white, 0, f * FLOOR + 0.015, 0, g);
+    plain(w + 0.02, BAND, d + 0.03, last ? yellow : i % 2 ? paint(BLUE, 0.3) : ink, 0, h - BAND / 2, 0, g);
+    for (let f = 0; f < floors; f++) {
+      const job = (i + f * 3) % 4, y = f * FLOOR + 0.03;
+      staff.push({ b: i, job, x: 0, y, z: 0.1, tall: 0.76, at: i * 1.7 + f * 2.3 });
+      if (job === 0) { plain(0.16, 0.018, 0.26, ink, 0.18, y + 0.145, 0.1, g); plain(0.018, 0.135, 0.018, ink, 0.2, y + 0.07, 0.1, g); plain(0.014, 0.1, 0.14, white, 0.225, y + 0.205, 0.1, g); }
+      if (job === 3) plain(0.3, 0.2, 0.015, white, 0.1, y + 0.24, -0.27, g);
+    }
+    const l = label(name, w, BAND, last ? "#14151a" : "#ffffff", 0.66);
+    l.position.set(0, h - BAND / 2, d / 2 + 0.022);
+    g.add(l); g.position.set((i - LASTBAR / 2) * WIDE, 0, -0.1);
     sets[3].add(g);
-    return { g, h, dip: 0, dv: 0 };
+    return { g, h, dip: 0, dv: 0, joy: 0 };
   });
+  // More people on the pavement
+  for (let k = 0; k < 7; k++) staff.push({ b: -1, job: k % 3 === 2 ? 2 : 1, x: 0, y: 0, z: 0.72 + (k % 4) * 0.27, tall: 0.92, at: k * 2.1 });
+  const team = (g: THREE.BufferGeometry, color: (i: number) => number, count = staff.length) => {
+    const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.75 }), count);
+    for (let k = 0; k < count; k++) m.setColorAt(k, new THREE.Color(color(k)));
+    m.castShadow = !small; m.frustumCulled = false; sets[3].add(m);
+    return m;
+  };
+  const suit = (i: number) => (i % 4 === 1 ? INK : i % 7 === 3 ? BLUE : WHITE);
+  const crew = [team(bodyShape, suit), team(headShape, suit), team(new THREE.BoxGeometry(0.17, 0.13, 0.15), () => YELLOW)];
+  const arms = team(new THREE.CapsuleGeometry(0.026, 0.13, 3, 8).translate(0, -0.075, 0), (k) => suit(k >> 1), staff.length * 2);
+  const whole3 = new THREE.Matrix4(), part = new THREE.Matrix4(), turnE = new THREE.Euler();
+  /** Everyone in the offices is busy: 0 types, 1 walks, 2 carries a box, 3 presents. */
+  const work = (time: number, dt: number) => {
+    steps.forEach((b) => { b.joy = Math.max(0, b.joy - dt); });
+    staff.forEach((p, i) => {
+      const home = p.b < 0 ? null : steps[p.b], joy = home ? clamp(home.joy * 2) : 0, c = time + p.at;
+      let x = p.x, y = p.y, face = 0, left = 0, right = 0;
+      if (p.job === 0) { x = 0; face = Math.PI / 2; left = -1.25 + Math.sin(c * 17) * 0.16; right = -1.25 - Math.sin(c * 17) * 0.16; y += Math.abs(Math.sin(c * 4)) * 0.004; }
+      if (p.job === 1 || p.job === 2) {
+        const reach = home ? 0.15 : 1.55, pace = (home ? 0.16 : 0.3) * (p.job === 2 ? 0.75 : 1), lap = ((c * pace) / reach) % 4, q = lap < 2 ? lap - 1 : 3 - lap;
+        x = q * reach; face = ((lap < 2 ? 1 : -1) * Math.PI) / 2;
+        const swing = Math.sin(c * 9);
+        y += Math.abs(swing) * 0.014; left = p.job === 2 ? -1.35 : swing * 0.75; right = p.job === 2 ? -1.35 : -swing * 0.75;
+      }
+      if (p.job === 3) { x = -0.12; face = 0.35 + Math.sin(c * 1.1) * 0.25; right = -0.2; left = -2.3 + Math.sin(c * 5) * 0.35; }
+      if (joy > 0) { left = mix(left, -2.9 + Math.sin(c * 20) * 0.2, joy); right = mix(right, -2.9 - Math.sin(c * 20) * 0.2, joy); y += Math.abs(Math.sin(c * 11)) * 0.045 * joy; }
+      const grown = home ? 1 : Math.max(0.0001, spring((time3 - 0.9 - i * 0.02) / 0.6));
+      whole3.compose(spare.set(x, y, p.z), turnQ.setFromEuler(turnE.set(0, face, 0)), sizeV.setScalar(p.tall * grown));
+      if (home) { home.g.updateMatrix(); whole3.premultiply(home.g.matrix); if (!home.g.visible) whole3.copy(nothing); }
+      crew[0].setMatrixAt(i, whole3); crew[1].setMatrixAt(i, whole3);
+      crew[2].setMatrixAt(i, p.job === 2 && joy < 0.3 ? matrix.multiplyMatrices(whole3, part.makeTranslation(0, 0.22, 0.19)) : nothing);
+      [left, right].forEach((a, k) => arms.setMatrixAt(i * 2 + k, matrix.multiplyMatrices(whole3, part.makeRotationX(a).setPosition(k ? -0.108 : 0.108, 0.285, 0))));
+    });
+    [...crew, arms].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+  };
+  let time3 = 0; // seconds since the last chapter began
   const HOP3 = 0.68;
 
   const local = (c: number, p: V3): V3 => [centres[c][0] + p[0], p[1], centres[c][2] + p[2]];
@@ -258,7 +308,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
       return { p: local(1, [-0.7, 0.41 + toss(up) * 1.05, 0.55]), r: [0, 0, -ease(up) * Math.PI * 2] };
     }
     const k = clamp((u - 1.7) / HOP3, 0, LASTBAR), i = Math.min(LASTBAR - 1, Math.floor(k)), f = clamp((k - i) / 0.8);
-    const at = (n: number): V3 => [(n - LASTBAR / 2) * WIDE, steps[n].h + 0.31 - steps[n].dip, 0.1];
+    const at = (n: number): V3 => [(n - LASTBAR / 2) * WIDE, steps[n].h + 0.31 - steps[n].dip, -0.1];
     return { p: local(3, arc(at(i), at(i + 1), f, 0.85)), r: [0, 0, -f * Math.PI * 2] };
   };
 
@@ -328,7 +378,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const whole = (idle: number): Shot => ({ at: [0, 0.3, 0], r: 6.35, yaw: -0.42 + Math.sin(idle * 0.35) * 0.16, pitch: 0.86 });
   const shots: Shot[] = [
     { at: [-TILE, 0.45, -TILE], r: 2.65, yaw: -0.3, pitch: 0.82 }, { at: [TILE, 0.85, -TILE], r: 2.75, yaw: 0.3, pitch: 0.5 },
-    { at: [-TILE, 0.62, TILE], r: 2.8, yaw: -0.32, pitch: 0.68 }, { at: [TILE, 1.5, TILE], r: 3.05, yaw: 0.24, pitch: 0.3 },
+    { at: [-TILE, 0.62, TILE], r: 2.8, yaw: -0.32, pitch: 0.68 }, { at: [TILE, 1.45, TILE], r: 2.55, yaw: 0.14, pitch: 0.2 },
   ];
   const drift = (s: Shot, v: number): Shot => ({ ...s, yaw: s.yaw * (1 - v / 5), r: s.r - v * 0.03 });
   const between = (a: Shot, b: Shot, f: number): Shot => ({
@@ -471,14 +521,14 @@ const along = (n + 1) * step - arm * Math.cos(Math.PI / 4 + a);
     const y = you.position.y, speed = dt ? (y - wasY) / dt : 0;
     if (t >= INTRO + 0.1 && dt && wasV < -2.2 && speed > wasV * 0.35) {
       const n = c === 3 ? clamp(Math.round((v - 1.7) / HOP3), 0, LASTBAR) : 0;
-      if (c === 3 && v > 1.5) steps[n].dv += 2.6;
-      if (c === 3 && n === LASTBAR && v > 1.7) { party(you.position); cheer(3, null, 1.6); hear("merge"); }
+      if (c === 3 && v > 1.5) { steps[n].dv += 1.6; steps[n].joy = 1.6; }
+      if (c === 3 && n === LASTBAR && v > 1.7) { party(you.position); cheer(3, null, 1.6); steps.forEach((b) => { b.joy = 2.2; }); hear("merge"); }
       hit(clamp(-wasV / 8, 0.35, 1), n, c === 3 && v < 5.8 && poked > 0.8 ? "step" : "land");
     }
     wasY = y; wasV = speed;
     [0, 2].forEach((k) => piles[k].forEach((_, i) => { if (passed(t, INTRO + CHAPTER * k + 1.3 + STAMP * (i + 0.85))) { hear("join", 1, i); if (k === 2 && i === 4) { hear("merge"); shake = 0.08; party(you.position); cheer(2, null, 1.7); } } }));
     steps.forEach((b) => { b.dv += (-b.dip * 300 - b.dv * 11) * Math.min(dt, 0.03); b.dip += b.dv * Math.min(dt, 0.03); });
-    live(dt, t, time);
+    live(dt, t, time); time3 = t - INTRO - CHAPTER * 3; if (time3 > 0) work(time, dt);
 
     squashV += (-squash * 420 - squashV * 17) * Math.min(dt, 0.03); squash = clamp(squash + squashV * Math.min(dt, 0.03), -0.16, 0.12);
     const stretch = squash;
