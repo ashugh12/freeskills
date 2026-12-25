@@ -2,6 +2,19 @@
 
 A community-maintained YouTube learning catalog focused on **ML engineering and AI systems**. The 2027 learning roadmap emphasizes building, evaluating and operating reliable models and agents.
 
+## Website
+
+Visit [FreeSkills](https://ashugh12.github.io/freeskills/) to search the catalog, filter by skill or format, and explore learning paths. The site includes a link to this GitHub repository.
+
+To preview locally
+
+```sh
+python3 scripts/build_site.py
+python3 -m http.server 8765 --directory _site
+```
+
+Open http://localhost:8765. The [Pages workflow](.github/workflows/site.yml) publishes changes to the website or catalog on `main`.
+
 ## Explore
 
 - [AI and ML resource catalog](docs/catalog.md) — videos and playlists grouped by skill

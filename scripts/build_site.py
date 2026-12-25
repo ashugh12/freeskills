@@ -1,0 +1,15 @@
+"""Build the static FreeSkills website for local preview or GitHub Pages."""
+import shutil
+from pathlib import Path
+from catalog import load_catalog
+
+root = Path(__file__).resolve().parents[1]
+target = root / "_site"
+load_catalog()
+if target.exists():
+    shutil.rmtree(target)
+shutil.copytree(root / "website", target)
+(target / "catalog").mkdir()
+shutil.copy2(root / "catalog/resources.json", target / "catalog/resources.json")
+(target / ".nojekyll").touch()
+print(f"Built {target}")
