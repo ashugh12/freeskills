@@ -27,7 +27,7 @@ function ResourceRow({ item, kind }: { item: Resource; kind: string }) {
   );
 }
 
-type Body = { lesson: Piece[]; mistake: string; watch?: Resource; read: Resource[]; terminal?: string; example?: string; build: { task: string; done: string[] }; quiz: Question[] };
+type Body = { lesson: Piece[]; mistake: string; watch?: Resource; read: Resource[]; terminal?: string; template?: string; example?: string; build: { task: string; done: string[] }; quiz: Question[] };
 
 /** Shared by foundation modules and role lessons. */
 export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
@@ -50,6 +50,12 @@ export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
 
       <section aria-labelledby="run">
         <h2 id="run">Run</h2>
+        {body.template && (
+          <>
+            <p>Copy this into a file and give it to your AI tool. Change it as you learn.</p>
+            <Code code={readFileSync(path.join(process.cwd(), body.template), "utf8").trim()} label="Reusable workflow file" plain />
+          </>
+        )}
         {body.terminal && <Code code={body.terminal} label="Terminal commands" />}
         {body.example && <p>See a finished one: <a href={`${site.repo}/tree/main/${body.example}`}>a complete example task</a>. The sample below shows the idea without Docker.</p>}
         <Code code={code} />

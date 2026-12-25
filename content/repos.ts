@@ -66,6 +66,12 @@ export const repoGroups: RepoGroup[] = [
       { repo: "modelcontextprotocol/servers", what: "Reference MCP servers, written to teach.", first: "src/time/src/mcp_server_time/server.py", find: "What happens when the model sends a timezone that does not exist?", size: "An hour", licence: "MIT and Apache 2.0", note: "Made as examples, not for production use." },
     ],
   },
+  {
+    id: "open-source", title: "Open source",
+    repos: [
+      { repo: "ashugh12/freeskills", what: "The code behind this website. Small enough to finish, real enough to learn from.", first: "lib/progress.ts", find: "You press 'Mark as finished' on a lesson. How does the map on another page know?", size: "An hour", licence: "MIT", note: "Found something to improve? This is a good place for your first pull request." },
+    ],
+  },
 ];
 
 export const repoUrl = (r: Repo) => `https://github.com/${r.repo}`;

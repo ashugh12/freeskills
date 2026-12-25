@@ -8,7 +8,7 @@ import { QuestMap } from "@/components/QuestMap";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
 import { platforms } from "@/content/platforms";
-import { tracks } from "@/content/tracks";
+import { isEngineering, tracks } from "@/content/tracks";
 import { site } from "@/lib/site";
 import { fieldSteps } from "@/lib/steps";
 
@@ -83,7 +83,7 @@ export default async function FieldPage({ params }: Props) {
       {f.id === "tech" && (
         <section aria-labelledby="eng">
           <h2 id="eng">Go further: engineering roles</h2>
-            <ul className="picks">{tracks.filter((t) => t.slug !== "ai-trainer").map((t) => <li key={t.slug}><Link href={`/roles/${t.slug}/`}>{t.title}</Link><p>{t.job}</p></li>)}</ul>
+            <ul className="picks">{tracks.filter((t) => isEngineering(t.slug)).map((t) => <li key={t.slug}><Link href={`/roles/${t.slug}/`}>{t.title}</Link><p>{t.job}</p></li>)}</ul>
         </section>
       )}
     </div>

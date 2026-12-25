@@ -539,3 +539,18 @@ article a { overflow-wrap: anywhere; }
 .fold { margin-top: 40px; border-top: 1px solid var(--line); max-width: 780px; }
 .fold summary { display: flex; justify-content: space-between; padding: 18px 4px; font-weight: 600; font-size: 19px; }
 .role .roadmap { margin-top: 0; }
+.code.plain pre { white-space: pre-wrap; }
+.earn-page { padding-block: 64px 96px; }
+.earn-page h1 { font-size: clamp(38px, 6vw, 66px); letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 18px; }
+.earn-page header { max-width: 780px; }
+.earn-page > section { margin-top: 60px; }
+.ways { list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.ways li { display: grid; grid-template-columns: 1fr 1.8fr; gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.ways h3 { font-size: 22px; }
+.ways h3 + p { margin: 6px 0 0; color: var(--soft); font-size: 16px; }
+.ways dl { margin: 0; display: grid; gap: 7px; line-height: 1.5; }
+.ways dl div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; }
+.ways dt { color: var(--soft); }
+.ways dd { margin: 0; }
+@media (max-width: 960px) { .ways li { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 560px) { .ways dl div { grid-template-columns: 1fr; gap: 0; } .site-header .wrap > nav { gap: 2px 14px; } }

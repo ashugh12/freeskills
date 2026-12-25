@@ -231,4 +231,16 @@ export const repoGuides: Record<string, RepoGuide> = {
     answer: "The server catches the failed lookup and raises a tool error with a readable message. The model sees that message as the result of its call, and can try again with a valid name.",
     tryIt: "Improve the message in the mini version so that it suggests the closest valid timezone.",
   },
+  "ashugh12/freeskills": {
+    slug: "freeskills", name: "FreeSkills, this website",
+    why: "You have already used it, so you know what the code is supposed to do. That makes it the easiest real codebase to practise on.",
+    map: [["app", "The pages. Folder names become web addresses."], ["content", "Every lesson, role and repo guide, as plain data."], ["components", "The parts you click, such as the map and the quiz."], ["lib/progress.ts", "Remembers what you finished."], ["lib/steps.ts", "Turns lessons into the steps on a map."], ["scripts/check-content.ts", "Stops incomplete content from being published."]],
+    ideas: [
+      { title: "Content is separate from code", text: "Lessons live in data files and the pages only display them. **You can fix a lesson without touching any code**, which makes it a good first pull request." },
+      { title: "One small file holds the progress", text: "Everything you finish is a list of names, such as 'ai-trainer/rubrics'. **The list is saved in your browser**, so there is no server and no account." },
+      { title: "Pages listen for changes", text: "Buttons change the list, and every part that shows progress is told about it. **No page needs to know which button was pressed.**" },
+    ],
+    answer: "The button calls toggleDone in lib/progress.ts, which adds the lesson's id to a list and saves it in the browser. The map gets its steps from lib/steps.ts, where each step has the same id. When you open the map, it reads the list, compares the ids and colours the finished steps.",
+    tryIt: "Run the site on your computer, then change the names of the levels in components/QuestMap.tsx and watch the map update.",
+  },
 };

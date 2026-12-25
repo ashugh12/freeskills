@@ -41,6 +41,8 @@ export type TrackLesson = Omit<Module, "hours" | "keys" | "watch"> & {
   gist: string;
   /** Shell commands to show before the Python sample. */
   terminal?: string;
+  /** A file students copy and reuse, shown in full. */
+  template?: string;
   /** Path in the repository to a full worked example. */
   example?: string;
 };
@@ -57,6 +59,8 @@ export type Track = {
   keys: Key[];
   lessons: TrackLesson[];
   opportunity: {
+    /** Replaces the default headings when this is not a job. */
+    labels?: { titles: string; asks: string; waysIn: string; example: string };
     /** Words to type into a job search. */
     titles: string[];
     asks: string[];
