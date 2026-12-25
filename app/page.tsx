@@ -1,23 +1,36 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { BigMark } from "@/components/BigMark";
 import { FieldIcon } from "@/components/FieldIcon";
-import { DoneMark } from "@/components/Progress";
+import { Figure } from "@/components/Figures";
 import { Continue } from "@/components/HomeMap";
 import { fields } from "@/content/fields";
-import { jobs } from "@/content/jobs";
-import { repoGroups } from "@/content/repos";
+import { tracks } from "@/content/tracks";
+import { site } from "@/lib/site";
 import { fieldSteps, trackSteps } from "@/lib/steps";
-import { isEngineering, tracks } from "@/content/tracks";
+
+export const metadata: Metadata = { alternates: { canonical: `${site.url}/` } };
+
+const about = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: site.name, url: `${site.url}/`, description: site.description },
+    { "@type": "EducationalOrganization", name: site.name, url: `${site.url}/`, sameAs: [site.repo] },
+  ],
+};
 
 export default function Home() {
-  const count = (id: string) => jobs.filter((j) => j.field === id).length;
-  const engineers = tracks.filter((t) => isEngineering(t.slug));
-  const repos = repoGroups.reduce((n, g) => n + g.repos.length, 0);
   return (
     <>
-      <section className="home-hero wrap">
-        <h1>Start with what you know</h1>
-        <p className="lead">Learn to work with AI in your own field, build something real, and find ways to earn from it.</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
+      <section className="front wrap">
+        <div className="front-words">
+          <h1>Learn new skills.<br />Free, always.</h1>
+          <p className="lead">No login and no sign-up. Open a tile and look around.</p>
+          <Link className="button" href="/learn/">See what you can learn</Link>
+        </div>
+        <BigMark />
       </section>
 
       <Continue maps={[
@@ -25,47 +38,24 @@ export default function Home() {
         ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
-      <section className="fields wrap" id="fields" aria-label="Fields">
-        <ul>
-          {fields.map((f, i) => (
-            <li key={f.id} style={{ "--accent": f.color, "--i": i } as CSSProperties}>
-              <Link href={`/fields/${f.id}/`}>
-                <span className="field-tile"><FieldIcon id={f.id} /></span>
-                <strong>{f.name}</strong>
-                <span>{f.examples}</span>
-                <span className="field-count">{count(f.id)} roles</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="promise">Free. A skill does not guarantee a job, but it improves your chances.</p>
-      </section>
-
-      <section className="roles wrap" id="roles" aria-labelledby="roles-title">
-        <div className="roles-head">
-          <h2 id="roles-title">Engineering roles</h2>
-          <p>For people who code.</p>
+      <section className="taste wrap" aria-labelledby="taste">
+        <div>
+          <h2 id="taste">Learn something right now</h2>
+          <p>AI does not know the next word. It gives every word a chance, then picks one. Move the slider and see when it starts talking nonsense.</p>
+          <p><Link href="/learn/introduction-to-nlp/">Read the full lesson</Link></p>
         </div>
+        <Figure slug="introduction-to-nlp" />
+      </section>
+
+      <section className="doors wrap" aria-labelledby="doors">
+        <h2 id="doors">What do you already know?</h2>
         <ul>
-          {engineers.map((track) => (
-            <li key={track.slug}>
-              <Link href={`/roles/${track.slug}/`}>
-                <strong>{track.title}</strong>
-                <span>{track.job}</span>
-                <span className="role-tiles">{track.lessons.map((l) => <DoneMark key={l.id} slug={l.id} />)}</span>
-              </Link>
+          {fields.map((f) => (
+            <li key={f.id} style={{ "--accent": f.color } as CSSProperties}>
+              <Link href={`/fields/${f.id}/`}><FieldIcon id={f.id} />{f.name}</Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="more-ways wrap" aria-label="More to explore">
-        <Link href="/roles/open-source/"><strong>Open source</strong><span>Read big codebases and get pull requests merged</span></Link>
-        <Link href="/earn/"><strong>Earn</strong><span>Build something people pay for</span></Link>
-        <Link href="/jobs/"><strong>Role board</strong><span>{jobs.length} roles, by field and platform</span></Link>
-        <Link href="/repos/"><strong>Repos, explained</strong><span>{repos} open projects, in plain words</span></Link>
-        <Link href="/foundations/"><strong>Foundations</strong><span>21 modules, from a first neuron to agents</span></Link>
-        <Link href="/platforms/"><strong>Platforms</strong><span>What to know before you sign up</span></Link>
       </section>
     </>
   );
