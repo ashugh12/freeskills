@@ -1,0 +1,86 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Mark } from "@/components/Mark";
+import { useDone } from "@/lib/progress";
+import type { Step } from "@/lib/steps";
+
+const isDone = (done: string[], id: string) => (id === "applied" ? done.some((d) => d.startsWith("platform/")) : done.includes(id));
+const levels = ["Explorer", "Learner", "Practitioner", "Builder", "Ready to apply"];
+
+/** A winding path: left to right, then right to left on the next row. */
+function layout(count: number, columns: number, rowHeight: number) {
+  const points = Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / columns);
+    const place = i % columns;
+    const column = row % 2 ? columns - 1 - place : place;
+    return { x: ((column + 0.5) / columns) * 100, y: row * rowHeight + 40, row };
+  });
+  const lines = points.slice(1).map((to, i) => {
+    const from = points[i];
+    if (from.row === to.row) return `M${from.x} ${from.y}L${to.x} ${to.y}`;
+    const bulge = from.x + (from.x > 50 ? 1 : -1) * (columns === 4 ? 13 : 29);
+    return `M${from.x} ${from.y}C${bulge} ${from.y} ${bulge} ${to.y} ${to.x} ${to.y}`;
+  });
+  return { points, lines, height: points[count - 1].row * rowHeight + 150 };
+}
+
+export function QuestMap({ mapId, steps, color }: { mapId: string; steps: Step[]; color?: string }) {
+  const done = useDone();
+  const count = steps.filter((s) => isDone(done, s.id)).length;
+  const next = steps.findIndex((s) => !isDone(done, s.id));
+  const target = next < 0 ? steps.length - 1 : next;
+
+  // The marker starts where it was on the last visit, then walks to the current step.
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    const key = `freeskills-map:${mapId}`;
+    let start = 0;
+    try { start = Math.min(Number(sessionStorage.getItem(key)) || 0, steps.length - 1); } catch { /* storage is blocked */ }
+    const first = setTimeout(() => setAt(start), 0);
+    const walk = setTimeout(() => {
+      setAt(target);
+      try { sessionStorage.setItem(key, String(target)); } catch { /* storage is blocked */ }
+    }, 700);
+    return () => { clearTimeout(first); clearTimeout(walk); };
+  }, [mapId, target, steps.length]);
+
+  const wide = layout(steps.length, 4, 192);
+  const narrow = layout(steps.length, 2, 152);
+  const place = (i: number) => ({
+    "--x": `${wide.points[i].x}%`, "--y": `${wide.points[i].y}px`, "--mx": `${narrow.points[i].x}%`, "--my": `${narrow.points[i].y}px`,
+  }) as CSSProperties;
+  const level = levels[count === steps.length ? 4 : Math.min(3, Math.floor((count / steps.length) * 4))];
+
+  return (
+    <div className="quest" style={{ "--accent": color ?? "var(--ink)" } as CSSProperties}>
+      <div className="quest-top">
+        <p aria-live="polite"><b>{level}</b>{count} of {steps.length} steps done</p>
+        <div className="quest-bar" aria-hidden="true"><i style={{ width: `${(count / steps.length) * 100}%` }} /></div>
+      </div>
+      <div className="quest-area" style={{ "--h": `${wide.height}px`, "--mh": `${narrow.height}px` } as CSSProperties}>
+        {[["wide", wide] as const, ["narrow", narrow] as const].map(([name, l]) => (
+          <svg key={name} className={`quest-path ${name}`} viewBox={`0 0 100 ${l.height}`} preserveAspectRatio="none" aria-hidden="true">
+            {l.lines.map((d, i) => <path key={d} d={d} className={isDone(done, steps[i].id) ? "walked" : ""} />)}
+          </svg>
+        ))}
+        <span className="quest-marker" style={place(at)} aria-hidden="true"><Mark size={34} /></span>
+        <ol>
+          {steps.map((s, i) => {
+            const state = isDone(done, s.id) ? "done" : i === next ? "next" : "";
+            return (
+              <li key={s.id} className={state} style={{ ...place(i), "--i": i } as CSSProperties}>
+                <Link href={s.href} aria-current={state === "next" ? "step" : undefined}>
+                  <span className="quest-tile">{state === "done" ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg> : i + 1}</span>
+                  <strong>{s.title}</strong>
+                  {state === "done" && <span className="sr-only">, done</span>}
+                  <span className="quest-hint">{s.hint}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>
+  );
+}

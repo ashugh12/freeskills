@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
+import { Burst } from "@/components/Burst";
 import type { Outline } from "@/content";
 import { toggleDone, useDone } from "@/lib/progress";
 
@@ -65,16 +67,18 @@ export function DoneMark({ slug }: { slug: string }) {
 export function Finish({ id, siblings, next, kind = "build" }: { id: string; kind?: "build" | "read"; siblings: string[]; next: { href: string; label: string } }) {
   const done = useDone();
   const isDone = done.includes(id);
+  const [justDone, setJustDone] = useState(false);
   return (
     <div className={`finish${isDone ? " is-done" : ""}`}>
+      {isDone && justDone && <Burst />}
       <div role="status">
         <p className="finish-title">{isDone ? "Finished" : kind === "read" ? "Understood it?" : "Built it and passed the check?"}</p>
         <p>{isDone ? `That is ${siblings.filter((s) => done.includes(s)).length} of ${siblings.length}. Next up: ${next.label}.` : "Mark it as finished and its tile fills in."}</p>
       </div>
       <div className="finish-actions">
         {isDone ? <Link className="button invert" href={next.href}>Continue</Link>
-                : <button className="button" type="button" onClick={() => toggleDone(id)}>Mark as finished</button>}
-        {isDone ? <button className="text-button" type="button" onClick={() => toggleDone(id)}>Undo</button>
+                : <button className="button" type="button" onClick={() => { toggleDone(id); setJustDone(true); }}>Mark as finished</button>}
+        {isDone ? <button className="text-button" type="button" onClick={() => { toggleDone(id); setJustDone(false); }}>Undo</button>
                 : <Link href={next.href}>Skip to {next.label}</Link>}
       </div>
     </div>
@@ -87,4 +91,9 @@ export function RoleButton({ steps }: { steps: { id: string; href: string; title
   const started = steps.some((s) => done.includes(s.id));
   if (!next) return <a className="button" href="#project">Start the project</a>;
   return started ? <Link className="button" href={next.href}>Continue: {next.title}</Link> : <a className="button" href="#first">Learn the 12 keywords</a>;
+}
+
+export function ProjectDone({ id }: { id: string }) {
+  const isDone = useDone().includes(id);
+  return <button type="button" className="button quiet" aria-pressed={isDone} onClick={() => toggleDone(id)}>{isDone ? "Project finished. Undo" : "I finished this project"}</button>;
 }

@@ -57,7 +57,7 @@ export default function Foundations() {
 
       <section className="finale wrap">
         <h2>Then choose a role</h2>
-        <p>The foundations make you useful. A role gives you one thing you do well, and a project that shows it.</p>
+        <p>The foundations make you useful. An engineering role gives you one thing you do well, and a project that shows it.</p>
         <Link className="button quiet" href="/#roles">See the roles</Link>
       </section>
     </>
