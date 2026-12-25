@@ -1366,5 +1366,14 @@
     "type": "playlist",
     "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9ibZ2TSBaGGNrgh4ZgYE6Cc",
     "language": "English"
+  },
+  {
+    "category": "Research Methods",
+    "title": "Overview of Quantitative Research Methods",
+    "provider": "Research & Doctoral Services",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=cwU8as9ZNlA",
+    "language": "English"
   }
 ]

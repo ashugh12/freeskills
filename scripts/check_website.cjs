@@ -1,8 +1,9 @@
-// Check that catalog topics and guided steps stay connected.
+// Validate topic coverage and direct watch/read links without network access.
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const catalog = JSON.parse(fs.readFileSync('catalog/resources.json','utf8'));
+const readings = JSON.parse(fs.readFileSync('catalog/readings.json','utf8'));
 const source = fs.readFileSync('website/guides.js','utf8');
 const {fields, paths, guides} = vm.runInNewContext(source+'\n;({fields, paths, guides})');
 const topics = fields.flatMap(f=>f.topics);
@@ -10,8 +11,18 @@ assert.equal(new Set(topics).size,topics.length,'Duplicate topic in field direct
 const available = new Set(catalog.map(x=>x.category));
 for (const category of available) assert.ok(topics.includes(category),'Unmapped category: '+category);
 for (const topic of topics) assert.ok(available.has(topic),'Empty topic: '+topic);
-for (const path of paths) {
-  for (const [topic] of path.steps) assert.ok(available.has(topic),'Missing path topic: '+topic);
+for (const group of [paths,guides]) {
+  assert.equal(new Set(group.map(x=>x.id)).size,group.length,'Duplicate guide ID');
+  for (const path of group) {
+    for (const topic of path.steps) assert.ok(readings[topic],'Missing watch/read pair: '+topic);
+  }
 }
-for (const group of [paths,guides]) assert.equal(new Set(group.map(x=>x.id)).size,group.length,'Duplicate guide ID');
-console.log(catalog.length+' resources, '+fields.length+' fields, '+paths.length+' paths, '+guides.length+' guides checked');
+for (const [topic,pair] of Object.entries(readings)) {
+  assert.ok(catalog.some(x=>x.url===pair.video.url && x.title===pair.video.title),'Missing YouTube resource: '+topic);
+  const video = new URL(pair.video.url);
+  assert.equal(video.hostname,'www.youtube.com');
+  const article = new URL(pair.article.url);
+  assert.ok(article.protocol==='https:' && /(^|\.)substack\.com$|(^|\.)medium\.com$|^(x|twitter)\.com$/.test(article.hostname),'Invalid article host: '+topic);
+  assert.equal(pair.article.access,'free','Article must be checked for free access: '+topic);
+}
+console.log(Object.keys(readings).length+' watch/read pairs, '+paths.length+' paths and '+guides.length+' guides checked');

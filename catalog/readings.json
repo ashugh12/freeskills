@@ -1,0 +1,652 @@
+{
+  "AGI Research": {
+    "video": {
+      "title": "#58 Dr. Ben Goertzel - Artificial General Intelligence",
+      "url": "https://www.youtube.com/watch?v=sw8IE3MX1SY",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "AGI Is a Category Error",
+      "url": "https://jiajiezhang100.substack.com/p/agi-is-a-category-error",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "AI Content Workflows": {
+    "video": {
+      "title": "I Documented My Entire AI Writing Process—Here's What Works (40m FULL GUIDE)",
+      "url": "https://www.youtube.com/watch?v=qTzLlpJrKFU",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "How I Use AI to Make My Newsletter, and What I Won't Let It Do.",
+      "url": "https://anchorchange.substack.com/p/how-i-use-ai-newsletter-workflow",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "AI IDEs": {
+    "video": {
+      "title": "Cursor 3.0 - Full Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=Tv8mLrLtyxo",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Cursor setup that actually works",
+      "url": "https://akulakov.substack.com/p/cursor-setup-that-actually-works",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "AI Product Design": {
+    "video": {
+      "title": "How to Design with Claude + Figma | Complete AI-Native Workflow",
+      "url": "https://www.youtube.com/watch?v=YPKAjTDz7Jc",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "AI Prototyping inside your design system. A hands-on guide for design & product teams.",
+      "url": "https://christinevallaure.substack.com/p/ai-prototyping-inside-your-design",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "AI Safety": {
+    "video": {
+      "title": "GUARDRAILS | o Controle que sua IA ainda Não tem",
+      "url": "https://www.youtube.com/watch?v=gGY1vn94rV8",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Red-teaming: Why it's both imperfect & essential",
+      "url": "https://safetyingrayareas.substack.com/p/red-teaming-why-its-both-imperfect",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "AI Security": {
+    "video": {
+      "title": "Episode 1: What is AI Red Teaming? | AI Red Teaming 101 with Amanda and Gary",
+      "url": "https://www.youtube.com/watch?v=DabrWAKNQZc",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Beyond Prompt Injection",
+      "url": "https://oreillyradar.substack.com/p/beyond-prompt-injection",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Agent Evaluation": {
+    "video": {
+      "title": "Agent Trajectory | LangSmith Evaluation - Part 26",
+      "url": "https://www.youtube.com/watch?v=pvlT056DAHs",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Evaluating AI Agents",
+      "url": "https://patmcguinness.substack.com/p/evaluating-ai-agents",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Agent Harness Engineering": {
+    "video": {
+      "title": "Harness engineering and context curation",
+      "url": "https://www.youtube.com/watch?v=NcHnt6ItJPM",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Harness Engineering: Design Patterns for Securing Long-Horizon Multi-Agent AI Systems",
+      "url": "https://kenhuangus.substack.com/p/harness-engineering-design-patterns",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Agentic AI": {
+    "video": {
+      "title": "Agentic AI – Complete Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=Zy7EXDONlTY",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "The Production Guide to Agentic AI without Overengineering",
+      "url": "https://airesponsibly.substack.com/p/the-production-guide-to-agentic-ai",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Backend Development": {
+    "video": {
+      "title": "Intro to Backend Web Development – Node.js & Express Tutorial for Beginners",
+      "url": "https://www.youtube.com/watch?v=KOutPbKc9UM",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "REST API Basics & Best Practices Explained",
+      "url": "https://hayksimonyan.substack.com/p/rest-api-basics-and-best-practices",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Claude Code": {
+    "video": {
+      "title": "How to Use Subagents in Claude Code",
+      "url": "https://www.youtube.com/watch?v=dk0kn2evY38",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Intro to Claude Code: You Talk to One AI. It Puts a Team to Work.",
+      "url": "https://aiblewmymind.substack.com/p/claude-code-subagents-explained",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Context Engineering": {
+    "video": {
+      "title": "Anthropic: Context Engineering & Autonomous Memory for AI Agents | Lamis Mukta (AI DevCon)",
+      "url": "https://www.youtube.com/watch?v=TwSeuobsL7c",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Context Engineering: The Layer Between Memory and Intelligence",
+      "url": "https://shwetakaushal.substack.com/p/context-engineering-the-layer-between",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Databases": {
+    "video": {
+      "title": "SQL Tutorial - Full Database Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "An Introduction to Relational Databases",
+      "url": "https://delinaivanova.substack.com/p/an-introduction-to-relational-databases",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Embodied AI": {
+    "video": {
+      "title": "What is Embodied AI - Robotics Foundation (Pt.1 Complete)",
+      "url": "https://www.youtube.com/watch?v=2FYBaDzcm6k",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "How AI inhabits a robot body",
+      "url": "https://techurbanist.substack.com/p/how-ai-models-inhabit-a-robot-body",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Evaluation": {
+    "video": {
+      "title": "Evaluating and Debugging Generative AI, Now Available!",
+      "url": "https://www.youtube.com/watch?v=UHFTY0B718s",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Evaluating LLM based Applications",
+      "url": "https://airesponsibly.substack.com/p/evaluating-llm-based-applications",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Feature Engineering": {
+    "video": {
+      "title": "An AI Engineer technical guide to Feature Store with FEAST",
+      "url": "https://www.youtube.com/watch?v=p2cuq4eJ2BY",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Mastering Feature Engineering",
+      "url": "https://thepracticaldatascientist.substack.com/p/mastering-feature-engineering",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Figma": {
+    "video": {
+      "title": "Course overview: Figma Design for beginners [1 of 13]",
+      "url": "https://www.youtube.com/watch?v=zzhSFobLkYw",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "#2 Figma's Auto Layout",
+      "url": "https://uxdispatch.substack.com/p/2-figmas-auto-layout",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Fine-Tuning": {
+    "video": {
+      "title": "LLM Fine Tuning Crash Course | LLM Fine Tuning Tutorial",
+      "url": "https://www.youtube.com/watch?v=IIvORO248Zs",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Understanding and Using Supervised Fine-Tuning (SFT) for Language Models",
+      "url": "https://cameronrwolfe.substack.com/p/understanding-and-using-supervised",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Frontend Development": {
+    "video": {
+      "title": "Frontend Web Development Bootcamp Course (JavaScript, HTML, CSS)",
+      "url": "https://www.youtube.com/watch?v=zJSY8tbf_ys",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Beginners guide to web development",
+      "url": "https://dahlnews.substack.com/p/beginners-guide-to-web-development",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Hugging Face": {
+    "video": {
+      "title": "Hugging Face Crash Course | Learn Hugging Face in 1 hour | Amit Thinks | 2025",
+      "url": "https://www.youtube.com/watch?v=b665B04CWkI",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "A tourist’s guide to Hugging Face Transformer’s “models” folder",
+      "url": "https://tensorcruncher.substack.com/p/a-tourists-guide-to-hugging-face",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Inference and Serving": {
+    "video": {
+      "title": "How LLM Serving Works: An Introduction to vLLM and SGLang",
+      "url": "https://www.youtube.com/watch?v=vM3kzJIPvvw",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "LLM serving (1): Continuous batching",
+      "url": "https://machinelearningatscale.substack.com/p/llm-serving-1-continuous-batching",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "LLM Foundations": {
+    "video": {
+      "title": "Stanford CS224N Natural Language Processing with Deep Learning I Spring 2024 I Professor Christopher Manning",
+      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Week 5, Day 6 - How Transformers Power Modern LLMs",
+      "url": "https://niharikabatra.substack.com/p/week-5-day-6-how-transformers-power",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Loop Engineering": {
+    "video": {
+      "title": "What Is Loop Engineering? Building Better AI Agents",
+      "url": "https://www.youtube.com/watch?v=DQBqh6gcx7U",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Practical Loop Engineering",
+      "url": "https://addyo.substack.com/p/practical-loop-engineering",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "ML Engineering": {
+    "video": {
+      "title": "#1 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 1]",
+      "url": "https://www.youtube.com/watch?v=NgWujOrCZFo",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Shreya Shankar: Machine Learning in the Real World",
+      "url": "https://thegradientpub.substack.com/p/shreya-shankar-mlops-ml-engineering",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "MLOps": {
+    "video": {
+      "title": "An introduction to MLOps on Google Cloud",
+      "url": "https://www.youtube.com/watch?v=6gdrwFMaEZ0",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "🏷 MLOps Explained – Monitoring Models in Production",
+      "url": "https://uplatz.substack.com/p/mlops-explained-monitoring-models",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Math for ML": {
+    "video": {
+      "title": "How Math makes Machine Learning easy (and how you can learn it)",
+      "url": "https://www.youtube.com/watch?v=wOTFGRSUQ6Q",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Think Linear Algebra",
+      "url": "https://allendowney.substack.com/p/think-linear-algebra",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Model Architecture": {
+    "video": {
+      "title": "What is Mixture of Experts?",
+      "url": "https://www.youtube.com/watch?v=sYDlVVyJYn4",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Nate's Notebook: Transformer Architecture",
+      "url": "https://natesnewsletter.substack.com/p/nates-notebook-transformer-architecture-2fa",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Model Context Protocol": {
+    "video": {
+      "title": "The Model Context Protocol (MCP)",
+      "url": "https://www.youtube.com/watch?v=CQywdSdi5iA",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "MCP Explained: The Protocol Connecting AI to Everything",
+      "url": "https://arslandg.substack.com/p/mcp-explained-the-protocol-connecting",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Model Optimization": {
+    "video": {
+      "title": "Lec 30 | Quantization, Pruning & Distillation",
+      "url": "https://www.youtube.com/watch?v=Kx5x3HYBDls",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Intro to Quantization in LLMs",
+      "url": "https://prathamgrover.substack.com/p/intro-to-quantization-in-llms",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Observability": {
+    "video": {
+      "title": "LLM Tracing with Langfuse: Debug and Observe Complex AI Pipelines Locally",
+      "url": "https://www.youtube.com/watch?v=3cUJKMMwhzo",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "What is LLM Observability?",
+      "url": "https://theaiengineer.substack.com/p/what-is-llm-observability",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Prompt Engineering": {
+    "video": {
+      "title": "Prompt Engineering 101: Build a Real-World AI App Live | Anthropic",
+      "url": "https://www.youtube.com/watch?v=HKhwLTQlwwE",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Prompt Engineering Cookbook: Intro",
+      "url": "https://aszabo.substack.com/p/prompt-engineering-cookbook-intro",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "RAG Evaluation": {
+    "video": {
+      "title": "AI Agent Evaluation with RAGAS",
+      "url": "https://www.youtube.com/watch?v=-_52DIIOsCE",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "RAG Evaluation: A Metric Per Pipeline Stage",
+      "url": "https://slavadubrov.substack.com/p/the-rag-failure-recallk-cant-see",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "RAG Pipelines": {
+    "video": {
+      "title": "RAG Fundamentals and Advanced Techniques – Full Course",
+      "url": "https://www.youtube.com/watch?v=ea2W8IogX80",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Lesson 24: Modular RAG with LangChain/LlamaIndex",
+      "url": "https://aiamastery.substack.com/p/lesson-24-modular-rag-with-langchainllamaindex",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "RL Environments": {
+    "video": {
+      "title": "Build a Custom Gymnasium Reinforcement Learning Environment & Train w Q-Learning & Stable Baselines3",
+      "url": "https://www.youtube.com/watch?v=AoGRjPt-vms",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "How To Teach An Agent to Reach A Cookie",
+      "url": "https://shmulc.substack.com/p/how-to-teach-an-agent-to-reach-a",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "RL for Language Models": {
+    "video": {
+      "title": "RLHF - Reinforcement Learning with Human Feedback",
+      "url": "https://www.youtube.com/watch?v=Bv_A3PaIGLw",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Policy Gradients: The Foundation of RLHF",
+      "url": "https://cameronrwolfe.substack.com/p/policy-gradients-the-foundation-of",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "React": {
+    "video": {
+      "title": "React JavaScript Framework for Beginners – Project-Based Course",
+      "url": "https://www.youtube.com/watch?v=u6gSSpfsoOQ",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "The Real Skill in React Is Understanding State. Everything Else Is Just Components",
+      "url": "https://surajondev.substack.com/p/the-real-skill-in-react-is-understanding",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Reinforcement Learning": {
+    "video": {
+      "title": "Introduction to Deep Reinforcement Learning | Deep RL Course",
+      "url": "https://www.youtube.com/watch?v=q0BiUn5LiBc",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Reinforcement Learning - A brief intro",
+      "url": "https://dileep.substack.com/p/reinforcement-learning-a-brief-intro",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Research Fellowships": {
+    "video": {
+      "title": "Microsoft Research Fellowship (Predoc) Program | IITian interviews",
+      "url": "https://www.youtube.com/watch?v=ugV_To0XrSw",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Tips for writing research proposals",
+      "url": "https://path2phd.substack.com/p/tips-for-writing-research-proposals",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Research Methods": {
+    "video": {
+      "title": "Overview of Quantitative Research Methods",
+      "url": "https://www.youtube.com/watch?v=cwU8as9ZNlA",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Not All Methodologies are Created Equal",
+      "url": "https://scientificallyliterate.substack.com/p/not-all-methodologies-are-created",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Research Proposals": {
+    "video": {
+      "title": "How to Write a Successful Research Proposal  | Scribbr 🎓",
+      "url": "https://www.youtube.com/watch?v=166FXhGd9T4",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Tips for writing research proposals",
+      "url": "https://path2phd.substack.com/p/tips-for-writing-research-proposals",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Research Reproducibility": {
+    "video": {
+      "title": "MLOps Zoomcamp - Experiment Tracking with Weights and Biases - Soumik Rakshit",
+      "url": "https://www.youtube.com/watch?v=yNyqFMwEyL4",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "ML Ops for Researchers: Automating Reproducibility",
+      "url": "https://vishal688.substack.com/p/ml-ops-for-researchers-automating",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Research Skills": {
+    "video": {
+      "title": "Building a Habit of Reading Research Papers | Ft. Anurag Ghosh(Microsoft Researcher)",
+      "url": "https://www.youtube.com/watch?v=FukV7n8ztT8",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "How to Effectively Read and Analyze Research Papers: A Practical Guide",
+      "url": "https://mehmetgoekce.substack.com/p/how-to-effectively-read-and-analyze",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Responsible AI": {
+    "video": {
+      "title": "Machine Learning Crash Course: Fairness",
+      "url": "https://www.youtube.com/watch?v=NIwexiIjASA",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Responsible AI, and How You’d Actually Test It",
+      "url": "https://zhaomichelle.substack.com/p/responsible-ai-and-how-youd-actually",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Retrieval and Reranking": {
+    "video": {
+      "title": "The Complete Guide to Hybrid Search in RAG (BM25 + Embeddings + Reranker)",
+      "url": "https://www.youtube.com/watch?v=XvKiTfd6Xvo",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Hybrid Search Explained Clearly in 5 Minutes",
+      "url": "https://postsyntax.substack.com/p/hybrid-search-explained-clearly-in",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Software Testing": {
+    "video": {
+      "title": "Software Testing Course – Playwright, E2E, and AI Agents",
+      "url": "https://www.youtube.com/watch?v=jydYq7oAtD8",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "My take on software testing",
+      "url": "https://skillupsofteng.substack.com/p/my-take-on-software-testing",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "Superintelligence Research": {
+    "video": {
+      "title": "ASI Risks: Similar premises, opposite conclusions | Eliezer Yudkowsky vs Mark Miller",
+      "url": "https://www.youtube.com/watch?v=s-Eknqaksfg",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Minimum Viable Superintelligence",
+      "url": "https://helentoner.substack.com/p/minimum-viable-superintelligence",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "System Design": {
+    "video": {
+      "title": "System Design for Beginners Course",
+      "url": "https://www.youtube.com/watch?v=m8Icp_Cid5o",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "System Design - Scale 0 to Millions of Users",
+      "url": "https://betterengineers.substack.com/p/system-design-scale-0-to-millions",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "UI and UX Design": {
+    "video": {
+      "title": "Figma Tutorial for UI Design - Course for Beginners",
+      "url": "https://www.youtube.com/watch?v=jwCmIBJ8Jtc",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "Mental Models, Conventions, and Expectations in UX Design: The Expectation Economy",
+      "url": "https://jakobnielsenphd.substack.com/p/user-expectations",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "World Models": {
+    "video": {
+      "title": "Yann LeCun: World Models: Enabling the next AI revolution",
+      "url": "https://www.youtube.com/watch?v=72Xj8k5WQX4",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "World models: the next steps in AI development",
+      "url": "https://improbableequilibrium.substack.com/p/world-models-the-next-steps-in-ai",
+      "source": "Substack",
+      "access": "free"
+    }
+  },
+  "VS Code agent mode": {
+    "video": {
+      "title": "Copilot agent mode new features in Visual Studio Code | GitHub Checkout",
+      "url": "https://www.youtube.com/watch?v=aKx5I0Mrr9g",
+      "source": "YouTube"
+    },
+    "article": {
+      "title": "How To - Turn on CoPilot Agent Mode in VS Code",
+      "url": "https://jaredheinrichs.substack.com/p/how-to-turn-on-copilot-agent-mode",
+      "source": "Substack",
+      "access": "free"
+    }
+  }
+}

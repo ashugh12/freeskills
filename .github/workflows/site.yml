@@ -5,6 +5,7 @@ on:
     paths:
       - 'website/**'
       - 'catalog/resources.json'
+      - 'catalog/readings.json'
       - 'scripts/**'
       - '.github/workflows/site.yml'
   workflow_dispatch:

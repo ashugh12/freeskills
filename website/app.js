@@ -53,7 +53,7 @@ function toggle(list, id) {
   if (i < 0) list.push(id); else list.splice(i,1);
   persist();
 }
-let data = [], field = -1, view = 'all', limit = 12;
+let data = [], readings = {}, field = -1, view = 'all', limit = 12;
 const search = $('#search'), topic = $('#topic'), format = $('#format');
 const resources = $('#resources'), more = $('#more'), empty = $('#empty');
 const dialog = $('#detail'), detail = $('#detail-content');
@@ -118,6 +118,11 @@ function card(item) {
   controls.append(control(state.saved,'Save','Saved'),control(state.done,'Mark done','Completed'));
   article.append(top,title,creator,meta);
   if (fields[i]?.name === 'Future research') article.append(el('p','Exploratory research · claims remain uncertain','future-note'));
+  const reading = readings[item.category];
+  if (reading) {
+    const a = el('a','Related free article ↗','text-action');
+    a.href=reading.article.url; a.target='_blank'; a.rel='noopener noreferrer'; article.append(a);
+  }
   article.append(controls);
   return article;
 }
@@ -154,7 +159,7 @@ more.addEventListener('click',()=>{limit+=12;render();});
 function openDetail(item, kind) {
   const key = kind+':'+item.id;
   detail.replaceChildren();
-  const over = el('div',kind === 'path' ? 'LEARNING PATH' : 'TOOL GUIDE','overline');
+  const over = el('div',kind === 'path' ? 'LEARNING PATH' : 'WATCH & READ','overline');
   const title = el('h2',item.title); title.id='detail-title';
   detail.append(over,title,el('p',item.description,'muted'));
   if (item.id === 'future') detail.append(el('p','AGI and superintelligence remain speculative. Compare evidence and assumptions.','notice'));
@@ -162,47 +167,37 @@ function openDetail(item, kind) {
   const bar = el('progress'); bar.max = item.steps.length;
   function updateProgress() {
     const completed = (state.steps[key] || []).filter(n=>Number.isInteger(n) && n>=0 && n<item.steps.length).length;
-    progress.textContent = completed+' of '+item.steps.length+' steps complete';
+    progress.textContent = completed+' of '+item.steps.length+' steps watched and read';
     bar.value = completed;
   }
   detail.append(progress,bar);
   const list = el('ol',undefined,'step-list');
-  item.steps.forEach(([name,description],i)=>{
+  item.steps.forEach((topic,i)=>{
     const li = el('li');
     const label = el('label',undefined,'step-label');
     const check = el('input'); check.type='checkbox'; check.checked=(state.steps[key] || []).includes(i);
-    const text = el('span'); text.append(el('strong',kind === 'path' ? name : name),el('span',description,'step-description'));
+    check.setAttribute('aria-label','Mark '+topic+' watched and read');
+    const text = el('span'); text.append(el('strong',topic));
     label.append(check,text); li.append(label);
     check.addEventListener('change',()=>{
       const steps = new Set(state.steps[key] || []);
       if (check.checked) steps.add(i); else steps.delete(i);
       state.steps[key]=[...steps]; persist(); updateProgress();
     });
-    if (kind === 'path') li.append(button('Browse lessons','text-action',()=>browseTopic(name)));
+    const pair = readings[topic];
+    if (pair) {
+      const links = el('div',undefined,'reading-links');
+      for (const [label,resource] of [['YouTube',pair.video],['Free Substack article',pair.article]]) {
+        const link = el('a',undefined,'reading-link');
+        link.href=resource.url; link.target='_blank'; link.rel='noopener noreferrer';
+        link.append(el('small',label),el('span',resource.title+' ↗'));
+        links.append(link);
+      }
+      li.append(links);
+    }
     list.append(li);
   });
   detail.append(list); updateProgress();
-  if (kind === 'guide') {
-    if (item.example) {
-      detail.append(el('h3','Try it'),el('p',item.example.label,'muted'),el('pre',item.example.code,'prompt-box'));
-    }
-    const prompt = el('pre',item.prompt,'prompt-box');
-    const copy = button('Copy example prompt','more',async()=>{
-      try { await navigator.clipboard.writeText(item.prompt); copy.textContent='Copied'; }
-      catch { copy.textContent='Select the prompt to copy'; }
-    });
-    const doc = el('a','Read official documentation ↗','text-action');
-    doc.href=item.url; doc.target='_blank'; doc.rel='noopener noreferrer';
-    detail.append(el('h3','Example prompt'),prompt,copy,doc);
-    if (item.id === 'parallel') {
-      const sub=el('a','Subagent documentation ↗','text-action');
-      sub.href='https://code.claude.com/docs/en/sub-agents'; sub.target='_blank'; sub.rel='noopener noreferrer'; detail.append(sub);
-    }
-    if (item.id === 'hf') {
-      const agents=el('a','Hugging Face Agents Course ↗','text-action');
-      agents.href='https://huggingface.co/learn/agents-course/en/unit1/introduction'; agents.target='_blank'; agents.rel='noopener noreferrer'; detail.append(agents);
-    }
-  }
   dialog.showModal(); dialog.scrollTop=0;
 }
 function renderDetails(items, selector, kind) {
@@ -217,9 +212,11 @@ dialog.addEventListener('click',e=>{if(e.target === dialog) dialog.close();});
 renderFields();
 renderDetails(paths,'#path-grid','path');
 renderDetails(guides,'#guide-grid','guide');
-fetch('./catalog/resources.json')
-  .then(r=>{if(!r.ok) throw new Error('Catalog unavailable');return r.json();})
-  .then(items=>{
+Promise.all(['./catalog/resources.json','./catalog/readings.json'].map(url =>
+  fetch(url).then(r=>{if(!r.ok) throw new Error('Catalog unavailable');return r.json();})
+))
+  .then(([items, pairs])=>{
+    readings=pairs;
     const buckets = fields.map((_,i)=>items.filter(x=>topicField.get(x.category) === i));
     const other = items.filter(x=>!topicField.has(x.category));
     data = [];

@@ -11,5 +11,6 @@ if target.exists():
 shutil.copytree(root / "website", target)
 (target / "catalog").mkdir()
 shutil.copy2(root / "catalog/resources.json", target / "catalog/resources.json")
+shutil.copy2(root / "catalog/readings.json", target / "catalog/readings.json")
 (target / ".nojekyll").touch()
 print(f"Built {target}")

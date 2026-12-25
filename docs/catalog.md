@@ -407,6 +407,7 @@ Generated from `catalog/resources.json`. Edit the JSON and run `python3 scripts/
 
 | Resource | Creator | Level | Type | Language |
 | --- | --- | --- | --- | --- |
+| [Overview of Quantitative Research Methods](https://www.youtube.com/watch?v=cwU8as9ZNlA) | Research & Doctoral Services | Beginner | video | English |
 | [\[한국경영학회 특강\] 인과추론을 위한 연구디자인](https://www.youtube.com/watch?v=Jjqw1bzTBrM) | 인과추론의 데이터과학 | Intermediate | video | English |
 
 ## Research Proposals
