@@ -1,0 +1,8 @@
+numpy
+scikit-learn
+torch
+langchain-core>=1
+langgraph>=1
+mcp>=2
+langfuse>=4
+langsmith

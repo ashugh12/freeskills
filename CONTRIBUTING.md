@@ -1,21 +1,18 @@
 # Contributing
 
-Suggest publicly accessible educational videos or playlists through a pull request. Check the link, creator, language and level before submitting. Prefer original creators and coherent learning sequences.
+The most useful contributions are corrections, better sources and clearer explanations.
 
-Add an object to `catalog/resources.json` using this format
+## Fix or improve a module
 
-```json
-{
-  "category": "MLOps",
-  "title": "An introduction to MLOps on Google Cloud",
-  "provider": "Google Cloud Tech",
-  "level": "Beginner",
-  "type": "video",
-  "url": "https://www.youtube.com/watch?v=6gdrwFMaEZ0",
-  "language": "English"
-}
-```
+Lessons live in `content/`, one file per stage. Edit the text, run `npm run build` and `npm run check`, then open a pull request that says what was wrong.
 
-Use `Beginner`, `Intermediate` or `Advanced` for level and `video` or `playlist` for type. Use a canonical YouTube watch or playlist URL. Avoid duplicates and keep titles descriptive. Reuse an existing category when it fits.
+## Suggest a source
 
-Run `python3 scripts/catalog.py` and `python3 scripts/catalog.py --check`. Include the updated Markdown index in your pull request. The automated check validates URL structure and index consistency. Reviewers should also open links to check availability and relevance.
+- Prefer official docs, original papers and university material.
+- A module holds one video and at most two readings, so say which one yours should replace and why.
+- Say if any part costs money or needs an account.
+- Add `checked: "YYYY-MM-DD"` only if you opened the page and read or watched it that day.
+
+## Change a code sample
+
+Samples live in `content/code/` and must run without a paid API key. Keep them under about 40 lines. Show the expected output in a comment.

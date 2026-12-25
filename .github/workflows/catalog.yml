@@ -1,17 +1,31 @@
-name: Catalog checks
+name: Checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  validate:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: python3 scripts/catalog.py --check
+  samples:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 scripts/catalog.py --check
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --check website/app.js && node --check website/quick.js && node --check website/credentials.js && node scripts/check_website.cjs && node scripts/build_readings.cjs --check
+      - run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Run every code sample
+        run: |
+          for file in content/code/*.py; do
+            echo "== $file"
+            timeout 120 python "$file" < /dev/null
+          done
