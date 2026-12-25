@@ -1,29 +1,45 @@
 # FreeSkills
 
-A community-maintained directory of free-to-watch YouTube learning resources, spanning technical and nontechnical skills.
+A community-maintained YouTube learning catalog focused on **ML engineering and AI systems**. The 2027 learning roadmap emphasizes building, evaluating and operating reliable models and agents.
 
 ## Explore
 
-Browse the [resource catalog](docs/catalog.md) by subject, level, format and language. The initial collection includes programming, computer science, AI, design, business, finance, communication, humanities and sciences.
+- [AI and ML resource catalog](docs/catalog.md) — videos and playlists grouped by skill
+- [Suggested learning paths](docs/learning-paths.md) — sequences for different engineering goals
+- [General learning archive](docs/general.md) — the original technical and nontechnical collection
 
-The catalog links to creators’ videos and playlists on YouTube. Access, captions and availability can change. Some creators also offer paid courses or certificates.
+## Focus areas
+
+| Area | Topics |
+| --- | --- |
+| ML engineering | ML systems, feature stores, MLOps, data versioning and monitoring |
+| Reinforcement learning | Policies, Gymnasium environments, RLHF and language-model training |
+| Agent engineering | Agent harnesses, context, tool calling, MCP, multi-agent workflows and skills |
+| RAG | Ingestion and retrieval concepts, vector search, hybrid search and reranking |
+| Evaluation | LLM judges, retrieval evaluation, agent trajectories and evaluation harnesses |
+| Observability | Traces, spans, telemetry, latency and production monitoring |
+| Responsible AI | Fairness, risk management, red teaming and safety |
+| Model systems | Fine-tuning, multimodal models, inference serving and optimization |
+
+The roadmap reflects topics worth tracking into 2027. Resources include earlier foundational courses. Availability and captions can change, and some creators offer paid certificates separately.
 
 ## Contribute
 
-Add a resource to [catalog/resources.json](catalog/resources.json), then run
+Add an entry to [catalog/resources.json](catalog/resources.json), then run
 
 ```sh
 python3 scripts/catalog.py
 python3 scripts/catalog.py --check
 ```
 
-Commit both the JSON and the regenerated [catalog](docs/catalog.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format and review guidance.
+Commit the JSON and regenerated index. See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format and review guidance. GitHub Actions checks catalog structure and index consistency on pushes and pull requests.
 
 ## Project layout
 
-- `catalog/resources.json` — source of the resource data
-- `docs/catalog.md` — browsable index generated from the data
+- `catalog/resources.json` — focused catalog source
+- `docs/catalog.md` — generated resource index
+- `docs/learning-paths.md` — suggested study sequences
+- `catalog/general.json` and `docs/general.md` — archived original collection
 - `scripts/catalog.py` — validation and index generation
-- `.github/workflows/catalog.yml` — automated checks on pull requests and pushes
 
-No API key or third-party Python packages are required.
+The scripts require Python 3 and no third-party packages.

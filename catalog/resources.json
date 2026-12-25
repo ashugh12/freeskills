@@ -1,245 +1,704 @@
 [
   {
-    "category": "Programming",
-    "title": "CS50 Introduction to Programming with Python",
-    "provider": "Harvard CS50",
+    "category": "ML Engineering",
+    "title": "#1 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 1]",
+    "provider": "DeepLearningAI",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=NgWujOrCZFo",
+    "language": "English"
+  },
+  {
+    "category": "ML Engineering",
+    "title": "ML Engineering in 45 minutes (Designing ML systems)",
+    "provider": "Anas Riad",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=18sMYvzqhTU",
+    "language": "English"
+  },
+  {
+    "category": "MLOps",
+    "title": "An introduction to MLOps on Google Cloud",
+    "provider": "Google Cloud Tech",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=6gdrwFMaEZ0",
+    "language": "English"
+  },
+  {
+    "category": "MLOps",
+    "title": "Redefining MLOps with Model Deployment, Management and Observability in Production",
+    "provider": "AICamp",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XpH79vyjxtc",
+    "language": "English"
+  },
+  {
+    "category": "MLOps",
+    "title": "The Full Stack 7-Steps MLOps Framework | TDE Workshop",
+    "provider": "The Data Entrepreneurs",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=o6FgSDgW-Pc",
+    "language": "English"
+  },
+  {
+    "category": "Feature Engineering",
+    "title": "An AI Engineer technical guide to Feature Store with FEAST",
+    "provider": "650 AI Lab",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=p2cuq4eJ2BY",
+    "language": "English"
+  },
+  {
+    "category": "Reinforcement Learning",
+    "title": "Introduction to Deep Reinforcement Learning | Deep RL Course",
+    "provider": "Thomas Simonini",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=q0BiUn5LiBc",
+    "language": "English"
+  },
+  {
+    "category": "Reinforcement Learning",
+    "title": "RL Course by David Silver - Lecture 7: Policy Gradient Methods",
+    "provider": "Google DeepMind",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=KHZVXao4qXs",
+    "language": "English"
+  },
+  {
+    "category": "RL Environments",
+    "title": "Build a Custom Gymnasium Reinforcement Learning Environment & Train w Q-Learning & Stable Baselines3",
+    "provider": "Johnny Code",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=AoGRjPt-vms",
+    "language": "English"
+  },
+  {
+    "category": "RL Environments",
+    "title": "Python Reinforcement Learning using Gymnasium – Full Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vufTSJbzKGU",
+    "language": "English"
+  },
+  {
+    "category": "RL for Language Models",
+    "title": "RLHF - Reinforcement Learning with Human Feedback",
+    "provider": "AI Makerspace",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Bv_A3PaIGLw",
+    "language": "English"
+  },
+  {
+    "category": "RL for Language Models",
+    "title": "Reinforcement Learning with Human Feedback (RLHF) - How to train and fine-tune Transformer Models",
+    "provider": "Luis Serrano Academy",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Z_JUqJBpVOk",
+    "language": "English"
+  },
+  {
+    "category": "Agentic AI",
+    "title": "Agentic AI – Complete Course for Beginners",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Zy7EXDONlTY",
+    "language": "English"
+  },
+  {
+    "category": "Agentic AI",
+    "title": "Building more effective AI agents",
+    "provider": "Anthropic",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=uhJJgc-0iTQ",
+    "language": "English"
+  },
+  {
+    "category": "Agentic AI",
+    "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+    "provider": "AI Engineer",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=D7_ipDqhtwk",
+    "language": "English"
+  },
+  {
+    "category": "Agent Harness Engineering",
+    "title": "Harness engineering and context curation",
+    "provider": "Google Cloud Tech",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=NcHnt6ItJPM",
+    "language": "English"
+  },
+  {
+    "category": "Agent Harness Engineering",
+    "title": "Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM",
+    "provider": "AI Engineer",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ",
+    "language": "English"
+  },
+  {
+    "category": "Agent Frameworks",
+    "title": "LangChain Academy New Course: LangGraph Essentials",
+    "provider": "LangChain",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=B_BCeWhyD5Q",
+    "language": "English"
+  },
+  {
+    "category": "Agent Frameworks",
+    "title": "LangChain Academy New Course: Building Ambient Agents with LangGraph",
+    "provider": "LangChain",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=1HTXbcj3gWE",
+    "language": "English"
+  },
+  {
+    "category": "Multi-Agent Systems",
+    "title": "Fully local multi-agent systems with LangGraph",
+    "provider": "LangChain",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=4oC1ZKa9-Hs",
+    "language": "English"
+  },
+  {
+    "category": "Multi-Agent Systems",
+    "title": "LangGraph: Multi-Agent Workflows",
+    "provider": "LangChain",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=hvAPnpSfSGo",
+    "language": "English"
+  },
+  {
+    "category": "Context Engineering",
+    "title": "Anthropic: Context Engineering & Autonomous Memory for AI Agents | Lamis Mukta (AI DevCon)",
+    "provider": "Maurice Moe",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=TwSeuobsL7c",
+    "language": "English"
+  },
+  {
+    "category": "Context Engineering",
+    "title": "Anthropic e o FUTURO da MEMÓRIA em Agentes (Como eu implemento)",
+    "provider": "Ronnald Hawk | Engenharia de IA",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=1OEkjwmEOi8",
+    "language": "Portuguese"
+  },
+  {
+    "category": "Model Context Protocol",
+    "title": "The Model Context Protocol (MCP)",
+    "provider": "Anthropic",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=CQywdSdi5iA",
+    "language": "English"
+  },
+  {
+    "category": "Model Context Protocol",
+    "title": "Building with MCP and the Claude API",
+    "provider": "Anthropic",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=aZLr962R6Ag",
+    "language": "English"
+  },
+  {
+    "category": "Tool Calling",
+    "title": "Anthropic function calling for structured LLM outputs",
+    "provider": "LangChain",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=cVEJaWgiudU",
+    "language": "English"
+  },
+  {
+    "category": "Structured Outputs",
+    "title": "Supercharged Structured Outputs for AI Agents with Vaibhav Gupta",
+    "provider": "O'Reilly",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XNjXd0KQgic",
+    "language": "English"
+  },
+  {
+    "category": "RAG Pipelines",
+    "title": "RAG Fundamentals and Advanced Techniques – Full Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ea2W8IogX80",
+    "language": "English"
+  },
+  {
+    "category": "RAG Pipelines",
+    "title": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+    "language": "English"
+  },
+  {
+    "category": "Retrieval and Reranking",
+    "title": "The Complete Guide to Hybrid Search in RAG (BM25 + Embeddings + Reranker)",
+    "provider": "Dave Ebbelaar",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XvKiTfd6Xvo",
+    "language": "English"
+  },
+  {
+    "category": "Retrieval and Reranking",
+    "title": "Advanced RAG Crash Course - Hybrid Search, Reranking, Chunking",
+    "provider": "NeuralNine",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=UrqpEhTr8Ow",
+    "language": "English"
+  },
+  {
+    "category": "Vector Search",
+    "title": "Vector Databases Full Course for Beginners – Embeddings, Similarity Search & ChromaDB",
+    "provider": "freeCodeCamp.org",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=lR931Iz8Z6U",
+    "language": "English"
+  },
+  {
+    "category": "Vector Search",
+    "title": "ChromaDB Crash Course - Intro to Vector Databases",
+    "provider": "Alejandro AO",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=god8Pox1laE",
+    "language": "English"
+  },
+  {
+    "category": "RAG Evaluation",
+    "title": "AI Agent Evaluation with RAGAS",
+    "provider": "James Briggs",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=-_52DIIOsCE",
+    "language": "English"
+  },
+  {
+    "category": "Evaluation",
+    "title": "Evaluating and Debugging Generative AI, Now Available!",
+    "provider": "DeepLearningAI",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=UHFTY0B718s",
+    "language": "English"
+  },
+  {
+    "category": "Evaluation",
+    "title": "LLM Evals and LLM as a Judge: Fundamentals",
+    "provider": "Arize AI",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=9Ay0WcjrdGE",
+    "language": "English"
+  },
+  {
+    "category": "Evaluation",
+    "title": "How to Evaluate LLM Applications: The Complete Workflow | CampusX",
+    "provider": "CampusX",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Pv4mkG2K_s8",
+    "language": "English"
+  },
+  {
+    "category": "Agent Evaluation",
+    "title": "Agent Trajectory | LangSmith Evaluation - Part 26",
+    "provider": "LangChain",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=pvlT056DAHs",
+    "language": "English"
+  },
+  {
+    "category": "Agent Evaluation",
+    "title": "AI Agent Evaluation Explained: Metrics, Trajectories & Reliability",
+    "provider": "Logical Lenses",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=-166N4JaZbI",
+    "language": "English"
+  },
+  {
+    "category": "Observability",
+    "title": "LLM Tracing with Langfuse: Debug and Observe Complex AI Pipelines Locally",
+    "provider": "Ready Tensor",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=3cUJKMMwhzo",
+    "language": "English"
+  },
+  {
+    "category": "Observability",
+    "title": "10 min Walkthrough of Langfuse – Open Source LLM Observability, Evaluation, and Prompt Management",
+    "provider": "Langfuse",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=2E8iTvGo9Hs",
+    "language": "English"
+  },
+  {
+    "category": "Observability",
+    "title": "AULA completa de OBSERVABILIDADE em SISTEMAS com LLMs usando LANGFUSE (Traces, Spans, Scores)",
+    "provider": "Anwar Hermuche | Engenheiro de IA",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=UErl-MrETKg",
+    "language": "Portuguese"
+  },
+  {
+    "category": "Responsible AI",
+    "title": "Machine Learning Crash Course: Fairness",
+    "provider": "Google for Developers",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=NIwexiIjASA",
+    "language": "English"
+  },
+  {
+    "category": "Responsible AI",
+    "title": "Alex Hanna: Responsible AI Practices: Fairness in ML | PyData Miami 2019",
+    "provider": "PyData",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=-YXOVspBWpo",
+    "language": "English"
+  },
+  {
+    "category": "Responsible AI",
+    "title": "Measuring Fairness in Machine Learning Systems",
+    "provider": "PyTorch Foundation",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=qg3goiT-i5E",
+    "language": "English"
+  },
+  {
+    "category": "AI Security",
+    "title": "Episode 1: What is AI Red Teaming? | AI Red Teaming 101 with Amanda and Gary",
+    "provider": "Microsoft Developer",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=DabrWAKNQZc",
+    "language": "English"
+  },
+  {
+    "category": "AI Security",
+    "title": "AI Security Lesson 13: Prompt Injection Defense Explained for Teams",
+    "provider": "SecureTechIn",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=-ehn2u82CCo",
+    "language": "English"
+  },
+  {
+    "category": "Fine-Tuning",
+    "title": "LLM Fine Tuning Crash Course | LLM Fine Tuning Tutorial",
+    "provider": "codebasics",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=IIvORO248Zs",
+    "language": "English"
+  },
+  {
+    "category": "Fine-Tuning",
+    "title": "Fine Tuning LLM Models – Generative AI Course",
+    "provider": "freeCodeCamp.org",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=iOdFUJiB0Zc",
+    "language": "English"
+  },
+  {
+    "category": "Inference and Serving",
+    "title": "How LLM Serving Works: An Introduction to vLLM and SGLang",
+    "provider": "Vizuara",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vM3kzJIPvvw",
+    "language": "English"
+  },
+  {
+    "category": "Model Optimization",
+    "title": "Lec 30 | Quantization, Pruning & Distillation",
+    "provider": "NPTEL IIT Delhi",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Kx5x3HYBDls",
+    "language": "English"
+  },
+  {
+    "category": "Model Optimization",
+    "title": "Local AI 301: Quantization",
+    "provider": "Hugging Face",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=il0dgxjpoC0",
+    "language": "English"
+  },
+  {
+    "category": "Multimodal AI",
+    "title": "Introduction to Vision Language Models (VLM)",
+    "provider": "Vizuara",
+    "level": "Beginner",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=2JairFgKPb4",
+    "language": "English"
+  },
+  {
+    "category": "Synthetic Data",
+    "title": "Creating Synthetic Data For My CODING LLM (From Scratch)",
+    "provider": "Vuk Rosić",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=3IVQM3Mfvmw",
+    "language": "English"
+  },
+  {
+    "category": "Synthetic Data",
+    "title": "How to Create Synthetic Datasets for Fine-Tuning Llama",
+    "provider": "Meta Developers",
+    "level": "Intermediate",
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Cb8DZraP9n0",
+    "language": "English"
+  },
+  {
+    "category": "Reinforcement Learning",
+    "title": "Foundations of Deep RL -- 6-lecture series by Pieter Abbeel",
+    "provider": "Pieter Abbeel",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLwRJQ4m4UJjNymuBM9RdmB3Z9N5-0IlY0",
+    "language": "English"
+  },
+  {
+    "category": "ML Foundations",
+    "title": "Neural Networks: Zero to Hero",
+    "provider": "Andrej Karpathy",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+    "language": "English"
+  },
+  {
+    "category": "Programming Foundations",
+    "title": "CS50's Introduction to Programming with Python (CS50P)",
+    "provider": "CS50",
     "level": "Beginner",
     "type": "playlist",
     "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
     "language": "English"
   },
   {
-    "category": "Programming",
-    "title": "CS50 Python Shorts",
-    "provider": "Harvard CS50",
-    "level": "Beginner",
-    "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T381eWtNm274cXo8zxUFX-lyn",
-    "language": "English"
-  },
-  {
-    "category": "Computer Science",
-    "title": "CS50x Sections",
-    "provider": "Harvard CS50",
-    "level": "Beginner",
-    "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T3839iqxqUdw7NWOCboh00vsV",
-    "language": "English"
-  },
-  {
-    "category": "Web Development",
-    "title": "Flutter Tutorial for Beginners",
-    "provider": "The Net Ninja",
-    "level": "Beginner",
-    "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PL4cUxeGkcC9jLYyp2Aoh6hcWuxFDX6PBJ",
-    "language": "English"
-  },
-  {
-    "category": "Programming",
-    "title": "C++ Course (Hindi)",
-    "provider": "Saurabh Shukla",
-    "level": "Beginner",
-    "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLLYz8uHU480j37APNXBdPz7YzAi4XlQUF",
-    "language": "Hindi"
-  },
-  {
-    "category": "Artificial Intelligence",
-    "title": "Artificial Intelligence (Hindi)",
-    "provider": "CodeWithHarry",
+    "category": "LLM Engineering",
+    "title": "LLM Bootcamp - Spring 2023",
+    "provider": "The Full Stack",
     "level": "Intermediate",
     "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLu0W_9lII9agpFUAlPFe_VNSlXW5uE0YL",
-    "language": "Hindi"
-  },
-  {
-    "category": "Computer Science",
-    "title": "Computer Organization and Architecture",
-    "provider": "Neso Academy",
-    "level": "Beginner",
-    "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjC2nTHdeUtWFkoiPVespkc",
+    "url": "https://www.youtube.com/playlist?list=PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ",
     "language": "English"
   },
   {
-    "category": "Computer Science",
-    "title": "Compiler Design",
-    "provider": "Gate Smashers",
+    "category": "Agent Frameworks",
+    "title": "Let's Build an AI Coding Agent with LangGraph – Step-by-Step Rebuild of Lovable + Source Code Available",
+    "provider": "Kody Kendall",
+    "level": "Beginner",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLjxwvRWwj8anN2aTUhX2P0oKc0ghnhXHQ",
+    "language": "English"
+  },
+  {
+    "category": "Agent Frameworks",
+    "title": "Generative AI using LangChain",
+    "provider": "CampusX",
     "level": "Intermediate",
     "type": "playlist",
-    "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc",
+    "url": "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0",
     "language": "English"
   },
   {
-    "category": "Project Management",
-    "title": "Project Planning for Beginners",
-    "provider": "Google Career Certificates",
-    "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=hHPAc0LFfZA",
+    "category": "Reinforcement Learning",
+    "title": "DeepMind x UCL | Introduction to Reinforcement Learning 2015",
+    "provider": "Google DeepMind",
+    "level": "Intermediate",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ",
     "language": "English"
   },
   {
-    "category": "Communication",
-    "title": "How to Speak So That People Want to Listen",
-    "provider": "TED / Julian Treasure",
-    "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=eIho2S0ZahI",
+    "category": "LLM Foundations",
+    "title": "Stanford CS224N Natural Language Processing with Deep Learning I Spring 2024 I Professor Christopher Manning",
+    "provider": "Stanford Online",
+    "level": "Intermediate",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D",
     "language": "English"
   },
   {
-    "category": "Leadership",
-    "title": "How Great Leaders Inspire Action",
-    "provider": "TED / Simon Sinek",
-    "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=qp0HIF3SfI4",
+    "category": "LLM Foundations",
+    "title": "Stanford CS336 Language Modeling from Scratch I 2025",
+    "provider": "Stanford Online",
+    "level": "Intermediate",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_",
     "language": "English"
   },
   {
-    "category": "Economics",
-    "title": "Intro to Economics",
-    "provider": "Crash Course",
+    "category": "ML Foundations",
+    "title": "NOC July 2019 : Deep Learning",
+    "provider": "NPTEL IIT Kharagpur",
     "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=3ez10ADR_gM",
+    "type": "playlist",
+    "url": "https://www.youtube.com/playlist?list=PLbRMhDVUMngc7NM-gDwcBzIYZNFSK2N1a",
     "language": "English"
   },
   {
-    "category": "Economics",
-    "title": "Specialization and Trade",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Evaluation Harness",
+    "title": "LM Evaluation Harness Tutorial | Evaluate Any LLM Without Writing Model-Specific Code",
+    "provider": "TripleSec Lab",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=NI9TLDIPVcs",
+    "url": "https://www.youtube.com/watch?v=FGh0m5VBI9E",
     "language": "English"
   },
   {
-    "category": "Psychology",
-    "title": "Intro to Psychology",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Observability",
+    "title": "Ultimate OpenTelemetry Guide for Tracing AI Applications",
+    "provider": "Arize AI",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=vo4pMVb0R6M",
+    "url": "https://www.youtube.com/watch?v=fHGSxOhWO-g",
     "language": "English"
   },
   {
-    "category": "Psychology",
-    "title": "Psychological Research",
-    "provider": "Crash Course",
+    "category": "MLOps",
+    "title": "Machine Learning Monitoring: What Is Data Drift?",
+    "provider": "Evidently AI",
     "level": "Beginner",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=hFV71QPvX2I",
+    "url": "https://www.youtube.com/watch?v=HGIgUH11nVo",
     "language": "English"
   },
   {
-    "category": "History",
-    "title": "The Agricultural Revolution",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "MLOps",
+    "title": "ML monitoring with Evidently. A tutorial from CS 329S: Machine Learning Systems Design.",
+    "provider": "Evidently AI",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=Yocja_N5s1I",
+    "url": "https://www.youtube.com/watch?v=RIc45j1c520",
     "language": "English"
   },
   {
-    "category": "Design",
-    "title": "How to Use Principles of Design",
-    "provider": "Canva",
+    "category": "Responsible AI",
+    "title": "AI Security Lesson 79: AI Model Cards Explained for Teams",
+    "provider": "SecureTechIn",
     "level": "Beginner",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=Jg0DjhGXHbg",
+    "url": "https://www.youtube.com/watch?v=PScVfes4fPY",
     "language": "English"
   },
   {
-    "category": "Business",
-    "title": "How to Develop a Business Idea",
-    "provider": "Crash Course",
+    "category": "Responsible AI",
+    "title": "Introduction to Responsible AI",
+    "provider": "Google Cloud Tech",
     "level": "Beginner",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=iywvlUk2Wfg",
+    "url": "https://www.youtube.com/watch?v=3-xhMXeYIcg",
     "language": "English"
   },
   {
-    "category": "Finance",
-    "title": "Compound Interest Introduction",
-    "provider": "Khan Academy",
-    "level": "Beginner",
+    "category": "AI Safety",
+    "title": "GUARDRAILS | o Controle que sua IA ainda Não tem",
+    "provider": "Ronnald Hawk | Engenharia de IA",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=Rm6UdfRs3gw",
+    "url": "https://www.youtube.com/watch?v=gGY1vn94rV8",
     "language": "English"
   },
   {
-    "category": "Science",
-    "title": "The Nucleus",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Inference and Serving",
+    "title": "How LLM inference really works: prefill, decode & the KV cache (vLLM explained)",
+    "provider": "Arthur Muradyan",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=FSyAehMdpyI",
+    "url": "https://www.youtube.com/watch?v=fuqxKaJ6GhY",
     "language": "English"
   },
   {
-    "category": "Science",
-    "title": "Introduction to Biology",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Agent Skills",
+    "title": "From Prompts to Agents: AI Agent Skills in Claude Code",
+    "provider": "Dataminded",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=tZE_fQFK8EY",
+    "url": "https://www.youtube.com/watch?v=jlX4sTbNHpc",
     "language": "English"
   },
   {
-    "category": "Philosophy",
-    "title": "What Is Philosophy?",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Inference and Serving",
+    "title": "Fix Your LLM Latency: What Actually Works in Production",
+    "provider": "VectorLab",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=1A_CAkYt3GY",
+    "url": "https://www.youtube.com/watch?v=areBIKwnHMk",
     "language": "English"
   },
   {
-    "category": "UX Design",
-    "title": "Intro to UX",
-    "provider": "Google Career Certificates",
+    "category": "Data Versioning",
+    "title": "Data Versioning Control with Real ML Project | Hands-On Lesson #1",
+    "provider": "Data Science Garage",
     "level": "Beginner",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=2QQQtiFwXjU",
+    "url": "https://www.youtube.com/watch?v=80jL1PB9QqM",
     "language": "English"
   },
   {
-    "category": "Sociology",
-    "title": "Crash Course Sociology Preview",
-    "provider": "Crash Course",
-    "level": "Beginner",
+    "category": "Inference and Serving",
+    "title": "Build Hour: Prompt Caching",
+    "provider": "OpenAI",
+    "level": "Intermediate",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=ylXVn-wh9eQ",
+    "url": "https://www.youtube.com/watch?v=tECAkJAI_Vk",
     "language": "English"
   },
   {
-    "category": "Literature",
-    "title": "How and Why We Read",
-    "provider": "Crash Course",
+    "category": "Responsible AI",
+    "title": "NIST AI Risk Management Framework Explained (AI RMF 1.0)",
+    "provider": "AI Governance 101",
     "level": "Beginner",
     "type": "video",
-    "url": "https://www.youtube.com/watch?v=MSYw502dJNY",
-    "language": "English"
-  },
-  {
-    "category": "Writing",
-    "title": "How to Write Descriptively",
-    "provider": "TED-Ed / Nalo Hopkinson",
-    "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=RSoRzTtwgP4",
-    "language": "English"
-  },
-  {
-    "category": "Learning Skills",
-    "title": "Memory",
-    "provider": "Crash Course",
-    "level": "Beginner",
-    "type": "video",
-    "url": "https://www.youtube.com/watch?v=SZbdK9e9bxs",
+    "url": "https://www.youtube.com/watch?v=jBj_kFUg0Eg",
     "language": "English"
   }
 ]

@@ -6,12 +6,12 @@ Add an object to `catalog/resources.json` using this format
 
 ```json
 {
-  "category": "Communication",
-  "title": "How to Speak So That People Want to Listen",
-  "provider": "TED / Julian Treasure",
+  "category": "MLOps",
+  "title": "An introduction to MLOps on Google Cloud",
+  "provider": "Google Cloud Tech",
   "level": "Beginner",
   "type": "video",
-  "url": "https://www.youtube.com/watch?v=eIho2S0ZahI",
+  "url": "https://www.youtube.com/watch?v=6gdrwFMaEZ0",
   "language": "English"
 }
 ```

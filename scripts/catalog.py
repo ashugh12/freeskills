@@ -49,7 +49,7 @@ def render(entries):
         lines.extend([f"## {category}", "", "| Resource | Creator | Level | Type | Language |", "| --- | --- | --- | --- | --- |"])
         for item in sorted(groups[category], key=lambda x: x["title"]):
             def escape(value):
-                return value.replace("|", "\\|").replace("\n", " ")
+                return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]").replace("|", "\\|").replace("\n", " ")
             lines.append(f'| [{escape(item["title"])}]({item["url"]}) | {escape(item["provider"])} | {escape(item["level"])} | {escape(item["type"])} | {escape(item["language"])} |')
         lines.append("")
     return "\n".join(lines)
