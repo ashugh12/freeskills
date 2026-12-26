@@ -1,6 +1,7 @@
 // Opens every outside link and fails if a page is gone (404 or 410).
 // Other errors are only printed, because many sites block automated visits.
 import { modules } from "../content/index";
+import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
 import { firstUrl, repoGroups, repoUrl } from "../content/repos";
@@ -10,6 +11,7 @@ const urls = [...new Set([
   ...modules.flatMap((m) => [...(m.watch ? [m.watch.url] : []), ...m.read.map((r) => r.url)]),
   ...tracks.flatMap((t) => [t.opportunity.example.url, ...t.lessons.flatMap((l) => l.read.map((r) => r.url))]),
   ...fields.flatMap((f) => f.resources.filter((r) => !r.internal).map((r) => r.url)),
+  ...cards.filter((x) => x.href.startsWith("https:")).map((x) => x.href),
   ...platforms.flatMap((p) => [p.url, p.source]),
   ...repoGroups.flatMap((g) => g.repos.flatMap((r) => [repoUrl(r), firstUrl(r)])),
 ])];
