@@ -7,7 +7,7 @@ import type { Job } from "@/content/jobs";
 type Named = { id: string; name: string };
 type Place = Named & { seen: string };
 /** Ordinary jobs, not only AI work. Each one opens a live search for the same words. */
-const live = (words: string): [string, string][] => [
+export const liveSearch = (words: string): [string, string][] => [
   ["LinkedIn", `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(words)}`],
   ["Indeed", `https://www.indeed.com/jobs?q=${encodeURIComponent(words)}`],
   ["Naukri, India", `https://www.naukri.com/${encodeURIComponent(words.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-jobs`],
@@ -61,7 +61,7 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
       <section className="pool-live" aria-labelledby="pool-live">
         <h2 id="pool-live">Want an ordinary job?</h2>
         <p>The jobs above are contract work that trains AI. For {words ? <>every other <b>{words.toLowerCase() === "ai" ? "AI" : words}</b> job</> : "every other kind of job"}, search the big job sites, live.</p>
-        <ul className="titles">{live(words || "jobs").map(([name, url]) => <li key={name}><a href={words ? url : new URL(url).origin} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+        <ul className="titles">{liveSearch(words || "jobs").map(([name, url]) => <li key={name}><a href={words ? url : new URL(url).origin} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
       </section>
       <p className="fine">{platforms.map((p) => `${p.name}: ${p.seen}`).join(" ")} Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. <LogoNote /></p>
     </div>

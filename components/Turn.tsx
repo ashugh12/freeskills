@@ -5,7 +5,7 @@ import { useCanBack, useCanForward, useSaid, useTurns, type Turn } from "@/lib/t
 /** The walk through the main pages, for pages that do not name their own next one. */
 const walk: [href: string, label: string][] = [["/", "Home"], ["/learn/", "Learn"], ["/tech/", "Skills"], ["/roles/open-source/", "Open source"], ["/repos/", "Repos, explained"], ["/foundations/", "Foundations"], ["/project/", "The project"], ["/earn/", "Earn"], ["/platforms/", "Platforms"], ["/jobs/", "All jobs"], ["/about/", "About"]];
 const above = (path: string): Turn => {
-  const p = path.split("/").filter(Boolean), up = p.length > 2 || (p.length === 2 && ["tech", "repos", "explore"].includes(p[0])) ? `/${p.slice(0, -1).join("/")}/` : p.length === 2 && p[0] === "learn" ? "/foundations/" : p.length > 1 || !walk.some(([h]) => h === path) ? "/learn/" : "/";
+  const p = path.split("/").filter(Boolean), up = p.length > 2 || (p.length === 2 && ["tech", "repos", "explore", "jobs"].includes(p[0])) ? `/${p.slice(0, -1).join("/")}/` : p.length === 2 && p[0] === "learn" ? "/foundations/" : p.length > 1 || !walk.some(([h]) => h === path) ? "/learn/" : "/";
   return { href: up, label: walk.find(([h]) => h === up)?.[1] ?? "Up" };
 };
 
