@@ -29,4 +29,6 @@ export function fieldSteps(field: Field): Step[] {
   return [...lessons.map(lesson), project(trainer, "/roles/ai-trainer/#project"), apply(field.id)];
 }
 
-export const trackSteps = (t: Track): Step[] => [...t.lessons.map(lesson), project(t, "#project"), t.slug === "open-source" ? earn : apply(t.slug === "ai-trainer" ? "all" : "tech")];
+const onward: Step = { id: "everyday-ai/onward", title: "Take it to your field", href: "/learn/#fields", hint: "Use the same skill where you already know more than the AI.", points: ["Tech, business, humanities, law or medicine", "Learn to test AI in your field", "See who pays for it"], action: "Choose your field" };
+
+export const trackSteps = (t: Track): Step[] => [...t.lessons.map(lesson), project(t, "#project"), t.slug === "everyday-ai" ? onward : t.slug === "open-source" ? earn : apply(t.slug === "ai-trainer" ? "all" : "tech")];
