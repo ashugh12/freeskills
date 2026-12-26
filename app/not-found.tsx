@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Go";
 export default function NotFound() {
   return (
     <div className="page wrap">

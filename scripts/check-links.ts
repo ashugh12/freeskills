@@ -2,13 +2,18 @@
 // Other errors are only printed, because many sites block automated visits.
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
+import { skills } from "../content/skills";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
 import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
-const named = new Map(branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])));
+const named = new Map<string, string>([
+  ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
+  ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
+  ...skills.flatMap((k) => k.tools.map((t): [string, string] => [t.url, `${k.slug}: ${t.name}`])),
+]);
 const urls = [...new Set([
   ...named.keys(),
   ...modules.flatMap((m) => [...(m.watch ? [m.watch.url] : []), ...m.read.map((r) => r.url)]),
@@ -33,6 +38,14 @@ async function test(url: string) {
     else if (named.has(url)) titles.push(`${named.get(url)} => ${(/<title[^>]*>([^<]*)/i.exec(body)?.[1] ?? "no title").trim().slice(0, 110)}`);
   } catch (error) { unsure.push(`${(error as Error).name} ${named.get(url) ?? ""} ${url}`); }
 }
+/** X shows a page for any name, but its embed service says 404 when an account does not exist. */
+async function account(handle: string) {
+  try {
+    const r = await fetch(`https://publish.twitter.com/oembed?url=https://twitter.com/${handle}`, { signal: AbortSignal.timeout(15000) });
+    if (r.status === 404) gone.push(`404 X account @${handle}`); else if (!r.ok) unsure.push(`${r.status} X account @${handle}`);
+  } catch (error) { unsure.push(`${(error as Error).name} X account @${handle}`); }
+}
+await Promise.all([...new Set(skills.flatMap((k) => k.people.map(([, handle]) => handle)))].map(account));
 const queue = [...urls];
 await Promise.all(Array.from({ length: 8 }, async () => { for (let u = queue.shift(); u; u = queue.shift()) await test(u); }));
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { DoneMark, PathMap, StartButton } from "@/components/Progress";
 import { modules, outline, stages, totalHours } from "@/content";
 

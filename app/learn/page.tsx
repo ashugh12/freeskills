@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import type { CSSProperties } from "react";
 import { FieldIcon } from "@/components/FieldIcon";
-import { BranchTiles } from "@/components/Branches";
+import { Doors } from "@/components/Branches";
 import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
 import { Continue } from "@/components/HomeMap";
 import { cards } from "@/content/cards";
-import { branchTiles } from "@/lib/branch-tiles";
+import { areaDoors } from "@/lib/branch-tiles";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
 import { repoGroups } from "@/content/repos";
@@ -32,7 +32,7 @@ export default function Learn() {
         ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
-      <ForYou cards={cards} tiles={branchTiles}>
+      <ForYou cards={cards} doors={areaDoors}>
       <section className="start-here wrap" aria-labelledby="start-here">
         <Link href="/roles/everyday-ai/">
           <span className="start-pile" aria-hidden="true"><i>Your week, planned</i><i>That email, sent</i><i>The sheet, fixed</i></span>
@@ -45,8 +45,8 @@ export default function Learn() {
 
       <section className="tech-door wrap" id="tech" aria-labelledby="tech-title">
         <h2 id="tech-title">Tech and engineering</h2>
-        <p>{branchTiles.length} branches, five trusted sources each. <Link href="/tech/">See them all</Link></p>
-        <BranchTiles tiles={branchTiles} small />
+        <p>Choose an area, then one skill.</p>
+        <Doors doors={areaDoors} />
       </section>
 
       <section className="fields wrap" id="fields" aria-label="Fields">

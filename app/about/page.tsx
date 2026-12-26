@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
 import { BigMark } from "@/components/BigMark";

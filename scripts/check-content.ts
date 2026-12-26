@@ -5,6 +5,7 @@ import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { cards, plan, type Goal } from "../content/cards";
 import { branches } from "../content/branches";
+import { areas, skills } from "../content/skills";
 import { fields } from "../content/fields";
 import { jobs } from "../content/jobs";
 import { platforms } from "../content/platforms";
@@ -56,13 +57,22 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
 }
 if (new Set(cards.map((x) => x.id)).size !== cards.length) problems.push("two cards share an id");
 for (const x of cards.filter((k) => k.kind === "hackathon")) if (!x.until) problems.push(`${x.id}: a hackathon needs a last day`);
+const known = new Set([...branches, ...skills].map((x) => x.slug));
 const order = "watch,learn,deep,practise,prove";
 for (const b of branches) {
   if (b.steps.map((s) => s.kind).join() !== order) problems.push(`${b.slug}: needs the steps ${order}`);
   for (const s of b.steps) if (new URL(s.url).protocol !== "https:") problems.push(`${b.slug}: not https: ${s.url}`);
-  if (b.mix.length !== 2 || b.mix.some(([m]) => m === b.slug || !branches.some((x) => x.slug === m))) problems.push(`${b.slug}: needs two other branches to mix with`);
+  if (b.mix.length !== 2 || b.mix.some(([m]) => m === b.slug || !known.has(m))) problems.push(`${b.slug}: needs two others to mix with`);
 }
-if (new Set(branches.map((b) => b.slug)).size !== branches.length) problems.push("two branches share a slug");
+if (known.size !== branches.length + skills.length) problems.push("two skills or branches share a slug");
+const listed = areas.flatMap((a) => a.items);
+if ([...listed].sort().join() !== [...known].sort().join()) problems.push("every skill and branch must be in exactly one area");
+for (const k of skills) {
+  if (k.foundations.length !== 3 || k.ideas.length !== 6 || k.tools.length !== 3) problems.push(`${k.slug}: needs 3 foundations, 6 ideas and 3 tools`);
+  if (!k.people.length || !k.letters.length || !k.certificates.length || k.next.length !== 2) problems.push(`${k.slug}: is incomplete`);
+  for (const [n] of k.next) if (n === k.slug || !known.has(n)) problems.push(`${k.slug}: unknown next skill ${n}`);
+  for (const h of k.hackathons ?? []) if (!cards.some((x) => x.id === h && x.kind === "hackathon")) problems.push(`${k.slug}: unknown hackathon ${h}`);
+}
 const names = platforms.map((p) => p.name);
 if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");
 for (const p of platforms) for (const u of [p.url, p.referral, p.source]) if (u && new URL(u).protocol !== "https:") problems.push(`${p.id}: not https`);

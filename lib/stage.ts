@@ -33,7 +33,7 @@ export type Stage = { jump(): void; holding(): boolean; reset(): void; resize(pl
 
 export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: boolean, hear: (name: Sound, power?: number, n?: number, x?: number, y?: number) => void, trace: (row: number, x: number, right: boolean) => void): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -156,6 +156,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const awake = (t: number, c: number, late = 0) => spring((t - ARRIVE - 1.75 - c * 0.16 - late * 0.4) / 0.6);
   const cheer = (c: number, at: THREE.Vector3 | null, power: number) => folk.forEach((p) => { if (p.c === c && p.wait < 0 && p.y === 0) p.wait = at ? Math.hypot(centres[c][0] + p.x - at.x, centres[c][2] + p.z - at.z) * 0.07 : p.late * 0.35; if (p.c === c) p.v = p.y === 0 ? (1.1 + p.late) * power : p.v; });
   const live = (dt: number, t: number, time: number) => {
+    if (t < ARRIVE + 1.6) return;
     folk.forEach((p, i) => {
       if (p.wait >= 0) { p.wait -= dt; if (p.wait < 0) p.y = 0.001; }
       if (p.wait < 0 && p.y > 0) { p.v -= 9 * dt; p.y += p.v * dt; if (p.y <= 0) { p.y = 0; p.v = 0; } }
@@ -355,6 +356,10 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
       const gone = i < 3 ? 1 - ease((u(i) - CHAPTER) / 0.7) : 1;
       show(g, t >= END ? (i === 3 ? 1 : spring((idle - 0.5 - i * 0.18) / 0.6)) : gone);
     });
+
+    // Before the tiles open there is only the cube, so nothing else is drawn or worked out.
+    if (t < ARRIVE) sets.forEach((g) => { g.visible = false; });
+    people.forEach((m) => { m.visible = t > ARRIVE + 1.6; });
 
     // The cube falls in, then jumps from one tile to the next.
     const c = clamp(Math.floor((t - INTRO) / CHAPTER), 0, 3);

@@ -1,34 +1,56 @@
 "use client";
-import Link from "next/link";
-import { useState } from "react";
+import Link from "@/components/Go";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BranchIcon } from "@/components/BranchIcon";
 import { Burst } from "@/components/Burst";
 import { useDone, toggleDone } from "@/lib/progress";
 
-export type Tile = { slug: string; name: string; short: string; line: string; group: string; mix: string[]; ids: string[] };
+export type Tile = { slug: string; name: string; line: string; ids: string[] };
+export type Area = { id: string; name: string; line: string; tiles: Tile[] };
+export type Door = { id: string; name: string; line: string; icons: string[] };
 
-/** All branches. Pointing at one lights up the two it combines with. */
-export function BranchTiles({ tiles, small }: { tiles: Tile[]; small?: boolean }) {
+/** The first choice, shown on other pages as links. */
+export const Doors = ({ doors }: { doors: Door[] }) => (
+  <ul className="doors-5">{doors.map((d) => <li key={d.id}><Link href={`/tech/#${d.id}`}><DoorFace {...d} /></Link></li>)}</ul>
+);
+const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <BranchIcon key={x} slug={x} />)}</span><strong>{name}</strong><span>{line}</span></>;
+
+/** First an area, then one skill. Never everything at once. */
+export function Choose({ areas }: { areas: Area[] }) {
   const done = useDone();
-  const [on, setOn] = useState<Tile | null>(null);
+  const [at, setAt] = useState("");
+  const head = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const read = () => setAt(areas.some((a) => a.id === location.hash.slice(1)) ? location.hash.slice(1) : "");
+    const t = setTimeout(read, 0);
+    addEventListener("hashchange", read);
+    return () => { clearTimeout(t); removeEventListener("hashchange", read); };
+  }, [areas]);
+  const go = (id: string) => { location.hash = id; setAt(id); scrollTo({ top: 0 }); setTimeout(() => head.current?.focus({ preventScroll: true }), 0); };
+  const area = areas.find((a) => a.id === at);
   return (
-    <ul className={small ? "bt bt-small" : "bt"} onPointerLeave={() => setOn(null)}>
-      {tiles.map((t) => {
-        const count = t.ids.filter((id) => done.includes(id)).length;
-        return (
-          <li key={t.slug} className={on?.mix.includes(t.slug) ? "mixes" : ""} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(t); }}>
-            <Link href={`/tech/${t.slug}/`}>
-              <BranchIcon slug={t.slug} />
-              <span>
-                <strong>{small ? t.short : t.name}</strong>
-                {!small && <span>{t.line}</span>}
-                {count > 0 && <span className="branch-count">{count} of 5 done</span>}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="choose wrap">
+      <h1 ref={head} tabIndex={-1}>{area ? "Pick one skill" : "What do you want to work on?"}</h1>
+      {area ? <p className="lead">{area.name}. <button type="button" className="text-button" onClick={() => { history.replaceState(null, "", location.pathname); setAt(""); }}>Choose another area</button></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
+      <ul className="doors-5" hidden={!!area}>
+        {areas.map((a, i) => <li key={a.id} style={{ "--i": i } as CSSProperties}><button type="button" onClick={() => go(a.id)}><DoorFace id={a.id} name={a.name} line={a.line} icons={a.tiles.slice(0, 4).map((t) => t.slug)} /></button></li>)}
+      </ul>
+      {areas.map((a) => (
+        <ul key={a.id} className="bt" hidden={a.id !== at}>
+          {a.tiles.map((t, i) => {
+            const count = t.ids.filter((id) => done.includes(id)).length;
+            return (
+              <li key={t.slug} style={{ "--i": i } as CSSProperties}>
+                <Link href={`/tech/${t.slug}/`}>
+                  <BranchIcon slug={t.slug} />
+                  <span><strong>{t.name}</strong><span>{t.line}</span>{count > 0 && <span className="branch-count">{count} of {t.ids.length} done</span>}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
   );
 }
 
@@ -61,7 +83,7 @@ export function Route({ steps }: { steps: RouteStep[] }) {
           );
         })}
       </ol>
-      <p className="route-status" role="status">{next ? "Tap a number when you finish a step. It stays saved in this browser." : "All five done. Pick a branch below to mix it with."}</p>
+      <p className="route-status" role="status">{next ? "Tap a number when you finish a step. It stays saved in this browser." : "All five done. Pick one below to mix it with."}</p>
     </>
   );
 }

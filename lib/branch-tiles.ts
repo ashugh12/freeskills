@@ -1,4 +1,13 @@
+import type { Area, Tile } from "@/components/Branches";
 import { branches, stepId } from "@/content/branches";
-import type { Tile } from "@/components/Branches";
+import { areas, skill, stageId, stages } from "@/content/skills";
 
-export const branchTiles: Tile[] = branches.map((b) => ({ slug: b.slug, name: b.name, short: b.short, line: b.line, group: b.group, mix: b.mix.map(([slug]) => slug), ids: b.steps.map((s) => stepId(b, s)) }));
+/** Name, line and progress steps of a skill or a branch. */
+export function tile(slug: string): Tile {
+  const k = skill(slug), b = branches.find((x) => x.slug === slug);
+  if (k) return { slug, name: k.name, line: k.line, ids: stages.map(([id]) => stageId(slug, id)) };
+  return { slug, name: b!.name, line: b!.line, ids: b!.steps.map((s) => stepId(b!, s)) };
+}
+export const areaTiles: Area[] = areas.map((a) => ({ id: a.id, name: a.name, line: a.line, tiles: a.items.map(tile) }));
+/** Only the first choice, for pages that link here. */
+export const areaDoors = areas.map(({ id, name, line, items }) => ({ id, name, line, icons: items.slice(0, 4) }));

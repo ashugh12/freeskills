@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { Keys } from "@/components/Keys";
 import { checkedLabel } from "@/components/Lesson";
 import { DoneMark, ProjectDone, RoleButton } from "@/components/Progress";

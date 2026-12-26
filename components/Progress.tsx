@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { useState } from "react";
 import { Burst } from "@/components/Burst";
 import type { Outline } from "@/content";

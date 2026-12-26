@@ -8,7 +8,7 @@ import type { Places, Stage } from "@/lib/stage";
 import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
-const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["foot", 8], ["key", 8.4]];
+const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["key", 8]];
 const rest = "Free skills for people who want to make things. No login, no sign-up.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -16,6 +16,8 @@ const chapters = [
   { line: "Share it.", text: "Be the missing piece in an open source project. Google Summer of Code even pays people to do it." },
   { line: "Earn from it.", text: "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee." },
 ];
+/** The opening plays a little faster than the rest. */
+const QUICK = 1.4;
 const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(([name]) => name).join(" "); if (document.documentElement.dataset.shown !== now) document.documentElement.dataset.shown = now; };
 
@@ -33,7 +35,7 @@ export function Film() {
   const [down, setDown] = useState(false);
 
   useEffect(() => {
-    let raf = 0, gone = false, before = 0, slow = 0, seen = 0;
+    let raf = 0, gone = false, before = 0, slow = 0, seen = 0, skip = false;
     const root = film.current!, el = canvas.current!, c = clock.current, off: (() => void)[] = [];
     const still = quiet();
     const setQuiet = setTimeout(() => { if (localStorage.getItem("freeskills-sound") === "off") { setSoundOn(false); setSound(false); } }, 0);
@@ -58,6 +60,11 @@ export function Film() {
 
     (async () => {
       try {
+        // The words come first. The 3D part loads when the browser has a free moment, and not at all on a weak or data-saving device.
+        const me = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+        if (me.connection?.saveData || (me.deviceMemory ?? 8) <= 2) throw new Error("light version");
+        await new Promise<void>((go) => ("requestIdleCallback" in window ? requestIdleCallback(() => go(), { timeout: 900 }) : setTimeout(go, 200)));
+        if (gone) return;
         const [{ createStage }] = await Promise.all([import("@/lib/stage"), document.fonts.load('600 40px "Instrument Sans Variable"')]);
         if (gone) return;
         const type = (letters.current = createLetters(root));
@@ -69,7 +76,6 @@ export function Film() {
         const trace = (row: number, x: number, right: boolean) => {
           if (row >= 1) type.trace(Math.min(row, 5) - 1, x - root.getBoundingClientRect().left, row > 4 || right);
           if (row >= 5) root.querySelectorAll<HTMLElement>(".lead span:not(.on)").forEach((w) => { if (row > 5 || w.getBoundingClientRect().left < x) w.classList.add("on"); });
-          if (row >= 6) { const a = root.querySelector<HTMLElement>(".film-actions")!, r = a.getBoundingClientRect(); a.style.setProperty("--made", `${Math.max(-20, x - r.left)}px`); }
         };
         const on = <K extends keyof WindowEventMap>(name: K, f: (e: WindowEventMap[K]) => void, passive = true) => { addEventListener(name, f, { passive }); off.push(() => removeEventListener(name, f)); };
         const fit = () => { s.resize(measure()); type.measure(); };
@@ -103,8 +109,10 @@ export function Film() {
         const frame = (ms: number) => {
           raf = requestAnimationFrame(frame);
           const dt = Math.min(0.05, (ms - (before || ms)) / 1000); before = ms;
-          if (seen < 90 && dt) { seen++; if (dt > 0.036) slow++; if (seen === 90 && slow > 50) s.lighten(); }
-          if (c.playing) { if (!s.holding() && c.t < END) c.t = Math.min(END, c.t + dt); if (c.t >= END) c.idle += dt; }
+          if (seen < 45 && dt) { seen++; if (dt > 0.036) slow++; if (seen === 45 && slow > 22) s.lighten(); }
+          // Nothing is moving after the end except the slow idle, so half the frames are enough.
+          if (c.t >= END && !s.holding() && c.idle > 1 && (skip = !skip)) { before = ms - dt * 1000; return; }
+          if (c.playing) { if (!s.holding() && c.t < END) c.t = Math.min(END, c.t + dt * (c.t < INTRO ? QUICK : 1)); if (c.t >= END) c.idle += dt; }
           if (c.t < INTRO) show(c.t); else if (c.t < INTRO + 0.5) show(99);
           type.step(dt);
           s.draw(c.t, c.idle, c.playing || s.holding() || quiet() ? dt : 0);
@@ -112,7 +120,7 @@ export function Film() {
         };
         raf = requestAnimationFrame(frame);
         setLook("ready");
-      } catch { show(99); setLook("still"); root.querySelectorAll<HTMLElement>("[data-l]").forEach((n) => { n.style.opacity = "1"; n.style.transform = ""; }); }
+      } catch { show(99); setLook("still"); root.querySelectorAll<HTMLElement>("[data-l]").forEach((n) => { n.style.color = ""; n.style.transform = ""; }); }
     })();
     return () => { gone = true; clearTimeout(setQuiet); cancelAnimationFrame(raf); off.forEach((f) => f()); hush(); stage.current?.dispose(); stage.current = null; delete document.documentElement.dataset.shown; };
   }, []);
