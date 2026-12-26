@@ -109,3 +109,24 @@ Computer use: Model screen देखता है और mouse-keyboard चल�
 Durable execution: Run जो restart होने पर भी बचा रहे।
 Semantic caching: उसी मतलब वाले सवाल के लिए पुराना जवाब फिर इस्तेमाल करना।
 Shadow mode: Agent लोगों के साथ-साथ काम करता है, पर उसके नतीजे की सिर्फ़ तुलना होती है।
+Agent skill: निर्देशों का folder, जिसे agent तभी खोलता है जब काम को उसकी ज़रूरत हो।
+Agent-to-agent protocol: एक agent दूसरे को कैसे ढूँढता है, काम देता है और उस पर नज़र रखता है। छोटा नाम A2A।
+Agent card: छोटी file जिसमें agent बताता है कि वह क्या कर सकता है।
+AGENTS.md: Project की वह file जिसे coding agents सबसे पहले पढ़ते हैं।
+Code mode: Agent tools को एक-एक करके बुलाने के बजाय उन्हें बुलाने वाला छोटा program लिखता है।
+Confused deputy: कमज़ोर user को कुछ मिल जाता है, क्योंकि agent के पास ताकतवर key है।
+Context rot: Context लंबा और बिखरा हो, तो जवाब ख़राब होने लगते हैं।
+Episodic memory: क्या हुआ था, और कब।
+Semantic memory: जो बातें सच हैं, जैसे customer की भाषा।
+Procedural memory: काम कैसे करते हैं, जैसे skills और नियम।
+Lethal trifecta: निजी data, बाहर का text और बाहर भेजने का रास्ता। तीनों साथ हों तो ख़तरनाक।
+MCP resource: Data जो server पढ़ने के लिए देता है।
+Progressive disclosure: पहले छोटी list दिखाओ, पूरी जानकारी ज़रूरत पर ही।
+Subagent: सहायक जिसका अपना context हो और जो सिर्फ़ छोटा नतीजा लौटाए।
+Supervisor: Agent जो तय करता है कि अगला काम कौन सा agent करेगा।
+Tool poisoning: Tool का ऐसा विवरण जिसमें agent के लिए छुपे हुए हुक्म हों।
+Tool search: एक tool जो बहुत सारे tools में से सही वाला ढूँढ दे।
+Trajectory: एक run के सारे steps, काम मिलने से अंत तक।
+Worktree: उसी project का दूसरा folder, ताकि दो agents एक-दूसरे का काम न बिगाड़ें।
+Barge-in: Voice agent बोल रहा हो और इंसान बीच में बोल दे, तो वह रुक जाता है।
+Success at k: k की k कोशिशें सही, या k में से कम से कम एक सही। बताएँ कि आपका मतलब कौन सा है।

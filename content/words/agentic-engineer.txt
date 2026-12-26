@@ -118,3 +118,25 @@ Computer use: The model looks at the screen and controls mouse and keyboard.
 Durable execution: A run that survives a restart.
 Semantic caching: Reusing an answer for a question with the same meaning.
 Shadow mode: The agent works beside people, but its result is only compared.
+# tech | Words of this year
+*Agent skill: A folder of instructions that the agent opens only when a task needs it.
+*Agent-to-agent protocol: How an agent finds another agent, gives it a task and follows it. Short name A2A.
+Agent card: A small file where an agent says what it can do.
+AGENTS.md: The file in a project that coding agents read first.
+*Code mode: The agent writes a small program that calls the tools, instead of calling them one by one.
+*Confused deputy: A weak user gets something because the agent has a strong key.
+*Context rot: Answers get worse when the context is long and messy.
+*Episodic memory: What happened, and when.
+*Semantic memory: Facts that are true, such as a customer's language.
+*Procedural memory: How to do things, such as skills and rules.
+*Lethal trifecta: Private data, outside text and a way to send out. Together they are dangerous.
+MCP resource: Data that a server offers to read.
+*Progressive disclosure: Show a short list first, and details only when needed.
+*Subagent: A helper with its own context that returns only a short result.
+Supervisor: An agent that decides which other agent works next.
+Tool poisoning: A tool description that hides orders for the agent.
+*Tool search: One tool that finds the right tool among many.
+*Trajectory: All steps of one run, from the task to the end.
+Worktree: A second working folder of the same project, so two agents do not disturb each other.
+Barge-in: The person speaks while a voice agent is talking, and it stops.
+*Success at k: Right in all k tries, or at least once in k tries. Say which one you mean.

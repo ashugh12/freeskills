@@ -4,7 +4,7 @@ import { AiWork } from "@/components/AiWork";
 import { Detective, Shelves, Videos } from "@/components/BackendParts";
 import { DeepTeacher } from "@/components/DeepTeacher";
 import { AiTools, RepoCards } from "@/components/FrontendPage";
-import { Packs, PromptLab, RoleCards, Rooms } from "@/components/FrontendParts";
+import { Joins, Packs, PromptLab, RoleCards, Rooms } from "@/components/FrontendParts";
 import { docsRoom, giveRoom } from "@/components/Guide";
 import { Machine } from "@/components/Machine";
 import { aiTools } from "@/content/backend/tools";
@@ -20,6 +20,7 @@ export const DeepHero = ({ slug, name, area, d }: { slug: string; name: string; 
 export const bodyOf = ({ slug, d, compete, certificates }: { slug: string; d: Deep; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => ({
   ideas: [d.ask.ideas, <Rooms key="i" rooms={[
     { id: "read", name: "Read", body: <Packs packs={d.packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /> },
+    ...(d.patterns ? [{ id: "patterns", name: "Patterns", body: <><p className="lead">Six ways to connect models. Interviews ask for them by name.</p><Joins cards={d.packs.flatMap((p) => p.reads).filter((r) => d.patterns![r.slug]).map(({ slug, title, hook }) => ({ slug, title, hook, path: d.patterns![slug] }))} /></> }] : []),
     { id: "watch", name: "Watch", body: <Videos videos={d.videos} /> },
   ]} />],
   tools: [d.ask.tools, <Rooms key="t" rooms={[

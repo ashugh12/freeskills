@@ -1116,3 +1116,33 @@ body:has(.jobs-page) .site-footer { position: sticky; bottom: 0; z-index: 9; bac
 .other:is(:lang(ja), :lang(zh)) :is(.his, .walk-qube em, .you-count, .room3-talk > p, .today-count, .step-say em, .words-show, .stop em) { font-family: inherit; }
 @media (max-width: 420px) { html:not([lang="en"]) .site-header .wrap > nav { gap: 2px 11px; } html:not([lang="en"]) .site-header nav > a { font-size: 14px; } }
 @media (max-width: 420px) { .other:is(:lang(de), :lang(fr)) .ask-options[data-many="true"] { grid-template-columns: 1fr; gap: 7px; } .other:is(:lang(de), :lang(fr)) .ask-options[data-many="true"] button { padding: 8px 14px; } .other .steps nav .walk [data-kind="far"] { margin-inline: -3px; } html[lang="fr"] .site-header .wrap > nav { gap: 2px 9px; } html[lang="fr"] .site-header nav > a { font-size: 13px; } }
+
+/* One line of small cards, five in view, the rest to the side */
+.row { position: relative; }
+.row > ul { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 5); gap: 12px !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 6px 1px 12px !important; margin: 0 !important; }
+.row > ul::-webkit-scrollbar { display: none; } .row > ul > li { scroll-snap-align: start; }
+.row-go { display: flex; justify-content: flex-end; gap: 8px; margin: 2px 0 8px; }
+.row-go button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #c6c2d2; border-radius: 99px; background: #fff; color: var(--ink); cursor: pointer; } .row-go button:hover:not(:disabled) { background: #eeebf9; } .row-go button:disabled { opacity: .35; cursor: default; }
+.row-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.row .lc { min-height: 236px; padding: 16px; border-radius: 20px; } .row .lc:hover { transform: translateY(-3px) !important; }
+.row .lc-kind { font-size: 14px; margin-bottom: 10px; } .row .lc .sign { margin-bottom: 10px; } .row .lc :is(.sign.number, .sign.date b) { font-size: 40px; } .row .lc .sign.date { font-size: 16px; } .row .lc svg.sign { height: 40px; }
+.row .lc h3 { font-size: 17.500px; line-height: 1.2; letter-spacing: -.015em; margin-bottom: 6px; } .row .lc-line { font-size: 14.500px; line-height: 1.38; margin-bottom: 8px; } .row .lc-note { font-size: 13.500px; line-height: 1.35; margin-bottom: 8px; padding-left: 9px; border-left-width: 2px; } .row .lc-by { font-size: 13px; line-height: 1.35; }
+.row .role-cards > li { min-height: 258px !important; } .row .role-cards > li > * { border-radius: 20px; padding: 16px; min-height: 0 !important; }
+.row .role-cards > li > button .ico { width: 32px; height: 32px; } .row .role-cards > li > button strong { font-size: 18px; line-height: 1.18; letter-spacing: -.02em; } .row .role-cards > li > button span { font-size: 14.500px; line-height: 1.35; }
+.row .turn-back { font-size: 13.500px; line-height: 1.34; display: flex; flex-direction: column; } .row .turn-back .turn-years { font-size: 15px; margin-bottom: 5px; } .row .turn-back ul { padding-left: 15px; margin-bottom: 6px; } .row .turn-back p { margin-bottom: 6px; } .row .turn-back a { margin-top: auto; }
+@media (max-width: 1180px) { .row > ul { grid-auto-columns: 212px; } } @media (max-width: 620px) { .row-go { display: none; } .row { margin-right: -20px; } .row > ul { grid-auto-columns: min(216px, 62vw); padding-right: 24px !important; } }
+
+/* Links look like something to press. In a card the whole card is the link, so its title only changes colour. */
+a { text-decoration: none; }
+main :is(h2, h3, h4) a { text-decoration: none !important; color: inherit; transition: color .15s; } main :is(h2, h3, h4) a:hover { color: #5f52a6; }
+:is(.pit-words p, .hero-back p, .branch header p, .words + .fine, .words p.fine, .take-skill, .stack-info, .fine, .crumb, .read-page > p, .glossary > p, .ask-foot, .listing, .muted, .platform-source, .about-by, .finish-actions, .read-links li, .talks p, .picks li, .otherlang li, .doc-skip, .shelves li, ol > li > b, .resources div, .before li, .earn-page section > p, .earn-page dd, .field-page section > p, .repo-page section > p, .project td, table td, .others li, .lesson article section > p) a:not(.button),
+.text-button, .words-test, .graph-back button { display: inline-block; padding: 4px 13px; border: 1px solid #c6c2d2 !important; border-radius: 99px; background: #fff !important; color: var(--ink) !important; font-size: .94em; font-weight: 600; line-height: 1.35; text-decoration: none !important; cursor: pointer; transition: background .15s, border-color .15s; }
+:is(.pit-words p, .hero-back p, .branch header p, .words + .fine, .words p.fine, .take-skill, .stack-info, .fine, .crumb, .read-page > p, .glossary > p, .ask-foot, .listing, .muted, .platform-source, .about-by, .finish-actions, .read-links li, .talks p, .picks li, .otherlang li, .doc-skip, .shelves li, ol > li > b, .resources div, .before li, .earn-page section > p, .earn-page dd, .field-page section > p, .repo-page section > p, .project td, table td, .others li, .lesson article section > p) a:not(.button):hover,
+:is(.text-button, .words-test, .graph-back button):hover { background: #eeebf9 !important; border-color: #8f83cc !important; }
+.take-skill a:not(.button) { padding: 11px 18px; border-radius: 10px; font-size: 1em; }
+.turn-back a { display: block; padding: 7px 10px; border-radius: 10px; background: #fff; color: var(--ink); text-align: center; text-decoration: none; } .turn-back a:hover { background: #dfdaf4; }
+.site-footer p a { padding: 4px 12px; border: 1px solid #d9d7e2; border-radius: 99px; text-decoration: none; background: #fff; color: var(--ink); font-size: 15px; } .site-footer p a:hover { background: #eeebf9; border-color: #8f83cc; } .site-footer p:has(a) { gap: 8px; }
+.others ul { gap: 10px !important; } .take-skill > div > a:not(.button) { padding: 12px 18px !important; border-radius: 10px !important; font-size: 1em !important; }
+.play .book { fill: none !important; stroke: #fff !important; }
+.read-links { list-style: none !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; } .read-links li { margin: 0 !important; padding: 0 !important; }
+.reader header a, .side-video header a { padding: 7px 14px; border: 1px solid #c6c2d2; border-radius: 99px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; } .reader header a:hover, .side-video header a:hover { background: #eeebf9; }
