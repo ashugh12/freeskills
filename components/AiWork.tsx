@@ -1,5 +1,5 @@
 import Link from "@/components/Go";
-import { Icon3D, iconFor, toneOf } from "@/components/Icon3D";
+import { CompanyLogo, LogoNote } from "@/components/CompanyLogo";
 import { jobSources, jobs } from "@/content/jobs";
 import { platforms } from "@/content/platforms";
 
@@ -18,13 +18,13 @@ export function AiWork({ slug }: { slug: string }) {
         const p = platforms.find((x) => x.id === j.platform)!;
         return (
           <li key={j.title + j.platform + j.pay} data-india={j.india}>
-            <Icon3D slug={iconFor(j.title)} tone={toneOf(j.platform)} />
+            <CompanyLogo id={p.id} name={p.name} />
             <div><h4><a href={p.referral ?? p.url} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{j.title}<span className="sr-only"> (opens {p.name} in a new tab)</span></a></h4><p>{p.name}{p.referral && <span>, referral link</span>}</p>{j.needs && <p className="job-needs">{j.needs}</p>}</div>
             <p className="job-pay"><b>{j.pay}</b> an hour</p>
           </li>
         );
       })}</ul>
-      <p className="fine">Pay is in US dollars, as advertised, last seen {day(seen)}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work. <Link href="/platforms/">What to know about each platform</Link>.</p>
+      <p className="fine">Pay is in US dollars, as advertised, last seen {day(seen)}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work. <Link href="/platforms/">What to know about each platform</Link>. <LogoNote /></p>
     </section>
   );
 }

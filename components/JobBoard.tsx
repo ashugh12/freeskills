@@ -1,5 +1,5 @@
 "use client";
-import { Company3D } from "@/components/Icon3D";
+import { CompanyLogo, LogoNote } from "@/components/CompanyLogo";
 import { useEffect, useState } from "react";
 import type { FieldId, Job } from "@/content/jobs";
 
@@ -42,11 +42,12 @@ export function JobBoard({ jobs, fields, platforms }: { jobs: Job[]; fields: Nam
         <label className="board-check"><input type="checkbox" checked={india} onChange={(e) => setIndia(e.target.checked)} />Names India</label>
       </div>
       <p className="muted" aria-live="polite">{shown.length} {shown.length === 1 ? "role" : "roles"}</p>
+      <p className="fine"><LogoNote /></p>
       {groups.length === 0 && <p>No role matches. Try another word, or choose all fields.</p>}
       {groups.map(({ p, list }) => (
         <section key={p.id} aria-labelledby={`jobs-${p.id}`}>
           <div className="board-head">
-            <Company3D id={p.id} name={p.name} />
+            <CompanyLogo id={p.id} name={p.name} />
             <div><h2 id={`jobs-${p.id}`}>{p.name}</h2><p>{p.seen}</p></div>
             <div>
               <a className="button small" href={p.url} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>Apply on {p.name}<span className="sr-only"> (opens in a new tab)</span></a>

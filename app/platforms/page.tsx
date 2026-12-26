@@ -1,4 +1,4 @@
-import { Company3D } from "@/components/Icon3D";
+import { CompanyLogo, LogoNote } from "@/components/CompanyLogo";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { formatDate } from "@/components/Lesson";
@@ -37,11 +37,12 @@ export default function Platforms() {
 
       <section aria-labelledby="list">
         <h2 id="list">Platforms, in alphabetical order</h2>
+        <p className="muted"><LogoNote /></p>
         <ul className="platform-list">
           {platforms.map((p) => (
             <li key={p.id}>
               <div>
-                <Company3D id={p.id} name={p.name} />
+                <CompanyLogo id={p.id} name={p.name} />
                 <h3>{p.name}</h3>
                 <p>{p.work}</p>
               </div>
