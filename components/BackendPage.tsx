@@ -1,3 +1,4 @@
+import { Icon3D } from "@/components/Icon3D";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { BackendLab, Detective, FarAway, OtherLang, Shelves, Talks, Teacher, Videos } from "@/components/BackendParts";
@@ -13,7 +14,7 @@ const brief = ({ slug, title, hook }: { slug: string; title: string; hook: strin
 export const BackendHero = ({ area }: { area: ReactNode }) => (
   <>
     <header className="hero-back">
-      <div>{area}<h1>Backend engineer</h1><p className="lead">AI writes the code. You decide what must never go wrong, and find out why it did.</p></div>
+      <div><Icon3D slug="backend" big />{area}<h1>Backend engineer</h1><p className="lead">AI writes the code. You decide what must never go wrong, and find out why it did.</p></div>
       <Teacher />
     </header>
     <ServerRoom />

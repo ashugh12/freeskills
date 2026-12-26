@@ -7,6 +7,7 @@ import { aiTools, libs, repos } from "../content/frontend/tools";
 import { libraries } from "../lib/reads";
 import { langs } from "../content/backend/build";
 import * as back from "../content/backend/tools";
+import { deeps } from "../content/deep";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
@@ -23,6 +24,11 @@ const named = new Map<string, string>([
   ...back.repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `backend repo: ${r.name}`]),
   ...back.talks.map((t): [string, string] => [t.url, `backend talk: ${t.name}`]),
   ...back.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `backend video: ${v.title} | ${v.by}`])),
+  ...Object.entries(deeps).flatMap(([k, d]): [string, string][] => [
+    ...d.shelves.flatMap((g) => g.tools.map(([n, , u]): [string, string] => [u, `${k} tool: ${n}`])),
+    ...d.repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `${k} repo: ${r.name}`]),
+    ...d.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `${k} video: ${v.title} | ${v.by}`])),
+  ]),
   ...langs.flatMap((l): [string, string][] => [[l.course[1], `backend course: ${l.course[0]} | ${l.course[2]}`], [l.docs[1], `backend guide: ${l.docs[0]}`]]),
   ...libs.map((l): [string, string] => [l.url, `frontend library: ${l.name}`]),
   ...aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `frontend AI tool: ${t.name}`])),
