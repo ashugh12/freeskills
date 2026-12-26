@@ -3,7 +3,8 @@
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
-import { aiTools, libs, repos } from "../content/frontend/tools";
+import { aiTools, libs, repos, videos as frontVideos } from "../content/frontend/tools";
+import { docs, give } from "../content/guide";
 import { libraries } from "../lib/reads";
 import { langs } from "../content/backend/build";
 import * as back from "../content/backend/tools";
@@ -34,6 +35,9 @@ const named = new Map<string, string>([
   ...aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `frontend AI tool: ${t.name}`])),
   ...repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `frontend repo: ${r.name}`]),
   ...skills.flatMap((k) => k.tools.map((t): [string, string] => [t.url, `${k.slug}: ${t.name}`])),
+  ...Object.entries(docs).flatMap(([k, l]) => l.flatMap((d) => d.read.filter((r) => r[1] !== null).map(([t, u]): [string, string] => [u || d.home, `${k} docs, ${d.tool}: ${t}`]))),
+  ...Object.entries(give).flatMap(([k, l]) => l.map((g): [string, string] => [`https://github.com/${g.repo}`, `${k} open source: ${g.name}`])),
+  ...frontVideos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `frontend video: ${v.title} | ${v.by}`])),
 ]);
 const urls = [...new Set([
   ...named.keys(),
