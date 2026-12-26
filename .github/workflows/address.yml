@@ -1,0 +1,14 @@
+name: Address test
+on: push
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in http://thefreeskills.com/ http://thefreeskills.com/learn/ https://thefreeskills.com/ http://www.thefreeskills.com/ https://www.thefreeskills.com/ https://ashugh12.github.io/freeskills/learn/ http://ashugh12.github.io/freeskills/learn/; do
+            echo "== $u"; curl -sS -o /tmp/b -m 20 -w "%{http_code} to:%{redirect_url} ssl:%{ssl_verify_result}\n" "$u" 2>&1 || true; grep -o "<title>[^<]*" /tmp/b | head -1; rm -f /tmp/b
+          done
+          echo "== files"; curl -s http://thefreeskills.com/ | grep -oE '(src|href)="/[^"]*\.(css|js)"' | head -3
+          f=$(curl -s http://thefreeskills.com/ | grep -oE 'href="/[^"]*\.css"' | head -1 | cut -d'"' -f2); curl -s -o /dev/null -w "css %{http_code}\n" "http://thefreeskills.com$f"
+          echo "== certificate"; echo | openssl s_client -connect thefreeskills.com:443 -servername thefreeskills.com 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+          echo "== dns"; for s in dns1.bigrock.in dns2.bigrock.in dns3.bigrock.in dns4.bigrock.in 8.8.8.8 1.1.1.1; do echo "$s: $(dig +short A thefreeskills.com @$s | sort | tr '\n' ' ') www: $(dig +short CNAME www.thefreeskills.com @$s)"; done; dig +short AAAA thefreeskills.com; dig +short CAA thefreeskills.com
