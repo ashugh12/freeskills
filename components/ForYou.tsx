@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { LearnCard, MiniCard } from "@/components/LearnCard";
+import { MiniCard } from "@/components/LearnCard";
+import { PlanBoard } from "@/components/PlanBoard";
 import { Doors, type Door } from "@/components/Branches";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
@@ -16,12 +17,12 @@ const words: Record<string, string> = { tech: "Tech and science", business: "Bus
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[]; children: ReactNode }) {
+export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doors: Door[]; dailies: Record<string, readonly string[]>; children: ReactNode }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
-  const [now, setNow] = useState("");
+  const [now, setNow] = useState(""), [skill, setSkill] = useState("");
   const [all, setAll] = useState(false);
-  const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLUListElement>(null), head = useRef<HTMLHeadingElement>(null);
+  const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null);
   const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
   const open = useMemo(() => cards.filter((x) => !x.until || !now || x.until >= now), [cards, now]);
   const ready = at >= questions.length;
@@ -31,6 +32,8 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
   useEffect(() => {
     const t = setTimeout(() => {
       setNow(today());
+      // The skill they worked on last decides the small task of the day.
+      try { const done: string[] = JSON.parse(localStorage.getItem("freeskills-path-v1") ?? "[]"); setSkill(done.filter((x) => x.startsWith("skill/")).at(-1)?.split("/")[1] ?? ""); } catch {}
       try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); setAt(questions.length); } } catch {}
     }, 0);
     return () => clearTimeout(t);
@@ -42,8 +45,8 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
     const start = from.current;
     if (!ready || !start || !board.current) return;
     from.current = null;
-    [...board.current.children].forEach((el, i) => {
-      const b = el.getBoundingClientRect(), a = start.get((el as HTMLElement).dataset.card!), x = a ? a.left + a.width / 2 - b.left - b.width / 2 : 0, y = a ? a.top + a.height / 2 - b.top - b.height / 2 : 500;
+    [...board.current.querySelectorAll<HTMLElement>("[data-card]")].forEach((el, i) => {
+      const b = el.getBoundingClientRect(), a = start.get(el.dataset.card!), x = a ? a.left + a.width / 2 - b.left - b.width / 2 : 0, y = a ? a.top + a.height / 2 - b.top - b.height / 2 : 500;
       el.animate([
         { transform: `translate(${x}px, ${y}px) rotate(${i % 2 ? 24 : -20}deg) scale(${a ? Math.min(1, a.width / b.width) : 0.5})`, opacity: a ? 1 : 0 },
         { transform: `translate(${x * 0.2}px, ${y * 0.2 - 46}px) rotate(${i % 2 ? -4 : 4}deg) scale(1.04)`, opacity: 1, offset: 0.62 },
@@ -67,7 +70,8 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
   const again = () => { moved.current = true; setAnswers({}); setAt(0); setAll(false); try { localStorage.removeItem(KEY); } catch {} };
 
   if (ready) {
-    const first = chosen[0]?.kind === "map" ? chosen[0] : null;
+    // Without a skill in progress, everybody gets a small task that needs no setup.
+    const slug = skill in dailies ? skill : "everyone";
     // The skills come first. The plan below them is smaller.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
@@ -82,7 +86,7 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
           <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
           {mine}
-          <ul className="you-board you-plan" ref={board}>{chosen.map((x, i) => <LearnCard key={x.id} card={x} order={i} first={x === first} />)}</ul>
+          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} />
           <div className="you-more">
             <p>{chosen.length} chosen from {open.length}. Finish the first one before you open the others.</p>
             <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
