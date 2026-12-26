@@ -22,7 +22,7 @@ export default function About() {
     ["Do you work with these companies?", <p key="c">No. The names and logos are examples of companies that pay for skills like these. FreeSkills is not connected to them, and they do not endorse it.</p>],
     ["Will I get a job?", <p key="d">Nobody can promise that. Titles and requirements come from real job listings. They show what some employers ask for, and some of these roles ask for years of experience.</p>],
     ["What has been checked?", <div key="e"><p>In our lessons, {checked} of {links.length} linked pages show the date they were last checked. The rest, mostly YouTube videos, say &quot;Not checked recently&quot;. Every Python sample has been run.</p><p>The lessons were drafted with AI help. If something is wrong, please <a href={`${site.repo}/issues/new`}>report it</a> and say which page it is on.</p></div>],
-    ["What do you know about me?", <p key="f">Nothing. There are no accounts. Your progress is saved only in this browser, so clearing its data clears your progress.</p>],
+    ["What do you know about me?", <p key="f">Not who you are. There are no accounts and no cookies. Your progress is saved only in this browser, so clearing its data clears your progress. We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>: which page was opened, the country, the kind of browser and screen, the site you came from, and presses on a referral link or a finished step. It does not follow you to other sites.</p>],
   ];
   return (
     <div className="about wrap">

@@ -9,6 +9,7 @@ import { Icon as Picture } from "@/components/Icon";
 import { Toy } from "@/components/Toy";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
+import { countEvent } from "@/lib/count";
 import { useDone } from "@/lib/progress";
 import { enter } from "@/lib/turn";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
@@ -82,7 +83,7 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
     moved.current = true; setAnswers(next); latest.current = next;
     try { sessionStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     if (at < questions.length - 1) { enter(`q${at + 2}`, `q${at + 1}`); setAt(at + 1); return; }
-    enter("plan", `q${at + 1}`);
+    enter("plan", `q${at + 1}`); countEvent(`plan/${next.field}`);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     const deal = () => {
       if (!calm()) from.current = new Map([...wall.current!.querySelectorAll<HTMLElement>("[data-mini]")].map((el) => [el.dataset.mini!, el.getBoundingClientRect()]));

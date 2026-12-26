@@ -3,6 +3,7 @@ import Link from "@/components/Go";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/caveat";
 import "./globals.css";
+import { Count } from "@/components/Count";
 import { Keep } from "@/components/Keep";
 import { Grid } from "@/components/Grid";
 import { AskLang, Foot, Menu, Skip } from "@/components/Shell";
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Keep />
+        <Count />
         <Grid />
         <Skip />
         <header className="site-header">
