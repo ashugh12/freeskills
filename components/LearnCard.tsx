@@ -9,13 +9,13 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en
 function Sign({ card }: { card: Card }) {
   if (card.kind === "certificate") return (
     <svg className="sign" viewBox="0 0 64 80" aria-hidden="true">
-      <path d="M20 44l-7 32 19-10 19 10-7-32z" fill="#4f86e8" />
-      <path d="M32 2l7 5 8-1 3 8 8 4-1 8 5 6-5 7 1 8-8 3-3 8-8-1-7 5-7-5-8 1-3-8-8-3 1-8-5-7 5-6-1-8 8-4 3-8 8 1z" fill="#ffc61a" />
-      <path d="M22 32l7 7 14-14" fill="none" stroke="#17171b" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 44l-7 32 19-10 19 10-7-32z" fill="#8ba3ef" />
+      <path d="M32 2l7 5 8-1 3 8 8 4-1 8 5 6-5 7 1 8-8 3-3 8-8-1-7 5-7-5-8 1-3-8-8-3 1-8-5-7 5-6-1-8 8-4 3-8 8 1z" fill="#ffd481" />
+      <path d="M22 32l7 7 14-14" fill="none" stroke="#2a2c40" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
   if (card.kind === "repo") return (
-    <svg className="sign" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14v36M18 34c18 0 26-4 26-16" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /><circle cx="18" cy="12" r="8" fill="#4f86e8" /><circle cx="18" cy="52" r="8" fill="#4f86e8" /><circle cx="44" cy="14" r="8" fill="#ffc61a" /></svg>
+    <svg className="sign" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14v36M18 34c18 0 26-4 26-16" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /><circle cx="18" cy="12" r="8" fill="#8ba3ef" /><circle cx="18" cy="52" r="8" fill="#8ba3ef" /><circle cx="44" cy="14" r="8" fill="#ffd481" /></svg>
   );
   if (card.kind === "advice") return <svg className="sign" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 28C4 12 12 4 26 2v9c-6 2-9 5-9 9h9v24H4zM36 28C36 12 44 4 58 2v9c-6 2-9 5-9 9h9v24H36z" fill="currentColor" /></svg>;
   if (card.kind === "hackathon") { const [d, m] = card.big!.split(" "); return <span className="sign date"><b>{d}</b>{m}</span>; }

@@ -1,7 +1,7 @@
 "use client";
 import type { PointerEvent, Ref } from "react";
 import { Burst } from "@/components/Burst";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 import { Today } from "@/components/SkillSteps";
 import type { Card, Kind } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
@@ -46,12 +46,12 @@ export function PlanBoard({ cards, daily, onDone, ref }: { cards: Card[]; daily:
     <div className="plan" ref={ref}>
       {first && <article className="plan-first" data-card={first.id} data-part="learn" onPointerMove={lean} onPointerLeave={rest}>
         <div><p className="plan-kind">Start here</p><h2><Go card={first} /></h2><p>{first.line}</p><Tick card={first} onDone={onDone} /></div>
-        <Icon3D slug="path" big />
+        <Picture slug="path" big />
       </article>}
       <Today slug={daily.slug} tasks={daily.tasks} />
       <ul className="plan-rest" data-left={others.length % 3}>{others.map(({ c, p }) => (
         <li key={c.id} data-card={c.id} data-part={p.id} onPointerMove={lean} onPointerLeave={rest}>
-          <Icon3D slug={iconOf(c)} />
+          <Picture slug={iconOf(c)} />
           <p className="plan-kind">{p.name}</p><h3><Go card={c} /></h3><p>{under(c)}</p><Tick card={c} onDone={onDone} />
         </li>
       ))}</ul>

@@ -3,7 +3,7 @@ import { Away } from "@/components/Away";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { CSSProperties } from "react";
-import { Field3D } from "@/components/Icon3D";
+import { FieldIcon } from "@/components/Icon";
 import { checkedLabel } from "@/components/Lesson";
 import { Mission } from "@/components/Mission";
 import { QuestMap } from "@/components/QuestMap";
@@ -33,7 +33,7 @@ export default async function FieldPage({ params }: Props) {
     <div className="field-page wrap" style={{ "--accent": f.color } as CSSProperties}>
       <TurnTo next={{ href: fieldSteps(f)[0].href!, label: fieldSteps(f)[0].title }} />
       <header>
-        <Field3D id={f.id} />
+        <FieldIcon id={f.id} />
         <h1>{f.name}</h1>
         <p className="lead">{f.line}</p>
       </header>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniCard } from "@/components/LearnCard";
-import { Mascot } from "@/components/Mascot";
+import { Jelly } from "@/components/Jelly";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
@@ -100,10 +100,10 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
       <>
         <section className="you" aria-labelledby="you"><div className="wrap">
           <header className="you-top">
-          <Mascot act="hop" cheer={cheer} />
+          <div className="you-stage"><Jelly cheer={cheer} solid="h1" cast={[{ look: "mascot", at: 0.13, size: 54, tone: "peach" }, { look: "mascot", at: 0.87, size: 47, tone: "lilac" }, { look: "ball", at: 0.45, size: 21, tone: "mint" }, { look: "box", at: 0.56, size: 20, tone: "blue" }, { look: "drop", at: 0.27, size: 19, tone: "butter" }, { look: "ball", at: 0.73, size: 14, tone: "butter" }]} />
           <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
           <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
-          <Mascot act="juggle" />
+          </div>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
           </header>
           {mine}

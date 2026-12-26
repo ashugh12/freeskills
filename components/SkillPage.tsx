@@ -8,7 +8,7 @@ import { tile } from "@/lib/branch-tiles";
 import { AiWork } from "@/components/AiWork";
 import { BackendHero, backendBody, OtherLang } from "@/components/BackendPage";
 import { bodyOf, DeepHero } from "@/components/DeepPage";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 import { deeps } from "@/content/deep";
 import { deepBody, FrontendHero } from "@/components/FrontendPage";
 import { Reader } from "@/components/Reader";
@@ -47,7 +47,7 @@ export function SkillPage({ k }: { k: Skill }) {
     grow: ["Get a little better every day", <div key="g">
       <Today slug={k.slug} tasks={k.daily} />
       <h3 className="sub">Add this skill next</h3>
-      <ul className="nexts">{k.next.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Icon3D slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
+      <ul className="nexts">{k.next.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Picture slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
       <h3 className="sub">People to follow on X</h3>
       <ul className="folk">{k.people.map(([name, handle, why]) => <li key={handle}><Out url={`https://x.com/${handle}`}><i aria-hidden="true">{name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</i><span><strong>{name}</strong><span>{why}</span></span></Out></li>)}</ul>
       <p className="fine">Do not ask for a job in the first message. Reply to one post with something useful you tried.</p>
@@ -59,7 +59,7 @@ export function SkillPage({ k }: { k: Skill }) {
   return (
     <div className="skill wrap">
       {deep ? <>{more ? <DeepHero slug={k.slug} name={k.name} d={more} area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : back ? <BackendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : <FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} />}<Reader skill={k.slug} /></> : <header>
-        <Icon3D slug={k.slug} big />
+        <Picture slug={k.slug} big />
         <div>
           <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>
           <h1>{k.name}</h1>

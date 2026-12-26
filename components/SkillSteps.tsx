@@ -1,5 +1,5 @@
 "use client";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Burst } from "@/components/Burst";
 import { Qube } from "@/components/Qube";
@@ -81,7 +81,7 @@ export function Today({ slug, tasks }: { slug: string; tasks: readonly string[] 
   const mark = () => { const v = did ? days.filter((d) => d !== now) : [...days, now]; setDays(v); try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
   return (
     <div className="today" data-did={did}>
-      <Icon3D slug="ai-inference" />
+      <Picture slug="today" />
       <p className="today-kind">Today, 15 minutes</p>
       <p className="today-task" style={{ visibility: now ? "visible" : "hidden" }}>{tasks[n]}</p>
       <button type="button" className="button small" aria-pressed={did} onClick={mark}>{did ? "Done for today" : "I did it"}</button>

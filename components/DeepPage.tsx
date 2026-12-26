@@ -1,4 +1,4 @@
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { Detective, Shelves, Videos } from "@/components/BackendParts";
@@ -12,7 +12,7 @@ import type { Deep } from "@/content/deep/types";
 
 export const DeepHero = ({ slug, name, area, d }: { slug: string; name: string; area: ReactNode; d: Deep }) => (
   <>
-    <header className="hero-back"><div><Icon3D slug={slug} big />{area}<h1>{name}</h1><p className="lead">{d.lead}</p></div><DeepTeacher t={d.teacher} /></header>
+    <header className="hero-back"><div><Picture slug={slug} big />{area}<h1>{name}</h1><p className="lead">{d.lead}</p></div><DeepTeacher t={d.teacher} /></header>
     <Machine scene={d.scene} />
   </>
 );

@@ -29,6 +29,7 @@ export function Qube({ mood = "calm", size = 84 }: { mood?: Mood; size?: number 
         {mood === "down" ? <path className="qube-out" d="M30 40l12 12M42 40L30 52M58 40l12 12M70 40L58 52" /> : <g className="qube-eyes"><rect x="28" y="36" width="17" height="21" rx="8.500" /><rect x="55" y="36" width="17" height="21" rx="8.500" />
           <g ref={eyes}><circle cx="36.500" cy="47" r="5" /><circle cx="63.500" cy="47" r="5" /></g></g>}
         {mood === "busy" && <path className="qube-sweat" d="M82 22c-5 7-6 9-6 12a6 6 0 0 0 12 0c0-3-1-5-6-12z" />}
+        <g className="qube-cheeks"><ellipse cx="23" cy="64" rx="6" ry="4" /><ellipse cx="77" cy="64" rx="6" ry="4" /></g>
         <path className="qube-mouth" d={mood === "happy" ? "M37 66c4 11 22 11 26 0z" : mood === "busy" ? "M40 70c3-4 6 4 10 0s7 4 10 0" : mood === "down" ? "M42 72c4-5 12-5 16 0" : "M42 68c4 4 12 4 16 0"} />
       </g>
     </svg>
