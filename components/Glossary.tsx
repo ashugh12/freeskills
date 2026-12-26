@@ -1,17 +1,18 @@
 import Link from "@/components/Go";
 import { branches } from "@/content/branches";
 import { skills } from "@/content/skills";
-import type { Lang } from "@/lib/lang";
+import { has, type Lang } from "@/lib/lang";
+import { translate } from "@/lib/translate";
 import { T } from "@/lib/say";
 import { wordsOf } from "@/lib/words";
 
 /** Every keyword of one skill with its meaning, on one page. */
 export function Glossary({ slug, lang = "en" }: { slug: string; lang?: Lang }) {
-  const k = [...skills, ...branches].find((x) => x.slug === slug)!, words = wordsOf(slug, lang), letters = [...new Set(words.map((x) => x.w[0].toUpperCase()))];
+  const k = [...skills, ...branches].find((x) => x.slug === slug)!, words = wordsOf(slug, lang), name = translate(lang, k.name), letters = [...new Set(words.map((x) => x.w[0].toUpperCase()))];
   return (
     <div className="glossary wrap">
-      <p><Link href={`/tech/${slug}/`}>{k.name}</Link></p>
-      <h1><T n={words.length}>{"{n} words to know"}</T></h1>
+      <p>{has(lang, `/tech/${slug}/`) ? <Link href={`/tech/${slug}/`}>{name}</Link> : <><Link href="/tech/"><T>Skills</T></Link>, <Link href={`/tech/${slug}/`} data-as-is hrefLang="en"><T name={name}>{"{name}, the full path in English"}</T></Link></>}</p>
+      <h1><T n={words.length} name={name}>{lang === "en" ? "{n} words to know" : "{name}: {n} words to know"}</T></h1>
       <p className="lead">{lang === "en" ? <>From A to Z. A <mark>marked</mark> word is often asked in interviews.</> : <T>From A to Z. The coloured words are often asked in interviews.</T>}</p>
       <nav aria-label="A to Z">{letters.map((l) => <a key={l} href={`#${l}`}>{l}</a>)}</nav>
       {letters.map((l) => (

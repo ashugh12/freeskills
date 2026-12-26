@@ -1,0 +1,107 @@
+Market: जहाँ ख़रीदने और बेचने वाले मिलते हैं।
+Stock: Company का एक छोटा हिस्सा।
+Bond: उधार जिस पर ब्याज मिलता है।
+Return: लगाई रकम के हिस्से के रूप में फ़ायदा या नुकसान।
+Volatility: कीमत कितनी ऊपर-नीचे होती है।
+Risk: नतीजा कितना अनिश्चित है।
+Portfolio: आपके पास जो कुछ भी है।
+Index: एक टोकरी जो पूरे market को दिखाए।
+Liquidity: कीमत हिलाए बिना कितनी आसानी से trade कर सकते हैं।
+Bid and ask: ख़रीदने की सबसे अच्छी कीमत और बेचने की सबसे अच्छी कीमत।
+Spread: इन दोनों के बीच का फ़र्क।
+Long and short: बढ़ने पर फ़ायदा, या गिरने पर फ़ायदा।
+Probability: कोई बात कितनी संभव है, 0 से 1 तक।
+Random variable: Number जिसे संयोग तय करता है।
+Expected value: बहुत सारी कोशिशों का औसत।
+Variance: नतीजे औसत से कितने फैले हैं।
+Standard deviation: Variance का square root, आम इकाई में।
+Conditional probability: B पता हो, तो A की संभावना।
+Bayes' theorem: नया सबूत मिलने पर अपना अंदाज़ा बदलना।
+Independence: एक नतीजा दूसरे के बारे में कुछ नहीं बताता।
+Normal distribution: घंटी के आकार वाला curve।
+Law of large numbers: बार-बार दोहराने पर औसत टिक जाता है।
+Combinations and permutations: बिना क्रम के चुनना, और क्रम के साथ चुनना।
+Python: Research की पहली language।
+pandas: Python में tables और time series।
+NumPy: बहुत से numbers पर तेज़ हिसाब।
+C++: जहाँ हर microsecond मायने रखता है।
+SQL: Database से पूछना।
+Notebook: Code, notes और charts, एक ही page में।
+Time series: समय के क्रम में values।
+Data cleaning: ख़ाली जगहें, गलतियाँ और splits ठीक करना। ज़्यादातर काम यही है।
+Backtest: किसी नियम को पुराने data पर चलाकर देखना।
+Chart: Model बनाने से पहले data को देखें।
+Git: आपकी research का हर version सँभालकर रखता है।
+Correlation: दो चीज़ें कितना साथ चलती हैं। यह वजह नहीं है।
+Covariance: वही idea, data की अपनी इकाई में।
+Linear regression: सीधी line जो सबसे अच्छी बैठे।
+R-squared: Line कितनी हलचल समझा पाती है।
+Hypothesis test: क्या यह सिर्फ़ किस्मत हो सकती है?
+P-value: सिर्फ़ किस्मत से कम से कम इतना मज़बूत नतीजा कितनी बार आता।
+Confidence interval: वह दायरा जिसमें असली value होने की उम्मीद है।
+Central limit theorem: बहुत से samples के औसत घंटी वाले curve जैसे दिखते हैं।
+Maximum likelihood: वे settings जिनसे यह data सबसे ज़्यादा संभव हो।
+Overfitting: Pattern नहीं, noise सीख लेना।
+Bias and variance: बहुत सादा, या बहुत घबराया हुआ।
+Multicollinearity: Inputs जो लगभग एक ही बात कहते हैं।
+Heteroskedasticity: गलतियों का size समय के साथ बदलता है।
+Fat tails: बहुत बुरे या अच्छे दिन, घंटी वाले curve से ज़्यादा बार आते हैं।
+Skewness and kurtosis: एक तरफ़ झुकाव, और भारी किनारे।
+Stationarity: Series के नियम समय के साथ नहीं बदलते।
+Autocorrelation: आज की value कल की value पर निर्भर है।
+Random walk: हर कदम संयोग है। कल से कोई मदद नहीं मिलती।
+Martingale: कल का सबसे अच्छा अंदाज़ा आज की value ही है।
+Brownian motion: लगातार समय में random walk।
+Mean reversion: औसत की तरफ़ वापस आना।
+Momentum: जो बढ़ा, वह कुछ देर और बढ़ता है।
+Cointegration: दो कीमतें भटकती हैं, पर उनका फ़ासला नहीं।
+ARIMA: Series का model, उसी के अतीत से।
+GARCH: Volatility का model, जो झुंड में आती है।
+Markov chain: अगली state सिर्फ़ इस वाली पर निर्भर है।
+Ito's lemma: Random चाल के लिए chain rule।
+Monte Carlo: एक formula के बजाय बहुत सारे random runs।
+Option: तय कीमत पर ख़रीदने या बेचने का हक, मजबूरी नहीं।
+Call and put: ख़रीदने का हक, और बेचने का हक।
+Strike and expiry: तय कीमत और आख़िरी दिन।
+Black-Scholes: Option की कीमत का formula, सादे नियमों के तहत।
+Implied volatility: Option की कीमत में छुपी volatility।
+Greeks: हर input पर option की कीमत कैसे बदलती है।
+Delta and gamma: कीमत का असर, और वह असर खुद कैसे बदलता है।
+Theta and vega: समय का असर, और volatility का असर।
+Put-call parity: Call, put और stock की कीमत का रिश्ता।
+Arbitrage: बिना जोखिम का फ़ायदा। कम मिलता है और जल्दी चला जाता है।
+Risk-neutral pricing: ऐसे कीमत लगाना जैसे जोखिम से किसी को फ़र्क न पड़ता हो।
+Futures: बाद में trade करने का समझौता, आज तय कीमत पर।
+Hedging: दूसरी position जो पहली का जोखिम घटाए।
+Duration: ब्याज दर बदलने पर bond की कीमत कितनी बदलती है।
+Look-ahead bias: ऐसा data लेना जो उस दिन आपके पास हो ही नहीं सकता था।
+Survivorship bias: सिर्फ़ उन companies पर test जो आज भी हैं।
+Out of sample: Data जो आपने model से दूर रखा।
+Walk-forward test: अतीत पर training, अगले दौर पर test, दोहराओ।
+Data snooping: इतने ideas आज़माना कि कोई एक किस्मत से अच्छा दिख जाए।
+Transaction costs: Fees, spread और आपकी वजह से हिली कीमत। बहुत से ideas यहीं मर जाते हैं।
+Slippage: जो कीमत सोची थी और जो मिली, उनका फ़र्क।
+Benchmark: काम का साबित होने के लिए जिससे बेहतर होना है।
+Alpha and beta: हुनर से मिला return, और market से मिला return।
+Signal: Number जो भविष्य के बारे में कुछ बताए।
+Signal decay: कितनी जल्दी काम करना बंद कर देता है।
+Regime change: Market दूसरे नियमों पर चलने लगता है।
+Reproducible research: कोई और आपके code से वही नतीजा पाए।
+Sharpe ratio: सुरक्षित दर से ऊपर का return, volatility से भाग देकर।
+Drawdown: सबसे ऊँची जगह से गिरावट।
+Value at risk: नुकसान जिससे ज़्यादा, ज़्यादातर दिनों में नहीं होना चाहिए।
+Expected shortfall: उससे भी बुरे दिनों का औसत नुकसान।
+Position sizing: एक idea में कितना लगाना है।
+Kelly criterion: आपकी बढ़त और संभावना से निकला size। कई लोग इससे बहुत कम लगाते हैं।
+Diversification: ऐसे जोखिम जो साथ-साथ नहीं चलते।
+Leverage: उधार लेकर बढ़ाया size। फ़ायदा और नुकसान दोनों बढ़ते हैं।
+Stress test: बहुत बुरे दिन पर क्या होगा?
+Factor model: Returns, कुछ साझा वजहों से समझाए हुए।
+Stop condition: इसे कब बंद करना है, पहले से तय।
+Execution: फ़ैसले को कम खर्च में trades में बदलना।
+Market impact: आपका अपना trade कीमत हिला देता है।
+Order book: इंतज़ार करते सारे orders, कीमत के हिसाब से।
+Market making: दोनों कीमतें देना और spread से कमाना।
+Latency: देखने और करने के बीच की देरी।
+Paper trading: बिना असली पैसे के practice।
+Mental maths: Fractions के साथ जल्दी हिसाब। Interviews में आज भी पूछते हैं।

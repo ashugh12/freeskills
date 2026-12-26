@@ -255,5 +255,9 @@
  "Bachelor's or higher": "Bachelor's या उससे ऊपर",
  "Read in a break": "थोड़े खाली समय में पढ़ें",
  "days": "दिन",
- "day": "दिन"
+ "day": "दिन",
+ "The full text of this card is still in English.": "इस card का पूरा लेख अभी English में है। हिन्दी जल्द आएगी।",
+ "{name}, the full path in English": "{name} का पूरा रास्ता (English में)",
+ "{name}: {n} words to know": "{name}: {n} शब्द जो जानने चाहिए",
+ "Skills": "Skills"
 }

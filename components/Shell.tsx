@@ -1,24 +1,23 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
-import { langOf, langs, twin, type Lang } from "@/lib/lang";
+import { shell } from "@/content/i18n/shell";
+import { bare, guess, langOf, langs, twin, type Lang } from "@/lib/lang";
 import { site } from "@/lib/site";
 
-/** The words around every page, so that no page has to carry a whole dictionary for them. */
-const hi: Record<string, string> = {
-  Learn: "सीखें", Skills: "Skills", "Open source": "Open source", Jobs: "Jobs", Earn: "कमाएँ", About: "हमारे बारे में",
-  "FreeSkills is free and open source. Your progress stays in this browser.": "FreeSkills free है और open source है। आपकी progress इसी browser में रहती है।",
-  "All jobs": "सारी jobs", Repos: "Repos", Platforms: "Platforms", "Report a problem": "गड़बड़ी बताएँ", "Skip to content": "सीधे content पर जाएँ",
-  Back: "पीछे", Next: "आगे", Forward: "आगे", "Choose one first": "पहले एक चुनें", "Open on YouTube": "YouTube पर खोलें", "(opens in a new tab)": "(नए tab में खुलेगा)", Close: "बंद करें", "What do you want to remember?": "आप क्या याद रखना चाहते हैं?", "One idea, in your own words": "एक बात, अपने शब्दों में", "Your note stays in this browser. The video comes from YouTube.": "आपका note इसी browser में रहता है। Video YouTube से आता है।",
-};
-export const useShell = () => { const lang = langOf(usePathname()); return { lang, say: (s: string) => (lang === "hi" ? hi[s] ?? s : s) }; };
+export const useShell = () => { const lang = langOf(usePathname()); return { lang, say: (s: string) => shell[lang]?.[s] ?? s }; };
 const KEY = "freeskills-lang";
 const remember = (l: string) => { try { localStorage.setItem(KEY, l); } catch {} };
 
 export function Menu() {
-  const path = usePathname(), { say, lang } = useShell(), other: Lang = lang === "en" ? "hi" : "en", there = twin(path, other), home = path === "/" || path === "/hi/";
-  const swap = there && <Link className="lang-swap" href={there} data-as-is lang={other} hrefLang={other} onClick={() => remember(other)}>{langs.find((l) => l.id === other)!.name}</Link>;
+  const path = usePathname(), { say, lang } = useShell(), home = bare(path) === "/", there = langs.flatMap((l) => { const to = twin(path, l.id); return to ? [{ ...l, to }] : []; });
+  const box = useRef<HTMLDetailsElement>(null);
+  useEffect(() => { const out = (e: Event) => { if (box.current?.open && !(e.target instanceof Node && box.current.contains(e.target))) box.current.open = false; }, esc = (e: KeyboardEvent) => { if (e.key === "Escape" && box.current) box.current.open = false; }; document.addEventListener("pointerdown", out); document.addEventListener("keydown", esc); return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", esc); }; }, []);
+  const swap = there.length > 1 && (
+    <details className="lang-swap" ref={box}><summary aria-label={`${say("Language")}: ${langs.find((l) => l.id === lang)!.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z" /></svg><span>{langs.find((l) => l.id === lang)!.name}</span></summary>
+      <ul>{there.map((l) => <li key={l.id}><Link href={l.to} data-as-is lang={l.id} hrefLang={l.id} aria-current={l.id === lang ? "true" : undefined} onClick={() => { remember(l.id); if (box.current) box.current.open = false; }}>{l.name}</Link></li>)}</ul></details>
+  );
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   if (home) return <div className="lang-home">{swap}</div>;
   return (
@@ -45,8 +44,7 @@ export function AskLang() {
     const t = setTimeout(() => {
       try { if (localStorage.getItem(KEY)) return; } catch { return; }
       if (langOf(path) !== "en") return;
-      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (navigator.languages.some((l) => l.toLowerCase().startsWith("hi")) || /^Asia\/(Kolkata|Calcutta)$/.test(zone)) setTo("hi");
+      setTo(guess(navigator.languages, Intl.DateTimeFormat().resolvedOptions().timeZone));
     }, path === "/" ? 6500 : 1200);
     return () => clearTimeout(t);
   }, [path]);

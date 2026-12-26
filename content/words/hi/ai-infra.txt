@@ -1,0 +1,100 @@
+GPU: Chip जो एक साथ बहुत से छोटे हिसाब करती है।
+Node: Group का एक computer।
+Cluster: कई computers जो एक की तरह काम करें।
+CPU: हर machine की आम chip।
+VRAM: GPU की memory।
+Data centre: वह इमारत जिसमें machines, बिजली और cooling है।
+Rack: Machines की अलमारी।
+Linux: लगभग हर server पर चलने वाला system।
+SSH: दूसरी machine पर काम करने का सुरक्षित तरीका।
+Shell script: File में save किए हुए commands।
+Uptime: कितने समय वह चालू रहता है।
+Container: Program और उसकी ज़रूरत की हर चीज़, अपने अलग डिब्बे में।
+Image: Recipe से बना नतीजा, जिससे container शुरू होता है।
+Dockerfile: Image बनाने की recipe।
+Registry: जहाँ images रखी जाती हैं।
+Kubernetes: आपके माँगे हुए containers को कई machines पर चालू रखता है।
+Pod: Kubernetes जो सबसे छोटी चीज़ चलाता है, एक या ज़्यादा containers।
+Job: काम जो ख़त्म हो जाता है, जैसे training run।
+Service: बदलते pods का एक पक्का पता।
+YAML: Settings लिखने का text format।
+Namespace: Cluster के अंदर एक कमरा।
+Log: Program अपने काम के बारे में जो lines लिखता है।
+Training run: Model को सिखाना, घंटों या महीनों तक।
+Dataset: Model जिससे सीखता है।
+Batch: साथ में सीखे गए examples।
+Gradient: वह दिशा जिसमें weights को बदलना है।
+Epoch: Data पर एक चक्कर।
+Checkpoint: Saved progress, ताकि crash में कई दिन न जाएँ।
+Loss curve: समय के साथ model कितना गलत है।
+PyTorch: आम library।
+Weights: Model के सीखे हुए numbers।
+Learning rate: हर बदलाव कितना बड़ा है।
+Fine-tuning: तैयार model के ऊपर और training।
+Data parallelism: हर GPU के पास पूरा model और अलग data।
+Model parallelism: Model को ही बाँट दिया जाता है।
+Tensor parallelism: हर layer कई GPUs में बँटी है।
+Pipeline parallelism: हर GPU के पास कुछ layers हैं।
+DDP: PyTorch की data parallel training।
+FSDP: Weights और gradients बँट जाते हैं, इसलिए बड़ा model समा जाता है।
+ZERO: DeepSpeed में यही idea, तीन चरणों में।
+All-reduce: हर GPU को सबके numbers का जोड़ मिलता है।
+Collective communication: Broadcast, gather और all-reduce जैसे तरीके।
+Rank and world size: इस worker का number, और कुल कितने workers हैं।
+Gradient accumulation: कई छोटे batches, फिर एक step।
+Mixed precision: Speed के लिए छोटे numbers, जहाँ ज़रूरी हो वहाँ बड़े।
+Gradient checkpointing: कुछ values दो बार निकालकर memory बचाना।
+NVLink: एक machine के अंदर GPUs के बीच की तेज़ सड़क।
+InfiniBand: Machines के बीच का तेज़ network।
+RDMA: एक machine दूसरी की memory पढ़ लेती है, CPU को परेशान किए बिना।
+NCCL: GPUs की आपसी बातचीत के लिए NVIDIA की library।
+Bandwidth and latency: कितना समाता है, और पहला टुकड़ा कितनी देर में आता है।
+Topology: कौन किससे जुड़ा है।
+RoCE: आम Ethernet पर RDMA।
+Straggler: एक धीमा worker जिसका सब इंतज़ार करते हैं।
+Network partition: दो groups जो अब एक-दूसरे तक नहीं पहुँच सकते।
+Bisection bandwidth: Network के बीच से कितना गुज़र सकता है।
+Congestion: एक सड़क पर बहुत ज़्यादा traffic।
+Scheduler: तय करता है कि कौन सा job कहाँ और कब चले।
+Gang scheduling: सारे workers साथ शुरू हों, या कोई नहीं।
+Slurm: Research clusters का आम scheduler।
+Priority and preemption: ज़रूरी jobs दूसरों को हटा सकते हैं।
+Quota: हर team कितना इस्तेमाल कर सकती है।
+Fragmentation: ख़ाली GPUs इतने बिखरे हैं कि कोई बड़ा job नहीं समाता।
+Taints and tolerations: निशान जो आम pods को ख़ास nodes से दूर रखते हैं।
+Requests and limits: Pod को कितना मिलने का वादा है, और वह ज़्यादा से ज़्यादा कितना ले सकता है।
+Device plugin: Kubernetes को GPUs के बारे में बताता है।
+Operator: Program जो Kubernetes में एक तरह का system चलाना जानता है।
+Autoscaling: माँग के हिसाब से machines बढ़ाना-घटाना।
+Spot instance: सस्ती machines, जो वापस ली जा सकती हैं।
+DaemonSet: हर node पर एक pod, जैसे monitoring के लिए।
+StatefulSet: Pods जिनका नाम पक्का हो और अपनी disk हो।
+Fault tolerance: Machine बंद हो जाए, तब भी job चलता रहे।
+Health check: Job से पहले ख़राब GPU को पकड़ना।
+ECC error: Memory का एक bit जो पलट गया।
+Silent data corruption: गलत numbers, और कोई error नहीं।
+Node draining: मरम्मत से पहले काम को वहाँ से हटाना।
+MTBF: दो ख़राबियों के बीच का औसत समय। ज़्यादा machines, ज़्यादा ख़राबियाँ।
+Runbook: जानी-पहचानी problem के लिखे हुए steps।
+Observability: Metrics, logs और traces एक साथ।
+Alert: Message सिर्फ़ तब, जब किसी को कुछ करना हो।
+Postmortem: क्या हुआ, क्यों हुआ और क्या बदलेगा। किसी पर दोष नहीं।
+SLO: Service का वह स्तर जिसका आप वादा करते हैं।
+Thermal throttling: Chip गर्म होने की वजह से धीमी हो जाती है।
+GPU utilization: GPUs कितने व्यस्त दिखते हैं।
+Goodput: समय का वह हिस्सा जो सच में training को आगे बढ़ाता है।
+Profiling: नापना कि समय कहाँ जा रहा है।
+Data loader bottleneck: GPU data का इंतज़ार करता रहता है।
+Parallel file system: Storage जिसे कई machines एक साथ पढ़ें।
+Cost per run: एक पूरी training का खर्च।
+Power usage effectiveness: कितनी बिजली computing में जाती है, cooling में नहीं।
+Infrastructure as code: Files में लिखी हुई machines।
+Elastic training: Workers कम-ज़्यादा हों, तब भी job चलता रहे।
+Asynchronous checkpoint: बिना रुके save करना।
+Checkpoint interval: बार-बार save करो तो समय जाता है, कम करो तो काम खो जाता है।
+Capacity planning: ज़रूरत पड़ने से पहले जानना कि क्या चाहिए।
+Reproducibility: वही code और data, वही नतीजा।
+Scaling efficiency: GPUs दोगुने करने पर सच में कितना फ़ायदा होता है।
+Multi-tenancy: एक cluster पर कई teams, सुरक्षित तरीके से।
+Warm pool: तैयार रखी machines, जो तुरंत शुरू हो सकें।
+Golden image: सारी machines के लिए एक जाँची हुई system image।

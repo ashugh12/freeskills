@@ -106,7 +106,7 @@ const Lines = ({ turn, at }: { turn?: boolean; at: number }) => (
 export function PromptLab({ blanks, steps, given = {} }: { blanks: { id: string; label: string; example: string }[]; steps: Step[]; given?: Record<string, string> }) {
   const say = useSay();
   const [v, setV] = useState<Record<string, string>>({}), [at, setAt] = useState(0), [ticks, setTicks] = useState<number[]>([]);
-  const lang = useLangNow(), tail = lang === "hi" ? "\n\nReply in simple everyday Hindi. Keep technical terms and code in English." : "";
+  const lang = useLangNow(), tail = lang === "en" ? "" : `\n\nReply in simple everyday ${{ hi: "Hindi", ja: "Japanese", de: "German", fr: "French", zh: "Chinese (simplified)" }[lang]}. Keep technical terms and code in English.`;
   const all = at === steps.length, s = steps[Math.min(at, steps.length - 1)], parts = s.prompt.split(/\{(\w+)\}/), word = (id: string) => given[id] ?? (v[id]?.trim() || blanks.find((b) => b.id === id)!.example);
   const text = parts.map((p, i) => (i % 2 ? word(p) : p)).join(""), filled = blanks.filter((b) => v[b.id]?.trim()).length;
   const judge = steps.findIndex((x) => x.id === "critique" || x.id === "attack"), build = steps.findIndex((x) => x.id === "slice");

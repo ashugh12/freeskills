@@ -1,0 +1,101 @@
+Load: जो भी चीज़ structure को दबाए या धकेले।
+Dead load: Structure का अपना वज़न।
+Live load: लोग, furniture और गाड़ियाँ, जो आते-जाते रहते हैं।
+Wind load: हवा का धक्का और खिंचाव।
+Seismic load: भूकंप का हिलना।
+Force: धक्का या खिंचाव, newtons में।
+Moment: Force का घुमाने वाला असर: force गुणा दूरी।
+Equilibrium: सारे forces और moments एक-दूसरे को काट देते हैं, इसलिए कुछ नहीं हिलता।
+Reaction: Support का वापस धक्का।
+Free body diagram: एक हिस्सा अकेला बनाया हुआ, उस पर लगे हर force के साथ।
+Load path: Load किस रास्ते से ज़मीन तक पहुँचता है।
+Beam: लंबा हिस्सा जो मुड़कर load उठाता है।
+Column: सीधा खड़ा हिस्सा जो load नीचे ले जाता है।
+Slab: समतल फ़र्श या छत।
+Footing: चौड़ा आधार जो load को मिट्टी में फैलाता है।
+Foundation: इमारत को ज़मीन से जोड़ने वाली हर चीज़।
+Truss: Triangles का ढाँचा।
+Arch: Curve जो load को दबाव में बदल देता है।
+Retaining wall: मिट्टी को रोककर रखती है।
+Support types: Fixed, pinned या roller। हर एक अलग हरकत रोकता है।
+Span: Supports के बीच की दूरी।
+Rebar: Concrete के अंदर के सरिए।
+Concrete: Cement, रेत, गिट्टी और पानी। दबाने पर मज़बूत, खींचने पर कमज़ोर।
+Cement: Powder जो पानी से जमता है। यह concrete का एक हिस्सा है।
+Aggregate: Concrete की रेत और गिट्टी।
+Reinforced concrete: Concrete, जिसमें खिंचने वाली जगह पर steel हो।
+Steel: दबाने और खींचने, दोनों में मज़बूत।
+Curing: नई concrete को गीला रखना, ताकि मज़बूती आए।
+Slump test: दिखाता है कि ताज़ी concrete कितनी कड़ी है।
+Survey: बनाने से पहले ज़मीन नापना।
+Level: किसी तय बिंदु से ऊँचाई।
+Benchmark: वही तय बिंदु, जिसकी ऊँचाई पता है।
+Drawing: वह चित्र जिसे सब मानकर बनाते हैं।
+Stress: Force भाग area।
+Strain: लंबाई का बदलाव भाग पहली लंबाई।
+Young's modulus: Stress भाग strain। Material कितना कड़ा है।
+Tension and compression: खींचना, और दबाना।
+Shear force: Force जो एक हिस्से को दूसरे के पास से खिसकाता है।
+Bending moment: Beam के अंदर का मोड़ने वाला असर।
+Shear and moment diagram: Beam की पूरी लंबाई पर दोनों के चित्र।
+Moment of inertia: कोई shape मुड़ने का कितना विरोध करता है। ऊँचाई सबसे ज़्यादा मायने रखती है।
+Section modulus: Moment of inertia भाग किनारे तक की दूरी।
+Neutral axis: मुड़े beam की वह line जो न खिंचती है न दबती है।
+Deflection: Beam कितना नीचे झुकता है।
+Buckling: पतला column अचानक बगल में मुड़ जाता है।
+Yield strength: वह stress जिसके बाद steel वापस पहले जैसा नहीं होता।
+Poisson's ratio: खींचने पर कोई चीज़ कितनी पतली होती है।
+Factor of safety: मज़बूती भाग जितने load की उम्मीद है।
+Statically determinate: सिर्फ़ equilibrium से हल हो जाता है।
+Limit state design: गिरने की जाँच और रोज़ के इस्तेमाल की जाँच, अलग-अलग।
+Characteristic strength: मज़बूती जो 100 में से 95 samples पार कर लें।
+Concrete grade: M25 मतलब 28 दिन बाद 25 newtons प्रति square millimetre।
+Water-cement ratio: कम पानी, ज़्यादा मज़बूत concrete, पर डालना मुश्किल।
+Cover: Steel और हवा के बीच की concrete। जंग और आग से बचाती है।
+One-way and two-way slab: ज़्यादातर एक दिशा में मुड़ता है, या दोनों में।
+Under-reinforced: पहले steel खिंचता है, इसलिए टूटने से पहले चेतावनी मिलती है।
+Stirrup: बंद घेरे वाला सरिया जो shear रोकता है।
+Development length: पकड़ बनने के लिए सरिया कितना अंदर होना चाहिए।
+Lap length: दो सरिए कितनी दूर तक एक-दूसरे पर चढ़ते हैं।
+Creep: टिके हुए load के नीचे धीरे-धीरे झुकना।
+Shrinkage: सूखने पर concrete सिकुड़ती है।
+Prestressed concrete: Load उठाने से पहले ही दबाई हुई।
+Bearing capacity: मिट्टी कितना load सह सकती है।
+Settlement: इमारत के नीचे ज़मीन बैठ जाती है।
+Consolidation: चिकनी मिट्टी धीरे-धीरे पानी छोड़कर पतली हो जाती है।
+Compaction: मिट्टी से हवा दबाकर निकालना।
+Atterberg limits: कितने पानी पर मिट्टी plastic या liquid हो जाती है।
+Standard penetration test: Tube को ज़मीन में घुसाने के लिए कितनी चोटें लगीं।
+Pile: लंबा खंभा जो नीचे की मज़बूत ज़मीन तक जाता है।
+Liquefaction: भूकंप में गीली रेत पानी की तरह बर्ताव करती है।
+Reynolds number: बताता है कि बहाव शांत है या उथल-पुथल वाला।
+Bernoulli's equation: Pressure, speed और ऊँचाई एक ही energy बाँटते हैं।
+Manning's equation: खुली नहर में पानी की speed।
+Hydrograph: समय के साथ नदी का बहाव।
+BOD: गंदा पानी कितनी oxygen लेता है। ज़्यादा मतलब प्रदूषित।
+Superelevation: मोड़ पर सड़क का झुकाव।
+CBR: सड़क के नीचे की ज़मीन कितनी मज़बूत है, इसका test।
+BIM: एक साझा 3D model, जिसमें हर हिस्से का data हो।
+AutoCAD: 2D drawings।
+Revit: 3D model के रूप में इमारतें।
+STAAD.Pro and ETABS: Programs जो structures के forces निकालते हैं।
+Bill of quantities: हर चीज़, उसकी मात्रा और उसकी कीमत।
+Critical path: कामों की वह chain जिससे आख़िरी तारीख़ तय होती है।
+Gantt chart: Calendar पर bars के रूप में काम।
+Tender: किसी कीमत पर काम करने का प्रस्ताव।
+Building code: नियम जो मानने ही हैं। भारत में IS codes।
+Formwork: गीली concrete का साँचा।
+Site safety: Helmet, harness, किनारे और गड्ढे। हर दिन, सबसे पहले।
+Quality control: जो आता है और जो बनता है, दोनों को जाँचना।
+Embodied carbon: Materials बनाने में निकली CO2।
+Durability: असली मौसम में कितने समय टिकता है।
+Redundancy: एक हिस्सा टूटे, तो load के लिए दूसरा रास्ता।
+Ductility: टूटने से पहले बहुत मुड़ना, ताकि लोग निकल सकें।
+Expansion joint: गर्मी से फैलने-सिकुड़ने के लिए छोड़ी जगह।
+Base isolation: इमारत और हिलती ज़मीन के बीच मुलायम bearings।
+Damper: हरकत से energy निकाल लेता है।
+Finite element method: Stress निकालने के लिए shape को छोटे टुकड़ों में काटना।
+Structural health monitoring: Bridge पर नज़र रखने वाले sensors।
+Green building: कम energy, कम पानी, कम कचरा।
+Life cycle cost: बनाने, चलाने, मरम्मत और हटाने की पूरी कीमत।
+Forensic engineering: पता करना कि वह टूटा क्यों।

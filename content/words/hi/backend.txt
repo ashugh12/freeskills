@@ -1,0 +1,114 @@
+Server: Program जो requests का इंतज़ार करता है और उनका जवाब देता है।
+Client: Program जो माँगता है, जैसे browser या कोई app।
+HTTP: Server से माँगने और जवाब पाने के नियम।
+HTTP methods: GET पढ़ता है, POST नया बनाता है, PUT पूरा बदलता है, PATCH एक हिस्सा बदलता है, DELETE हटाता है।
+Status code: नतीजे का number। 2xx मतलब हो गया, 4xx मतलब माँगने वाले की गलती, 5xx मतलब server की गलती।
+Header: Request के साथ भेजी extra जानकारी, जैसे भाषा या token।
+Endpoint: Server का एक पता, जो एक काम करता है।
+REST: ऐसा तरीका जिसमें हर चीज़ का एक पता होता है और HTTP method बताता है कि क्या करना है।
+JSON: Programs के बीच data भेजने का text format।
+Port: Number वाला दरवाज़ा, जिस पर कोई program सुनता है।
+DNS: example.com जैसे नाम को machine के पते में बदलता है।
+Database: Program जो data को सुरक्षित रखता है और जल्दी ढूँढ देता है।
+Table: एक तरह की चीज़ों की जानकारी, rows और columns में।
+Primary key: वह value जिससे एक row पहचानी जाती है।
+Foreign key: वह value जो दूसरी table की किसी row की तरफ़ इशारा करती है।
+Join: दो tables की आपस में जुड़ी rows को मिलाना।
+Index: Sort किया हुआ सहायक जो rows जल्दी ढूँढता है। इससे लिखना थोड़ा धीमा हो जाता है।
+Query: Database से पूछा गया सवाल।
+Migration: Database के ढाँचे में हुआ बदलाव, जो लिखकर रखा गया हो।
+SQL and NoSQL: पक्के नियमों वाली tables, या लचीले documents और key-value stores।
+Normalization: हर बात एक ही जगह रखना, ताकि दो जगह अलग-अलग न लिखी हो।
+Null: कोई value नहीं। यह zero भी नहीं है और ख़ाली text भी नहीं।
+Framework: आम कामों के लिए बने-बनाए हिस्से, जैसे FastAPI या Express।
+Route: वह नियम जो किसी पते को एक function तक भेजता है।
+Middleware: Code जो हर request से पहले या बाद में चलता है, जैसे login की जाँच।
+Environment variable: Code के बाहर रखी गई setting।
+Secret: Key या password। इसे code में कभी नहीं लिखते।
+Log: Program जो कर रहा है, उसकी लिखी हुई lines।
+Dependency: दूसरों का code, जिसकी आपके code को ज़रूरत है।
+Validation: Input पर भरोसा करने से पहले उसे जाँचना।
+Git: आपके code का हर version सँभालकर रखता है।
+Unit test: Code के एक टुकड़े की छोटी जाँच।
+Localhost: आपका अपना computer, server की तरह देखा जाए तो।
+Transaction: कई बदलाव जो या तो सब हों, या एक भी न हो।
+ACID: Transaction के चार वादे: सब या कुछ नहीं, सही, अलग-अलग, और पक्का saved।
+Isolation level: एक साथ चल रहे transactions एक-दूसरे का कितना देख सकते हैं।
+Deadlock: दो लोग एक-दूसरे की पकड़ी चीज़ का इंतज़ार करते हैं। कोई आगे नहीं बढ़ता।
+N+1 query: List के लिए एक query, फिर हर item के लिए एक और। इसकी जगह join लें।
+Query plan: Database जो steps लेगा। EXPLAIN इन्हें दिखाता है।
+Connection pool: कुछ खुले connections, जिन्हें बहुत सी requests बाँटकर इस्तेमाल करती हैं।
+Replication: दूसरी machines पर database की copies।
+Sharding: एक बड़ी table को कई machines पर बाँटना।
+Optimistic and pessimistic locking: टकराव अंत में जाँचो, या शुरू में ही lock लगा दो।
+Stored procedure: Code जो database के अंदर रहता और चलता है।
+Authentication: आप कौन हैं?
+Authorization: आपको क्या करने की इजाज़त है?
+Session: Server याद रखता है कि आप कौन हैं और browser को एक id देता है।
+JWT: Sign किया हुआ token जो बताता है कि आप कौन हैं। Sign होने का मतलब गुप्त होना नहीं है।
+OAuth: Password दिए बिना किसी app को अपनी तरफ़ से काम करने देना।
+Hashing: एकतरफ़ा बदलाव, जिसे वापस नहीं खोल सकते। Passwords के लिए।
+Salt: Hashing से पहले जोड़ा गया random text, ताकि एक जैसे passwords अलग दिखें।
+Encryption: Key से data को बंद करना, जिसे key से फिर खोल सकें।
+SQL injection: Input जो आपकी query का हिस्सा बन जाए। Parameters इसे रोकते हैं।
+CSRF: दूसरी site आपके browser से ऐसी request भिजवा दे जो आप नहीं चाहते थे।
+Rate limiting: तय समय में एक user की requests की सीमा।
+HTTPS: Encrypted connection के अंदर HTTP।
+Concurrency: एक ही दौर में कई काम सँभालना।
+Parallelism: एक ही पल में कई काम करना।
+Process and thread: अपनी memory वाला चलता program, और उसके अंदर का worker जो वही memory बाँटता है।
+Race condition: नतीजा इस पर निर्भर है कि पहले कौन पहुँचा।
+Mutex: Lock जो एक बार में एक ही worker को अंदर जाने देता है।
+Async: किसी धीमे काम का इंतज़ार करते हुए दूसरा काम करना।
+Message queue: कामों की line, जिससे workers तैयार होने पर काम उठाते हैं।
+Publish and subscribe: एक message उन सबको मिलता है जिन्होंने वह topic माँगा था।
+Webhook: कुछ होने पर दूसरा server आपके server को बुलाता है।
+WebSocket: खुली line जिस पर दोनों तरफ़ से कभी भी बात हो सके।
+gRPC: दूसरी machine का function बुलाना, छोटे binary messages से।
+GraphQL: Client एक ही request में ठीक वही fields माँगता है जो उसे चाहिए।
+Idempotency: दो बार करने का नतीजा भी वही, जो एक बार करने का।
+Caching: तैयार जवाब पास में रखना।
+Cache invalidation: असली बात बदलने पर रखा हुआ जवाब हटाना।
+TTL: रखा हुआ जवाब कितनी देर तक चल सकता है।
+Timeout: हार मानने से पहले कितना इंतज़ार करना है।
+Retry with backoff: फिर कोशिश करो, और हर बार ज़्यादा रुको।
+Circuit breaker: टूटी हुई service को कुछ देर बुलाना बंद करो, ताकि वह सँभल सके।
+Dead letter queue: बार-बार fail होने वाले काम यहाँ जाते हैं।
+Pagination: लंबी list को pages में भेजना। Cursor नई rows जुड़ने पर भी सही रहता है।
+Health check: ऐसा पता जो बताए कि service काम कर सकती है या नहीं।
+Graceful shutdown: बंद होने से पहले चल रही requests पूरी करना।
+Load balancer: Requests को कई servers में बाँटता है।
+Horizontal and vertical scaling: ज़्यादा machines, या एक बड़ी machine।
+Stateless: Server requests के बीच कुछ याद नहीं रखता, इसलिए कोई भी copy जवाब दे सकती है।
+Monolith and microservices: एक बड़ा program, या आपस में बात करते कई छोटे programs।
+CAP theorem: Network टूटे, तो चुनना पड़ता है: सही जवाब, या हर हाल में जवाब।
+Eventual consistency: Copies थोड़ी देर अलग हो सकती हैं, फिर एक जैसी हो जाती हैं।
+Consistent hashing: Data ऐसे बाँटना कि नई machine जोड़ने पर थोड़ा ही data हिले।
+Latency and throughput: एक request में कितना समय लगता है, और एक second में कितनी पूरी होती हैं।
+p99: वह समय जिससे कम में 100 में से 99 requests पूरी हो जाती हैं।
+Single point of failure: वह एक हिस्सा जिसके टूटने से सब रुक जाए।
+Observability: Logs, metrics और traces, जिनसे पूछ सकें कि ऐसा क्यों हुआ।
+API gateway: कई services का एक ही मुख्य दरवाज़ा।
+API versioning: Interface बदलते हुए भी पुराने clients को चालू रखना।
+B-tree: Sort किया हुआ tree, जिस पर ज़्यादातर database indexes बने हैं।
+Blue-green deployment: System की दो copies। लोगों को नई पर ले जाओ, गड़बड़ हो तो वापस ले आओ।
+Containers: Program और उसकी ज़रूरत की हर चीज़, अपने अलग डिब्बे में।
+Cron job: तय समय पर शुरू होने वाला काम।
+Dependency injection: किसी हिस्से को उसकी ज़रूरत की चीज़ बाहर से देना, ताकि tests में बदली जा सके।
+Event-driven architecture: हिस्से एक-दूसरे को बुलाने के बजाय, जो हुआ उस पर काम करते हैं।
+Garbage collection: जो memory कोई इस्तेमाल नहीं कर रहा, language उसे खुद ख़ाली करती है।
+Heartbeat: नियमित signal जो कहता है: मैं चालू हूँ।
+Leader election: Copies आपस में तय करती हैं कि मुखिया कौन है।
+Materialized view: Query का saved नतीजा, जो ताज़ा किया जाता है।
+Saga: कई services में फैला लंबा बदलाव, जिसके हर step का undo हो।
+Two-phase commit: पहले सबसे पूछो कि कर सकते हैं या नहीं, फिर सबको करने को कहो।
+Write-ahead log: बदलाव पहले log में लिखा जाता है, इसलिए crash में कुछ खोता नहीं।
+Stack and heap: Function calls के लिए तेज़ memory, और ज़्यादा देर रहने वाली चीज़ों के लिए बड़ी memory।
+TCP and UDP: हर टुकड़ा क्रम से पहुँचे, या तेज़ पर बिना वादे के।
+TLS handshake: दोनों तरफ़ वाले गुप्त बात से पहले key कैसे तय करते हैं।
+Reverse proxy: आपके server के आगे खड़ा server, जो requests आगे भेजता है।
+Bloom filter: छोटा सहायक जो कहता है "पक्का नहीं है" या "शायद है"।
+SOLID: आसानी से बदलने लायक code के पाँच नियम।
+Backpressure: भेजने वाले से कहना कि धीरे भेजो।
+Outbox pattern: Message को data के साथ save करो, फिर भेजो, ताकि दोनों में से कुछ न खोए।
+Audit log: किसने क्या बदला, और कब।

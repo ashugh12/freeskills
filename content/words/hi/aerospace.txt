@@ -1,0 +1,101 @@
+Lift: Force जो उसे हवा में थामे रखता है।
+Drag: Force जो उसे पीछे खींचता है।
+Thrust: आगे का धक्का।
+Weight: Gravity का खिंचाव।
+Four forces: Lift, weight, thrust और drag। सीधी उड़ान में इनका संतुलन रहता है।
+Aerofoil: Wing को काटने पर दिखने वाला आकार।
+Angle of attack: Wing और सामने से आती हवा के बीच का angle।
+Stall: हवा wing को छोड़ देती है और lift गिर जाती है। यह engine की बात नहीं है।
+Chord and span: आगे से पीछे तक, और एक सिरे से दूसरे सिरे तक।
+Airspeed: हवा में speed, ज़मीन पर नहीं।
+Altitude: समुद्र से ऊँचाई।
+Wing: Lift बनाती है।
+Fuselage: जहाज़ का शरीर।
+Aileron: Plane को बगल में झुकाता है।
+Elevator: नाक को ऊपर-नीचे करता है।
+Rudder: नाक को दाएँ-बाएँ करता है।
+Flaps: धीमी उड़ान के लिए ज़्यादा lift।
+Slats: ऊँचे angle पर wing की मदद करते हैं।
+Roll, pitch and yaw: घूमने के तीन तरीके।
+Landing gear: पहिये और उन्हें थामने वाला ढाँचा।
+Cockpit: जहाँ pilots काम करते हैं।
+Rotor: Helicopter या drone की घूमती wing।
+Orbit: पृथ्वी के चारों तरफ़ गिरते रहना, और हर बार चूक जाना।
+Rocket: आगे जाने के लिए gas को पीछे धकेलता है।
+Satellite: Orbit में कोई चीज़, जिसका एक काम हो।
+Low Earth orbit: लगभग 2,000 km तक ऊपर। करीब 90 मिनट में एक चक्कर।
+Geostationary orbit: करीब 35,786 km ऊपर। एक ही जगह खड़ा लगता है।
+Launch window: वह समय जब रास्ता सही बैठता है।
+Payload: Rocket किसी के लिए जो ले जाता है।
+Re-entry: वापस आना, बहुत गर्म होकर।
+Vacuum: लगभग कुछ भी नहीं। न साँस की हवा, न ठंडक।
+Mission: क्या करना है, और कब तक।
+Countdown: तय क्रम में जाँच।
+Bernoulli's principle: तेज़ बहाव में pressure कम होता है।
+Lift equation: आधा density, गुणा speed का square, wing area और lift coefficient।
+Lift coefficient: कोई shape कितनी अच्छी lift बनाता है।
+Induced drag: Lift बनाने की कीमत। धीमे होने पर सबसे ज़्यादा।
+Parasitic drag: हवा में चलने की कीमत। तेज़ होने पर सबसे ज़्यादा।
+Lift-to-drag ratio: हर metre ऊँचाई से कितनी दूर glide करता है।
+Aspect ratio: लंबी पतली wings, या छोटी चौड़ी।
+Boundary layer: सतह के पास हवा की पतली, धीमी परत।
+Flow separation: वह परत सतह को छोड़ देती है।
+Reynolds number: बताता है कि छोटा model असली चीज़ जैसा बर्ताव करेगा या नहीं।
+Wing tip vortex: Wing के सिरे पर घूमती हवा। Winglets इसे छोटा करते हैं।
+Mach number: Speed भाग आवाज़ की speed।
+Shock wave: आवाज़ से तेज़ होने पर pressure की अचानक छलाँग।
+Critical Mach number: वह speed जिस पर कहीं की हवा पहली बार आवाज़ की speed छूती है।
+Swept wing: पीछे मुड़ी wing, ताकि वे shocks देर से आएँ।
+Turbofan: ज़्यादातर हवा core के बाहर से जाती है। शांत और किफ़ायती।
+Turbojet: सारी हवा core से होकर जाती है।
+Bypass ratio: Core के बाहर की हवा भाग core के अंदर की हवा।
+Brayton cycle: दबाओ, जलाओ, फैलने दो। Jet engine ऐसे चलता है।
+Compressor and turbine: एक हवा दबाता है, दूसरा उसे चलाता है।
+Specific impulse: Rocket अपना ईंधन कितनी अच्छी तरह इस्तेमाल करता है।
+Rocket equation: मिली हुई speed, exhaust speed और कुल mass में ईंधन के हिस्से पर निर्भर है।
+Delta-v: Speed में जितना बदलाव आप अब भी कर सकते हैं।
+Staging: ख़ाली हिस्से गिराना।
+Nozzle: गर्म gas को तेज़ gas में बदलता है।
+Thrust-to-weight ratio: एक से ज़्यादा हो, तो सीधा ऊपर जा सकता है।
+Solid and liquid rocket: सादा और हमेशा चालू, या उलझा हुआ पर काबू में।
+Hohmann transfer: दो गोल orbits के बीच सस्ता रास्ता।
+Kepler's laws: अंडाकार orbits, पास होने पर तेज़, दूर होने पर लंबा समय।
+Escape velocity: पृथ्वी की सतह से करीब 11.2 km हर second।
+Static stability: धक्के के बाद वापस आना चाहता है।
+Centre of gravity: जहाँ वज़न काम करता है।
+Centre of pressure: जहाँ हवा के forces काम करते हैं।
+Neutral point: Centre of gravity ज़्यादा से ज़्यादा यहीं तक पीछे हो सकता है।
+Dutch roll: बारी-बारी से झुकना और दाएँ-बाएँ होना।
+Flutter: हवा और ढाँचा एक-दूसरे को हिलाते हैं। इससे wing टूट सकती है।
+Load factor: Lift भाग weight, g में।
+V-n diagram: कौन सी speed और load सुरक्षित हैं।
+Monocoque: बाहरी चादर ही load उठाती है।
+Spar, rib and stringer: Wing की हड्डियाँ।
+Composite: Resin में fibres। हल्का और मज़बूत।
+Fatigue: बहुत सारी उड़ानों से आई दरारें।
+Fail-safe and safe-life: Load के लिए दूसरा रास्ता, या समय रहते बदल देना।
+Requirement: इसे क्या करना ही है, ऐसे लिखा हुआ कि जाँचा जा सके।
+Trade study: Numbers से विकल्पों की तुलना।
+Mass budget: हर gram का एक मालिक है।
+Wind tunnel: खड़े model के चारों तरफ़ चलती हवा।
+CFD: Computer पर बहाव निकालना।
+Finite element analysis: छोटे टुकड़ों में stress निकालना।
+Flight test: सुरक्षित दायरा धीरे-धीरे बढ़ाना।
+Avionics: जहाज़ के अंदर का electronics।
+Fly-by-wire: Controls signals भेजते हैं, cables नहीं खींचते।
+Autopilot: ऊँचाई, दिशा या रास्ता बनाए रखता है।
+Telemetry: उड़ान के दौरान घर भेजे गए numbers।
+Redundancy: जो fail नहीं होना चाहिए, वह दो या तीन बार।
+Airworthiness: सरकारी सबूत कि यह उड़ने के लिए सुरक्षित है।
+DO-178C: जहाज़ के software के नियम।
+CubeSat: 10 cm के blocks वाला छोटा satellite।
+Attitude control: Space में सही दिशा में मुँह रखना।
+Reaction wheel: बिना ईंधन के satellite को घुमाता है।
+Star tracker: तारों से अपनी दिशा पता करता है।
+Ground station: Satellites से बात करता है।
+Thermal control: न ज़्यादा गर्म, न ज़्यादा ठंडा।
+Space debris: बहुत तेज़ चलते पुराने टुकड़े।
+Drone rules: कहाँ, कितनी ऊँचाई पर और किस licence के साथ।
+eVTOL: बिजली से चलता है और सीधा ऊपर उठता है।
+Sustainable aviation fuel: कचरे या पौधों से बना ईंधन।
+Checklist: याददाश्त चूक जाती है। काग़ज़ नहीं।

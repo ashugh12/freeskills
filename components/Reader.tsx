@@ -55,7 +55,7 @@ export function Reader({ skill }: { skill: string }) {
       <div className="reader-in">
         <header><span>{ask && ask.list.length > 1 ? say("{n} of {all}", { n: at + 1, all: ask.list.length }) : ""}</span>{ask && <Link href={`/tech/${skill}/${ask.slug}/`}>{say("Open as a page")}</Link>}<button type="button" onClick={close} aria-label={say("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
         <div className="reader-body" ref={body}>
-          {r ? <article key={r.slug}><h2 id="reader-title">{r.title}</h2><p className="read-hook">{r.hook}</p>{lang === "hi" && <p className="read-soon">इस card का पूरा लेख अभी English में है। हिन्दी जल्द आएगी।</p>}<ReadBody r={r} /></article> : <p id="reader-title" className="muted">{say("Opening…")}</p>}
+          {r ? <article key={r.slug}><h2 id="reader-title">{r.title}</h2><p className="read-hook">{r.hook}</p>{lang !== "en" && <p className="read-soon">{say("The full text of this card is still in English.")}</p>}<ReadBody r={r} /></article> : <p id="reader-title" className="muted">{say("Opening…")}</p>}
         </div>
         <footer>{back && <Mini icon="back" onClick={() => setAsk({ ...ask!, slug: back })}>{say("Back")}</Mini>}<button type="button" className="button" onClick={got}>{next ? say("Got it, next") : say("Got it")}</button></footer>
       </div>

@@ -1,0 +1,98 @@
+Inference: सीखे हुए model को चलाकर जवाब पाना।
+Training: उससे पहले model को सिखाना।
+Token: शब्द का एक टुकड़ा।
+Prompt: जो text अंदर जाता है।
+Weights: Model के सीखे हुए numbers।
+Parameter: उन numbers में से एक। "7B" मतलब सात अरब।
+GPU: Chip जो एक साथ बहुत से छोटे हिसाब करती है।
+VRAM: GPU की memory। अक्सर सबसे पहली सीमा यही होती है।
+Tensor: Numbers की table, जिसमें कितनी भी दिशाएँ हों।
+Layer: Model का एक चरण।
+Model server: Program जो model को तैयार रखता है और requests का जवाब देता है।
+Latency: एक request में कितना समय लगता है।
+Throughput: हर second कितना काम पूरा होता है।
+Time to first token: पहला शब्द आने में कितनी देर लगती है।
+Time per output token: उसके बाद शब्द किस रफ़्तार से आते हैं।
+Streaming: शब्द बनते ही भेजते जाना।
+Concurrent users: एक ही पल में पूछने वाले लोग।
+Queue: अपनी बारी का इंतज़ार करती requests।
+Timeout: आप कब इंतज़ार करना छोड़ देते हैं।
+p50 and p99: बीच वाले user का इंतज़ार, और वह इंतज़ार जिससे कम में 100 में से 99 निपट जाते हैं।
+Cost per million tokens: दाम बताने की आम इकाई।
+Uptime: कितने समय वह चालू रहता है।
+CPU: आम chip। GPU तक काम यही पहुँचाती है।
+Memory bandwidth: Numbers chip तक कितनी तेज़ी से पहुँचते हैं। अक्सर असली सीमा यही है।
+FLOPS: हर second कितने हिसाब।
+PCIe: CPU और GPU के बीच की सड़क।
+NVLink: GPUs के बीच की तेज़ सड़क।
+Core: Chip के अंदर का एक worker।
+Cache: छोटी और बहुत तेज़ memory।
+CUDA: GPUs के लिए program लिखने का NVIDIA का तरीका।
+PyTorch: Models के लिए आम library।
+Container: Server और उसकी ज़रूरत की हर चीज़, एक डिब्बे में।
+Benchmark: Speed का सही-सही test, जो दोहराया जा सके।
+Transformer: आज के language models के पीछे का design।
+Attention: हर शब्द पहले के ज़रूरी शब्दों को देखता है।
+Multi-head attention: कई attentions साथ-साथ।
+Prefill: Prompt पढ़ना, सारे tokens एक साथ। सीमा: हिसाब की speed।
+Decode: जवाब लिखना, एक बार में एक token। सीमा: memory की speed।
+KV cache: Attention के saved नतीजे, ताकि पुराने tokens का हिसाब फिर न करना पड़े।
+Autoregressive: हर नया token पहले वाले सभी tokens पर निर्भर है।
+Positional encoding: Model को शब्दों का क्रम बताता है। RoPE आम है।
+Feed-forward network: हर layer का वह हिस्सा जो एक token पर अकेले काम करता है।
+Mixture of experts: हर token पर model के सिर्फ़ कुछ हिस्से काम करते हैं।
+Logits: हर संभव अगले token का कच्चा score।
+Softmax: Scores को संभावनाओं में बदलता है।
+Grouped-query attention: Heads keys और values बाँट लेते हैं, इसलिए KV cache छोटा रहता है।
+Continuous batching: दूसरी requests पूरी होते ही नई requests शामिल हो जाती हैं।
+Static batching: सबसे लंबे जवाब का इंतज़ार सबको करना पड़ता है।
+PagedAttention: KV cache को छोटे pages में रखता है, इसलिए memory कम बर्बाद होती है।
+Quantization: हर number के लिए कम bits, ताकि कम memory लगे और speed बढ़े।
+INT8, INT4 and FP16: Numbers के आम sizes, 4 से 16 bits तक।
+Speculative decoding: छोटा model अंदाज़ा लगाता है, बड़ा model कई tokens एक साथ जाँचता है।
+Prefix caching: दोहराई गई शुरुआत का काम फिर इस्तेमाल करना।
+Flash attention: वही attention, पर ऐसे कि data कम हिले।
+Kernel fusion: GPU के कई steps को जोड़कर एक बनाना।
+Distillation: छोटे model को बड़े model की नकल सिखाना।
+Pruning: कम काम के हिस्से हटाना।
+Chunked prefill: लंबे prompt को टुकड़ों में काटना, ताकि बाकी requests चलती रहें।
+Disaggregated serving: Prefill और decode अलग-अलग machines पर।
+Compilation: Model को किसी एक chip के code में बदलना।
+Tensor parallelism: हर layer कई GPUs में बँटी है।
+Pipeline parallelism: हर GPU के पास कुछ layers हैं।
+Data parallelism: हर GPU के पास पूरा model और अपनी requests हैं।
+All-reduce: GPUs अपने numbers बाँटते हैं और सबको जोड़ मिलता है।
+Interconnect: GPUs के बीच की सड़कें।
+Replica: Server की एक पूरी copy।
+Offloading: कुछ हिस्से धीमी memory में रखना।
+KV cache transfer: Cache को एक machine से दूसरी पर भेजना।
+Autoscaling: माँग के हिसाब से copies बढ़ाना-घटाना।
+Load balancing: हर request को किसी ठीक copy के पास भेजना।
+Cache-aware routing: Request को उस copy के पास भेजना जो उसकी शुरुआत पहले से जानती है।
+Model memory: Parameters गुणा bytes। 2 bytes पर 7 अरब मतलब 14 GB।
+KV cache size: Layers, heads, लंबाई और users का गुणा। हर token के साथ बढ़ता है।
+Compute-bound and memory-bound: हिसाब का इंतज़ार, या data का इंतज़ार।
+Roofline model: चित्र जो दिखाए कि दोनों में से कौन सी सीमा आपको रोक रही है।
+Utilization: GPU कितना व्यस्त है। ज़्यादा हो, तब भी बर्बादी हो सकती है।
+Amdahl's law: जिस हिस्से को तेज़ नहीं कर सकते, सीमा वही तय करता है।
+Batch size trade-off: बड़ा batch ज़्यादा काम निपटाता है, पर हर user ज़्यादा रुकता है।
+Goodput: वादे के समय के अंदर पूरा हुआ काम।
+Little's law: अंदर मौजूद लोग = हर second आने वाले × हर एक कितने seconds रुकता है।
+Profiling: कुछ भी बदलने से पहले नापना कि समय कहाँ जा रहा है।
+Bottleneck: सबसे धीमा हिस्सा। अभी सिर्फ़ वही मायने रखता है।
+SLO: Speed और quality का वह वादा जो आप खुद से करते हैं।
+Admission control: देर से fail होने के बजाय शुरू में ही मना कर दो।
+Warm-up: असली requests से पहले कुछ requests चलाना।
+Cold start: Model load होने तक का इंतज़ार।
+Rate limit: हर user पर सीमा।
+Structured decoding: सिर्फ़ वही tokens जो तय आकार में बैठें।
+Sampling: अगला token कैसे चुना जाता है: greedy, top-k या top-p।
+Quality check: पक्का करना कि तेज़ version अब भी अच्छे जवाब देता है।
+Fallback model: बड़ा model भरा हो तो छोटा वाला।
+Canary release: नया version पहले थोड़े से users को मिलता है।
+Observability: Numbers और traces, जिनसे पूछ सकें कि ऐसा क्यों हुआ।
+OpenAI-compatible API: Requests का आम आकार, जिसे ज़्यादातर tools मानते हैं।
+On-device: Phone या laptop पर ही चलना।
+GGUF: llama.cpp वाले models का file format।
+LoRA serving: एक base model, और कई छोटे add-ons।
+Tokens per watt: बिजली के हिसाब से कितना काम मिलता है।

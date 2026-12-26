@@ -1,0 +1,102 @@
+Voltage: Charge को चलाने वाला धक्का।
+Current: Charge का बहाव।
+Resistance: Current का गुज़रना कितना मुश्किल है।
+Ohm's law: Voltage बराबर current गुणा resistance।
+Ground: साझा zero।
+Signal: Voltage जो कोई जानकारी ले जाए।
+Analogue and digital: कोई भी value, या सिर्फ़ 0 और 1।
+Breadboard: बिना soldering के circuits आज़माएँ।
+Soldering: पिघली धातु से parts जोड़ना।
+Multimeter: Voltage, current और resistance नापता है।
+Oscilloscope: समय के साथ voltage दिखाता है।
+Datasheet: Part का पूरा विवरण।
+Resistor: Current की सीमा बाँधता है।
+Capacitor: थोड़ा charge जमा करता है और voltage को एक सा रखता है।
+Inductor: Current के बदलने का विरोध करता है।
+Diode: Current को एक ही तरफ़ जाने देता है।
+LED: रोशनी देने वाला diode। इसे resistor चाहिए।
+Transistor: Switch या amplifier, जिसमें कुछ हिलता नहीं।
+Integrated circuit: एक chip पर कई parts।
+Op-amp: दो inputs के फ़र्क को बढ़ाता है।
+Voltage regulator: एक सा voltage देता है।
+Crystal: एक सी ताल देता है।
+Sensor: दुनिया को signal में बदलता है।
+Bit and byte: एक 0 या 1, और ऐसे आठ।
+Binary: दो अंकों से गिनती।
+Logic gate: AND, OR, NOT और उनके साथी।
+Truth table: हर input और उसका output।
+NAND: बाकी हर gate इसी से बन सकता है।
+Boolean algebra: Logic को सरल बनाने के नियम।
+Clock: वह ताल जिस पर सब चलता है।
+Memory: Bits को रखती है।
+Processor: निर्देश पढ़ता है और उन्हें करता है।
+Board: वह card जो parts को जोड़ता है।
+Semiconductor: जब हम चाहें तब current जाने देता है। Silicon आम है।
+Doping: Silicon का बर्ताव बदलने के लिए थोड़े से दूसरे atoms मिलाना।
+P-N junction: जहाँ दो तरह का silicon मिलता है।
+Depletion region: उस सीमा पर ख़ाली इलाका।
+Zener diode: उल्टी दिशा में एक सा voltage रखता है।
+BJT: छोटा current बड़े current को चलाता है।
+MOSFET: Voltage current को चलाता है।
+Threshold voltage: Gate का वह voltage जहाँ से current बहना शुरू होता है।
+Saturation region: Voltage बढ़े, तब भी current लगभग वही रहता है।
+CMOS: Transistors की जोड़ियाँ जिनमें एक हमेशा बंद रहता है, इसलिए बिजली कम लगती है।
+Short channel effects: छोटे transistors सादे model जैसा बर्ताव करना छोड़ देते हैं।
+Leakage: बंद होने पर भी बहने वाला current।
+Biasing: Transistor की आराम वाली जगह तय करना।
+Combinational and sequential: सिर्फ़ inputs मायने रखते हैं, या memory भी।
+Latch and flip-flop: चालू रहने पर बदलता है, या सिर्फ़ clock edge पर।
+Setup and hold time: Edge से पहले और बाद में data को स्थिर रहना चाहिए।
+Metastability: 0 और 1 के बीच अटका हुआ।
+Finite state machine: साफ़ states, और उनके बीच के events।
+Mealy and Moore: Output state और input दोनों से, या सिर्फ़ state से।
+Multiplexer: कई inputs में से एक चुनता है।
+Counter: Clock की ताल गिनता है।
+Shift register: Bits को आगे बढ़ाता है।
+Karnaugh map: देखकर logic को सरल बनाना।
+Propagation delay: Gate को कितना समय लगता है।
+Critical path: सबसे धीमा रास्ता। सबसे तेज़ clock speed यही तय करता है।
+Clock domain crossing: दो अलग तालों के बीच data ले जाना।
+FIFO: जो पहले आया, वह पहले निकलेगा। तेज़ और धीमी तरफ़ को जोड़ता है।
+RTL: बताना कि data registers के बीच कैसे चलता है।
+Verilog: Hardware की language।
+Blocking and non-blocking: एक के बाद एक, या सब clock edge पर एक साथ।
+FPGA: Chip जिसकी wiring आप बदल सकते हैं।
+ASIC: एक ही काम के लिए बनी chip।
+Synthesis: Code को gates में बदलना।
+Static timing analysis: चलाए बिना हर रास्ता जाँचना।
+Place and route: Gates कहाँ जाएँ और कैसे जुड़ें।
+DRC and LVS: क्या यह बन सकता है, और क्या यह वही है जो हमने बनाया था?
+Tape-out: Design को factory भेजना।
+Testbench: Code जो आपके design को आज़माता है।
+UVM: बड़े testbenches बनाने का साझा तरीका।
+Clock gating: जहाँ कुछ नहीं हो रहा, वहाँ ताल रोक देना।
+Scan chain: बनी हुई chip को जाँचने का तरीका।
+Yield: काम करने वाली chips का हिस्सा।
+ADC and DAC: Voltage से number, और number से voltage।
+Nyquist rate: सबसे ऊँची frequency के दोगुने से ज़्यादा बार नापें।
+Filter: कुछ frequencies रखता है। Low-pass धीमी वाली रखता है।
+Gain and bandwidth: कितना बढ़ता है, और किस frequency तक।
+Noise: Signal में जो आप नहीं चाहते थे।
+Impedance matching: Parts ऐसे जोड़ना कि signals वापस न उछलें।
+PCB: छपा हुआ board जिस पर parts लगते हैं।
+Schematic: Circuit का चित्र।
+Decoupling capacitor: Chip के पास power को स्थिर रखता है।
+Ground plane: Signals के नीचे ground की चौड़ी परत।
+Signal integrity: रास्ते में signal का आकार बचा रहता है।
+EMI: हवा से आने वाले अनचाहे signals।
+KiCad: Boards बनाने का free software।
+SPICE: Computer पर circuit आज़माना।
+Bring-up: नए board के साथ पहले सँभले हुए घंटे।
+Test point: Probe लगाने की जगह।
+Bill of materials: हर part और उसकी कीमत।
+Moore's law: Chip पर transistors लगभग हर दो साल में दोगुने हुए।
+Process node: Chip की पीढ़ी का नाम, जैसे 5 nm।
+Heat sink: गर्मी को दूर ले जाता है।
+Power budget: हर हिस्सा कितनी बिजली ले सकता है।
+IP core: बना-बनाया block जो आप अपनी chip में लगाते हैं।
+RISC-V: खुला instruction set, जिसे कोई भी इस्तेमाल कर सकता है।
+Open silicon: असली chips के लिए free tools और साझा designs।
+Second source: उसी part को बनाने वाली दूसरी company।
+Design review: Boards के पैसे देने से पहले दूसरे लोग देखते हैं।
+ESD: छोटी सी चिंगारी जो chip को ख़राब कर सकती है।

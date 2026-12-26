@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/lang";
 /** Libraries by layer. `on` says what each one stands on. */
 export type Lib = { id: string; name: string; job: string; on: string[]; row: number; how: string; pick: string; skip: string; url: string };
 export const libs: Lib[] = [
@@ -79,11 +80,11 @@ export const videos: { id: string; name: string; line: string; list: { title: st
   ] },
 ];
 
-/** Courses taught in Hindi. They come first on the Hindi page. */
-export const videosHindi: typeof videos = [
+/** Courses taught in other languages. They come first on the page in that language. */
+export const videosIn: Partial<Record<Lang, typeof videos>> = { hi: [
   { id: "hindi", name: "हिन्दी में", line: "पूरे courses, हिन्दी में, बिल्कुल free", list: [
     { title: "Sigma Web Development Course", by: "CodeWithHarry", long: "playlist", why: "HTML से शुरू करके पूरी website तक। Beginners के लिए सबसे आसान शुरुआत।", url: "https://www.youtube.com/playlist?list=PLu0W_9lII9agq5TrH9XLIKQvv0iaF2X3w" },
     { title: "Chai aur JavaScript", by: "Chai aur Code", long: "playlist", why: "JavaScript को गहराई से, आराम से, interview की तैयारी के साथ।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37" },
     { title: "Chai aur React", by: "Chai aur Code", long: "playlist", why: "JavaScript के बाद। हर चीज़ project बनाकर सिखाई गई है।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige" },
   ] },
-];
+] };

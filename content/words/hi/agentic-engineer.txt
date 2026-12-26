@@ -1,0 +1,111 @@
+LLM: Model जो अंदाज़ा लगाता है कि text का अगला टुकड़ा क्या होगा।
+Token: शब्द का एक टुकड़ा। Models tokens में पढ़ते, लिखते और पैसे लेते हैं।
+Context window: Model एक बार में कितना देख सकता है।
+Prompt: जो आप model को देते हैं।
+System prompt: पक्के निर्देश, जो user की बात से पहले आते हैं।
+Temperature: जवाब में कितना संयोग हो। कम रखने पर जवाब ज़्यादा स्थिर।
+Hallucination: पूरे भरोसे से दिया गया जवाब, जो सच नहीं है।
+Inference: सीखे हुए model को चलाकर जवाब पाना।
+Reasoning model: Model जो जवाब देने से पहले steps में सोचता है।
+Multimodal: Text के साथ images या आवाज़ भी समझता है।
+Knowledge cutoff: वह तारीख़ जिसके बाद का model ने कुछ नहीं पढ़ा।
+Agent: Model जो tools लेकर अपने अगले कदम खुद चुनता है, जब तक काम पूरा न हो।
+Workflow: पहले से तय steps। Agent से सरल और सुरक्षित।
+Tool: Function जिसे चलाने के लिए model कह सकता है।
+Function calling: Model tool का नाम और inputs देता है, और आपका code उसे चलाता है।
+Agent loop: सोचो, करो, नतीजा देखो, दोहराओ।
+Turn: Loop का एक चक्कर।
+Stop condition: वह नियम जो loop को रोकता है।
+Goal: पूरा होने पर कैसा दिखेगा, ऐसे शब्दों में जिन्हें जाँचा जा सके।
+Environment: जहाँ agent काम करता है, जैसे folder, browser या कोई shop।
+Observation: Tool से जो वापस आया।
+Human in the loop: जोखिम वाले steps कोई इंसान मंज़ूर करता है।
+Python: इस काम में सबसे ज़्यादा चलने वाली language।
+API key: गुप्त key जिससे आप model को बुला सकते हैं।
+SDK: Library जिससे API बुलाना आसान हो जाता है।
+JSON schema: Tool कौन से fields लेता है, उसका विवरण।
+Structured output: तय आकार में जवाब, जिसे आपका code पढ़ सके।
+Streaming: शब्द बनते ही दिखाते जाना।
+Error handling: Tool fail हो तो क्या होगा।
+Environment variable: जहाँ keys रहती हैं, code के बाहर।
+Log: जो हुआ उसका record।
+Rate limit: तय समय में आप कितनी calls कर सकते हैं।
+Virtual environment: Project की अपनी अलग libraries।
+RAG: पहले सही text ढूँढो, फिर model उसी से जवाब दे।
+Embedding: Numbers की list, जो मतलब को दिखाती है।
+Vector database: मिलते-जुलते मतलब वाले texts ढूँढता है।
+Chunking: Documents को ऐसे टुकड़ों में काटना जो समा जाएँ और अकेले भी समझ आएँ।
+Semantic search: मतलब से खोजना, एक जैसे शब्दों से नहीं।
+Hybrid search: मतलब और keywords, दोनों से एक साथ।
+Reranking: नतीजों को दूसरी बार, ज़्यादा ध्यान से क्रम में लगाना।
+Short-term memory: जो अभी context में है।
+Long-term memory: जो बाहर saved है और ज़रूरत पर load होता है।
+Context engineering: यह चुनना कि model हर step पर क्या देखे।
+Compaction: लंबे इतिहास की जगह छोटा सारांश रखना।
+Grounding: हर दावे को किसी source से जोड़ना।
+ReAct: सोचो, करो, देखो, और दोहराओ।
+Chain of thought: Model को step by step काम करने देना।
+Prompt chaining: एक call का जवाब अगली call में जाता है।
+Routing: हर request को सही prompt या model तक भेजना।
+Parallelization: कई calls एक साथ, अंत में जोड़कर।
+Orchestrator and workers: एक model काम बाँटता है, बाकी हिस्से करते हैं।
+Evaluator and optimizer: एक model लिखता है, दूसरा कमियाँ बताता है, और यह दोहराता है।
+Multi-agent system: अलग-अलग काम वाले कई agents।
+Handoff: एक agent बातचीत दूसरे को सौंप देता है।
+Planning: करने से पहले steps लिखना।
+Reflection: Model से अपना ही काम जाँचने को कहना।
+Few-shot: Prompt में examples दिखाना।
+MCP: AI apps को tools और data से जोड़ने का खुला standard।
+MCP server: छोटा program जो tools, data या prompts देता है।
+MCP client: AI app का वह हिस्सा जो server से जुड़ता है।
+State graph: Agent को steps और arrows में बनाना, साझा state के साथ।
+Checkpoint: Saved state, ताकि run बाद में आगे चल सके।
+Sandbox: बंद जगह जहाँ code बिना नुकसान के चल सके।
+Webhook: कुछ होने पर दूसरी service आपकी service को बुलाती है।
+OAuth: Password दिए बिना किसी app को अपनी तरफ़ से काम करने देना।
+Queue: बाद के लिए कामों की line।
+Idempotent tool: दो बार बुलाने पर भी नुकसान नहीं।
+Browser agent: Agent जो websites पर click और type करता है।
+Guardrail: अंदर आने या बाहर जाने वाली चीज़ की जाँच।
+Prompt injection: बाहर से आया text जो आपके agent को हुक्म देने की कोशिश करे।
+Least privilege: Tool को सिर्फ़ उतनी ही पहुँच दो जितनी चाहिए।
+Eval: Quality का test जो बार-बार चलाया जा सके।
+Golden set: Examples जिनके सही जवाब पहले से पता हैं।
+LLM as judge: Model जो जवाबों को number देता है। इसे लोगों के फ़ैसलों से मिलाकर देखें।
+Trace: एक run का हर step, समय और खर्च के साथ।
+Fallback: Model या tool fail हो तो क्या होगा।
+Budget: Steps, समय या पैसे की सीमा।
+Regression: जो पहले चलता था और अब fail होता है।
+Red teaming: अपने ही system पर हमला करके कमज़ोर जगहें ढूँढना।
+Tool description: वे शब्द जो model को सिखाते हैं कि tool कब लेना है। अक्सर सबसे अच्छा सुधार यही होता है।
+Dry run: बिना किए दिखाना कि क्या होगा।
+Undo: हर ज़रूरी काम को वापस लेने का रास्ता।
+Latency: User कितनी देर इंतज़ार करता है।
+Cost per task: एक पूरे काम का खर्च, एक call का नहीं।
+Prompt caching: Prompt की शुरुआत वही रहे, तो कम पैसे देना।
+Model routing: आसान काम छोटे model को, मुश्किल काम बड़े model को।
+Background task: काम जो चलता रहे जब user कुछ और कर रहा हो।
+Progress message: लोगों को बताना कि agent क्या कर रहा है।
+Escalation: सही समय पर काम किसी इंसान को सौंपना।
+Success rate: कितने काम सही पूरे होते हैं, उनका हिस्सा।
+Error compounding: छोटी गलतियाँ कई steps में बढ़ जाती हैं। 95% वाले दस steps लगभग 60% बार ही सही पूरे होते हैं।
+Agentic RAG: Agent तय करता है कि क्या खोजना है, और ज़रूरत हो तो फिर खोजता है।
+Attention: Model कैसे तय करता है कि पहले के कौन से शब्द अभी ज़रूरी हैं।
+Autonomy: बिना पूछे agent कितना कर सकता है।
+Cosine similarity: दो embeddings की दिशा कितनी मिलती है। मतलब की तुलना के लिए।
+Fine-tuning: किसी ख़ास काम के लिए model को और सिखाना।
+Knowledge graph: बातें, चीज़ों और उनके बीच के रिश्तों के रूप में रखी हुई।
+LoRA: सस्ती fine-tuning, जिसमें सिर्फ़ एक छोटा जोड़ा हुआ हिस्सा सीखता है।
+Lost in the middle: लंबे context के बीच की बातें models से अक्सर छूट जाती हैं।
+Open weights: Model जिसकी files आप download करके चला सकते हैं।
+Prompt template: Prompt जिसमें बदलने वाले हिस्सों की जगह ख़ाली हो।
+Quantization: Model के अंदर छोटे numbers, ताकि कम memory लगे।
+Self-consistency: कई बार पूछो और सबसे ज़्यादा बार आया जवाब रखो।
+Top-p: सिर्फ़ उन सबसे संभव शब्दों में से चुनना जिनका जोड़ तय हिस्से तक पहुँचे।
+Tool choice: Model को बताना कि tool ले सकता है, लेना ही है, या नहीं लेना।
+Zero-shot: बिना कोई example दिए पूछना।
+A2A: Agents के आपस में बात करने का खुला protocol।
+Computer use: Model screen देखता है और mouse-keyboard चलाता है।
+Durable execution: Run जो restart होने पर भी बचा रहे।
+Semantic caching: उसी मतलब वाले सवाल के लिए पुराना जवाब फिर इस्तेमाल करना।
+Shadow mode: Agent लोगों के साथ-साथ काम करता है, पर उसके नतीजे की सिर्फ़ तुलना होती है।

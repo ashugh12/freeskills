@@ -1,0 +1,119 @@
+Program: Computer के लिए लिखे निर्देश।
+Variable: किसी value का नाम।
+Data type: Value किस तरह की है: number, text, या सच-झूठ।
+Condition: यह तभी करो जब कोई बात सच हो।
+Loop: इसे फिर से करो।
+Function: नाम वाले steps, जिन्हें बार-बार इस्तेमाल कर सकें।
+Parameter: जो आप function को देते हैं।
+Return value: जो वह वापस देता है।
+Bug: कुछ जो सोचे अनुसार काम नहीं करता।
+Debugging: यह पता करना कि गड़बड़ क्यों है।
+Compiler and interpreter: पहले सब कुछ अनुवाद करता है, या line दर line।
+Library: दूसरों का बना-बनाया code।
+CPU: निर्देशों को चलाता है।
+RAM: तेज़ memory, जो बिजली जाते ही सब भूल जाती है।
+Storage: धीमी memory, जो याद रखती है।
+Binary: सिर्फ़ 0 और 1 से गिनती।
+Operating system: Machine को programs के बीच बाँटता है।
+File: नाम वाला data जो बना रहता है।
+Terminal: जहाँ आप commands type करते हैं।
+Network: आपस में बात करते computers।
+IP address: Network पर computer का number।
+Browser: दूसरे computers के pages दिखाता है।
+Source code: लोगों का लिखा हुआ text।
+Git: आपके code का हर version सँभालकर रखता है।
+Commit: एक saved कदम, message के साथ।
+Branch: काम की आपकी अपनी अलग line।
+Merge: दो lines को जोड़ना।
+Pull request: दूसरों से कहना कि देखें और मंज़ूर करें।
+Code review: Code अंदर जाने से पहले कोई और उसे पढ़ता है।
+README: यह क्या है और कैसे शुरू करें।
+Issue: लिखी हुई problem या माँग।
+Test: Code जो code को जाँचता है।
+Documentation: इसे इस्तेमाल कैसे करें।
+Open source: कोई भी पढ़ सकता है, इस्तेमाल और बेहतर कर सकता है।
+Array: पास-पास रखी values। Number से तुरंत मिल जाती हैं।
+Linked list: हर item अगले का पता रखता है। बीच में जोड़ना तेज़।
+Stack: जो आख़िर में आया, वह पहले निकलेगा।
+Queue: जो पहले आया, वह पहले निकलेगा।
+Hash table: Key से value लगभग तुरंत ढूँढता है।
+Collision: दो keys एक ही जगह चाहती हैं।
+Tree: Parent और उसके children।
+Binary search tree: छोटा बाएँ, बड़ा दाएँ।
+Balanced tree: एक तरफ़ ज़्यादा गहरा नहीं होता, इसलिए तेज़ रहता है।
+Heap: सबसे छोटा या सबसे बड़ा हमेशा ऊपर।
+Graph: बिंदु और उनके बीच की lines।
+Trie: अक्षरों का tree, शब्द खोजने के लिए अच्छा।
+Set: कुछ दोहराता नहीं।
+Priority queue: सबसे ज़रूरी सबसे पहले निकलता है।
+Big O: Input बढ़ने पर काम कितना बढ़ता है।
+Time and space complexity: कितना समय, और कितनी memory।
+Binary search: Sort की हुई list को हर बार आधा करो।
+Merge sort: बाँटो, sort करो, जोड़ो। हमेशा n log n।
+Quick sort: एक pivot के आसपास। आम तौर पर तेज़, कभी-कभी धीमा।
+Stable sort: बराबर items का आपसी क्रम वही रहता है।
+Recursion: Function जो खुद को बुलाता है, और रुकने का रास्ता भी रखता है।
+Dynamic programming: छोटे जवाब याद रखो और उनसे बड़ा जवाब बनाओ।
+Memoization: चलते-चलते जवाब लिखते जाना।
+Greedy: अभी जो सबसे अच्छा दिखे वह लो। हमेशा सही नहीं होता।
+Backtracking: कोशिश करो, और fail हो तो एक कदम पीछे आओ।
+Breadth-first search: Level दर level। सब कदम बराबर हों तो सबसे छोटा रास्ता देता है।
+Depth-first search: जितना गहरा जा सको जाओ, फिर वापस आओ।
+Dijkstra: जब कदमों की cost अलग हो, तब सबसे छोटा रास्ता।
+Two pointers: एक list में चलती दो जगहें।
+Sliding window: List का एक खिसकता हुआ हिस्सा।
+Divide and conquer: उसी तरह की छोटी problems में बाँटना।
+Topological sort: ऐसा क्रम जिसमें "यह उससे पहले" हमेशा सही रहे।
+Class and object: नक्शा, और उससे बनी चीज़।
+Encapsulation: अंदर की बात छुपाओ।
+Inheritance: Parent से behaviour पाना।
+Polymorphism: एक ही call, अलग-अलग behaviour।
+Abstraction: क्या होता है दिखाओ, कैसे होता है छुपाओ।
+Interface: वादा कि कोई चीज़ क्या कर सकती है।
+Composition over inheritance: ख़ानदान बनाने के बजाय हिस्सों को जोड़कर बनाओ।
+SOLID: आसानी से बदलने लायक code के पाँच नियम।
+Design pattern: जानी-पहचानी problem का जाना-पहचाना हल।
+Singleton, factory and observer: सिर्फ़ एक, जो दूसरों को बनाए, और जो दूसरों को बताए।
+Process and thread: चलता हुआ program, और उसके अंदर का worker।
+Deadlock: दोनों एक-दूसरे का इंतज़ार करते रहते हैं।
+Race condition: नतीजा इस पर निर्भर है कि पहले कौन पहुँचा।
+Mutex and semaphore: एक बार में एक, या तय गिनती तक।
+Virtual memory: हर program को लगता है कि पूरी memory उसी की है।
+Paging: बराबर टुकड़ों में बँटी memory।
+Stack and heap: Calls के लिए, और ज़्यादा देर रहने वाली चीज़ों के लिए।
+Garbage collection: जो memory कोई इस्तेमाल नहीं कर रहा, वह खुद ख़ाली हो जाती है।
+Pointer: Memory का एक पता।
+TCP and UDP: हर टुकड़ा क्रम से, या तेज़ पर बिना वादे के।
+HTTP: Server से माँगने के नियम।
+DNS: नाम से पता।
+OSI model: Network की सात परतें।
+SQL: Database से पूछना।
+Normalization: हर बात एक ही जगह।
+Index: Rows जल्दी ढूँढता है।
+Transaction: या तो पूरा, या कुछ भी नहीं।
+Cache: पास रखी copy, जो जल्दी मिलती है।
+API: Programs आपस में कैसे बात करते हैं।
+Clean code: अगला इंसान भी इसे समझ ले।
+Refactoring: अंदर से बेहतर, बाहर से वैसा ही।
+Technical debt: अभी जल्दी, बाद में देरी।
+DRY: एक ही नियम दो बार मत लिखो।
+KISS: इसे सरल रखो।
+Edge case: ख़ाली, zero, बहुत बड़ा या अजीब input।
+Unit test: एक छोटे टुकड़े को जाँचता है।
+Integration test: कई टुकड़ों को साथ में जाँचता है।
+Test-driven development: पहले test, फिर code।
+CI: हर बदलाव की जाँच अपने आप होती है।
+Linter: Code चलाए बिना छोटी गलतियाँ ढूँढता है।
+Logging: Lines जो बताती हैं कि क्या हुआ।
+Agile and Scrum: छोटे-छोटे दौर, हर बार कुछ पूरा करके।
+Requirement: इसे क्या करना ही होगा।
+MVP: सबसे छोटा version जो सच में काम आए।
+System design: कौन से हिस्से, और वे आपस में कैसे बात करेंगे।
+Scalability: बहुत ज़्यादा users आने पर भी अच्छा चले।
+Dependency: Code जिस पर आप निर्भर हैं।
+Semantic version: तोड़ने वाला बदलाव, नई चीज़, सुधार। जैसे 2.4.1।
+Licence: दूसरे आपके code के साथ क्या कर सकते हैं।
+Legacy code: पुराना, ज़रूरी, और जिसे कम लोग समझते हैं।
+Minimal example: सबसे छोटा code जिसमें bug दिख जाए।
+Rubber duck: ज़ोर से समझाओ, और गलती खुद मिल जाएगी।
+Profiler: दिखाता है कि समय कहाँ जा रहा है।

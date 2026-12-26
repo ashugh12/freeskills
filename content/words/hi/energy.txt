@@ -1,0 +1,101 @@
+Energy: जिससे काम हो सके, joules या kilowatt hours में।
+Power: हर second की energy, watts में।
+Kilowatt and kilowatt hour: कितनी तेज़ी से, और कुल कितनी।
+Efficiency: जो मिला, भाग जो लगाया।
+Fuel: जिसे इस्तेमाल करने पर energy मिले।
+Electricity: Energy जिसे ले जाना और इस्तेमाल करना आसान है।
+Heat: Energy जो गर्म से ठंडे की तरफ़ जाती है।
+Demand: लोग अभी कितना इस्तेमाल कर रहे हैं।
+Supply: अभी कितना बन रहा है। इसे demand के बराबर होना चाहिए।
+Peak: दिन की सबसे ज़्यादा demand।
+Meter: गिनता है कि आप कितना इस्तेमाल करते हैं।
+Renewable: अपने आप वापस आता है, जैसे धूप और हवा।
+Fossil fuel: कोयला, तेल और gas। पुराने पौधे और जानवर।
+Solar: धूप से energy।
+Wind: चलती हवा से energy।
+Hydropower: गिरते पानी से energy।
+Nuclear fission: भारी atoms को तोड़ने से गर्मी मिलती है।
+Biomass: लकड़ी, फ़सल और कचरा।
+Geothermal: ज़मीन के नीचे की गर्मी।
+Hydrogen: Energy ले जाता है। पहले इसे बनाना पड़ता है।
+Tidal: समुद्र के चढ़ने-उतरने से energy।
+Battery: बिजली को chemistry के रूप में रखती है।
+Greenhouse gas: गर्मी को पृथ्वी के पास रोके रखती है।
+Carbon dioxide: ईंधन से निकलने वाली सबसे अहम gas।
+Methane: कम समय के लिए, पर बहुत ज़्यादा ताकतवर।
+Climate and weather: कई साल, और आज।
+Carbon footprint: एक चीज़ या इंसान की सारी greenhouse gases।
+Emission: जो हवा में छोड़ा जाता है।
+Pollution: हवा, पानी या मिट्टी में नुकसानदायक चीज़ें।
+Net zero: जितना हटता है, उससे ज़्यादा नहीं जाता।
+Recycling: Material को फिर से इस्तेमाल करना।
+Water cycle: बारिश, नदी, समुद्र और बादल।
+Ecosystem: जीव और उनकी जगह, एक साथ।
+Photovoltaic effect: रोशनी cell में electrons को चलाती है।
+Solar cell, module and array: एक टुकड़ा, एक panel, कई panels।
+Irradiance: हर square metre पर धूप। ज़मीन पर ज़्यादा से ज़्यादा करीब 1,000 watts।
+Peak sun hours: दिन भर की धूप, पूरी धूप के घंटों में गिनी हुई।
+I-V curve: हर voltage पर panel कितना current देता है।
+MPPT: सबसे ज़्यादा power वाला बिंदु ढूँढता है।
+Fill factor: वह curve कितना चौकोर है।
+Inverter: Panel के DC को AC में बदलता है।
+Tilt and azimuth: कितना झुका हुआ, और किस दिशा में।
+Bifacial: दोनों तरफ़ से बिजली बनाता है।
+Performance ratio: असली output, perfect की तुलना में।
+Betz limit: Wind turbine ज़्यादा से ज़्यादा 59.3 percent ही ले सकता है।
+Wind power and speed: हवा की speed दोगुनी, power आठ गुना।
+Capacity factor: असली output भाग हर समय पूरी power।
+Cut-in and cut-out speed: Turbine कहाँ चालू होता है, और सुरक्षा के लिए कहाँ रुकता है।
+Base load and peak load: हमेशा चाहिए, और कुछ घंटों के लिए चाहिए।
+Dispatchable: जब चाहें तब चालू कर सकते हैं।
+Intermittent: धूप और हवा के साथ आता-जाता है।
+Duck curve: दोपहर में कम demand, फिर शाम को तेज़ चढ़ाई।
+Curtailment: साफ़ बिजली जो फेंक दी जाती है।
+Demand response: बिजली कम हो, तो कम इस्तेमाल करना या बाद में करना।
+Lithium-ion: आज की आम battery।
+State of charge: कितनी भरी है।
+Depth of discharge: आप उसका कितना हिस्सा इस्तेमाल करते हैं।
+C-rate: कितनी तेज़ी से charge या ख़ाली करते हैं।
+Round-trip efficiency: Storage से जितना वापस मिलता है।
+Pumped hydro: दोपहर में पानी ऊपर, शाम को नीचे। आज का सबसे बड़ा storage।
+Frequency regulation: पूरे दिन छोटे-छोटे तेज़ सुधार।
+Fuel cell: Hydrogen और oxygen से बिजली और पानी।
+Electrolysis: इसका उल्टा।
+Carnot efficiency: कोई heat engine ज़्यादा से ज़्यादा कितना अच्छा हो सकता है।
+Heat pump: गर्मी बनाने के बजाय उसे एक जगह से दूसरी जगह ले जाता है।
+COP: पहुँचाई गई गर्मी भाग लगी हुई बिजली।
+Combined heat and power: बेकार जाती गर्मी भी इस्तेमाल करता है।
+U-value: दीवार से गर्मी कितनी जल्दी गुज़रती है। कम अच्छा है।
+Insulation: गर्मी को धीमा करता है।
+Energy audit: पता करना कि energy कहाँ खो रही है।
+Carbon capture and storage: CO2 लेना और उसे ज़मीन के नीचे रखना।
+Carbon tax and carbon market: हर tonne की एक कीमत, या गिने-चुने अधिकार।
+Environmental impact assessment: बनाने से पहले पूछना कि इससे क्या होगा।
+Scope 1, 2 and 3: जो आप जलाते हैं, जो बिजली ख़रीदते हैं, और बाकी सब।
+Life cycle assessment: कच्चे माल से कचरे तक।
+BOD and COD: गंदा पानी कितनी oxygen लेता है।
+LCOE: पूरा खर्च भाग जितनी energy वह कुल बनाएगा।
+Payback period: कितने साल में अपनी कीमत निकाल लेगा।
+Net metering: आपकी extra बिजली से आपका bill घटता है।
+Feed-in tariff: आपकी भेजी बिजली की तय कीमत।
+Power purchase agreement: बिजली ख़रीदने का लंबा contract।
+CAPEX and OPEX: बनाने का पैसा, और हर साल का पैसा।
+Subsidy: सरकारी पैसा जो कीमत घटाता है।
+Bankable: Bank इसके लिए उधार दे देगा।
+Energy yield: साल भर में सच में कितना बनाता है।
+Site survey: धूप, छाया, छत और cables।
+Shading analysis: एक छाया कई panels को नुकसान पहुँचा सकती है।
+Degradation: हर साल थोड़ा कम।
+System sizing: Load से शुरू करें, panel से नहीं।
+Off-grid and hybrid: अकेला, या grid और battery के साथ।
+Days of autonomy: बिना धूप के battery कितने दिन चलेगी।
+Charge controller: Battery को बचाता है।
+PVsyst and SAM: Programs जो solar plants की planning करते हैं।
+HOMER: Sources के अलग-अलग मेल की तुलना करता है।
+Microgrid: छोटा network जो अकेला भी चल सके।
+Critical minerals: Lithium, cobalt और बाकी, जिन पर हम निर्भर हैं।
+Second life: गाड़ी की पुरानी batteries, घर के storage के रूप में।
+Circular economy: एक का कचरा, दूसरे का कच्चा माल।
+Just transition: कोई पीछे न छूटे।
+Rebound effect: सस्ता हुआ, तो लोग ज़्यादा इस्तेमाल करने लगते हैं।
+Greenwashing: सुनने में green, असल में नहीं।

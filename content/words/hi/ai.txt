@@ -1,0 +1,112 @@
+Artificial intelligence: Machines जो ऐसे काम करें जिनमें सोचना लगता है।
+Machine learning: नियम लिखने के बजाय उन्हें examples से ढूँढना।
+Deep learning: कई परतों वाली machine learning।
+Data: Examples।
+Feature: Example की एक जानकारी, जो model के काम आए।
+Label: Example का सही जवाब।
+Model: सीखा हुआ नियम।
+Training: Examples दिखाना और गलतियाँ सुधारना।
+Inference: तैयार model को इस्तेमाल करना।
+Prediction: Model का जवाब।
+Algorithm: Problem हल करने के steps।
+Supervised learning: Examples, जवाबों के साथ।
+Unsupervised learning: Examples, बिना जवाबों के। Groups ढूँढो।
+Reinforcement learning: कोशिश करना, और rewards पाना।
+Self-supervised learning: Data खुद अपने जवाब छुपाता है, जैसे अगला शब्द।
+Classification: कौन सा group?
+Regression: कौन सा number?
+Clustering: कौन से एक जैसे हैं?
+Dataset: सारे examples एक साथ।
+Training, validation and test set: सीखो, चुनो, और अंत में एक बार जाँचो।
+Baseline: सादा जवाब जिससे आपको बेहतर होना है।
+Notebook: Code, notes और charts, एक ही page में।
+Python: आम language।
+NumPy: बहुत से numbers पर तेज़ हिसाब।
+pandas: Python में tables।
+scikit-learn: Classic models, सीधे इस्तेमाल के लिए।
+PyTorch: Deep learning की आम library।
+Kaggle: Data, contests और free computers।
+GPU: Chip जो एक साथ बहुत से छोटे हिसाब करती है।
+Vector: Numbers की list।
+Matrix: Numbers की table।
+Hugging Face: जहाँ open models बाँटे जाते हैं।
+Prompt: जो आप language model को देते हैं।
+Loss function: Model कितना गलत है, एक number में।
+Gradient descent: छोटे कदम जो loss को घटाते हैं।
+Learning rate: कदम कितने बड़े हैं।
+Backpropagation: पता करना कि गलती किन weights से हुई।
+Epoch and batch: पूरा data एक बार, और उसका एक छोटा हिस्सा।
+Overfitting: रट लिया, नए examples पर fail।
+Underfitting: इतना सादा कि pattern दिखता ही नहीं।
+Bias and variance: बहुत सादा, या बहुत घबराया हुआ।
+Regularization: ज़्यादा उलझा होने पर छोटी सी सज़ा।
+L1 and L2: L1 कुछ weights को zero कर देता है। L2 सबको छोटा रखता है।
+Dropout: Training में कुछ हिस्सों को random तरीके से बंद करना।
+Early stopping: नए examples पर सुधार रुके, तो रुक जाओ।
+Cross-validation: हर हिस्से पर बारी-बारी से test करना।
+Data leakage: जवाब input में ही छुपा है।
+Class imbalance: एक जवाब बाकी से बहुत ज़्यादा आम है।
+Hyperparameter: Setting जो आप training से पहले चुनते हैं।
+Linear regression: सीधी line जो सबसे अच्छी बैठे।
+Logistic regression: Line जो हाँ या नहीं में जवाब दे।
+Decision tree: सवाल, एक के बाद एक।
+Random forest: कई trees vote करते हैं।
+Gradient boosting: हर नया tree पिछलों की गलती सुधारता है। XGBoost आम है।
+K-nearest neighbours: वही करो जो सबसे पास वाले examples करते हैं।
+Support vector machine: दो groups के बीच सबसे चौड़ा फ़ासला।
+Naive Bayes: जल्दी से संभावना निकालना, जैसे सारी बातें एक-दूसरे से अलग हों।
+K-means: Centres के आसपास groups।
+PCA: कम numbers, ज़्यादातर जानकारी।
+Ensemble: कई models एक साथ।
+Bagging and boosting: साथ-साथ, या एक के बाद एक।
+Feature scaling: Numbers को एक जैसे size में लाना।
+One-hot encoding: शब्द को बहुत से 0 और एक 1 से लिखना।
+Neuron: Inputs जोड़ता है, फिर तय करता है कि कितना आगे भेजे।
+Activation function: एक मोड़ जोड़ता है, जैसे ReLU।
+Softmax: Scores को संभावनाओं में बदलता है।
+CNN: तस्वीरों में छोटे patterns ढूँढता है।
+RNN and LSTM: एक-एक step पढ़ते हैं और याद रखते हैं।
+Transformer: सारे शब्दों को एक साथ देखता है।
+Attention: इस शब्द के लिए बाकी कौन से शब्द ज़रूरी हैं?
+Embedding: Numbers की list, जो मतलब को दिखाती है।
+Token: शब्द का एक टुकड़ा।
+Batch normalization: परतों के बीच numbers को अच्छे दायरे में रखता है।
+Vanishing gradient: शुरुआती परतों में सुधार बहुत छोटे हो जाते हैं।
+Transfer learning: ऐसे model से शुरू करो जिसे पहले से कुछ आता है।
+Fine-tuning: अपने काम के लिए उसे थोड़ा और सिखाओ।
+GAN: एक बनाता है, दूसरा परखता है।
+Diffusion model: Noise हटाना सीखता है, जब तक तस्वीर न दिखने लगे।
+Autoencoder: सिकोड़ो और फिर से बनाओ।
+Accuracy: सही जवाबों का हिस्सा।
+Precision: जिन्हें आपने पकड़ा, उनमें से कितने सही थे?
+Recall: जिन्हें पकड़ना था, उनमें से कितने पकड़े?
+F1 score: इन दोनों का संतुलन।
+Confusion matrix: कौन सी गलतियाँ करता है।
+ROC and AUC: हर सीमा पर कितना अच्छा अलग करता है।
+MAE and RMSE: औसत गलती, और वह जो बड़ी गलतियों पर ज़्यादा सज़ा दे।
+A/B test: असली users के दो groups को दो versions।
+Perplexity: Language model कितना चौंकता है।
+LLM: Text का अगला टुकड़ा, बहुत अच्छे से बताता है।
+Context window: एक बार में कितना देख सकता है।
+Hallucination: पूरे भरोसे से दिया गया जवाब, जो सच नहीं है।
+RAG: पहले text ढूँढो, फिर उसी से जवाब दो।
+Prompt engineering: साफ़ पूछना, examples के साथ।
+Few-shot: Prompt में examples।
+Agent: Model जो काम पूरा होने तक tools इस्तेमाल करता है।
+Quantization: छोटे numbers, कम memory।
+LoRA: एक छोटे जोड़े हुए हिस्से की सस्ती fine-tuning।
+RLHF: लोगों की पसंद से सीखना।
+Eval: Quality का test जो बार-बार चलाया जा सके।
+Open weights: Model जिसे आप download करके चला सकते हैं।
+MLOps: Models को चालू और ताज़ा रखना।
+Data drift: दुनिया बदल जाती है और model नहीं बदलता।
+Data pipeline: ताज़ा और साफ़ examples, अपने आप।
+Model card: यह किस काम के लिए है, और किसमें कमज़ोर है।
+Bias in data: पक्षपाती examples से पक्षपाती जवाब मिलते हैं।
+Explainability: इसने ऐसा क्यों कहा?
+Privacy: जो इस्तेमाल करने का हक नहीं, उससे training मत करो।
+Human in the loop: ज़रूरी बातों पर फ़ैसला इंसान करता है।
+Latency: लोग कितनी देर इंतज़ार करते हैं।
+Annotation: लोग labels लिखते हैं।
+Synthetic data: Computer के बनाए examples।
+Reproducibility: वही data और code, वही नतीजा।

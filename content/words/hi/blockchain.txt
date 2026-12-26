@@ -1,0 +1,101 @@
+Blockchain: Records की साझा list, जिसका कोई एक मालिक नहीं।
+Block: उस list का एक page।
+Transaction: एक बदलाव, जैसे "A ने B को 2 भेजे"।
+Ledger: किसके पास क्या है, इसकी list।
+Decentralized: कोई एक मालिक नहीं।
+Node: Computer जो एक copy रखता है।
+Consensus: सारी copies कैसे सहमत होती हैं।
+Network: सारे nodes एक साथ।
+Immutable: बाद में बदलना बहुत मुश्किल।
+Peer to peer: Computers सीधे आपस में बात करते हैं।
+Block explorer: Website जहाँ कोई भी देख सकता है।
+Public key: जो दूसरे देख सकते हैं।
+Private key: गुप्त key जिससे सब कुछ चलता है। खो गई तो सब गया।
+Wallet: आपकी keys रखता है, आपके coins नहीं।
+Address: जहाँ दूसरे भेजते हैं।
+Seed phrase: शब्द जिनसे आपका wallet वापस आता है। इन्हें किसी website पर कभी न लिखें।
+Hot and cold wallet: Internet से जुड़ा, या offline रखा हुआ।
+Digital signature: Key दिखाए बिना साबित करता है कि यह आप ही थे।
+Custody: Keys किसके पास हैं।
+Hardware wallet: छोटा device जो key कभी नहीं दिखाता।
+Scam: कोई जल्दी पैसा देने का वादा करे, तो वहाँ से हट जाएँ।
+Bitcoin: सबसे पहला। Payments के लिए बना।
+Ethereum: Programs भी चलाता है।
+Coin and token: अपनी chain का, या किसी और chain पर रहने वाला।
+Gas: Chain पर काम करवाने की fee।
+Gwei: Ether का बहुत छोटा हिस्सा, gas के दाम के लिए।
+Stablecoin: आम currency के बराबर रहने की कोशिश करता है।
+Exchange: जहाँ लोग trade करते हैं।
+Volatility: कीमतें उछलती हैं। आप सब कुछ खो सकते हैं।
+Testnet: Practice वाली chain, जिसके coins की कोई कीमत नहीं।
+Faucet: Practice के coins देता है।
+Mainnet: असली वाला।
+Hash function: कोई भी input, एक छोटा तय जवाब, वापसी का रास्ता नहीं।
+Merkle tree: सब कुछ दिखाए बिना साबित करता है कि एक record इसमें है।
+Genesis block: सबसे पहला block।
+Nonce: बदलने वाला number, mining के लिए या आपके transactions के क्रम के लिए।
+Proof of work: जो मुश्किल पहेली हल करे, वही block जोड़ता है।
+Proof of stake: जो अपनी रकम बंद करे वह block जोड़ सकता है, और रकम खो भी सकता है।
+Validator: जो blocks जाँचता और जोड़ता है।
+Slashing: बेईमानी पर अपनी जमा रकम खोना।
+Finality: यहाँ से आगे यह नहीं बदलेगा।
+Fork: Chain बँट जाती है। Soft पुराने नियमों के साथ चलता है, hard नहीं।
+51% attack: एक group के पास ज़्यादातर ताकत आ जाती है।
+Double spending: एक ही coin से दो बार payment। Blockchain इसी को रोकता है।
+Byzantine fault tolerance: कुछ लोग झूठ बोलें, तब भी सहमत हो पाना।
+UTXO and account model: Coins को नोटों की तरह गिनना, या bank balance की तरह।
+Mempool: जहाँ transactions इंतज़ार करते हैं।
+Elliptic curve cryptography: Keys के पीछे की maths।
+Smart contract: Chain पर चलने वाला program। जैसा लिखा है वैसा ही चलता है, गलतियाँ भी।
+Solidity: इसके लिए सबसे ज़्यादा चलने वाली language।
+EVM: Machine जो इसे हर node पर चलाती है।
+ABI: दूसरे आपके contract को कैसे बुलाते हैं।
+Bytecode: सच में जो store होता है।
+Storage, memory and calldata: हमेशा रहता है, एक call तक रहता है, और call के साथ आता है।
+ERC-20: एक जैसे tokens का standard।
+ERC-721: अनोखे tokens का standard।
+ERC-1155: दोनों, एक ही contract में।
+Modifier: Function के आगे लगी जाँच।
+Event: Log जिसे apps सुन सकते हैं।
+Payable: Function जो पैसे ले सकता है।
+msg.sender: किसने बुलाया।
+View and pure: सिर्फ़ पढ़ता है, या पढ़ता भी नहीं।
+Fallback and receive: जब कुछ और मेल न खाए, तब जो चलता है।
+Proxy contract: Logic बदलने देता है और पता वही रखता है।
+Reentrancy: पहली call पूरी होने से पहले ही फिर अंदर बुला लेना।
+Checks, effects, interactions: वह क्रम जो इसे रोकता है।
+Integer overflow: बहुत बड़ा number फिर शुरू से गिनने लगता है। Solidity 0.8 से इसे रोकती है।
+Front-running: कोई आपका transaction देखकर आपसे पहले चला जाता है।
+MEV: Transactions का क्रम चुनकर कमाया फ़ायदा।
+Oracle manipulation: Contract को कीमत के बारे में झूठ बताना।
+Flash loan: एक ही transaction में उधार लो और लौटा दो।
+Access control bug: जो सिर्फ़ मालिक को बुलाना चाहिए, उसे कोई भी बुला सकता है।
+Denial of service: Contract को बेकार कर देना।
+tx.origin: Login के लिए इसे इस्तेमाल न करें।
+Rug pull: बनाने वाले पैसे लेकर भाग जाते हैं।
+Audit: Experts code पढ़ते हैं। यह कोई वादा नहीं है।
+dApp: App जिसके नियम chain पर रहते हैं।
+Foundry and Hardhat: Contracts बनाने और test करने के tools।
+OpenZeppelin: जाँचे हुए contracts, जिनसे शुरू कर सकें।
+viem and ethers.js: JavaScript से chain के साथ बात करना।
+RPC: Node तक जाने का दरवाज़ा।
+IPFS: Files जो जगह से नहीं, अपने content से मिलती हैं।
+The Graph: Chain के data में खोजना आसान बनाता है।
+Gas optimization: वही काम कम में करना।
+Fuzz testing: अजीब inputs, जब तक कुछ टूट न जाए।
+Fork test: असली chain की copy पर आज़माना।
+Multisig: कई लोगों के sign ज़रूरी।
+Timelock: बदलाव रुका रहता है, ताकि लोग कुछ कर सकें।
+Layer 2: मुख्य chain के साथ चलता है और उसमें वापस लिखता है।
+Rollup: कई transactions एक में। Optimistic शिकायतों का इंतज़ार करता है, ZK सबूत भेजता है।
+Zero-knowledge proof: बिना दिखाए साबित करना।
+Bridge: Chains के बीच पैसे ले जाता है। इस पर अक्सर हमले होते हैं।
+Oracle: बाहर की जानकारी अंदर लाता है।
+DeFi: Contracts के रूप में finance।
+Automated market maker: एक formula से pool के साथ trade करता है।
+Liquidity pool: इसके लिए लोग जो मिलकर जमा करते हैं।
+Impermanent loss: ऐसा करने से जो नुकसान हो सकता है।
+DAO: Group जो chain पर vote से फ़ैसले करता है।
+Account abstraction: अपने नियमों वाले wallets, जैसे recovery।
+Private chain: सिर्फ़ जाने-पहचाने members। पूछें कि क्या database से काम चल जाता।
+Regulation: कानून यहाँ भी लागू है।

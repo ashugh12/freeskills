@@ -1,0 +1,104 @@
+CIA triad: निजी रखो, सही रखो, और चालू रखो।
+Threat: जिससे नुकसान हो सकता है।
+Vulnerability: कमज़ोर जगह।
+Risk: नुकसान की कितनी संभावना है, और वह कितना बड़ा होगा।
+Exploit: कमज़ोर जगह का फ़ायदा उठाने का तरीका।
+Attack surface: वे सारी जगहें जहाँ attacker कोशिश कर सकता है।
+Asset: जिसे आप बचा रहे हैं।
+Authentication: आप कौन हैं?
+Authorization: आप क्या कर सकते हैं?
+Patch: Software की मरम्मत।
+Backup: बुरे दिनों के लिए जाँची हुई copy।
+Phishing: झूठा message जो password या click चुरा ले।
+Malware: नुकसान पहुँचाने के लिए बना software।
+Ransomware: आपकी files बंद करके पैसे माँगता है।
+Social engineering: Machines को नहीं, लोगों को धोखा देना।
+Brute force: बहुत सारे passwords आज़माना।
+Credential stuffing: दूसरी sites से चुराए passwords आज़माना।
+Denial of service: इतना traffic कि असली users अंदर न आ सकें।
+Man in the middle: रास्ते में कोई traffic पढ़ता या बदलता है।
+Insider threat: ऐसे इंसान से नुकसान जिसके पास पहले से पहुँच है।
+Trojan: काम का दिखने वाला, पर नुकसान करने वाला software।
+Zero-day: कमज़ोर जगह जिसकी मरम्मत अभी आई नहीं।
+TCP/IP: Internet पर data ले जाने के नियम।
+Three-way handshake: TCP connection कैसे शुरू होता है: SYN, SYN-ACK, ACK।
+DNS: नामों को पतों में बदलता है।
+Port: Number वाला दरवाज़ा, जिस पर कोई program सुनता है। HTTPS का 443 है।
+Packet: Traffic का एक छोटा टुकड़ा।
+Firewall: तय करता है कि कौन सा traffic गुज़र सकता है।
+VPN: Public network के बीच से निजी सड़क।
+Linux: System जो आप सबसे ज़्यादा इस्तेमाल करेंगे।
+Log: Lines जो दिखाती हैं कि क्या हुआ।
+Shell: जहाँ आप commands type करते हैं।
+Virtual machine: आपके computer के अंदर सुरक्षित computer, practice के लिए।
+OWASP Top 10: Web के ख़तरों की सबसे जानी-मानी list।
+SQL injection: Input जो database query का हिस्सा बन जाए।
+XSS: किसी और की script आपके page पर चल जाना।
+CSRF: दूसरी site आपके browser से request भिजवा दे।
+SSRF: Server से अपने लिए request भिजवाना, अक्सर अंदर की तरफ़।
+Broken access control: वह data मिल जाना जो आपका नहीं है।
+IDOR: पते में id बदलकर किसी और का data देख लेना।
+Session hijacking: किसी का login token इस्तेमाल करना।
+Input validation: भरोसा करने से पहले सारा data जाँचना।
+Parameterized query: Data को command से अलग रखती है। SQL injection रोकती है।
+Content Security Policy: Browser को बताती है कि कौन सी scripts चल सकती हैं।
+Same-origin policy: Page सिर्फ़ अपनी site का data पढ़ सकता है।
+Path traversal: ../ से folder के बाहर की files तक पहुँचना।
+Command injection: Input जो system command का हिस्सा बन जाए।
+Encryption: Key से data को बंद करना, जिसे key से फिर खोल सकें।
+Hashing: एकतरफ़ा बदलाव, जिसे वापस नहीं खोल सकते।
+Salt: Password hash करने से पहले जोड़ा गया random text।
+Symmetric encryption: एक साझा key। तेज़। AES आम है।
+Asymmetric encryption: एक public key और एक private key। RSA और elliptic curves।
+Digital signature: सबूत कि किसने लिखा और कुछ बदला नहीं गया।
+Certificate authority: भरोसेमंद संस्था जो certificates पर sign करती है।
+TLS handshake: दोनों तरफ़ वाले key कैसे तय करते हैं।
+Forward secrecy: बाद में key चोरी हो जाए, तब भी पुरानी बातें निजी रहती हैं।
+Key exchange: सबके सामने एक गुप्त key तय करना। Diffie-Hellman यही करता है।
+Encoding: रूप बदलना, जैसे Base64। इससे कोई सुरक्षा नहीं मिलती।
+HMAC: Key वाला hash। साबित करता है कि message असली है।
+Password hash functions: जानबूझकर धीमे, जैसे bcrypt और Argon2।
+Defence in depth: कई परतें, ताकि एक टूटे तो सब ख़त्म न हो।
+Least privilege: सिर्फ़ उतनी पहुँच जितनी चाहिए।
+Zero trust: हर request जाँचो, अंदर से आई हो तब भी।
+MFA: एक चीज़ जो आप जानते हैं, और एक जो आपके पास है।
+IDS and IPS: एक हमला पकड़ता है, दूसरा उसे रोकता भी है।
+SIEM: Logs इकट्ठे करके ख़तरा ढूँढता है।
+EDR: हर computer पर अजीब बर्ताव देखता है।
+Honeypot: झूठा निशाना जो दिखाए कि कौन ताक रहा है।
+Network segmentation: एक खुला हॉल नहीं, दरवाज़ों वाले कमरे।
+RBAC: Role के हिसाब से पहुँच।
+WAF: Web app के आगे लगा filter।
+Sandbox: जोखिम वाली चीज़ खोलने की बंद जगह।
+SSO: कई systems के लिए एक login।
+Penetration test: इजाज़त लेकर किया गया हमला, कमज़ोर जगहें ढूँढने के लिए।
+Red, blue and purple team: हमला करो, बचाव करो, और साथ में सीखो।
+Scope: आपको क्या जाँचने की इजाज़त है, लिखित में। इसके बाहर कभी न जाएँ।
+Responsible disclosure: पहले मालिक को बताना, और ठीक करने का समय देना।
+Bug bounty: गड़बड़ी बताने के पैसे, छपे हुए नियमों के अंदर।
+CVE: एक जानी हुई कमज़ोर जगह का public number।
+CVSS: कितना गंभीर है, 0 से 10 का score।
+Threat modelling: बनाने से पहले पूछना कि क्या गड़बड़ हो सकती है।
+STRIDE: ख़तरे के छह प्रकार, झूठी पहचान से चुराए अधिकार तक।
+SAST and DAST: Code जाँचना, या चलते app को जाँचना।
+Fuzzing: अजीब input देते जाना, जब तक कुछ टूट न जाए।
+Privilege escalation: छोटे account से ताकतवर account तक पहुँचना।
+Lateral movement: एक machine से दूसरी machine पर जाना।
+Proof of concept: सबसे छोटा, बिना नुकसान वाला example जो problem दिखा दे।
+Incident response: तैयारी, पकड़ना, रोकना, हटाना, वापस चालू करना, सीखना।
+Indicator of compromise: निशान कि कोई यहाँ आया था।
+MITRE ATT&CK: नक्शा कि attackers सच में क्या करते हैं।
+Kill chain: हमले के चरण।
+Triage: पहले कौन सा alarm देखें?
+False positive: Alarm बजा, पर हमला नहीं था।
+Containment: फैलने से रोकना।
+Forensics: सबूत बचाना और पढ़ना।
+Chain of custody: सबूत किसके पास था, और कब।
+Playbook: एक तरह की घटना के लिखे हुए steps।
+Root cause: यह हो क्यों पाया।
+Supply chain attack: नुकसान जो आपके भरोसे वाले software के रास्ते आए।
+SBOM: आपके software के अंदर के सारे हिस्सों की list।
+Secret scanning: Code में keys ढूँढना।
+Security champion: हर team का वह इंसान जो पहले ही पूछ ले।
+Compliance: GDPR, ISO 27001 या SOC 2 जैसे नियम मानना।
+Prompt injection: Text जो AI system को हुक्म दे।

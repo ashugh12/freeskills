@@ -1,0 +1,112 @@
+Embedded system: किसी चीज़ के अंदर लगा computer, एक ही काम के लिए।
+Microcontroller: Processor, memory और pins, सब एक chip में।
+Microcontroller and microprocessor: सब कुछ एक chip में, या processor जिसे बाहर की memory चाहिए।
+Board: Chip, जिसमें power, pins और USB port लगे हों, इस्तेमाल के लिए तैयार।
+GPIO: Pin जिसे आप पढ़ सकते हैं या on-off कर सकते हैं।
+LED: पहली light जो आप जलाएँ-बुझाएँगे।
+Sensor: दुनिया को signal में बदलता है।
+Actuator: Signal को हरकत में बदलता है।
+Voltage: बिजली का धक्का। जोड़ने से पहले 3.3 या 5 volts जाँच लें।
+Ground: साझा zero। सबका ground एक ही होना चाहिए।
+Pull-up resistor: जब pin को कोई न चला रहा हो, तो उसे भटकने से रोकता है।
+Breadboard: बिना soldering के parts जोड़ना।
+C: छोटी chips की मुख्य language।
+C++ and Rust: ये भी चलती हैं, और compiler से ज़्यादा मदद मिलती है।
+Pointer: Variable जिसमें कोई पता रहता है।
+Compiler: आपके code को machine code में बदलता है।
+Cross-compiler: आपके laptop पर चलता है, code chip के लिए बनाता है।
+Flash the chip: अपना program chip पर डालना।
+Header file: बताती है कि दूसरी file में क्या-क्या है।
+Integer sizes: uint8_t, uint16_t और uint32_t ठीक-ठीक बताते हैं कि कितने bits हैं।
+Binary and hex: Number के bits लिखने के दो तरीके।
+Serial monitor: Chip का text आपकी screen पर।
+Datasheet: Part का पूरा विवरण। इसमें खोजना सीखें।
+Setup and loop: एक बार तैयारी, फिर हमेशा दोहराते रहो।
+Firmware: Software जो device के अंदर रहता है।
+Clock speed: एक second में कितने steps।
+Delay: कुछ किए बिना इंतज़ार। बाद में इससे बचें।
+Polling: बार-बार पूछते रहना।
+Interrupt: Hardware खुद आपका कंधा थपथपाता है।
+Timer: आप दूसरा काम करें, तब भी यह गिनता रहता है।
+PWM: तेज़ी से on-off, light मद्धम करने या motor चलाने के लिए।
+ADC: Voltage को number में बदलता है।
+DAC: Number को voltage में बदलता है।
+Library: किसी part के लिए बना-बनाया code।
+Schematic: Circuit का चित्र।
+Volatile: हर बार memory से पढ़ो, क्योंकि कोई और इसे बदल सकता है।
+Static: Calls के बीच अपनी value रखता है, या एक ही file तक सीमित रहता है।
+Const: आपका code इसे बदल नहीं सकता।
+Bit masking: एक-एक bit को set, clear या test करना।
+Struct and union: Fields साथ-साथ, या एक ही memory बाँटते हुए।
+Struct padding: Alignment के लिए compiler के जोड़े ख़ाली bytes।
+Endianness: कौन सा byte पहले आता है।
+Stack and heap: Calls की memory, और वह memory जो आप माँगते हैं।
+Stack overflow: Stack बढ़कर दूसरी memory में घुस जाता है।
+Dynamic memory: चलते समय malloc। छोटे devices पर अक्सर मना होता है।
+Function pointer: Function का पता, callbacks के लिए।
+Inline and macro: Code वहीं रख दिया जाता है। Inline functions types जाँचते हैं, macros नहीं।
+Segmentation fault: ऐसी memory छूना जो आपकी नहीं है।
+Circular buffer: तय size का गोल घेरा, लगातार आते data के लिए।
+Memory-mapped register: पता जिससे hardware चलता है।
+RTOS: छोटा system जो tasks को समय पर चलाता है।
+Real time: हर बार समय पर। इसका मतलब तेज़ होना नहीं है।
+Hard and soft real time: देर मतलब fail, या देर मतलब बस थोड़ा ख़राब।
+Task: काम का एक टुकड़ा, जिसका अपना stack और priority हो।
+Scheduler: चुनता है कि कौन सा task चले।
+Preemption: ज़्यादा ज़रूरी task जगह ले लेता है।
+Context switch: एक task को save करके दूसरा शुरू करना।
+Semaphore: गिनती, जिससे tasks इंतज़ार और इशारा कर सकें।
+Mutex: एक साझा चीज़ पर ताला।
+Priority inversion: छोटा task वह चीज़ पकड़े है जो बड़े task को चाहिए।
+Priority inheritance: इसे ठीक करने के लिए छोटे task को थोड़ी देर ऊपर कर दिया जाता है।
+Deadlock: दो tasks एक-दूसरे का इंतज़ार करते रहते हैं।
+Race condition: नतीजा इस पर निर्भर है कि पहले कौन पहुँचा।
+Interrupt service routine: Function जिसे interrupt बुलाता है। इसे छोटा रखें।
+Interrupt latency: Signal से आपके code तक पहुँचने का समय।
+Critical section: Code जिसे बीच में रोकना नहीं चाहिए।
+Debouncing: Button दबने पर आने वाले noise को अनदेखा करना।
+UART: दो तार, कोई साझा clock नहीं। दोनों तरफ़ एक ही speed तय होती है।
+I2C: दो तार, कई devices, हर एक का अपना पता।
+SPI: चार तार, तेज़, हर device के लिए एक select line।
+I2C and SPI: कम तार, या ज़्यादा speed।
+CAN bus: गाड़ियों का मज़बूत network।
+Baud rate: Line पर हर second कितने symbols।
+DMA: Processor के बिना data का आना-जाना।
+USB: Power और data, एक ही cable में।
+BLE: कम बिजली खाने वाला Bluetooth।
+MQTT: Devices और server के बीच छोटे messages।
+CRC: जाँच का number जो बताए कि data ख़राब हुआ या नहीं।
+Bus arbitration: दो साथ शुरू करें, तो बोलेगा कौन।
+Logic analyzer: तारों के signals को समय के साथ दिखाता है।
+Oscilloscope: Voltage का असली आकार दिखाता है।
+Watchdog timer: Program अटक जाए तो device को फिर से चालू करता है।
+Bootloader: सबसे पहला program। आपका program load करता है और update भी कर सकता है।
+OTA update: बिना तार के नया firmware।
+Rollback: नया firmware fail हो, तो पुराने पर लौटना।
+Brown-out: Voltage बहुत नीचे गिर जाता है।
+Sleep mode: बहुत कम बिजली पर कुछ न करना।
+Power budget: Battery सच में कितनी देर चलेगी।
+State machine: साफ़ states, और events जो एक से दूसरी में ले जाएँ।
+HAL: परत जो chips के फ़र्क छुपा दे।
+Device driver: Code जो एक part को जानता है।
+Devicetree: File जो hardware का विवरण देती है।
+Linker script: बताती है कि code और data memory में कहाँ रहेंगे।
+Flash and RAM: बिना बिजली के भी रहता है, या तेज़ है पर मिट जाता है।
+EEPROM: Settings के लिए छोटी memory, जो बनी रहती है।
+Wear levelling: Writes को फैलाना, क्योंकि flash घिसता है।
+JTAG and SWD: चलती chip के अंदर झाँकने के तार।
+Breakpoint: यहाँ रुको, मुझे देखने दो।
+Hardware in the loop: असली board के साथ tests।
+Unit test on host: Logic को अपने laptop पर जाँचना।
+Assertion: नामुमकिन बात होते ही तुरंत रोक देता है।
+Timing measurement: एक pin को on-off करो और उसे नापो।
+Memory map file: दिखाती है कि आपकी memory कहाँ लग रही है।
+MISRA C: गाड़ियों और machines में सुरक्षित C के नियम।
+Decoupling capacitor: Chip के पास छोटा भंडार, जो power को स्थिर रखता है।
+EMI: हवा से आने वाले अनचाहे signals।
+PCB: छपा हुआ board जिस पर parts लगते हैं।
+Bill of materials: सारे parts और उनकी कीमत।
+Secure boot: सिर्फ़ sign किया हुआ firmware ही चालू हो सके।
+Field failure: Customer के पास जाकर टूटा। पहले सोच लें कि वजह कैसे पता करेंगे।
+Edge AI: छोटा model जो device पर ही चलता है।
+Simulator: बिना hardware के practice।

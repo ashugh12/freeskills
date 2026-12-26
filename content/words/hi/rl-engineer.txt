@@ -1,0 +1,102 @@
+Agent: सीखने वाला, जो काम करता है।
+Environment: वह दुनिया जो हर action का जवाब देती है।
+State: दुनिया के बारे में इस पल जो भी सच है।
+Observation: State का वह हिस्सा जो agent देख सकता है।
+Action: Agent जो करता है।
+Reward: Number जो बताए कि पिछला step कितना अच्छा था।
+Episode: एक पूरा दौर, शुरू से अंत तक।
+Step: एक action और उसका नतीजा।
+Policy: वह नियम जो action चुनता है।
+Goal: अच्छा episode किस बात पर ख़त्म होता है।
+Reset: नया दौर शुरू करना।
+Seed: Number जिससे संयोग को हूबहू दोहराया जा सके।
+Neural network: Numbers की परतें जो कोई pattern सीखती हैं।
+Weights: Numbers जो training में बदलते हैं।
+Loss: Model कितना गलत है।
+Gradient descent: छोटे कदम जो loss को घटाते हैं।
+Learning rate: हर कदम कितना बड़ा है।
+Batch: साथ में सीखे गए कई examples।
+Epoch: पूरे data पर एक चक्कर।
+Model: Training के बाद जो आपके पास होता है।
+Training and inference: सीखना, और सीखे हुए को इस्तेमाल करना।
+Python and PyTorch: आम language और library।
+GPU: Chip जो एक साथ बहुत से छोटे हिसाब करती है।
+Simulator: Program जो असली दुनिया जैसा बर्ताव करता है।
+Gym interface: दो calls: reset और step।
+Action space: सारे actions जिनकी इजाज़त है।
+Observation space: सारी observations जो मुमकिन हैं।
+Task: Environment के अंदर एक लक्ष्य।
+Verifier: Code जो जाँचता है कि काम पूरा हुआ या नहीं।
+Container: बंद डिब्बा, ताकि हर run एक जैसा शुरू हो।
+Rollout: Policy को खेलने देना और जो हो उसे save करना।
+Trajectory: एक run के states, actions और rewards की list।
+Terminated and truncated: काम ख़त्म हुआ, या समय ख़त्म हो गया।
+Render: दुनिया को दिखाना, ताकि कोई इंसान देख सके।
+Markov decision process: States, actions, संभावनाएँ और rewards, maths में लिखे हुए।
+Markov property: वर्तमान काफ़ी है। अतीत से कुछ नया नहीं मिलता।
+Return: आगे के सारे rewards का जोड़।
+Discount factor: बाद का reward अभी कितना गिना जाए।
+Value function: किसी state में होना कितना अच्छा है।
+Q-function: किसी state में कोई action लेना कितना अच्छा है।
+Advantage: कोई action औसत से कितना बेहतर है।
+Bellman equation: State की value = अभी का reward + आगे जो आएगा उसकी value।
+Exploration and exploitation: कुछ नया आज़माओ, या जो चल रहा है वही करो।
+Epsilon-greedy: ज़्यादातर सबसे अच्छा action, कभी-कभी random।
+On-policy and off-policy: सिर्फ़ अपने खेल से सीखो, या दूसरों के खेल से भी।
+Model-based and model-free: दुनिया कैसे चलती है यह सीखो, या सिर्फ़ यह कि क्या करना है।
+Credit assignment: Reward किस action की वजह से मिला?
+Sparse reward: Signal जो कम ही आता है, अक्सर सिर्फ़ अंत में।
+Partially observable: Agent सब कुछ नहीं देख सकता।
+Q-learning: हर action की value सीखो, फिर सबसे अच्छा लो।
+DQN: Neural network वाला Q-learning, जिसमें पुराने steps की memory हो।
+Replay buffer: Saved steps जिनसे फिर से सीखा जाता है।
+Target network: धीरे बदलने वाली copy, जो सीखने को स्थिर रखती है।
+Policy gradient: अच्छे actions की संभावना बढ़ाओ।
+REINFORCE: सबसे सादा policy gradient, पूरे episodes लेकर।
+Actor-critic: एक हिस्सा action लेता है, दूसरा उसे परखता है।
+PPO: Policy gradient, छोटे और सँभले हुए कदमों के साथ।
+GAE: Advantage का अंदाज़ा लगाने का तरीका, कम noise के साथ।
+SAC: Agent को अलग-अलग चीज़ें करते रहने का भी reward देता है।
+Imitation learning: Expert की नकल करना।
+Offline RL: सिर्फ़ saved data से सीखना।
+Multi-armed bandit: ऐसे विकल्पों में से चुनना जिनकी कमाई पता न हो, बिना states के।
+Temporal difference: एक अंदाज़े को अगले अंदाज़े से सुधारो।
+Monte Carlo: अंत तक रुको, फिर असली return से सीखो।
+RLHF: Model को लोगों की पसंद से सिखाना।
+Reward model: Model जो अंदाज़ा लगाता है कि लोगों को क्या पसंद आएगा।
+DPO: बेहतर और कमज़ोर जवाबों की जोड़ियों से सीखो, बिना reward model के।
+GRPO: एक सवाल के कई जवाबों की तुलना करो और बेहतर वालों को reward दो।
+SFT: पहले अच्छे examples से सीखना।
+KL divergence: नई policy पुरानी से कितनी दूर चली गई है।
+RLVR: Code की जाँच से मिले rewards, जैसे pass हुआ test।
+Preference pair: दो जवाब, और उनमें से कौन सा बेहतर है।
+Process reward: सिर्फ़ अंत के नहीं, अच्छे steps के भी points।
+Outcome reward: Points सिर्फ़ आख़िरी नतीजे के।
+Mode collapse: Model हर बार लगभग वही जवाब देता है।
+Constitutional AI: Model लिखे हुए सिद्धांतों से जवाब परखता है।
+Tool-use environment: पूरा करने के लिए model को tools बुलाने ही पड़ते हैं।
+Reward shaping: छोटे extra rewards जो रास्ता दिखाते हैं।
+Reward hacking: Agent को ऐसे points मिल जाते हैं जो आपने सोचे नहीं थे।
+Specification gaming: वही करना जो आपने लिखा, वह नहीं जो आपका मतलब था।
+Task difficulty: न हर बार हल हो, न कभी हल न हो।
+Curriculum: पहले आसान काम, बाद में मुश्किल।
+Task diversity: कई तरह के काम, ताकि वह एक ही चाल न सीखे।
+Oracle solution: सबूत कि काम हल हो सकता है।
+False positive check: पक्का करो कि गलत जवाबों को points न मिलें।
+Hidden test: जाँच जो agent को दिखती नहीं।
+Contamination: जवाब पहले से training data में है।
+Determinism: वही seed, वही नतीजा।
+Sandbox escape: Agent डिब्बे से बाहर किसी चीज़ तक पहुँच जाता है। सबसे पहले इसे रोकें।
+Vectorized environments: कई copies एक साथ खेली जाती हैं।
+Throughput: हर second कितने steps।
+Learning curve: समय के साथ reward। सबसे पहले इसे देखें।
+Sample efficiency: हर step से कितना सीखता है।
+Ablation: एक हिस्सा हटाओ और देखो कि उससे कितना फ़ायदा था।
+Hyperparameter: Setting जो आप training से पहले चुनते हैं।
+Checkpoint: Saved weights जिन पर वापस जा सकें।
+Entropy bonus: अलग-अलग चीज़ें करते रहने का reward।
+Gradient clipping: कदम के size पर सीमा।
+Sim-to-real gap: Simulator में चलता है, बाहर fail होता है।
+Domain randomization: Simulator को बार-बार बदलो, ताकि policy सँभलना सीखे।
+Baseline policy: Random या सादा player, जिससे आपको बेहतर होना है।
+Held-out tasks: आख़िरी test के लिए बचाकर रखे काम।
