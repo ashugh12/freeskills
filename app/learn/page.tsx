@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { CSSProperties } from "react";
 import { Field3D } from "@/components/Icon3D";
-import { Doors } from "@/components/Branches";
+import { SkillPick } from "@/components/SkillPick";
 import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
 import { Continue } from "@/components/HomeMap";
@@ -47,7 +47,7 @@ export default function Learn() {
       <section className="tech-door wrap" id="tech" aria-labelledby="tech-title">
         <h2 id="tech-title">Tech and engineering</h2>
         <p>Choose an area, then one skill.</p>
-        <Doors doors={areaDoors} />
+        <SkillPick areas={areaDoors} />
       </section>
 
       <section className="fields wrap" id="fields" aria-label="Fields">

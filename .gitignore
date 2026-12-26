@@ -7,3 +7,7 @@ jobs/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+scripts/icons/r/
+scripts/icons/m/
+__pycache__/
