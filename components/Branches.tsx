@@ -8,13 +8,9 @@ import { useDone, toggleDone } from "@/lib/progress";
 
 export type Tile = { slug: string; name: string; line: string; ids: string[] };
 export type Area = { id: string; name: string; line: string; tiles: Tile[] };
-export type Door = { id: string; name: string; line: string; icons: string[] };
+type Door = { id: string; name: string; line: string; icons: string[] };
 
-/** The first choice, shown on other pages as links. */
-export const Doors = ({ doors }: { doors: Door[] }) => (
-  <ul className="doors-5">{doors.map((d) => <li key={d.id}><Link href={`/tech/#${d.id}`}><DoorFace {...d} /></Link></li>)}</ul>
-);
-const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <Icon3D key={x} slug={x} tone="white" />)}</span><strong>{name}</strong><span>{line}</span></>;
+const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <Icon3D key={x} slug={x} />)}</span><strong>{name}</strong><span>{line}</span></>;
 
 /** First an area, then one skill. Never everything at once. */
 export function Choose({ areas }: { areas: Area[] }) {

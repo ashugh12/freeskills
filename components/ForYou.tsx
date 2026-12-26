@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniCard } from "@/components/LearnCard";
-import { PlanBoard } from "@/components/PlanBoard";
-import { Doors, type Door } from "@/components/Branches";
+import { Mascot } from "@/components/Mascot";
+import { PlanBoard, planId } from "@/components/PlanBoard";
+import { SkillPick, type Pick } from "@/components/SkillPick";
+import { useDone } from "@/lib/progress";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
 const KEY = "freeskills-you";
@@ -17,11 +19,11 @@ const words: Record<string, string> = { tech: "Tech and science", business: "Bus
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doors: Door[]; dailies: Record<string, readonly string[]>; children: ReactNode }) {
+export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doors: Pick[]; dailies: Record<string, readonly string[]>; children: ReactNode }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState(""), [skill, setSkill] = useState("");
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(false), [cheer, setCheer] = useState(0), finished = useDone();
   const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null);
   const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
   const open = useMemo(() => cards.filter((x) => !x.until || !now || x.until >= now), [cards, now]);
@@ -71,27 +73,33 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
 
   if (ready) {
     // Without a skill in progress, everybody gets a small task that needs no setup.
+    const count = chosen.filter((c) => finished.includes(planId(c.id))).length;
     const slug = skill in dailies ? skill : "everyone";
     // The skills come first. The plan below them is smaller.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
         <h2 id="your-branch">Pick one skill to get good at</h2>
         <p>Start with the area. Then choose one skill and take it step by step.</p>
-        <Doors doors={doors} />
+        <SkillPick areas={doors} />
       </section>
     );
     return (
       <>
-        <section className="you wrap" aria-labelledby="you">
-          <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
+        <section className="you" aria-labelledby="you"><div className="wrap">
+          <header className="you-top">
+          <Mascot act="hop" cheer={cheer} />
+          <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
+          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
+          <Mascot act="juggle" />
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
+          </header>
           {mine}
-          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} />
+          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <div className="you-more">
-            <p>{chosen.length} chosen from {open.length}. Finish the first one before you open the others.</p>
+            <p>{chosen.length} chosen from {open.length}. Your ticks stay in this browser.</p>
             <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
           </div>
-        </section>
+        </div></section>
         <div hidden={!all}>{children}</div>
       </>
     );

@@ -10,4 +10,4 @@ export function tile(slug: string): Tile {
 }
 export const areaTiles: Area[] = areas.map((a) => ({ id: a.id, name: a.name, line: a.line, tiles: a.items.map(tile) }));
 /** Only the first choice, for pages that link here. */
-export const areaDoors = areas.map(({ id, name, line, items }) => ({ id, name, line, icons: items.slice(0, 4) }));
+export const areaDoors = areas.map(({ id, name, line, items }) => ({ id, name, line, tiles: items.map((x) => ({ slug: x, name: tile(x).name })) }));
