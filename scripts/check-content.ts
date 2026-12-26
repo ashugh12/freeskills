@@ -12,6 +12,8 @@ import { libraries } from "../lib/reads";
 import * as back from "../content/backend/build";
 import { cases, libs as backLibs } from "../content/backend/tools";
 import { simulate } from "../lib/server-model";
+import { runScene } from "../lib/scene";
+import { deeps } from "../content/deep";
 const reads = Object.values(libraries).flatMap((l) => l.reads);
 import { areas, skills } from "../content/skills";
 import { fields } from "../content/fields";
@@ -76,6 +78,16 @@ if (known.size !== branches.length + skills.length) problems.push("two skills or
 if (new Set(reads.map((r) => r.slug)).size !== reads.length) problems.push("two reading cards share a slug");
 for (const r of reads) { if (r.points.length < 3 || !r.hook || !r.what) problems.push(`${r.slug}: is incomplete`); for (const [, u] of r.links ?? []) if (!u.startsWith("https://")) problems.push(`${r.slug}: not https ${u}`); }
 for (const s of back.steps) for (const m of `${s.prompt} ${s.check}`.matchAll(/\{(\w+)\}/g)) if (m[1] !== "stack" && !back.blanks.some((b) => b.id === m[1])) problems.push(`backend prompt ${s.id}: unknown blank ${m[1]}`);
+for (const [slug, d] of Object.entries(deeps)) {
+  const s = d.scene, all = [...s.boosts.map((b) => b.id), s.bad.fix], slugs = new Set(d.packs.flatMap((p) => p.reads).map((r) => r.slug)), ids = new Set(s.nodes.map((n) => n.id)), start = 10 ** (s.from + ((s.to - s.from) * s.start) / 100);
+  if (runScene(s, start, [], false).load >= 0.9) problems.push(`${slug}: the scene is broken before anybody touches it`);
+  if (runScene(s, 10 ** s.to, [], false).done > 0.5) problems.push(`${slug}: the scene cannot be broken`);
+  if (runScene(s, 10 ** s.to, all, false).done < 0.999) problems.push(`${slug}: the scene cannot reach its end`);
+  for (const id of [...s.way, s.gate, ...s.hot, s.bad.at, s.bad.catcher]) if (!ids.has(id)) problems.push(`${slug}: unknown place ${id}`);
+  for (const id of [...s.nodes.flatMap((n) => (n.read ? [n.read] : [])), ...d.cases.map((c) => c.read)]) if (!slugs.has(id)) problems.push(`${slug}: unknown card ${id}`);
+  if (s.nodes.filter((n) => n.me).length !== 1 || d.make.blanks.length !== 6 || d.think.length !== 5 || d.roles.length !== 6) problems.push(`${slug}: is incomplete`);
+}
+for (const k of skills) { const n = jobs.filter((j) => j.skills?.includes(k.slug)).length; if (n < 16) problems.push(`${k.slug}: only ${n} roles, the grid needs 16`); }
 for (const x of cases) if (!reads.some((r) => r.slug === x.read)) problems.push(`case ${x.id}: unknown card ${x.read}`);
 for (const j of jobs) for (const k of j.skills ?? []) if (!skills.some((x) => x.slug === k)) problems.push(`role ${j.title}: unknown skill ${k}`);
 // The server on the backend page must be breakable, and must be able to reach a million.

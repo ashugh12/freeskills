@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
+import type { Deep } from "@/content/deep/types";
 import type { Read } from "@/content/frontend/types";
 import { toggleDone, useDone } from "@/lib/progress";
 
@@ -10,7 +11,24 @@ type Ask = { slug: string; list: string[] };
 /** Any card can open the reader. The texts load the first time one is opened. */
 export const openRead = (slug: string, list: string[]) => dispatchEvent(new CustomEvent<Ask>("open-read", { detail: { slug, list } }));
 
-const texts: Record<string, () => Promise<{ reads: Read[] }>> = { frontend: () => import("@/lib/reads/frontend"), backend: () => import("@/lib/reads/backend") };
+const from = (m: { deep: Deep }) => ({ reads: m.deep.packs.flatMap((p) => p.reads) });
+/** Each skill's texts are a file of their own, fetched when the first card is opened. */
+const texts: Record<string, () => Promise<{ reads: Read[] }>> = {
+  frontend: () => import("@/lib/reads/frontend"),
+  backend: () => import("@/lib/reads/backend"),
+  "data-engineer": () => import("@/content/deep/data-engineer").then(from),
+  "full-stack": () => import("@/content/deep/full-stack").then(from),
+  "agentic-engineer": () => import("@/content/deep/agentic-engineer").then(from),
+  "harness-engineer": () => import("@/content/deep/harness-engineer").then(from),
+  "eval-engineer": () => import("@/content/deep/eval-engineer").then(from),
+  "rl-engineer": () => import("@/content/deep/rl-engineer").then(from),
+  "ai-inference": () => import("@/content/deep/ai-inference").then(from),
+  "ai-infra": () => import("@/content/deep/ai-infra").then(from),
+  "cloud": () => import("@/content/deep/cloud").then(from),
+  "security": () => import("@/content/deep/security").then(from),
+  "quant": () => import("@/content/deep/quant").then(from),
+  "embedded": () => import("@/content/deep/embedded").then(from),
+};
 
 export function Reader({ skill }: { skill: string }) {
   const done = useDone();

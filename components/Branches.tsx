@@ -2,7 +2,7 @@
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { BranchIcon } from "@/components/BranchIcon";
+import { Icon3D } from "@/components/Icon3D";
 import { Burst } from "@/components/Burst";
 import { useDone, toggleDone } from "@/lib/progress";
 
@@ -14,7 +14,7 @@ export type Door = { id: string; name: string; line: string; icons: string[] };
 export const Doors = ({ doors }: { doors: Door[] }) => (
   <ul className="doors-5">{doors.map((d) => <li key={d.id}><Link href={`/tech/#${d.id}`}><DoorFace {...d} /></Link></li>)}</ul>
 );
-const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <BranchIcon key={x} slug={x} />)}</span><strong>{name}</strong><span>{line}</span></>;
+const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <Icon3D key={x} slug={x} tone="white" />)}</span><strong>{name}</strong><span>{line}</span></>;
 
 /** First an area, then one skill. Never everything at once. */
 export function Choose({ areas }: { areas: Area[] }) {
@@ -43,7 +43,7 @@ export function Choose({ areas }: { areas: Area[] }) {
             return (
               <li key={t.slug} style={{ "--i": i } as CSSProperties}>
                 <Link href={`/tech/${t.slug}/`}>
-                  <BranchIcon slug={t.slug} />
+                  <Icon3D slug={t.slug} />
                   <span><strong>{t.name}</strong><span>{t.line}</span>{count > 0 && <span className="branch-count">{count} of {t.ids.length} done</span>}</span>
                 </Link>
               </li>

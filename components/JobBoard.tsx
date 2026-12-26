@@ -1,4 +1,5 @@
 "use client";
+import { Company3D } from "@/components/Icon3D";
 import { useEffect, useState } from "react";
 import type { FieldId, Job } from "@/content/jobs";
 
@@ -45,6 +46,7 @@ export function JobBoard({ jobs, fields, platforms }: { jobs: Job[]; fields: Nam
       {groups.map(({ p, list }) => (
         <section key={p.id} aria-labelledby={`jobs-${p.id}`}>
           <div className="board-head">
+            <Company3D id={p.id} name={p.name} />
             <div><h2 id={`jobs-${p.id}`}>{p.name}</h2><p>{p.seen}</p></div>
             <div>
               <a className="button small" href={p.url} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>Apply on {p.name}<span className="sr-only"> (opens in a new tab)</span></a>

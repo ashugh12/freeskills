@@ -1,3 +1,4 @@
+import { Company3D } from "@/components/Icon3D";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { formatDate } from "@/components/Lesson";
@@ -40,6 +41,7 @@ export default function Platforms() {
           {platforms.map((p) => (
             <li key={p.id}>
               <div>
+                <Company3D id={p.id} name={p.name} />
                 <h3>{p.name}</h3>
                 <p>{p.work}</p>
               </div>

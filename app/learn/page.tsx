@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { CSSProperties } from "react";
-import { FieldIcon } from "@/components/FieldIcon";
+import { Field3D } from "@/components/Icon3D";
 import { Doors } from "@/components/Branches";
 import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
@@ -55,7 +55,7 @@ export default function Learn() {
           {fields.map((f, i) => (
             <li key={f.id} style={{ "--accent": f.color, "--i": i } as CSSProperties}>
               <Link href={`/fields/${f.id}/`}>
-                <span className="field-tile"><FieldIcon id={f.id} /></span>
+                <Field3D id={f.id} />
                 <strong>{f.name}</strong>
                 <span>{f.examples}</span>
                 <span className="field-count">{count(f.id)} roles</span>

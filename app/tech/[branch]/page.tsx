@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
-import { BranchIcon } from "@/components/BranchIcon";
+import { Icon3D } from "@/components/Icon3D";
 import { Route } from "@/components/Branches";
 import { SkillPage } from "@/components/SkillPage";
 import { branches, branchesTested, stepId, stepNames } from "@/content/branches";
@@ -25,7 +25,7 @@ export default async function BranchPage({ params }: Props) {
     <div className="branch wrap">
       <header>
         <p><Link href="/tech/">All skills</Link></p>
-        <BranchIcon slug={b.slug} />
+        <Icon3D slug={b.slug} big />
         <h1>{b.name}</h1>
         <p className="lead">{b.line}</p>
       </header>
@@ -34,7 +34,7 @@ export default async function BranchPage({ params }: Props) {
         <section className="mix" aria-labelledby="mix">
           <h2 id="mix">Mix it with</h2>
           <p>Two skills together are harder to replace than one.</p>
-          <ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><BranchIcon slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
+          <ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Icon3D slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
         </section>
         {b.ours && (
           <section aria-labelledby="ours">
