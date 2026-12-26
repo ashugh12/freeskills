@@ -1,10 +1,12 @@
 "use client";
+import { useLangNow, useSay } from "@/lib/say";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createLetters, type Letters } from "@/lib/letters";
 import { CHAPTER, END, INTRO, LEAP } from "@/lib/film-times";
 import { play, rest as hush, setSound, wake } from "@/lib/sound";
 import type { Places, Stage } from "@/lib/stage";
+import { follow } from "@/lib/lang";
 import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
@@ -24,6 +26,7 @@ const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(([name]) => name).join(" "); if (document.documentElement.dataset.shown !== now) document.documentElement.dataset.shown = now; };
 
 export function Film() {
+  const say = useSay(), lang = useLangNow();
   const router = useRouter();
   const film = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -144,7 +147,7 @@ export function Film() {
   const enter = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || quiet() || !stage.current) return;
     e.preventDefault(); wake(); play("merge"); stage.current.dive();
-    setTimeout(() => router.push("/learn/"), 620);
+    setTimeout(() => router.push(follow(lang, "/learn/")), 620);
   };
   const press = () => { wake(); stage.current?.jump(); };
 
@@ -158,27 +161,27 @@ export function Film() {
       <div className="wrap film-words">
         <h1>
           {chapters.map((c, i) => (
-            <button key={c.line} type="button" aria-label={c.line} aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={(e) => jump(i, e)}>
-              <span aria-hidden="true">{[...c.line].map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
+            <button key={c.line} type="button" aria-label={say(c.line)} aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={(e) => jump(i, e)}>
+              <span aria-hidden="true">{(lang === "hi" ? say(c.line).split(/( )/) : [...c.line]).map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
             </button>
           ))}
         </h1>
         <p className="lead" key={inside} data-new={inside >= 0 || undefined}>
-          {(inside < 0 ? rest : chapters[inside].text).split(" ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w} </span>)}
+          {say(inside < 0 ? rest : chapters[inside].text).split(" ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w} </span>)}
         </p>
         <div className="film-actions">
-          <a className="button" href={`${site.basePath}/learn/`} onClick={enter}>Start free</a>
-          <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? "Pause the animation" : "Play the animation"}>
+          <a className="button" href={`${site.basePath}${follow(lang, "/learn/")}`} onClick={enter}>{say("Start free")}</a>
+          <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? say("Pause the animation") : say("Play the animation")}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{mode === "pause" ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}</svg>
           </button>
-          <button type="button" className="film-control" onClick={toggleSound} aria-pressed={sound} aria-label="Sound">
+          <button type="button" className="film-control" onClick={toggleSound} aria-pressed={sound} aria-label={say("Sound")}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" /><path className="wave" d={sound ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M16.5 9.5l5 5M21.5 9.5l-5 5"} /></svg>
           </button>
         </div>
       </div>
       <button type="button" className="film-key" data-down={down} onPointerDown={() => { setDown(true); press(); }} onPointerUp={() => setDown(false)} onPointerLeave={() => setDown(false)}
         onClick={(e) => { if (!e.detail) press(); else e.currentTarget.blur(); }} onKeyDown={(e) => { if (e.code === "Space") e.preventDefault(); }}>
-        <span className="on-keys">Space</span><span className="on-touch">Jump</span>
+        <span className="on-keys">{say("Space")}</span><span className="on-touch">{say("Jump")}</span>
       </button>
     </section>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import { Mini } from "@/components/Mini";
 import { Icon as Picture } from "@/components/Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -20,6 +21,7 @@ const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32
 
 /** A path with our cube on it. What is done stays small, the next stop is visible, the rest are only dots. */
 export function SkillSteps({ stages }: { stages: Stage[] }) {
+  const say = useSay();
   const done = useDone();
   const [at, setAt] = useState(0), [hop, setHop] = useState(false);
   const top = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null), start = useRef(0);
@@ -41,7 +43,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
     setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (show || top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
   };
   const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
-  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : { label: "Another skill", href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
+  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : { label: say("Another skill"), href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
   const finish = () => {
     if (hop) return;
     if (!is) toggleDone(s.id);
@@ -50,21 +52,21 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
   };
   return (
     <div className="steps" ref={top}>
-      <nav aria-label="Steps"><ol className="walk">{stages.map((x, i) => {
+      <nav aria-label={say("Steps")}><ol className="walk">{stages.map((x, i) => {
         const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || i === at - 1 ? "next" : "far";
-        return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? ", done" : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button></li>;
+        return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? say(", done") : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button></li>;
       })}</ol></nav>
       <div className="step-panel" ref={panel}>
-        <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{says[s.key]}</em></p>
+        <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{say(says[s.key])}</em></p>
         {stages.map((x, i) => <section key={x.id} hidden={i !== at} aria-labelledby={`ask-${x.key}`}><h2 id={`ask-${x.key}`} data-ask tabIndex={-1}>{x.ask}</h2>{x.body}</section>)}
       </div>
       <div className="onward-row">
         <button type="button" className="onward" data-hop={hop} onClick={finish} disabled={is && !next}>
           {hop && <Burst />}
-          <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
+          <span>{next ? <>{is ? say("Carry on to") : say("I am done here. Next:")}<strong>{next.title}</strong></> : <>{is ? say("All steps done") : say("Last one")}<strong>{is ? say("Come back for today's 15 minutes") : say("Finish the path")}</strong></>}</span>
           {next && <Sign id={next.key} />}
         </button>
-        {is && <Mini icon="undo" onClick={() => toggleDone(s.id)}>Not done yet</Mini>}
+        {is && <Mini icon="undo" onClick={() => toggleDone(s.id)}>{say("Not done yet")}</Mini>}
       </div>
     </div>
   );
@@ -74,6 +76,7 @@ const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.
 
 /** One short exercise a day. Days are counted, but nothing is lost when one is missed. */
 export function Today({ slug, tasks }: { slug: string; tasks: readonly string[] }) {
+  const say = useSay();
   const key = `freeskills-daily:${slug}`;
   const [now, setNow] = useState(""), [days, setDays] = useState<string[]>([]);
   useEffect(() => {
@@ -85,10 +88,10 @@ export function Today({ slug, tasks }: { slug: string; tasks: readonly string[] 
   return (
     <div className="today" data-did={did}>
       <Picture slug="today" />
-      <p className="today-kind">Today, 15 minutes</p>
+      <p className="today-kind">{say("Today, 15 minutes")}</p>
       <p className="today-task" style={{ visibility: now ? "visible" : "hidden" }}>{tasks[n]}</p>
-      <button type="button" className="button small" aria-pressed={did} onClick={mark}>{did ? "Done for today" : "I did it"}</button>
-      <p className="today-count" role="status">{days.length ? `${days.length} ${days.length === 1 ? "day" : "days"} of practice so far` : "A new one every day"}</p>
+      <button type="button" className="button small" aria-pressed={did} onClick={mark}>{did ? say("Done for today") : say("I did it")}</button>
+      <p className="today-count" role="status">{days.length ? say(days.length === 1 ? "1 day of practice so far" : "{n} days of practice so far", { n: days.length }) : say("A new one every day")}</p>
     </div>
   );
 }

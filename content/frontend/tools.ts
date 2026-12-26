@@ -78,3 +78,12 @@ export const videos: { id: string; name: string; line: string; list: { title: st
     { title: "Complete guide to open source", by: "freeCodeCamp", long: "", why: "Your first pull request, step by step.", url: "https://www.youtube.com/watch?v=yzeVMecydCE" },
   ] },
 ];
+
+/** Courses taught in Hindi. They come first on the Hindi page. */
+export const videosHindi: typeof videos = [
+  { id: "hindi", name: "हिन्दी में", line: "पूरे courses, हिन्दी में, बिल्कुल free", list: [
+    { title: "Sigma Web Development Course", by: "CodeWithHarry", long: "playlist", why: "HTML से शुरू करके पूरी website तक। Beginners के लिए सबसे आसान शुरुआत।", url: "https://www.youtube.com/playlist?list=PLu0W_9lII9agq5TrH9XLIKQvv0iaF2X3w" },
+    { title: "Chai aur JavaScript", by: "Chai aur Code", long: "playlist", why: "JavaScript को गहराई से, आराम से, interview की तैयारी के साथ।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37" },
+    { title: "Chai aur React", by: "Chai aur Code", long: "playlist", why: "JavaScript के बाद। हर चीज़ project बनाकर सिखाई गई है।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige" },
+  ] },
+];

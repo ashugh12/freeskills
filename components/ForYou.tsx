@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import { Mini } from "@/components/Mini";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MiniCard } from "@/components/LearnCard";
@@ -23,6 +24,7 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]; dailies: Record<string, readonly string[]> }) {
+  const say = useSay();
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState(""), [skill, setSkill] = useState("");
@@ -84,7 +86,7 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
   };
   const again = () => { moved.current = true; enter("q1"); setAt(0); scrollTo({ top: 0 }); };
   const asked = ready ? undefined : questions[at], given = asked && answers[asked.id], first = chosen.find((c) => !finished.includes(planId(c.id)) && c.href.startsWith("/"));
-  useTurns("screen", ready ? { next: first && { label: first.title, href: first.href }, back: { label: "the questions", go: again } } : { next: given === undefined ? undefined : { label: at < questions.length - 1 ? `Question ${at + 2}` : "Your plan", go: () => choose(asked!, given) }, back: at > 0 ? { label: "the question before", go: () => setAt(at - 1) } : undefined }, `${at} ${given} ${first?.id}`);
+  useTurns("screen", ready ? { next: first && { label: first.title, href: first.href }, back: { label: say("the questions"), go: again } } : { next: given === undefined ? undefined : { label: at < questions.length - 1 ? say("Question {n}", { n: at + 2 }) : say("Your plan"), go: () => choose(asked!, given) }, back: at > 0 ? { label: say("the question before"), go: () => setAt(at - 1) } : undefined }, `${at} ${given} ${first?.id}`);
 
   if (ready) {
     // Without a skill in progress, everybody gets a small task that needs no setup.
@@ -93,8 +95,8 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
     // The skills come first. The plan below them is smaller.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
-        <h2 id="your-branch">Pick one skill to get good at</h2>
-        <p>Start with the area. Then choose one skill and take it step by step.</p>
+        <h2 id="your-branch">{say("Pick one skill to get good at")}</h2>
+        <p>{say("Start with the area. Then choose one skill and take it step by step.")}</p>
         <SkillPick areas={doors} />
       </section>
     );
@@ -103,16 +105,16 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
         <section className="you" aria-labelledby="you"><div className="wrap">
           <header className="you-top">
           <div className="you-stage"><Buddies cheer={cheer} solid="h1" cast={[{ look: "mascot", at: 0.14, size: 58, color: 0xa89de0 }, { look: "mascot", at: 0.86, size: 46, color: 0xd9d2f4 }, { look: "box", at: 0.45, size: 21, color: 0x17171b }, { look: "ball", at: 0.56, size: 19, color: 0xffffff }, { look: "box", at: 0.73, size: 15, color: 0xa89de0 }]} />
-          <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
-          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
+          <div><h1 id="you" ref={head} tabIndex={-1}>{say("Your plan")}</h1>
+          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? say("{n} of {all} done", { n: count, all: chosen.length }) : say("Finish one thing first")}</p></div>
           </div>
-          <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<Mini icon="edit" only onClick={again}>Change answers</Mini></p>
+          <p className="you-tags">{questions.map((q) => <span key={q.id}>{say(words[String(answers[q.id])])}</span>)}<Mini icon="edit" only onClick={again}>{say("Change answers")}</Mini></p>
           </header>
           {mine}
           <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <div className="you-more">
-            <p>{chosen.length} chosen from {open.length}. Your ticks stay in this browser.</p>
-            <Link href="/explore/">Look for something else</Link>
+            <p>{say("{n} chosen from {all}. Your ticks stay in this browser.", { n: chosen.length, all: open.length })}</p>
+            <Link href="/explore/">{say("Look for something else")}</Link>
           </div>
         </div></section>
       </>
@@ -129,16 +131,16 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
         </div>
         <div className="ask-card">
           <div className="ask-top">
-            <h1 id="ask">Find what to learn next</h1>
-            <span className="ask-steps" role="img" aria-label={`Question ${at + 1} of ${questions.length}`}>{questions.map((x, i) => <i key={x.id} className={i <= at ? "on" : ""} />)}</span>
+            <h1 id="ask">{say("Find what to learn next")}</h1>
+            <span className="ask-steps" role="img" aria-label={say("Question {n} of {all}", { n: at + 1, all: questions.length })}>{questions.map((x, i) => <i key={x.id} className={i <= at ? "on" : ""} />)}</span>
           </div>
-          <h2 ref={head} tabIndex={-1} key={q.id}>{q.ask}</h2>
+          <h2 ref={head} tabIndex={-1} key={q.id}>{say(q.ask)}</h2>
           <div className="ask-options" key={`${q.id}-options`} data-many={q.options.length > 3}>
             {q.options.map(([value, label, more], i) => (
-              <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
+              <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{say(label)}</strong>{more && <span>{say(more)}</span>}</button>
             ))}
           </div>
-          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><Link href="/explore/">I know what I want</Link></p>
+          <p className="ask-foot"><span role="status">{say(at ? "{n} still fit you" : "{n} things to explore", { n: left })}</span><Link href="/explore/">{say("I know what I want")}</Link></p>
         </div>
       </section>
     </>

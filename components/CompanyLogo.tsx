@@ -1,3 +1,4 @@
+import { T } from "@/lib/say";
 import { site } from "@/lib/site";
 
 /** Logos from each company's own website, on their own: no tile, no depth, never stretched.
@@ -10,4 +11,4 @@ export function CompanyLogo({ id, name }: { id: string; name: string }) {
   const l = logos[id];
   return <span className="logo-plate" aria-hidden="true">{l ? <img src={`${site.basePath}/logos/${l[0]}`} width={l[1]} height={l[2]} alt="" loading="lazy" decoding="async" /> : <b>{name[0].toUpperCase()}</b>}</span>;
 }
-export const LogoNote = () => <>Logos belong to their owners. FreeSkills is not run or endorsed by these companies.</>;
+export const LogoNote = () => <T>Logos belong to their owners. FreeSkills is not run or endorsed by these companies.</T>;

@@ -27,7 +27,7 @@ export const bodyOf = ({ slug, d, compete, certificates }: { slug: string; d: De
     docsRoom(slug),
     { id: "debug", name: "Find the fault", body: <><p className="lead">Guess before you open the next clue.</p><Detective cases={d.cases} /></> },
     { id: "bot", name: "AI tools", body: <><p className="lead">One to learn with, one to write with, one to check with.</p><AiTools groups={aiTools} /></> },
-    giveRoom(slug, <RepoCards repos={d.repos} />),
+    giveRoom(slug, "en", <RepoCards repos={d.repos} />),
   ]} />],
   build: [d.ask.build, <Rooms key="b" rooms={[
     { id: "think", name: "Think first", body: <><p className="lead">Five questions before any prompt.</p><ol className="think">{d.think.map(([q, h]) => <li key={q}><strong>{q}</strong><span>{h}</span></li>)}</ol></> },
