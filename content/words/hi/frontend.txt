@@ -1,0 +1,123 @@
+HTML: Page का ढाँचा: headings, text, links, forms।
+CSS: Page कैसा दिखेगा: रंग, size, जगह और layout।
+JavaScript: वह language जिससे page आपकी हरकत पर कुछ करता है।
+Element: Page का एक टुकड़ा, जैसे कोई button या paragraph।
+Semantic HTML: ऐसा element चुनना जो खुद बताए कि वह क्या है, जैसे nav या button, हर जगह सिर्फ़ div नहीं।
+DOM: Browser की memory में page का live tree। JavaScript इसी को पढ़ता और बदलता है।
+Attribute: Element के साथ लिखी extra जानकारी, जैसे link पर href।
+Browser: वह program जो आपकी files को page बनाकर दिखाता है।
+URL: किसी एक page या file का पता।
+Viewport: Page का वह हिस्सा जो अभी screen पर दिख रहा है।
+DevTools: Browser के अपने tools, जिनसे page के अंदर झाँककर गलतियाँ ढूँढते हैं।
+Box model: हर element एक डिब्बा है: content, padding, border, margin।
+Specificity: वह score जो तय करता है कि कौन सा CSS rule जीतेगा।
+Cascade: वह क्रम जिसमें एक CSS rule दूसरे के ऊपर लागू होता है।
+Flexbox: एक दिशा में layout, या तो row या column।
+Grid: Rows और columns, दोनों में एक साथ layout।
+Responsive design: एक ही page जो हर screen पर ठीक बैठे।
+Media query: ऐसा CSS जो सिर्फ़ कुछ sizes या settings पर लागू हो।
+Position: Element कहाँ और कैसे रखा जाए: static, relative, absolute, fixed या sticky।
+Stacking context: Layers का एक group। z-index का मुकाबला सिर्फ़ अपने group के अंदर होता है।
+Pseudo-class: ऐसी हालत जिसे आप style कर सकें, जैसे :hover या :focus।
+Rem and em: ऐसे sizes जो text के साथ बढ़ते हैं। Rem पूरे page को देखता है, em अपने parent को।
+Variable: किसी value का नाम।
+Let, const and var: Value को नाम देने के तीन तरीके। पहले const लें, value बदलनी हो तो let, और var से बचें।
+Function: नाम वाले कुछ steps, जिन्हें बार-बार चला सकते हैं।
+Arrow function: छोटा function, जो उसी जगह का this इस्तेमाल करता है जहाँ उसे लिखा गया था।
+Array: Values की list, एक क्रम में।
+Object: नाम वाली values, जैसे एक इंसान और उसकी उम्र।
+Condition: Code जो तभी चले जब कोई बात सच हो।
+Event: कुछ हुआ, जैसे click या कोई key दबना।
+Event listener: वह function जो किसी event का इंतज़ार करता है।
+Scope: Code का वह हिस्सा जहाँ किसी नाम का इस्तेमाल हो सकता है।
+Double and triple equals: == पहले type बदलता है, फिर तुलना करता है। === type नहीं बदलता, इसलिए वही लिखें।
+Map, filter and reduce: Array के तीन methods: हर item बदलो, कुछ रखो, या सबको मिलाकर एक बनाओ।
+Accessibility: Page सबके काम आए, keyboard या screen reader से चलाने वालों के भी।
+ARIA: ऐसे attributes जो आपके बनाए control का मतलब screen reader को बताते हैं। पहले असली HTML इस्तेमाल करें।
+Async and await: Promises लिखने का ऐसा तरीका जो ऊपर से नीचे सीधा पढ़ा जाए।
+Bento grid: अलग-अलग size के cards, एक साफ़-सुथरी grid में।
+Breakpoint: वह चौड़ाई जहाँ layout बदल जाता है।
+Bundler: आपकी files को जोड़कर छोटा करता है, browser के लिए।
+Cache: पहले से रखी हुई copy, ताकि अगली बार जल्दी खुले।
+Call stack: अभी चल रहे functions की list, सबसे नया सबसे ऊपर।
+Call, apply and bind: यह चुनने के तीन तरीके कि this क्या होगा।
+Callback: एक function जो आप दूसरे function को देते हैं, ताकि वह उसे बाद में चलाए।
+CDN: आपकी files की copies, visitor के पास वाले servers पर।
+Closure: ऐसा function जो अपने आसपास के variables याद रखता है, बाहर वाला function ख़त्म होने के बाद भी।
+CLS: Load होते समय page कितना उछलता-खिसकता है, उसका नाप।
+Code splitting: JavaScript को टुकड़ों में बाँटना, ताकि हर page सिर्फ़ अपना हिस्सा load करे।
+Component: Screen का एक टुकड़ा, जिसका अपना रूप और अपना काम हो।
+Context: किसी value को गहराई तक पहुँचाना, हर level से हाथों-हाथ दिए बिना।
+Contrast: Text और background के रंग का फ़र्क। आम text के लिए कम से कम 4.5 to 1 चाहिए।
+Controlled input: ऐसा form field जिसकी value state में रहती है।
+Cookies, localStorage and sessionStorage: Data रखने की तीन जगहें। इनमें से सिर्फ़ cookies अपने आप server तक जाती हैं।
+Core Web Vitals: Google के तीन नाप: page कितनी जल्दी खुलता है, जवाब देता है, और कितना स्थिर रहता है।
+CORS: वह नियम जो एक site को दूसरी site का data पढ़ने से रोकता है, जब तक दूसरी site इजाज़त न दे।
+Critical rendering path: HTML और CSS से लेकर screen के pixels बनने तक के steps।
+Currying: कई inputs वाले function को एक-एक input वाले functions की chain में बदलना।
+Custom hook: आपका अपना function, जिससे कई components एक ही state वाला logic इस्तेमाल करें।
+Debounce: रुको जब तक कोई typing बंद न करे, फिर एक बार चलो। Search box के लिए अच्छा।
+Design system: किसी product के look के साझा नियम और हिस्से।
+Design token: नाम वाली एक value, जैसे कोई रंग, जो हर जगह इस्तेमाल हो।
+Destructuring: Object या array से values निकालकर सीधे नामों में रखना।
+Easing: कोई चाल कैसे तेज़ और धीमी होती है।
+Error boundary: React component जो अपने अंदर कुछ टूटने पर उसकी जगह कुछ और दिखाता है।
+Event bubbling: Event सबसे अंदर वाले element से शुरू होकर parents से होते हुए ऊपर जाता है।
+Event delegation: Parent पर एक listener, जो उसके सारे बच्चों के events सँभाल ले।
+Event loop: एक बार में एक task चलाता है, फिर queue में इंतज़ार कर रहा अगला उठाता है।
+Fetch: Server से data माँगने के लिए browser का function।
+Focus state: वह दिखने वाला निशान जो बताए कि अभी आप किस control पर हैं।
+Generator: ऐसा function जो बीच में रुककर फिर वहीं से चल सके।
+Generic: ऐसा type जिसमें एक ख़ाली जगह हो, जो इस्तेमाल करते समय भरे।
+Higher-order function: ऐसा function जो दूसरा function ले या लौटाए।
+Hoisting: Code चलने से पहले declarations पढ़ लिए जाते हैं। var शुरू में undefined होता है, let और const को पहले इस्तेमाल नहीं कर सकते।
+Hook: React का function, जैसे useState, जो component को memory या effects देता है।
+HTTP: Server से माँगने और जवाब पाने के नियम।
+Hydration: Server से आए HTML में जान डालना, ताकि वह click वगैरह पर काम करे।
+Immutability: पुरानी चीज़ बदलने के बजाय नई copy बनाना।
+INP: Tap करने पर page कितनी देर में जवाब देता है। 200 milliseconds का लक्ष्य रखें।
+JSON: Programs के बीच data भेजने का text format।
+JSX: JavaScript के अंदर HTML जैसा दिखने वाला code।
+Key: List के हर item का पक्का नाम, ताकि React उसे पहचान सके।
+Lazy loading: चीज़ को तभी load करना जब उसकी ज़रूरत हो।
+LCP: वह पल जब screen की सबसे बड़ी चीज़ दिखती है। 2.5 seconds का लक्ष्य रखें।
+Lifting state up: State को सबसे पास वाले साझा parent में ले जाना, ताकि दो components में एक ही बात रहे।
+Loading, empty and error states: वे तीन screens जिन्हें design करना लोग भूल जाते हैं।
+Memoization: नतीजा याद रखना, ताकि वही काम दोबारा न करना पड़े।
+Memory leak: Memory जो कभी वापस नहीं मिलती, अक्सर किसी भूले हुए listener या timer की वजह से।
+Micro-interaction: किसी एक हरकत का छोटा सा जवाब, जैसे दबाने पर दिल का उछलना।
+Microtask: Promise से आया काम। यह अगले आम task से पहले चलता है।
+Null and undefined: null मतलब जानबूझकर ख़ाली। undefined मतलब value कभी दी ही नहीं गई।
+Polyfill: Code जो पुराने browser में वह feature जोड़ दे जो उसमें नहीं है।
+Promise: ऐसी value जो बाद में आएगी, या fail हो जाएगी।
+Props: Parent जो values component को देता है। Component को इन्हें बदलना नहीं चाहिए।
+Prototype: वह object जिससे दूसरा object properties उधार लेता है।
+Pure function: वही input, वही output, और बाहर कुछ नहीं बदलता।
+Reconciliation: React पुरानी और नई screen की तुलना करके सिर्फ़ फ़र्क वाला हिस्सा कैसे बदलता है।
+Reflow and repaint: Reflow मतलब जगहें फिर से निकालना, repaint मतलब फिर से रंगना। Reflow ज़्यादा महँगा है।
+REST API: Server के पते, जिन्हें आप GET, POST, PUT और DELETE से पढ़ते और बदलते हैं।
+Same-origin policy: Page सिर्फ़ अपने protocol, domain और port का data पढ़ सकता है।
+Server and client rendering: HTML server पर बनाना, या browser में बनाना।
+Service worker: Page और network के बीच बैठी script। इससे offline pages चल पाते हैं।
+Set and Map: Set ऐसी list है जिसमें कुछ दोहराता नहीं। Map में key कुछ भी हो सकती है।
+Shadow DOM: Page का बंद हिस्सा, जिसके styles बाहर नहीं निकलते।
+Shallow and deep copy: Shallow copy अंदर के objects साझा करती है। Deep copy कुछ भी साझा नहीं करती।
+Skeleton screen: Content आने तक जगह घेरने वाली हल्की grey आकृतियाँ।
+Spread and rest: तीन dots, जो list को खोल दें, या कई values को एक में समेट लें।
+Spring: वज़न और उछाल वाली चाल, तय समय वाली नहीं।
+State: Component को जो याद रहता है। इसे बदलने पर screen फिर से बनती है।
+Sticky header: ऊपर की पट्टी, जो scroll करने पर भी वहीं रहे।
+Strict mode: ऐसे नियम जो चुपचाप होने वाली गलतियों को error बना दें।
+Temporal dead zone: let या const की line चलने से पहले का समय, जब वह नाम इस्तेमाल नहीं हो सकता।
+This: वह object जिस पर function बुलाया गया। यह बुलाने के तरीके पर निर्भर है, लिखने की जगह पर नहीं।
+Throttle: तय समय में ज़्यादा से ज़्यादा एक बार चलो। Scrolling के लिए अच्छा।
+Tree shaking: जो code कोई इस्तेमाल नहीं करता, उसे छोड़ देना।
+Type coercion: JavaScript का खुद ही एक type को दूसरे में बदल देना।
+Type scale: Text के कुछ गिने-चुने sizes जो साथ में अच्छे लगें।
+TypeScript: JavaScript, जिसमें types की जाँच होती है।
+useEffect: Screen बनने के बाद code चलाता है, ताकि React के बाहर की चीज़ साथ-साथ चले।
+Virtual DOM: Screen की React वाली अपनी copy, जिससे वह सबसे छोटा बदलाव ढूँढता है।
+Visual hierarchy: Size, मोटाई और जगह, जो बताएँ कि पहले क्या पढ़ना है।
+Web worker: JavaScript जो page के साथ-साथ अलग चले, ताकि भारी काम से page न अटके।
+White space: ख़ाली जगह, जो ज़रूरी चीज़ को वज़न देती है।
+XSS: किसी और की script आपके page पर चल जाना।

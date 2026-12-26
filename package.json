@@ -4,15 +4,18 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && tsx scripts/lang-tag.ts",
     "links": "tsx scripts/check-links.ts",
     "check": "tsc --noEmit && tsx scripts/check-content.ts",
+    "left": "tsx scripts/left.ts",
     "check:site": "tsx scripts/check-site.ts",
     "openings": "tsx scripts/read-openings.ts"
   },
   "dependencies": {
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource-variable/caveat": "^6.0.0",
     "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/kalam": "^6.0.0",
     "matter-js": "^0.20.0",
     "next": "^16.5.3",
     "react": "^19.3.1",

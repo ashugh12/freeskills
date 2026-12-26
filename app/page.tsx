@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Film } from "@/components/Film";
+import { languages } from "@/lib/lang";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { alternates: { canonical: `${site.url}/` } };
+export const metadata: Metadata = { alternates: languages(site.url, "/") };
 
 const about = {
   "@context": "https://schema.org",

@@ -5,7 +5,7 @@ import "@fontsource-variable/caveat";
 import "./globals.css";
 import { Keep } from "@/components/Keep";
 import { Grid } from "@/components/Grid";
-import { Menu } from "@/components/Menu";
+import { AskLang, Foot, Menu, Skip } from "@/components/Shell";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
 import { Mark } from "@/components/Mark";
@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <Keep />
         <Grid />
-        <a className="skip" href="#main">Skip to content</a>
+        <Skip />
         <header className="site-header">
           <div className="wrap">
             <Link className="brand" href="/"><Mark />FreeSkills</Link>
@@ -36,12 +36,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <TurnButtons />
         <SideVideo />
-        <footer className="site-footer">
-          <div className="wrap">
-            <p>FreeSkills is free and open source. Your progress stays in this browser.</p>
-            <p><Link href="/jobs/">All jobs</Link><Link href="/repos/">Repos</Link><Link href="/platforms/">Platforms</Link><Link href="/about/">About</Link><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>Report a problem</a></p>
-          </div>
-        </footer>
+        <AskLang />
+        <Foot />
       </body>
     </html>
   );

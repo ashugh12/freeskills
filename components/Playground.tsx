@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Qube } from "@/components/Qube";
 import { openRead } from "@/components/Reader";
@@ -10,6 +11,7 @@ type Motion = typeof DeviceMotionEvent & { requestPermission?: () => Promise<str
 
 /** Real buttons with weight. They fall, pile up, float, and feel a shaken window or a tilted phone. */
 export function Playground({ cards, children }: { cards: (Card & Tone)[]; children: ReactNode }) {
+  const say = useSay();
   const pit = useRef<HTMLDivElement>(null), api = useRef<Api | null>(null), press = useRef({ x: 0, y: 0, moved: false });
   const [live, setLive] = useState(false), [floating, setFloating] = useState(false), [ask, setAsk] = useState(false), [happy, setHappy] = useState(false);
   const list = cards.map((c) => c.slug);
@@ -115,16 +117,16 @@ export function Playground({ cards, children }: { cards: (Card & Tone)[]; childr
   return (
     <div className="pit" ref={pit}>
       <div className="pit-words">{children}</div>
-      <div className="pit-cards" role="group" aria-label="Design kit">
-        <button type="button" className="pit-qube" data-body {...hold} onClick={hop} aria-label="Shake the cards"><Qube mood={happy ? "happy" : "calm"} size={78} /></button>
+      <div className="pit-cards" role="group" aria-label={say("Design kit")}>
+        <button type="button" className="pit-qube" data-body {...hold} onClick={hop} aria-label={say("Shake the cards")}><Qube mood={happy ? "happy" : "calm"} size={78} /></button>
         {cards.map((c) => (
           <button key={c.slug} type="button" className="pit-card" data-body data-tone={c.tone} {...hold} onClick={() => { if (press.current.moved) { press.current.moved = false; return; } openRead(c.slug, list); }}><strong>{c.title}</strong><span>{c.hook}</span></button>
         ))}
       </div>
       {live && <p className="pit-tools">
-        <button type="button" onClick={() => { api.current?.float(!floating); setFloating(!floating); }} aria-pressed={floating}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={floating ? "M12 4v15M6 13l6 6 6-6" : "M4 9c3-4 5-4 8 0s5 4 8 0M4 16c3-4 5-4 8 0s5 4 8 0"} /></svg>{floating ? "Drop them" : "Let them float"}</button>
-        <button type="button" onClick={() => api.current?.shake()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6v14H9zM5 8v8M19 8v8M2 10v4M22 10v4" /></svg>Shake</button>
-        {ask && <button type="button" onClick={async () => { try { if ((await (DeviceMotionEvent as Motion).requestPermission!()) === "granted") api.current?.tilt(); } catch {} setAsk(false); }}>Feel my phone</button>}
+        <button type="button" onClick={() => { api.current?.float(!floating); setFloating(!floating); }} aria-pressed={floating}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={floating ? "M12 4v15M6 13l6 6 6-6" : "M4 9c3-4 5-4 8 0s5 4 8 0M4 16c3-4 5-4 8 0s5 4 8 0"} /></svg>{floating ? say("Drop them") : say("Let them float")}</button>
+        <button type="button" onClick={() => api.current?.shake()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6v14H9zM5 8v8M19 8v8M2 10v4M22 10v4" /></svg>{say("Shake")}</button>
+        {ask && <button type="button" onClick={async () => { try { if ((await (DeviceMotionEvent as Motion).requestPermission!()) === "granted") api.current?.tilt(); } catch {} setAsk(false); }}>{say("Feel my phone")}</button>}
       </p>}
     </div>
   );

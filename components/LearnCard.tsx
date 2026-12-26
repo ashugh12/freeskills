@@ -1,3 +1,5 @@
+"use client";
+import { useSay } from "@/lib/say";
 import type { CSSProperties } from "react";
 import type { Card, Kind } from "@/content/cards";
 
@@ -26,15 +28,16 @@ function Sign({ card }: { card: Card }) {
 export const MiniCard = ({ card }: { card: Card }) => <><Sign card={card} /><strong>{card.title}</strong></>;
 
 export function LearnCard({ card, first, order }: { card: Card; first?: boolean; order: number }) {
+  const say = useSay();
   const out = !inside(card.href);
   const unit = card.id === "foundations" ? "modules" : card.id === "customer" ? "steps" : "lessons";
   return (
     <li className={first ? "lc lc-first" : "lc"} data-kind={card.kind} data-card={card.id} style={{ "--i": order } as CSSProperties}>
-      <p className="lc-kind">{first ? "Start here" : names[card.kind]}</p>
+      <p className="lc-kind">{first ? say("Start here") : say(names[card.kind])}</p>
       <Sign card={card} />
       <h3>
         {/* A plain link: the base path is added when the page is built. */}
-        <a href={out ? card.href : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${card.href}`} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{card.title}{out && <span className="sr-only"> (opens in a new tab)</span>}</a>
+        <a href={out ? card.href : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${card.href}`} {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{card.title}{out && <span className="sr-only"> {" "}{say("(opens in a new tab)")}</span>}</a>
       </h3>
       <p className="lc-line">{card.line}</p>
       {card.note && <p className="lc-note">{card.note}</p>}

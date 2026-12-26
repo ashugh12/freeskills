@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import type { CSSProperties } from "react";
 import { Burst } from "@/components/Burst";
 
@@ -24,6 +25,7 @@ const Chest = ({ open }: { open: boolean }) => (
 
 /** One pack of cards as a path. Every stop is open from the start. The chest is what waits at the end. */
 export function TreasurePath({ stops, onOpen, next, onNext }: { stops: Stop[]; onOpen: (slug: string) => void; next?: string; onNext?: () => void }) {
+  const say = useSay();
   const n = stops.length + 1, here = stops.findIndex((s) => !s.read), full = here < 0, left = stops.filter((s) => !s.read).length;
   const k = across(n), rows = Math.ceil(n / k), high = TOP + rows * ROW - 46, long = 62 + (n - 1) * STEP + 90;
   const at = (i: number) => { const [x, y] = wide(i, k), [tx, ty] = tall(i); return { "--x": `${x}%`, "--y": `${y}px`, "--tx": `${tx}%`, "--ty": `${ty}px`, "--i": i } as CSSProperties; };
@@ -39,15 +41,15 @@ export function TreasurePath({ stops, onOpen, next, onNext }: { stops: Stop[]; o
         <li key={s.slug} className="stop" style={at(i)} data-read={s.read} data-here={i === here}>
           <button type="button" onClick={() => onOpen(s.slug)}>
             <i aria-hidden="true">{s.read ? <svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11" /></svg> : i + 1}</i>
-            {i === here && <em aria-hidden="true">You are here</em>}
-            <span><strong>{s.title}</strong><span>{s.hook}</span>{s.read && <span className="sr-only">Read</span>}</span>
+            {i === here && <em aria-hidden="true">{say("You are here")}</em>}
+            <span><strong>{s.title}</strong><span>{s.hook}</span>{s.read && <span className="sr-only">{say("Read")}</span>}</span>
           </button>
         </li>
       ))}
       <li className="stop stop-end" style={at(n - 1)} data-full={full}>
         <button type="button" onClick={onNext} disabled={!onNext}>
           <i aria-hidden="true">{full && <Burst />}<Chest open={full} /></i>
-          <span><strong>{full ? (next ? "You found the next pack" : "You found them all") : next ?? "The last chest"}</strong><span>{full ? next ?? "Come back when you want to read one again" : `${left} ${left === 1 ? "stop" : "stops"} to go${next ? ", or go there now" : ""}`}</span></span>
+          <span><strong>{full ? (next ? say("You found the next pack") : say("You found them all")) : next ?? say("The last chest")}</strong><span>{full ? next ?? say("Come back when you want to read one again") : say(next ? "{n} {stops} to go, or go there now" : "{n} {stops} to go", { n: left, stops: left === 1 ? "stop" : "stops" })}</span></span>
         </button>
       </li>
     </ol>

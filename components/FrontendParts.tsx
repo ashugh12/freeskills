@@ -1,4 +1,5 @@
 "use client";
+import { useLangNow, useSay } from "@/lib/say";
 import { Away } from "@/components/Away";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CopyBox, useCopy } from "@/components/CopyBox";
@@ -24,10 +25,11 @@ export const Icon = ({ id }: { id: string }) => <svg className="ico" viewBox="0 
 
 /** A few parts of one step. Only one is open. */
 export function Rooms({ rooms }: { rooms: { id: string; name: string; body: ReactNode }[] }) {
+  const say = useSay();
   const [at, setAt] = useState(0);
   return (
     <div className="rooms">
-      <div className="rooms-pick" role="group" aria-label="Parts of this step">{rooms.map((r, i) => <button key={r.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}><Icon id={r.id} /><span>{r.name}</span></button>)}</div>
+      <div className="rooms-pick" role="group" aria-label={say("Parts of this step")}>{rooms.map((r, i) => <button key={r.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}><Icon id={r.id} /><span>{r.name}</span></button>)}</div>
       {rooms.map((r, i) => <div key={r.id} hidden={i !== at} className="room">{r.body}</div>)}
     </div>
   );
@@ -37,6 +39,7 @@ export function Rooms({ rooms }: { rooms: { id: string; name: string; body: Reac
 type PackCards = { id: string; name: string; line: string; cards: Card[] };
 /** One pack of cards at a time. The next one waits, closed. */
 export function Packs({ packs }: { packs: PackCards[] }) {
+  const say = useSay();
   const done = useDone();
   const full = (p: PackCards) => p.cards.every((c) => done.includes(readId(c.slug)));
   const [pick, setPick] = useState<number | null>(null);
@@ -45,16 +48,17 @@ export function Packs({ packs }: { packs: PackCards[] }) {
   const top = useRef<HTMLDivElement>(null);
   return (
     <div className="packs" ref={top}>
-      <div className="packs-row" role="group" aria-label="Packs">{packs.map((x, i) => <button key={x.id} type="button" title={x.name} aria-label={`${x.name}${full(x) ? ", finished" : ""}`} aria-pressed={i === at} data-full={full(x)} onClick={() => setPick(i)}><Icon id={x.id} /></button>)}</div>
+      <div className="packs-row" role="group" aria-label={say("Packs")}>{packs.map((x, i) => <button key={x.id} type="button" title={x.name} aria-label={`${x.name}${full(x) ? ", finished" : ""}`} aria-pressed={i === at} data-full={full(x)} onClick={() => setPick(i)}><Icon id={x.id} /></button>)}</div>
       <div className="packs-head"><h3>{p.name}</h3><p>{p.line}</p></div>
       <TreasurePath key={p.id} stops={p.cards.map((c) => ({ ...c, read: done.includes(readId(c.slug)) }))} onOpen={(slug) => openRead(slug, p.cards.map((x) => x.slug))} next={next?.name} onNext={next && (() => { setPick(at + 1); top.current?.scrollIntoView({ block: "nearest" }); })} />
-      <p className="packs-count" role="status">{read ? `${read} of ${total} read. Three a day is a good pace.` : `${total} short reads in ${packs.length} packs. Three a day is a good pace.`}</p>
+      <p className="packs-count" role="status">{read ? say("{n} of {all} read. Three a day is a good pace.", { n: read, all: total }) : say("{n} short reads in {packs} packs. Three a day is a good pace.", { n: total, packs: packs.length })}</p>
     </div>
   );
 }
 
 /** Tap one library: what it stands on and what stands on it light up. */
 export function Stack({ libs, start = "shadcn" }: { libs: Lib[]; start?: string }) {
+  const say = useSay();
   const [on, setOn] = useState(start);
   const by = (id: string) => libs.find((l) => l.id === id)!;
   const below = (id: string): string[] => by(id).on.flatMap((x) => [x, ...below(x)]), above = libs.filter((l) => below(l.id).includes(on)).map((l) => l.id), under = below(on), l = by(on);
@@ -64,9 +68,9 @@ export function Stack({ libs, start = "shadcn" }: { libs: Lib[]; start?: string 
       <div className="stack-rows">{rows.map((r) => <div key={r}>{libs.filter((x) => x.row === r).map((x) => <button key={x.id} type="button" aria-pressed={x.id === on} data-link={under.includes(x.id) ? "under" : above.includes(x.id) ? "above" : undefined} onClick={() => setOn(x.id)}>{x.name}</button>)}</div>)}</div>
       <div className="stack-info" role="status">
         <h3>{l.name}</h3><p>{l.job}</p>
-        <p className="stack-on">{l.on.length ? <>Stands on <b>{l.on.map((x) => by(x).name).join(" and ")}</b>.</> : "The ground floor."} {above.length > 0 && `${above.length} ${above.length === 1 ? "other here needs" : "others here need"} it.`}</p>
-        <dl><div><dt>How it works</dt><dd>{l.how}</dd></div><div><dt>Choose it for</dt><dd>{l.pick}</dd></div><div><dt>Skip it if</dt><dd>{l.skip}</dd></div></dl>
-        <a href={l.url} target="_blank" rel="noopener noreferrer">Read the documentation<Away url={l.url} /></a>
+        <p className="stack-on">{l.on.length ? <>{say("Stands on")}{" "}<b>{l.on.map((x) => by(x).name).join(say(" and "))}</b>.</> : say("The ground floor.")} {above.length > 0 && say(above.length === 1 ? "1 other here needs it." : "{n} others here need it.", { n: above.length })}</p>
+        <dl><div><dt>{say("How it works")}</dt><dd>{l.how}</dd></div><div><dt>{say("Choose it for")}</dt><dd>{l.pick}</dd></div><div><dt>{say("Skip it if")}</dt><dd>{l.skip}</dd></div></dl>
+        <a href={l.url} target="_blank" rel="noopener noreferrer">{say("Read the documentation")}<Away url={l.url} /></a>
       </div>
     </div>
   );
@@ -75,15 +79,16 @@ export function Stack({ libs, start = "shadcn" }: { libs: Lib[]; start?: string 
 const SLOW = 1.6e6 / 8 / 1024; // KB per second on slow mobile internet
 /** Real sizes as a race. The bars run at a tenth of the true speed. */
 export function Race({ sizes, note }: { sizes: typeof Sizes; note: string }) {
+  const say = useSay();
   const groups = [...new Set(sizes.map((s) => s.group))];
   const [g, setG] = useState(groups[0]), [run, setRun] = useState(0);
   const here = sizes.filter((s) => s.group === g), most = Math.max(...here.map((s) => s.kb));
   return (
     <div className="race">
-      <div className="race-top"><div role="group" aria-label="Kind of library">{groups.map((x) => <button key={x} type="button" className="pill" aria-pressed={x === g} onClick={() => { setG(x); setRun(0); }}>{x}</button>)}</div><button type="button" className="button small" onClick={() => setRun(run + 1)}>Race them</button></div>
-      <ol key={`${g}${run}`} data-run={run > 0}>{here.map((s) => <li key={s.name}><span><b>{s.name}</b> <small>{s.version}</small></span><span className="race-lane"><i style={{ width: `${Math.max(1.5, (s.kb / most) * 100)}%`, "--t": `${(s.kb / SLOW) * 4}s` } as CSSProperties} /></span><span className="race-num">{s.kb ? `${s.kb} KB` : "0 KB"}<small>{s.kb ? `${(s.kb / SLOW).toFixed(2)} s` : "no wait"}</small></span></li>)}</ol>
-      <p className="fine">The time is for downloading on slow mobile internet, 1.6 megabits a second. The phone must then also read and run it. {note}</p>
-      <p>Lighter is not always better. A heavy tool you really use can beat three light ones you fight with.</p>
+      <div className="race-top"><div role="group" aria-label={say("Kind of library")}>{groups.map((x) => <button key={x} type="button" className="pill" aria-pressed={x === g} onClick={() => { setG(x); setRun(0); }}>{say(x)}</button>)}</div><button type="button" className="button small" onClick={() => setRun(run + 1)}>{say("Race them")}</button></div>
+      <ol key={`${g}${run}`} data-run={run > 0}>{here.map((s) => <li key={s.name}><span><b>{s.name}</b> <small>{s.version}</small></span><span className="race-lane"><i style={{ width: `${Math.max(1.5, (s.kb / most) * 100)}%`, "--t": `${(s.kb / SLOW) * 4}s` } as CSSProperties} /></span><span className="race-num">{s.kb ? `${s.kb} KB` : "0 KB"}<small>{s.kb ? `${(s.kb / SLOW).toFixed(2)} s` : say("no wait")}</small></span></li>)}</ol>
+      <p className="fine">{say("The time is for downloading on slow mobile internet, 1.6 megabits a second. The phone must then also read and run it.")} {note}</p>
+      <p>{say("Lighter is not always better. A heavy tool you really use can beat three light ones you fight with.")}</p>
     </div>
   );
 }
@@ -99,7 +104,9 @@ const Lines = ({ turn, at }: { turn?: boolean; at: number }) => (
 );
 /** The six steps as a graph, one prompt each, and one long prompt made of all six. Nothing leaves the page. */
 export function PromptLab({ blanks, steps, given = {} }: { blanks: { id: string; label: string; example: string }[]; steps: Step[]; given?: Record<string, string> }) {
+  const say = useSay();
   const [v, setV] = useState<Record<string, string>>({}), [at, setAt] = useState(0), [ticks, setTicks] = useState<number[]>([]);
+  const lang = useLangNow(), tail = lang === "hi" ? "\n\nReply in simple everyday Hindi. Keep technical terms and code in English." : "";
   const all = at === steps.length, s = steps[Math.min(at, steps.length - 1)], parts = s.prompt.split(/\{(\w+)\}/), word = (id: string) => given[id] ?? (v[id]?.trim() || blanks.find((b) => b.id === id)!.example);
   const text = parts.map((p, i) => (i % 2 ? word(p) : p)).join(""), filled = blanks.filter((b) => v[b.id]?.trim()).length;
   const judge = steps.findIndex((x) => x.id === "critique" || x.id === "attack"), build = steps.findIndex((x) => x.id === "slice");
@@ -107,20 +114,20 @@ export function PromptLab({ blanks, steps, given = {} }: { blanks: { id: string;
   const next = () => { setTicks([...new Set([...ticks, at])]); setAt(at + 1); };
   return (
     <div className="maker6">
-      <div className="graph" role="group" aria-label="The six steps">
+      <div className="graph" role="group" aria-label={say("The six steps")}>
         <Lines at={at} /><Lines turn at={at} />
         {steps.map((x, i) => <button key={x.id} type="button" style={spot(i)} data-up={i % 2 === 1} data-done={ticks.includes(i)} aria-pressed={i === at} onClick={() => setAt(i)}><i aria-hidden="true">{ticks.includes(i) ? "✓" : i + 1}</i><span>{x.title}</span></button>)}
       </div>
-      {judge > 0 && at === judge && <p className="graph-back">Not good yet? <button type="button" onClick={() => setAt(build)}>Go back to “{steps[build].title}”</button> and come round again.</p>}
-      <button type="button" className="graph-all" aria-pressed={all} onClick={() => setAt(steps.length)}><strong>One full prompt</strong><span>All six steps together. Paste it once, and the AI walks you through.</span></button>
+      {judge > 0 && at === judge && <p className="graph-back">{say("Not good yet?")}{" "}<button type="button" onClick={() => setAt(build)}>{say("Go back to “{step}”", { step: steps[build].title })}</button> {" "}{say("and come round again.")}</p>}
+      <button type="button" className="graph-all" aria-pressed={all} onClick={() => setAt(steps.length)}><strong>{say("One full prompt")}</strong><span>{say("All six steps together. Paste it once, and the AI walks you through.")}</span></button>
       <div className="lab">
-        <form onSubmit={(e) => e.preventDefault()}><p>Fill these once. Every prompt changes.</p>{blanks.map((b) => <label key={b.id}><span>{b.label}</span><input value={v[b.id] ?? ""} placeholder={b.example} onChange={(e) => setV({ ...v, [b.id]: e.target.value })} /></label>)}</form>
+        <form onSubmit={(e) => e.preventDefault()}><p>{say("Fill these once. Every prompt changes.")}</p>{blanks.map((b) => <label key={b.id}><span>{b.label}</span><input value={v[b.id] ?? ""} placeholder={b.example} onChange={(e) => setV({ ...v, [b.id]: e.target.value })} /></label>)}</form>
         <div className="lab-out" key={at}>
-          {all ? <><h3>The full prompt</h3><p>It stops after each step and waits for you.</p><CopyBox label={filled < blanks.length ? "The example fills what you left empty" : "Made from your answers"} text={fullPrompt(steps, blanks, word)} /></> : <>
+          {all ? <><h3>{say("The full prompt")}</h3><p>{say("It stops after each step and waits for you.")}</p><CopyBox label={filled < blanks.length ? say("The example fills what you left empty") : say("Made from your answers")} text={fullPrompt(steps, blanks, word) + tail} /></> : <>
             <h3>{s.title}</h3><p>{s.why}</p>
-            <CopyBox label={filled < blanks.length ? `Prompt ${at + 1}. The example fills what you left empty` : `Prompt ${at + 1}`} text={text}>{parts.map((p, i) => (i % 2 ? <mark key={i}>{word(p)}</mark> : p))}</CopyBox>
-            <p className="lab-check"><b>Before you go on</b>{s.check}</p>
-            <button type="button" className="button quiet" onClick={next}>{at < steps.length - 1 ? `Next: ${steps[at + 1].title}` : "Put all six together"}</button>
+            <CopyBox label={filled < blanks.length ? say("Prompt {n}. The example fills what you left empty", { n: at + 1 }) : `Prompt ${at + 1}`} text={text + tail}>{parts.map((p, i) => (i % 2 ? <mark key={i}>{word(p)}</mark> : p))}</CopyBox>
+            <p className="lab-check"><b>{say("Before you go on")}</b>{s.check}</p>
+            <button type="button" className="button quiet" onClick={next}>{at < steps.length - 1 ? say("Next: {title}", { title: steps[at + 1].title }) : say("Put all six together")}</button>
           </>}
         </div>
       </div>
@@ -137,12 +144,13 @@ export const Joins = ({ cards }: { cards: (Card & { path: string[] })[] }) => (
 type Role = { title: string; years: string; icon: string; line: string; skills: readonly string[]; proof: string; search: string };
 /** Point at a role, or tap it, and it turns over. */
 export function RoleCards({ roles }: { roles: readonly Role[] }) {
+  const say = useSay();
   const [on, setOn] = useState("");
   return (
     <ul className="role-cards">{roles.map((r) => (
       <li key={r.title} data-on={on === r.title}>
         <button type="button" aria-expanded={on === r.title} onClick={() => setOn(on === r.title ? "" : r.title)}><Icon id={r.icon} /><strong>{r.title}</strong><span>{r.line}</span></button>
-        <div className="turn-back"><p className="turn-years">{r.years}</p><ul>{r.skills.map((s) => <li key={s}>{s}</li>)}</ul><p><b>Show this:</b> {r.proof}</p><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(r.search)}`} target="_blank" rel="noopener noreferrer">See open jobs<span className="sr-only"> for {r.title} (opens in a new tab)</span></a></div>
+        <div className="turn-back"><p className="turn-years">{r.years}</p><ul>{r.skills.map((s) => <li key={s}>{s}</li>)}</ul><p><b>{say("Show this:")}</b> {r.proof}</p><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(r.search)}`} target="_blank" rel="noopener noreferrer">{say("See open jobs")}<span className="sr-only">{say(" for {title} (opens in a new tab)", { title: r.title })}</span></a></div>
       </li>
     ))}</ul>
   );

@@ -36,7 +36,7 @@ export const backendBody = ({ compete, certificates }: { k?: unknown; compete: R
     { id: "debug", name: "Find the fault", body: <><p className="lead">Five real kinds of trouble. Guess before you open the next clue.</p><Detective cases={cases} /></> },
     { id: "stack", name: "What stands on what", body: <><p className="lead">Tap a tool. What it needs lights up below it.</p><Stack libs={libs} start="fastapi" /></> },
     { id: "bot", name: "AI tools", body: <><p className="lead">One to learn with, one to write with, one to check with.</p><AiTools groups={aiTools} /></> },
-    giveRoom("backend", <RepoCards repos={repos} />),
+    giveRoom("backend", "en", <RepoCards repos={repos} />),
   ]} />],
   build: ["Build one thing that survives", <Rooms key="b" rooms={[
     { id: "think", name: "Think first", body: <><p className="lead">Five questions before any prompt.</p><ol className="think">{think.map(([q, h]) => <li key={q}><strong>{q}</strong><span>{h}</span></li>)}</ol></> },

@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import { useRef, useState } from "react";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
@@ -7,6 +8,7 @@ export type Pick = { id: string; name: string; line: string; tiles: { slug: stri
 const MOST = 4;
 /** Five areas in one row. One is open and shows its skills, the others wait. Point or tap to open another. */
 export function SkillPick({ areas }: { areas: Pick[] }) {
+  const say = useSay();
   const [at, setAt] = useState(areas[0].id), wait = useRef<ReturnType<typeof setTimeout>>(undefined);
   return (
     <ul className="pick" onPointerLeave={() => clearTimeout(wait.current)}>
@@ -19,7 +21,7 @@ export function SkillPick({ areas }: { areas: Pick[] }) {
             </button>
             <div id={`pick-${a.id}`} inert={!open}>
               {a.tiles.slice(0, MOST).map((t) => <Link key={t.slug} href={`/tech/${t.slug}/`}><Picture slug={t.slug} /><b>{t.name}</b></Link>)}
-              {a.tiles.length > MOST && <Link className="pick-all" href={`/tech/#${a.id}`}>All {a.tiles.length}</Link>}
+              {a.tiles.length > MOST && <Link className="pick-all" href={`/tech/#${a.id}`}>{say("All {n}", { n: a.tiles.length })}</Link>}
             </div>
           </li>
         );

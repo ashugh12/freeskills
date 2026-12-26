@@ -15,6 +15,7 @@ import { SkillPage } from "@/components/SkillPage";
 import { branches, branchesTested, stepId, stepNames } from "@/content/branches";
 import { skill, skills } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
+import { inHindi, languages } from "@/lib/lang";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ branch: string }> };
@@ -23,7 +24,8 @@ export const generateStaticParams = () => [...skills, ...branches].map(({ slug }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
-  if (k) return { title: `Become ${/^[aeiouAEI]|^RL/.test(k.name) ? "an" : "a"} ${k.name[1] === k.name[1].toUpperCase() ? k.name : k.name.toLowerCase()}, free`, description: `${k.line} Foundations, tools, a project, hackathons, jobs, certificates, people to follow and daily practice.`, alternates: { canonical: `${site.url}/tech/${slug}/` } };
+  const alternates = inHindi.includes(`/tech/${slug}/`) ? languages(site.url, `/tech/${slug}/`) : undefined;
+  if (k) return { title: `Become ${/^[aeiouAEI]|^RL/.test(k.name) ? "an" : "a"} ${k.name[1] === k.name[1].toUpperCase() ? k.name : k.name.toLowerCase()}, free`, description: `${k.line} Foundations, tools, a project, hackathons, jobs, certificates, people to follow and daily practice.`, alternates: alternates ?? { canonical: `${site.url}/tech/${slug}/` } };
   return { title: `Learn ${b.name === b.name.toUpperCase() || b.slug === "ai" ? b.name : b.name.toLowerCase()} for free`, description: `${b.line} Five trusted sources in order: ${b.steps.map((s) => s.title).join(", ")}.`, alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
 }
 

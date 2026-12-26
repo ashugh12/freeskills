@@ -1,3 +1,4 @@
+import { T } from "@/lib/say";
 import Link from "@/components/Go";
 import { LogoNote } from "@/components/CompanyLogo";
 import { JobCard } from "@/components/JobCard";
@@ -11,11 +12,11 @@ export function AiWork({ slug, most = 99 }: { slug: string; most?: number }) {
   const seen = [...new Set(mine.map((j) => jobSources[j.platform].seen))].sort().at(-1)!;
   return (
     <section className="aiwork" aria-labelledby="aiwork">
-      <h3 className="sub" id="aiwork">Get paid to teach AI this skill</h3>
-      <p>Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.</p>
+      <h3 className="sub" id="aiwork"><T>Get paid to teach AI this skill</T></h3>
+      <p><T>Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.</T></p>
       <ul className="jobs16">{mine.slice(0, most).map((j) => <JobCard key={j.title + j.platform + j.pay} j={j} />)}</ul>
-      <p><Link className="button quiet" href="/jobs/">See every job, {jobs.length} in all</Link></p>
-      <p className="fine">Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day(seen)}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work. <Link href="/platforms/">What to know about each platform</Link>. <LogoNote /></p>
+      <p><Link className="button quiet" href="/jobs/"><T n={jobs.length}>{"See every job, {n} in all"}</T></Link></p>
+      <p className="fine"><T day={day(seen)}>{"Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work."}</T> <Link href="/platforms/"><T>What to know about each platform</T></Link>. <LogoNote /></p>
     </section>
   );
 }

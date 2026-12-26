@@ -7,9 +7,10 @@ import { skills } from "@/content/skills";
 import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
 import { doors } from "@/content/explore";
+import { inHindi } from "@/lib/lang";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)].map((p) => ({ url: site.url + p }));
+  return ["/", ...inHindi.map((p) => `/hi${p}`), "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)].map((p) => ({ url: site.url + p }));
 }

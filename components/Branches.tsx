@@ -1,4 +1,5 @@
 "use client";
+import { useSay } from "@/lib/say";
 import { Mini } from "@/components/Mini";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
@@ -16,6 +17,7 @@ const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons"
 
 /** First an area, then one skill. Never everything at once. */
 export function Choose({ areas }: { areas: Area[] }) {
+  const say = useSay();
   const done = useDone();
   const [at, setAt] = useState("");
   const head = useRef<HTMLHeadingElement>(null);
@@ -31,8 +33,8 @@ export function Choose({ areas }: { areas: Area[] }) {
   useTurns("screen", area ? { next: then && { label: then.name, href: `/tech/${then.slug}/` }, back: { label: "all areas", go: leave } } : { next: { label: areas[0].name, go: () => go(areas[0].id) } }, `${at} ${then?.slug}`);
   return (
     <div className="choose wrap">
-      <h1 ref={head} tabIndex={-1}>{area ? "Pick one skill" : "What do you want to work on?"}</h1>
-      {area ? <p className="lead">{area.name}. <Mini icon="edit" only onClick={leave}>Choose another area</Mini></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
+      <h1 ref={head} tabIndex={-1}>{area ? say("Pick one skill") : say("What do you want to work on?")}</h1>
+      {area ? <p className="lead">{area.name}. <Mini icon="edit" only onClick={leave}>{say("Choose another area")}</Mini></p> : <p className="lead">{say("Choose an area. Then you pick one skill, and we show one step at a time.")}</p>}
       <ul className="doors-5" hidden={!!area}>
         {areas.map((a, i) => <li key={a.id} style={{ "--i": i } as CSSProperties}><button type="button" onClick={() => go(a.id)}><DoorFace id={a.id} name={a.name} line={a.line} icons={a.tiles.slice(0, 4).map((t) => t.slug)} /></button></li>)}
       </ul>
@@ -44,7 +46,7 @@ export function Choose({ areas }: { areas: Area[] }) {
               <li key={t.slug} style={{ "--i": i } as CSSProperties}>
                 <Link href={`/tech/${t.slug}/`}>
                   <Picture slug={t.slug} />
-                  <span><strong>{t.name}</strong><span>{t.line}</span>{count > 0 && <span className="branch-count">{count} of {t.ids.length} done</span>}</span>
+                  <span><strong>{t.name}</strong><span>{t.line}</span>{count > 0 && <span className="branch-count">{say("{n} of {all} done", { n: count, all: t.ids.length })}</span>}</span>
                 </Link>
               </li>
             );
@@ -59,6 +61,7 @@ export type RouteStep = { id: string; kind: string; title: string; by: string; u
 
 /** Five sources in order. The person ticks each one when it is done. */
 export function Route({ steps }: { steps: RouteStep[] }) {
+  const say = useSay();
   const done = useDone();
   const [just, setJust] = useState("");
   const next = steps.find((s) => !done.includes(s.id));
@@ -84,7 +87,7 @@ export function Route({ steps }: { steps: RouteStep[] }) {
           );
         })}
       </ol>
-      <p className="route-status" role="status">{next ? "Tap a number when you finish a step. It stays saved in this browser." : "All five done. Pick one below to mix it with."}</p>
+      <p className="route-status" role="status">{next ? say("Tap a number when you finish a step. It stays saved in this browser.") : say("All five done. Pick one below to mix it with.")}</p>
     </>
   );
 }
