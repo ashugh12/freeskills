@@ -1,3 +1,4 @@
+import { dot } from "@/lib/pieces";
 import { T } from "@/lib/say";
 import type { ReactNode } from "react";
 import { Away } from "@/components/Away";
@@ -15,10 +16,10 @@ export const docsRoom = (slug: string, lang: Lang = "en") => ({ id: "docs", name
 ) });
 
 /** Projects that take help from beginners, and good code to read. */
-export const giveRoom = (slug: string, lang: Lang, more: ReactNode) => ({ id: "repo", name: "Open source", body: (
+export const giveRoom = (slug: string, lang: Lang, more: ReactNode) => ({ id: "repo", name: translate(lang, "Open source"), body: (
   <div className="give"><p className="lead"><T>Add to something real. Your name stays on it.</T></p>
     <ol className="give-way"><li><T>Use the project</T></li><li><T>Pick one small issue</T></li><li><T>Ask before you start</T></li><li><T>Send the change</T></li></ol>
-    <ul>{translate(lang, give[slug]).map((g) => <li key={g.repo}><h3><Out url={`https://github.com/${g.repo}`}>{g.name}</Out></h3><p>{g.what}.</p><p className="give-first">{g.first}.</p><a className="button small" href={`https://github.com/${g.repo}/issues?q=${encodeURIComponent(`is:issue is:open label:"${g.label}"`)}`} target="_blank" rel="noopener noreferrer"><T>Open issues for you</T><span className="sr-only"><T name={g.name}>{" in {name} (opens in a new tab)"}</T></span></a></li>)}</ul>
+    <ul>{translate(lang, give[slug]).map((g) => <li key={g.repo}><h3><Out url={`https://github.com/${g.repo}`}>{g.name}</Out></h3><p>{g.what}{dot(g.what)}</p><p className="give-first">{g.first}{dot(g.first)}</p><a className="button small" href={`https://github.com/${g.repo}/issues?q=${encodeURIComponent(`is:issue is:open label:"${g.label}"`)}`} target="_blank" rel="noopener noreferrer"><T>Open issues for you</T><span className="sr-only"><T name={g.name}>{" in {name} (opens in a new tab)"}</T></span></a></li>)}</ul>
     <p className="fine"><T day={giveSeen}>{"Each project had open issues with this label on {day}. If a list is empty, somebody was quicker. Try the next one."}</T></p>
     <h3 className="sub"><T>Good code to read</T></h3>{more}
   </div>

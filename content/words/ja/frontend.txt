@@ -1,0 +1,123 @@
+HTML: ページの骨組み。見出し、文章、リンク、フォーム。
+CSS: ページの見た目。色、大きさ、余白、配置。
+JavaScript: ページを反応させる言語。
+Element: 要素。ページの部品1つ。ボタンや段落など。
+Semantic HTML: セマンティックHTML。divばかりでなく、navやbuttonのように役割を表す要素を使うこと。
+DOM: 文書オブジェクトモデル。メモリ上にある生きたページの木。JavaScriptが読み書きする。
+Attribute: 属性。要素につける追加情報。リンクのhrefなど。
+Browser: ブラウザ。ファイルをページに変えるプログラム。
+URL: ページやファイルの住所。
+Viewport: ビューポート。今見えているページの範囲。
+DevTools: 開発者ツール。ページの中を見て不具合を探す、ブラウザの道具。
+Box model: ボックスモデル。どの要素も箱。中身、padding、枠線、margin。
+Specificity: 詳細度。どのCSSルールが勝つかを決める点数。
+Cascade: カスケード。CSSルールが互いに上書きする順番。
+Flexbox: 1方向の配置。横一列か縦一列。
+Grid: グリッド。行と列を同時に使う配置。
+Responsive design: レスポンシブデザイン。どの画面にも合う1つのページ。
+Media query: メディアクエリ。特定の大きさや設定のときだけ効くCSS。
+Position: 位置指定。要素の置き方。static、relative、absolute、fixed、sticky。
+Stacking context: 重ね合わせコンテキスト。重なりのグループ。z-indexは自分のグループの中だけで比べられる。
+Pseudo-class: 擬似クラス。スタイルを付けられる状態。：hoverや：focusなど。
+Rem and em: 文字に合わせて伸びる大きさ。remはページ、emは親に従う。
+Variable: 変数。値につけた名前。
+Let, const and var: 値に名前をつける3つの方法。まずconst、変わるならlet、varは避ける。
+Function: 関数。名前のついた手順。何度でも実行できる。
+Arrow function: アロー関数。書かれた場所のthisを使う短い関数。
+Array: 配列。順番に並んだ値のリスト。
+Object: オブジェクト。名前つきの値の集まり。人と年齢など。
+Condition: 条件分岐。何かが真のときだけ動くコード。
+Event: イベント。起きたこと。クリックやキー入力など。
+Event listener: イベントリスナー。イベントを待つ関数。
+Scope: スコープ。その名前が使えるコードの範囲。
+Double and triple equals: ==は先に型を変えてから比べる。===は変えないので、こちらを使う。
+Map, filter and reduce: 配列の3つのメソッド。全部変える、一部残す、1つにまとめる。
+Accessibility: アクセシビリティ。キーボードや読み上げを使う人も含め、誰でも使えること。
+ARIA: 自作の部品を読み上げソフトに説明する属性。まずは本来のHTMLを。
+Async and await: 上から下へ読めるように書いたPromise。
+Bento grid: ベントグリッド。大きさの違うカードを整然と並べた格子。
+Breakpoint: ブレークポイント。レイアウトが切り替わる幅。
+Bundler: バンドラー。ファイルをまとめて小さくし、ブラウザに渡す道具。
+Cache: キャッシュ。取っておいた写し。次の訪問が速くなる。
+Call stack: コールスタック。実行中の関数の積み重ね。いちばん新しいものが上。
+Call, apply and bind: thisを何にするか選ぶ3つの方法。
+Callback: コールバック。あとで実行してもらうために、別の関数に渡す関数。
+CDN: コンテンツ配信網。訪問者に近いサーバーに置いたファイルの写し。
+Closure: クロージャ。外側の関数が終わっても、まわりの変数を覚えている関数。
+CLS: 累積レイアウトシフト。読み込み中にページがどれだけずれるか。
+Code splitting: コード分割。JavaScriptを分け、各ページが必要な分だけ読み込むこと。
+Component: コンポーネント。見た目と動きを持つ画面の部品。
+Context: コンテキスト。途中の階層を通さず、木の奥へ値を渡すこと。
+Contrast: コントラスト。文字と背景の差。普通の文字は4.5対1以上が必要。
+Controlled input: 制御されたコンポーネント。値をstateで持つ入力欄。
+Cookies, localStorage and sessionStorage: データの置き場所3つ。自動でサーバーへ送られるのはcookieだけ。
+Core Web Vitals: Googleの3つの指標。表示、反応、安定の良さ。
+CORS: オリジン間リソース共有。許可がない限り、ほかのサイトのデータを読ませない決まり。
+Critical rendering path: クリティカルレンダリングパス。HTMLとCSSが画面の点になるまでの手順。
+Currying: カリー化。引数の多い関数を、1つずつ受け取る関数の連なりに変えること。
+Custom hook: カスタムフック。stateの処理をコンポーネント間で使い回す、自作の関数。
+Debounce: デバウンス。操作が止まるのを待って1回だけ動かす。検索欄に向く。
+Design system: デザインシステム。製品の見た目についての共通のルールと部品。
+Design token: デザイントークン。色など、名前をつけてどこでも使う値1つ。
+Destructuring: 分割代入。オブジェクトや配列から値を取り出して名前をつけること。
+Easing: イージング。動きの速くなり方、遅くなり方。
+Error boundary: エラーバウンダリ。中身が壊れたとき、代わりのものを見せるReactコンポーネント。
+Event bubbling: イベントバブリング。イベントはいちばん内側の要素から始まり、親をたどって上へ伝わる。
+Event delegation: イベント委譲。親に置いた1つのリスナーで、子すべてのイベントを受け持つ。
+Event loop: イベントループ。作業を1つずつこなし、終わると列の次を取る。
+Fetch: サーバーにデータを頼む、ブラウザの関数。
+Focus state: フォーカス状態。今使っている部品を示す、目に見える印。
+Generator: ジェネレーター。途中で止まり、続きから動ける関数。
+Generic: ジェネリクス。空欄のある型。使うときに中身が決まる。
+Higher-order function: 高階関数。関数を受け取る、または返す関数。
+Hoisting: 巻き上げ。宣言はコードの実行前に読まれる。varはundefinedで始まり、letとconstは早く使えない。
+Hook: フック。useStateなど、コンポーネントに記憶や効果を足すReactの関数。
+HTTP: サーバーに頼み、答えをもらうための決まり。
+Hydration: ハイドレーション。サーバーから来たHTMLに動きをつけること。
+Immutability: イミュータビリティ。古いものを変えず、新しい写しを作ること。
+INP: タップに反応するまでの時間。目標は200ミリ秒。
+JSON: プログラム間でデータを送るための文字形式。
+JSX: JavaScriptの中に書く、HTMLに似たコード。
+Key: リストの各項目につける変わらない名前。Reactが見分けるため。
+Lazy loading: 遅延読み込み。必要になってから読み込むこと。
+LCP: 画面でいちばん大きいものが現れる瞬間。目標は2.5秒。
+Lifting state up: stateのリフトアップ。stateを近い共通の親へ移し、2つのコンポーネントをそろえること。
+Loading, empty and error states: デザインで忘れられがちな3つの画面。
+Memoization: メモ化。結果を覚えておき、同じ作業をくり返さないこと。
+Memory leak: メモリリーク。返されないメモリ。消し忘れたリスナーやタイマーが原因になりやすい。
+Micro-interaction: マイクロインタラクション。1つの操作への小さな反応。はじけるハートなど。
+Microtask: マイクロタスク。Promiseから来る作業。次の普通の作業より先に動く。
+Null and undefined: わざと空にしたものと、値をもらっていないもの。
+Polyfill: ポリフィル。古いブラウザに足りない機能を足すコード。
+Promise: プロミス。あとで届く、または失敗する値。
+Props: プロップス。親がコンポーネントに渡す値。受け取った側は変えてはいけない。
+Prototype: プロトタイプ。ほかのオブジェクトがプロパティを借りる元のオブジェクト。
+Pure function: 純粋関数。同じ入力なら同じ出力。外側は何も変えない。
+Reconciliation: 差分検出。Reactが新旧の画面を比べ、違う所だけ更新するしくみ。
+Reflow and repaint: リフローとリペイント。位置の計算し直しと、描き直し。reflowのほうが重い。
+REST API: GET、POST、PUT、DELETEで読み書きする、サーバー上の住所。
+Same-origin policy: 同一オリジンポリシー。ページが読めるのは、同じプロトコル、ドメイン、ポートのデータだけ。
+Server and client rendering: サーバー側とクライアント側のレンダリング。HTMLをサーバーで作るか、ブラウザで作るか。
+Service worker: サービスワーカー。ページとネットワークの間に立つスクリプト。オフラインでも動かせる。
+Set and Map: 重複のない集まりと、何でもキーにできる組。
+Shadow DOM: シャドウDOM。スタイルが外に漏れない、閉じたページの一部。
+Shallow and deep copy: 浅いコピーと深いコピー。浅いコピーは中のオブジェクトを共有する。深いコピーは何も共有しない。
+Skeleton screen: スケルトンスクリーン。内容が届くまで場所を取っておく灰色の形。
+Spread and rest: スプレッド構文と残余引数。3つの点。リストを開く、または多くの値を1つに集める。
+Spring: スプリング。決まった時間ではなく、重さと弾みのある動き。
+State: 状態。コンポーネントが覚えていること。変えると画面が描き直される。
+Sticky header: 固定ヘッダー。スクロールしても残る上の帯。
+Strict mode: 厳格モード。静かな間違いをエラーにする決まり。
+Temporal dead zone: 一時的なデッドゾーン。letやconstの行が動く前の、その名前が使えない時間。
+This: 関数を呼び出した相手のオブジェクト。書いた場所ではなく、呼び方で決まる。
+Throttle: スロットル。一定時間に多くても1回だけ動かす。スクロールに向く。
+Tree shaking: ツリーシェイキング。誰も使わないコードを省くこと。
+Type coercion: 型の暗黙変換。JavaScriptが自動で型を変えてしまうこと。
+Type scale: 文字サイズの段階。いっしょに使うと整う、少数の文字サイズ。
+TypeScript: 型を確かめるJavaScript。
+useEffect: 描画のあとにコードを動かし、React の外のものと合わせる。
+Virtual DOM: 仮想DOM。最小の変更を見つけるための、Reactが持つ画面の写し。
+Visual hierarchy: 視覚的階層。何から読むかを示す、大きさ、太さ、余白。
+Web worker: ウェブワーカー。ページの横で動くJavaScript。重い作業でも画面が固まらない。
+White space: 余白。大事なものを引き立てる何もない場所。
+XSS: クロスサイトスクリプティング。他人のスクリプトが自分のページで動いてしまうこと。

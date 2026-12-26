@@ -1,3 +1,4 @@
+import { dot } from "@/lib/pieces";
 import { T } from "@/lib/say";
 import { Away } from "@/components/Away";
 import type { ReactNode } from "react";
@@ -18,14 +19,14 @@ const brief = ({ slug, title, hook }: { slug: string; title: string; hook: strin
 const Out = ({ url, children }: { url: string; children: ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
 
 type Group = { id: string; name: string; line: string; tools: { name: string; by: string; url: string; best: string; gives: string; watch: string }[] };
-export const AiTools = ({ groups }: { groups: Group[] }) => <div className="ai-tools">{groups.map((g) => <section key={g.id}><h3>{g.name}</h3><p>{g.line}</p><ul>{g.tools.map((t) => <li key={t.name}><h4><Out url={t.url}>{t.name}</Out> <small>{t.by}</small></h4><p>{t.best}.</p><p><b><T>You get</T></b> {t.gives.charAt(0).toLowerCase() + t.gives.slice(1)}.</p><p><b><T>Watch out.</T></b> {t.watch}</p></li>)}</ul></section>)}</div>;
+export const AiTools = ({ groups, plain = true }: { groups: Group[]; plain?: boolean }) => <div className="ai-tools">{groups.map((g) => <section key={g.id}><h3>{g.name}</h3><p>{g.line}</p><ul>{g.tools.map((t) => <li key={t.name}><h4><Out url={t.url}>{t.name}</Out> <small>{t.by}</small></h4><p>{t.best}{dot(t.best)}</p><p><b><T>You get</T></b> {plain ? t.gives.charAt(0).toLowerCase() + t.gives.slice(1) : t.gives}{dot(t.gives)}</p><p><b><T>Watch out.</T></b> {t.watch}</p></li>)}</ul></section>)}</div>;
 export const RepoCards = ({ repos }: { repos: { repo: string; name: string; why: string; read: string }[] }) => <ul className="repo-cards">{repos.map((r) => <li key={r.repo}><h3><Out url={`https://github.com/${r.repo}`}>{r.name}</Out></h3><p>{r.why}</p><p className="repo-read">{r.read}</p></li>)}</ul>;
 
 export const FrontendHero = ({ area, lang }: { area: ReactNode; lang: Lang }) => (
   <header className="hero-pit">
     <Playground cards={translate(lang, kit).map((c) => ({ ...brief(c), tone: c.tone }))}>
       {area}
-      <h1><T>Frontend engineer</T></h1>
+      <h1>{translate(lang, "Frontend engineer")}</h1>
       <p className="lead"><T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T></p>
       <p className="pit-hint"><T>The cards are your design kit. Open one for words, prompts and repos.</T></p>
     </Playground>
@@ -41,7 +42,7 @@ export const deepBody = ({ k, lang, compete, certificates }: { k: Skill; lang: L
     { id: "stack", name: tr("What stands on what"), body: <><p className="lead"><T>Tap a library. What it needs lights up below it.</T></p><Stack libs={tr(libs)} /></> },
     docsRoom("frontend", lang),
     { id: "weight", name: tr("How heavy"), body: <><p className="lead"><T>Your visitor pays for every library you add.</T></p><Race sizes={tr(sizes)} note={tr(sizesNote)} /></> },
-    { id: "bot", name: tr("AI tools"), body: <><p className="lead"><T>Three jobs, three kinds of tool. You need one from each at most.</T></p><AiTools groups={tr(aiTools)} /><p className="fine">{tr(aiNote)}</p></> },
+    { id: "bot", name: tr("AI tools"), body: <><p className="lead"><T>Three jobs, three kinds of tool. You need one from each at most.</T></p><AiTools groups={tr(aiTools)} plain={lang === "en"} /><p className="fine">{tr(aiNote)}</p></> },
     giveRoom("frontend", lang, <RepoCards repos={tr(repos)} />),
   ]} />],
   build: [tr("Make something only you would make"), <Rooms key="b" rooms={[

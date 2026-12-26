@@ -1102,3 +1102,17 @@ body:has(.jobs-page) .site-footer { position: sticky; bottom: 0; z-index: 9; bac
 @media (max-width: 760px) { .site-header .wrap:has(> nav .lang-swap) { position: relative; } .site-header nav .lang-swap { position: absolute; right: 0; top: 8px; } }
 @media (max-width: 380px) { .steps nav .walk button { padding: 0 9px; font-size: 16px; gap: 6px; } }
 @media (max-width: 760px) { .hindi .role-cards > li { min-height: 256px; } .hindi .role-cards > li > * { min-height: 256px; } }
+.play .book { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.other:lang(ja), .site-header :lang(ja), .ask-lang:lang(ja) { font-family: "Instrument Sans Variable", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; }
+.other:lang(zh), .site-header :lang(zh), .ask-lang:lang(zh) { font-family: "Instrument Sans Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.other:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, h4, strong) { line-height: 1.32; letter-spacing: 0 !important; line-break: strict; }
+.other:lang(ja) :is(h1, h2, h3, h4) { word-break: auto-phrase; }
+.other:is(:lang(ja), :lang(zh)) .film h1 { line-height: 1.3; font-size: clamp(36px, 4.8vw, 72px); }
+.other:is(:lang(de), :lang(fr)) :is(h1, h2, h3) { hyphens: auto; }
+.other:is(:lang(de), :lang(fr)) .film h1 { font-size: clamp(36px, 4.9vw, 74px); hyphens: none; }
+@media (max-width: 620px) { .other .steps nav .walk { max-width: 100%; } .other .steps nav .walk [data-kind="now"] { min-width: 0; flex-shrink: 1; } .other .steps nav .walk [data-kind="now"] button { max-width: 100%; } .other .steps nav .walk [data-kind="now"] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .other .steps nav .walk li:not([data-kind="now"]) { flex-shrink: 0; } .other .steps nav .walk { gap: 4px; } }
+@media (max-width: 480px) { .lang-home summary span { display: none; } .lang-home .lang-swap summary { padding: 7px 9px; } }
+.other .ask-options button { min-width: 0; hyphens: auto; overflow-wrap: anywhere; } .other .ask-options[data-many="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.other:is(:lang(ja), :lang(zh)) :is(.his, .walk-qube em, .you-count, .room3-talk > p, .today-count, .step-say em, .words-show, .stop em) { font-family: inherit; }
+@media (max-width: 420px) { html:not([lang="en"]) .site-header .wrap > nav { gap: 2px 11px; } html:not([lang="en"]) .site-header nav > a { font-size: 14px; } }
+@media (max-width: 420px) { .other:is(:lang(de), :lang(fr)) .ask-options[data-many="true"] { grid-template-columns: 1fr; gap: 7px; } .other:is(:lang(de), :lang(fr)) .ask-options[data-many="true"] button { padding: 8px 14px; } .other .steps nav .walk [data-kind="far"] { margin-inline: -3px; } html[lang="fr"] .site-header .wrap > nav { gap: 2px 9px; } html[lang="fr"] .site-header nav > a { font-size: 13px; } }
