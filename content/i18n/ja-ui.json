@@ -2,7 +2,6 @@
  "Get paid to teach AI this skill": "このスキルをAIに教えて報酬を得る",
  "Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.": "AIの研究所は、仕事を知っている人に課題づくりと答えの確認を頼み、報酬を払います。多くは実務経験を求めるので、まず何か作りましょう。",
  "See every job, {n} in all": "求人をすべて見る（全{n}件）",
- "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work.": "この仕事を挙げている募集だけを載せています。報酬は募集時の米ドル表示で、最終確認は{day}です。カードを押すとサイトが開くので、同じ職名で探してください。紹介リンクから参加すると、私に報酬が入ることがあります。募集はすぐ終わり、仕事は約束されません。",
  "What to know about each platform": "各サイトについて知っておくこと",
  "Pick one skill": "スキルを1つ選ぶ",
  "What do you want to work on?": "何に取り組みたいですか？",
@@ -286,5 +285,17 @@
  "Anthropology and religion": "人類学と宗教",
  "Customs, beliefs, things people leave behind": "習慣、信仰、人が残したもの",
  "Media and journalism": "メディアと報道",
- "Reporting, checking, telling": "取材、確認、伝える"
+ "Reporting, checking, telling": "取材、確認、伝える",
+ "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. Roles close quickly and nobody is promised work.": "ここにはこの仕事名のある募集だけを載せています。報酬は米ドル、掲載時のままで、最終確認は{day}です。直接その募集が開くカードもあります。それ以外は、サイトで職種名を検索してください。紹介リンクから採用されると、私に報酬が入ることがあります。募集はすぐ終わり、仕事は約束されません。",
+ "Create your account first": "まずアカウントを作る",
+ "One profile on each platform is enough. Then you can apply to every role there.": "各サイトにプロフィールは1つで十分です。その後はどの募集にも応募できます。",
+ "For people with a few years of work behind them.": "数年の実務経験がある人向けです。",
+ "Lists for each field that stay open all year.": "分野ごとの登録リストが一年中開いています。",
+ "Many open roles, and most show the pay.": "募集が多く、ほとんどに報酬が書かれています。",
+ "Know first.": "先に知っておくこと。",
+ "It was called Ethos until 24 November 2026. Old Ethos links still lead to it for now.": "2026年11月24日まではEthosという名前でした。古いEthosのリンクも今はここに届きます。",
+ "It had a data breach in March 2026 that exposed contractors' information, and lawsuits followed.": "2026年3月に情報流出があり、契約者の情報が漏れて訴訟になりました。",
+ "Being certified does not guarantee that you will get a project.": "認定されても、仕事がもらえるとは限りません。",
+ "Join {name}": "{name}に登録",
+ "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "これは私の紹介リンクです。採用されると、私に報酬が入ることがあります。あなたの負担はありません。仕事の保証は誰にもできません。"
 }

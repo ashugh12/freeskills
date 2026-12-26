@@ -2,7 +2,7 @@
 import { useSay } from "@/lib/say";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import type { Job } from "@/content/jobs";
-import { platforms } from "@/content/platforms";
+import { platforms, roleLink } from "@/content/platforms";
 
 /** One paid role. The whole card opens the platform. */
 export function JobCard({ j }: { j: Job }) {
@@ -11,7 +11,7 @@ export function JobCard({ j }: { j: Job }) {
   return (
     <li>
       <CompanyLogo id={p.id} name={p.name} />
-      <div><h4><a href={p.referral ?? p.url} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{j.title}<span className="sr-only">{say(" (opens {name} in a new tab)", { name: p.name })}</span></a></h4><p>{p.name}{p.referral && <span>{say(", referral link")}</span>}</p>{j.needs && <p className="job-needs">{say(j.needs)}</p>}</div>
+      <div><h4><a href={roleLink(p.id, j.list)} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>{j.title}<span className="sr-only">{say(" (opens {name} in a new tab)", { name: p.name })}</span></a></h4><p>{p.name}{p.referral && <span>{say(", referral link")}</span>}</p>{j.needs && <p className="job-needs">{say(j.needs)}</p>}</div>
       <p className="job-pay"><b>{j.pay}</b> {" "}{say("an hour")}</p>
     </li>
   );

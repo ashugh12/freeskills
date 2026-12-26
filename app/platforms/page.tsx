@@ -21,7 +21,7 @@ export default function Platforms() {
         <p className="lead">These companies pay people to teach and test AI. Joining is not a job offer, and work comes and goes, so apply to two or three.</p>
         <p><Link className="button" href="/jobs/">See roles on these platforms</Link></p>
         {hasReferrals && (
-          <p className="disclosure"><b>Some links here are referral links.</b> If you join and work through one, the platform may pay me. Each one is labelled, and it does not affect the order.</p>
+          <p className="disclosure"><b>Some links here are referral links.</b> If you create an account with one and are hired, the platform may pay me. You pay nothing. Each one is labelled, and it does not affect the order.</p>
         )}
       </header>
 
@@ -55,7 +55,7 @@ export default function Platforms() {
                 <a className="button small" href={p.referral ?? p.url} target="_blank" rel={p.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>
                   {p.referral ? "Create an account" : "Go to the site"}<span className="sr-only"> at {p.name} (opens in a new tab)</span>
                 </a>
-                {p.referral && <p className="paid">Referral link. I may be paid if you join.</p>}
+                {p.referral && <p className="paid">Referral link. I may earn money if you are hired.</p>}
                 <SignedUp id={p.id} name={p.name} />
               </div>
               <p className="platform-source"><a href={p.source} target="_blank" rel="noopener noreferrer">Source</a>, checked {formatDate(p.checked)}</p>
@@ -77,7 +77,7 @@ export default function Platforms() {
           ))}
         </div>
         <a className="button quiet" href={sample.referral ?? sample.url} target="_blank" rel={sample.referral ? "sponsored noopener noreferrer" : "noopener noreferrer"}>See all {sample.name} roles<span className="sr-only"> (opens in a new tab)</span></a>
-        {sample.referral && <p className="paid sample-paid">Referral link. I may be paid if you join.</p>}
+        {sample.referral && <p className="paid sample-paid">Referral link. I may earn money if you are hired.</p>}
       </section>
     </div>
   );

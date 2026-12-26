@@ -1,3 +1,4 @@
+import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
@@ -92,12 +93,18 @@ for (const [slug, d] of Object.entries(deeps)) {
   for (const id of [...s.nodes.flatMap((n) => (n.read ? [n.read] : [])), ...d.cases.map((c) => c.read)]) if (!slugs.has(id)) problems.push(`${slug}: unknown card ${id}`);
   if (s.nodes.filter((n) => n.me).length !== 1 || d.make.blanks.length !== 6 || d.think.length !== 5 || d.roles.length !== 6) problems.push(`${slug}: is incomplete`);
 }
+for (const x of subjects) {
+  const w = wordsOf(`hu-${x.id}`), pack = people.packs.find((p) => p.id === x.id);
+  if (pack?.reads.length !== 4 || x.ideas.length !== 6 || x.daily.length < 5 || x.next.length !== 2 || x.next.some(([n]) => n === x.id || !subjects.some((y) => y.id === n))) problems.push(`${x.id}: is incomplete`);
+  if (w.length < 50 || new Set(w.map((y) => y.w.toLowerCase())).size !== w.length) problems.push(`${x.id}: ${w.length} keywords, or one is there twice`);
+  if (!jobs.some((j) => j.field === "humanities" && j.skills?.includes(x.id))) problems.push(`${x.id}: no role names this subject`);
+}
 for (const k of skills) if (!jobs.some((j) => j.skills?.includes(k.slug))) problems.push(`${k.slug}: no role names this skill`);
 for (const { id } of langs) if (id !== "en") for (const k of [...skills, ...branches]) if (has(id, `/tech/${k.slug}/words/`)) wordsOf(k.slug).forEach((x, i) => { if (wordsOf(k.slug, id)[i].m === x.m) problems.push(`${id}, ${k.slug}: "${x.w}" has no meaning yet`); });
 for (const k of [...skills, ...branches]) { const w = wordsOf(k.slug), seen = new Set<string>(); if (w.length < 90) problems.push(`${k.slug}: only ${w.length} keywords`); for (const x of w) { const key = x.w.toLowerCase(); if (seen.has(key)) problems.push(`${k.slug}: "${x.w}" is there twice`); seen.add(key); } }
 for (const j of jobs) if ((j.skills?.length ?? 0) > 4) problems.push(`role ${j.title}: on ${j.skills!.length} skill pages, so it is not specific to any`);
 for (const x of cases) if (!reads.some((r) => r.slug === x.read)) problems.push(`case ${x.id}: unknown card ${x.read}`);
-for (const j of jobs) for (const k of j.skills ?? []) if (![...skills, ...branches].some((x) => x.slug === k)) problems.push(`role ${j.title}: unknown skill ${k}`);
+for (const j of jobs) for (const k of j.skills ?? []) if (![...skills, ...branches].some((x) => x.slug === k) && !subjects.some((x) => x.id === k)) problems.push(`role ${j.title}: unknown skill ${k}`);
 // The server on the backend page must be breakable, and must be able to reach a million.
 if (simulate(5000, { servers: 1, shards: 1, index: false, cache: false, queue: false, limit: false }).ok > 0.5) problems.push("server model: a bare server survives too much");
 if (simulate(1e6, { servers: 1024, shards: 16, index: true, cache: true, queue: true, limit: false }).ok < 0.999) problems.push("server model: a million is out of reach");

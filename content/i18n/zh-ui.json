@@ -2,7 +2,6 @@
  "Get paid to teach AI this skill": "教 AI 这项技能，拿报酬",
  "Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.": "AI 实验室付钱请懂行的人写任务、检查答案。多数要求真实经验，所以先做出点东西。",
  "See every job, {n} in all": "查看全部工作，共 {n} 个",
- "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work.": "这里只列出写明这类工作的岗位。报酬为美元，按招聘信息所写，最后查看于 {day}。每张卡片会打开平台，请在那里搜索同名岗位。通过推荐链接加入时，我可能会得到报酬。岗位关闭得很快，没有人保证有工作。",
  "What to know about each platform": "每个平台需要了解什么",
  "Pick one skill": "选一项技能",
  "What do you want to work on?": "你想做哪方面？",
@@ -286,5 +285,17 @@
  "Anthropology and religion": "人类学与宗教",
  "Customs, beliefs, things people leave behind": "习俗、信仰、人们留下的东西",
  "Media and journalism": "媒体与新闻",
- "Reporting, checking, telling": "采访、核实、讲述"
+ "Reporting, checking, telling": "采访、核实、讲述",
+ "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. Roles close quickly and nobody is promised work.": "这里只列出写明这类工作的岗位。报酬为美元，以招聘信息为准，最后查看于{day}。有些卡片直接打开该岗位，其余的请在平台上搜索职位名称。通过推荐链接，如果你被录用，我可能会获得报酬。岗位关闭很快，没有人能保证工作。",
+ "Create your account first": "先创建账号",
+ "One profile on each platform is enough. Then you can apply to every role there.": "每个平台只需一份资料，之后就能申请那里的所有岗位。",
+ "For people with a few years of work behind them.": "适合有几年工作经验的人。",
+ "Lists for each field that stay open all year.": "按领域分类的名单，全年开放。",
+ "Many open roles, and most show the pay.": "开放岗位很多，大多标明报酬。",
+ "Know first.": "先了解。",
+ "It was called Ethos until 24 November 2026. Old Ethos links still lead to it for now.": "2026 年 11 月 24 日之前名为 Ethos，旧的 Ethos 链接目前仍可使用。",
+ "It had a data breach in March 2026 that exposed contractors' information, and lawsuits followed.": "2026 年 3 月发生数据泄露，承包人的信息外泄，随后出现诉讼。",
+ "Being certified does not guarantee that you will get a project.": "通过认证并不保证能拿到项目。",
+ "Join {name}": "加入 {name}",
+ "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "这些是我的推荐链接。如果你被录用，我可能会获得一些报酬。你无需付费，也没有人能保证工作。"
 }

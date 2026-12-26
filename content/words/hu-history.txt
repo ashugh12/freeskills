@@ -1,0 +1,54 @@
+# need | The basics
+*Primary source: Made at the time, by somebody who was there.
+*Secondary source: Written later, about it.
+*Evidence: What a source can prove, and no more.
+*Chronology: What came first.
+*Cause: Why it happened. Usually more than one.
+*Consequence: What followed, wanted or not.
+*Continuity: What stayed the same.
+*Context: What else was going on.
+*Perspective: Where somebody stood when they saw it.
+*Bias: A lean in one direction. A biased source is still useful.
+*Archive: Where old records are kept, and what was thought worth keeping.
+*Historiography: How history has been written, and by whom.
+# tech | Ideas about the past
+*Anachronism: Putting something into a time where it does not belong.
+*Periodization: Cutting time into ages. Somebody chose where.
+*Colonialism: One country rules another and takes from it.
+*Decolonization: Colonies become free, and minds follow slowly.
+*Nationalism: The belief that a people should have its own state.
+*Imperialism: Building power over other lands.
+*Partition: Dividing a land. In 1947, India and Pakistan.
+*Industrialization: Machines and factories change work and life.
+*Feudalism: Land in return for service. The word fits some places badly.
+*Revolution: A fast, deep change of who rules or how people live.
+*Subaltern: People whom the powerful did not listen to.
+*Agency: What people could decide themselves.
+Longue durée: Slow changes over centuries.
+Microhistory: One small case, studied very closely.
+Social history: The past of ordinary people.
+Counterfactual: What if it had gone differently? Useful in small doses.
+Teleology: Telling the past as if it had to lead to today.
+Collective memory: What a group remembers together.
+Propaganda: Made to move you, not to inform you.
+Hindsight: Knowing the end, and thinking they knew it too.
+Silk Roads: Many trade routes across Asia, for silk, ideas and illness.
+Bhakti movement: Devotion in people's own languages, across India.
+# build | Working with sources
+*Provenance: Where an object or text has been since it was made.
+*Corroboration: Another source says the same, on its own.
+*Source criticism: Who made it, when, for whom and why.
+*Oral history: The past, told by those who lived it.
+*Transcription: Copying a text exactly, mistakes too.
+*Palaeography: Reading old handwriting.
+*Manuscript: A text written by hand.
+*Citation: Showing exactly where you found it.
+*Footnote: Where the proof lives.
+*Digitization: Turning paper into files.
+*OCR: Software that reads printed letters. It makes mistakes.
+*Metadata: Facts about an item: who, when, where, what.
+Finding aid: A guide to what is in an archive box.
+Inscription: Words cut into stone or metal.
+Gazetteer: A book that describes places, such as those of British India.
+Timeline: Events in order, with how sure you are.
+Interpretation: Your careful answer to what it means.

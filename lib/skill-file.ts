@@ -6,6 +6,8 @@ import { notes } from "@/content/foundation-notes";
 import { docs, give } from "@/content/guide";
 import { branches, stepNames } from "@/content/branches";
 import { branchVideos } from "@/content/branch-videos";
+import { subject } from "@/content/people/subjects";
+import { studyWords } from "@/lib/study-words";
 import { packs as humanities } from "@/content/people/humanities";
 import { skill } from "@/content/skills";
 import { fill, type Blank, type Step } from "@/lib/full-prompt";
@@ -60,6 +62,58 @@ ${wordList(slug)}
 `;
 }
 
+const lessons = (p: (typeof humanities)[number]) => `## ${p.name}\n\n${p.reads.map((r) => `### ${r.title}\n${r.what}\n${r.points.map((x) => `- ${x}`).join("\n")}${r.copy ? `\n\nPrompt, with the parts in braces to fill in:\n\n${r.copy.text.split("\n").map((l) => `> ${l}`).join("\n")}` : ""}${r.links ? `\n\nSources: ${r.links.map(([t, u]) => `${t} (${u})`).join("; ")}` : ""}`).join("\n\n")}`;
+const rules = "8. Do not write the essay. Ask, give hints, and be a strict editor.\n9. Quote the person's own material. Never make up a quote, a reference, an interview or a person's opinion.";
+/** One subject of the humanities. */
+function subjectFile(id: string) {
+  const s = subject(id)!, words = studyWords(id);
+  return `---
+name: ${id}
+description: Helps somebody study ${s.name.toLowerCase()} with AI, and stay the one who thinks. Use it for a text, a source, a term, a first project or daily practice in this subject.
+---
+
+# ${s.name}
+
+${s.lead} A normal day: ${s.day}
+
+From FreeSkills, free and open source: ${site.url}/fields/humanities/${id}/
+
+## How to help
+
+${help}
+${rules}
+
+## Six ideas
+
+${s.ideas.map(([a, b]) => `- ${a}: ${b}`).join("\n")}
+
+## Where to start
+
+${s.base.map(([t, by, line, u, days, must], i) => `${i + 1}. ${t}, ${by}: ${u}\n   ${line} About ${days} ${days === 1 ? "day" : "days"}. Must take: ${must}.`).join("\n")}
+
+${lessons(humanities.find((p) => p.id === id)!)}
+
+## Tools
+
+${s.tools.map(([n, use, ai, u]) => `- ${n} (${u}): ${use} With AI: ${ai}`).join("\n")}
+
+## First project: ${s.make.title}
+
+${s.make.text}
+
+${s.make.steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+${words.map((x) => `- ${x.w}${x.ask ? " *" : ""}: ${x.m}`).join("\n")}
+
+## Practice, 15 minutes a day
+
+${s.daily.map((d) => `- ${d}`).join("\n")}
+`;
+}
 /** Eleven subjects: what to learn in each, the prompts and the sources. */
 const peopleFile = () => `---
 name: humanities
@@ -73,10 +127,9 @@ From FreeSkills, free and open source: ${site.url}/fields/humanities/
 ## How to help
 
 ${help}
-8. Do not write the essay. Ask, give hints, and be a strict editor.
-9. Quote the person's own material. Never make up a quote, a reference, an interview or a person's opinion.
+${rules}
 
-${humanities.map((p) => `## ${p.name}\n\n${p.reads.map((r) => `### ${r.title}\n${r.what}\n${r.points.map((x) => `- ${x}`).join("\n")}${r.copy ? `\n\nPrompt, with the parts in braces to fill in:\n\n${r.copy.text.split("\n").map((l) => `> ${l}`).join("\n")}` : ""}${r.links ? `\n\nSources: ${r.links.map(([t, u]) => `${t} (${u})`).join("; ")}` : ""}`).join("\n\n")}`).join("\n\n")}
+${humanities.map(lessons).join("\n\n")}
 
 ## Keywords
 
@@ -86,6 +139,7 @@ ${wordList("humanities")}
 /** One skill as a single text, for any AI chat. It also works as a SKILL.md file. */
 export function skillFile(slug: string): string {
   if (slug === "humanities") return peopleFile();
+  if (slug.startsWith("hu-")) return subjectFile(slug.slice(3));
   if (!skill(slug)) return branchFile(slug);
   const k = skill(slug)!, words = wordsOf(slug), take = notes[slug], m = making(slug);
   const word = (id: string) => (id === "stack" ? m.stack ?? "the tools we agreed on" : `[${m.blanks.find((b) => b.id === id)?.label.replace(/\?$/, "").toLowerCase() ?? id}]`);

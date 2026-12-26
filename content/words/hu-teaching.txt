@@ -1,0 +1,56 @@
+# need | The basics
+*Learning goal: What they can do at the end.
+*Prior knowledge: What they already know, right or wrong.
+*Misconception: A wrong idea that makes sense to them.
+*Explanation: From the known to the new, in small steps.
+*Modelling: Showing how, and thinking aloud.
+*Practice: Doing it, with less and less help.
+*Feedback: Information for the next step.
+*Assessment: Finding out what they learned.
+*Curriculum: What is taught, and in which order.
+*Lesson plan: The way to the goal, with a check.
+*Engagement: They think about it. Not only that they are busy.
+*Inclusion: Everybody can take part.
+# tech | How people learn
+*Retrieval practice: Trying to remember. It teaches more than reading again.
+*Spacing: Many short times instead of one long one.
+*Interleaving: Mixing kinds of tasks.
+*Dual coding: Words and a picture together.
+*Cognitive load: How much the mind must hold at once.
+*Scaffolding: Help that you take away bit by bit.
+*Zone of proximal development: What they can do with a little help.
+*Worked example: A solved task to study first.
+*Metacognition: Knowing how well you know it.
+*Bloom's taxonomy: From remembering to creating.
+*Mastery learning: Go on when it is safe, not when the bell rings.
+*Differentiation: One goal, different ways.
+*Direct instruction: Clear steps, many questions, much practice.
+*Inquiry learning: Finding out by yourself. Needs a base first.
+*Transfer: Using it somewhere new.
+*Desirable difficulty: Hard in a way that helps.
+*Expert blind spot: You forgot what was hard.
+*Learning styles: The idea that some learn by seeing and others by hearing. Tests do not support it.
+Universal design for learning: Several ways in for everybody from the start.
+Motivation: Wanting to. It often follows success.
+Hidden curriculum: What school teaches without saying so.
+Foundational literacy: Reading and counting by age ten or so. All else needs it.
+# build | In the classroom
+*Hinge question: One question that tells you to go on or go back.
+*Wait time: Three quiet seconds after a question.
+*Cold call: Anybody may be asked, kindly.
+*Exit ticket: One question before they leave.
+*Rubric: Points that say what a good answer is.
+*Formative assessment: Checking while they learn, to change what you do next.
+*Summative assessment: The grade at the end.
+*Backward design: Plan from the result to the first minute.
+*Distractor: A wrong answer that makes sense.
+*Think, pair, share: Alone, with a neighbour, then all.
+*Classroom routine: What happens without words.
+*Multilingual classroom: Use the home language as a bridge.
+*Academic integrity: Work that is honestly yours.
+*AI literacy: Knowing what AI can do, when it is wrong, and when not to use it.
+*Instructional design: Building courses for people you may never meet.
+Learning management system: The site where a course lives.
+Storyboard: The course on paper first.
+Low-stakes quiz: Short, often, and no fear.
+Parent communication: Short, early, and not only bad news.

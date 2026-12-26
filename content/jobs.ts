@@ -10,8 +10,10 @@ export type Job = {
   needs?: string;
   /** The listing names India. */
   india?: true;
-  /** Skill pages that show this role. Only where the title names that work. No tag means it lives in the job pool alone. */
+  /** Skill or humanities pages that show this role. Only where the title names that work. No tag means it lives in the job pool alone. */
   skills?: string[];
+  /** The exact listing on Mercor, when it stays open all year. */
+  list?: string;
 };
 
 /** When each platform's list was read. Listings change daily, so refresh all of it together. */
@@ -25,7 +27,7 @@ export const jobSources: Record<Job["platform"], { seen: string; how: string }> 
   turing: { seen: "2026-12-26", how: "from lists that copy its jobs" },
 };
 
-type Row = [title: string, platform: Job["platform"], pay: string, needs?: string, india?: true, skills?: string[]];
+type Row = [title: string, platform: Job["platform"], pay: string, needs?: string, india?: true, skills?: string[], list?: string];
 const rows: Record<FieldId, Row[]> = {
   tech: [
     ["Frontend engineer", "begun", "$150 to $175", undefined, undefined, ["frontend"]],
@@ -183,27 +185,51 @@ const rows: Record<FieldId, Row[]> = {
     ["Finance and business", "outlier", "up to $225"],
   ],
   humanities: [
-    ["Linguistics expert", "handshake", "up to $47", "India. Master's or higher", true],
-    ["Linguistics expert", "handshake", "up to $80", "Master's or higher"],
-    ["Bangla AI evaluation specialist", "handshake", "up to $30", "Bachelor's"],
-    ["Hindi AI evaluation specialist", "handshake", "up to $30", "Bachelor's. Singapore dialect"],
-    ["Tamil AI evaluation specialist", "handshake", "up to $30", "Bachelor's. Singapore dialect"],
-    ["Philosophy expert", "handshake", "up to $120", "PhD"],
-    ["Political science expert", "handshake", "up to $75", "PhD"],
-    ["Economics expert", "handshake", "up to $75", "PhD"],
-    ["Psychology expert", "handshake", "up to $55", "Master's"],
-    ["Education professional", "handshake", "up to $75"],
-    ["Technical writer", "handshake", "up to $100", "Bachelor's"],
-    ["Higher education expert", "mercor", "$130"],
-    ["Music production expert, Punjabi", "mercor", "$11 to $19"],
-    ["Music production expert, Telugu", "mercor", "$11 to $19"],
-    ["Music production expert, Urdu", "mercor", "$11 to $19"],
-    ["Document and presentation designer", "mercor", "$70 to $120"],
-    ["Video editor and post-production lead", "mercor", "$70 to $120"],
-    ["Teacher", "micro1", "$20 to $80", "Based in the US or Canada"],
-    ["Special education specialist", "begun", "$70 to $90"],
-    ["Japanese language and culture consultant", "begun", "$100"],
-    ["Creative and video", "outlier", "up to $100"],
+    ["Humanities expert, open all year", "mercor", "$45 to $60", "Graduate degree, or similar experience", undefined, ["history", "philosophy", "literature", "culture"], "list_AAABoKOQcWLb5MeHmbFGHq7W/humanities-expert"],
+    ["Social science expert, open all year", "mercor", "$60 to $120", "Graduate degree and research experience", undefined, ["psychology", "sociology", "society", "culture"], "list_AAABoKOPfaLb80VeraNJDbi1/life-physical-social-science-expert"],
+    ["Education and training expert, open all year", "mercor", "$30 to $85", "Experience in teaching or tutoring", undefined, ["teaching"], "list_AAABoKOQxMW5nhNVUkFOdLPr/education-training-expert"],
+    ["Arts, writing and design expert, open all year", "mercor", "$60 to $80", "A portfolio counts more than a degree", undefined, ["arts", "literature", "media"], "list_AAABoKOQYnwSIWKGcHtHKYnW/arts-design-expert"],
+    ["Language and audio expert, open all year", "mercor", "$35 to $50", "Fluent in one language. Hindi, Tamil, Marathi and more", undefined, ["languages", "arts"], "list_AAABoKOPMUFnRCU8QMZBH634/language-audio-expert"],
+    ["Clinical psychologist", "micro1", "$50 to $70", undefined, undefined, ["psychology"]],
+    ["Social work and community services professional", "micro1", "$20 to $80", "Based in the US or Canada", undefined, ["sociology"]],
+    ["Foreign language education specialist", "micro1", "$80 to $130", "Level C2 or above", undefined, ["languages", "teaching"]],
+    ["English and literature education specialist", "micro1", "$80 to $130", undefined, undefined, ["literature", "teaching"]],
+    ["Arts and humanities education specialist", "micro1", "$80 to $130", undefined, undefined, ["arts", "history", "teaching"]],
+    ["Senior book editor", "micro1", "$80 to $120", "People in the US are preferred", undefined, ["literature", "media"]],
+    ["Graphic designer", "micro1", "$21 to $45", "Based in the US", undefined, ["arts"]],
+    ["Social media and community lead", "micro1", "$20 to $35", undefined, undefined, ["media"]],
+    ["Macroeconomist for the US", "micro1", "$50 to $100", undefined, undefined, ["society"]],
+    ["Humanities, arts and culture professional", "begun", "$70", "Four years of published writing", undefined, ["culture", "history", "arts"]],
+    ["Media, journalism and communications professional", "begun", "$70", undefined, undefined, ["media"]],
+    ["Technology journalist or editor", "begun", "$95", undefined, undefined, ["media"]],
+    ["Speechwriter", "begun", "$70", undefined, undefined, ["literature", "media"]],
+    ["Policy researcher", "begun", "$70", undefined, undefined, ["society", "philosophy"]],
+    ["Economic consultant", "begun", "$80", undefined, undefined, ["society"]],
+    ["Academic researcher or postdoc", "begun", "$70", undefined, undefined, ["sociology", "history", "philosophy"]],
+    ["User researcher", "begun", "$70", "Four years of experience", undefined, ["psychology", "sociology", "culture"]],
+    ["Educator or school professional", "begun", "$80", undefined, undefined, ["teaching"]],
+    ["University professor or lecturer", "begun", "$80", undefined, undefined, ["teaching"]],
+    ["Linguistics expert", "handshake", "up to $47", "India. Master's or higher", true, ["languages"]],
+    ["Linguistics expert", "handshake", "up to $80", "Master's or higher", undefined, ["languages"]],
+    ["Bangla AI evaluation specialist", "handshake", "up to $30", "Bachelor's", undefined, ["languages"]],
+    ["Hindi AI evaluation specialist", "handshake", "up to $30", "Bachelor's. Singapore dialect", undefined, ["languages"]],
+    ["Tamil AI evaluation specialist", "handshake", "up to $30", "Bachelor's. Singapore dialect", undefined, ["languages"]],
+    ["Philosophy expert", "handshake", "up to $120", "PhD", undefined, ["philosophy"]],
+    ["Political science expert", "handshake", "up to $75", "PhD", undefined, ["society"]],
+    ["Economics expert", "handshake", "up to $75", "PhD", undefined, ["society"]],
+    ["Psychology expert", "handshake", "up to $55", "Master's", undefined, ["psychology"]],
+    ["Education professional", "handshake", "up to $75", undefined, undefined, ["teaching"]],
+    ["Technical writer", "handshake", "up to $100", "Bachelor's", undefined, ["literature"]],
+    ["Higher education expert", "mercor", "$130", undefined, undefined, ["teaching"]],
+    ["Music production expert, Punjabi", "mercor", "$11 to $19", undefined, undefined, ["arts"]],
+    ["Music production expert, Telugu", "mercor", "$11 to $19", undefined, undefined, ["arts"]],
+    ["Music production expert, Urdu", "mercor", "$11 to $19", undefined, undefined, ["arts"]],
+    ["Document and presentation designer", "mercor", "$70 to $120", undefined, undefined, ["arts"]],
+    ["Video editor and post-production lead", "mercor", "$70 to $120", undefined, undefined, ["arts", "media"]],
+    ["Teacher", "micro1", "$20 to $80", "Based in the US or Canada", undefined, ["teaching"]],
+    ["Special education specialist", "begun", "$70 to $90", undefined, undefined, ["teaching"]],
+    ["Japanese language and culture consultant", "begun", "$100", undefined, undefined, ["languages"]],
+    ["Creative and video", "outlier", "up to $100", undefined, undefined, ["arts", "media"]],
   ],
   law: [
     ["Lawyer", "handshake", "up to $110", "JD and a law licence"],
@@ -246,6 +272,6 @@ const rows: Record<FieldId, Row[]> = {
   ],
 };
 
-export const jobs: Job[] = (Object.entries(rows) as [FieldId, Row[]][]).flatMap(([field, list]) =>
-  list.map(([title, platform, pay, needs, india, skills]) => ({ title, platform, field, pay, needs, india, skills })),
+export const jobs: Job[] = (Object.entries(rows) as [FieldId, Row[]][]).flatMap(([field, rows]) =>
+  rows.map(([title, platform, pay, needs, india, skills, list]) => ({ title, platform, field, pay, needs, india, skills, list })),
 );

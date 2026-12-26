@@ -7,6 +7,8 @@ import { FieldIcon } from "@/components/Icon";
 import { checkedLabel } from "@/components/Lesson";
 import { Mission } from "@/components/Mission";
 import { People } from "@/components/People";
+import { Accounts } from "@/components/Accounts";
+import { JobCard } from "@/components/JobCard";
 import { QuestMap } from "@/components/QuestMap";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
@@ -29,7 +31,7 @@ export default async function FieldPage({ params }: Props) {
   const { field } = await params;
   const f = fields.find((x) => x.id === field)!;
   const mine = jobs.filter((j) => j.field === f.id);
-  const preview = platforms.flatMap((p) => mine.filter((j) => j.platform === p.id).slice(0, 1).map((j) => ({ ...j, name: p.name })));
+  const preview = platforms.flatMap((p) => mine.filter((j) => j.platform === p.id).slice(0, f.id === "humanities" ? 2 : 1));
   return (
     <div className="field-page wrap" style={{ "--accent": f.color } as CSSProperties}>
       <TurnTo next={{ href: fieldSteps(f)[0].href!, label: fieldSteps(f)[0].title }} />
@@ -75,9 +77,8 @@ export default async function FieldPage({ params }: Props) {
       <section aria-labelledby="roles-here">
         <h2 id="roles-here">Real roles in this field</h2>
         <p className="muted">Advertised hourly pay, not a promise.</p>
-        <ul className="board-list">
-          {preview.map((j, i) => <li key={i}><span><b>{j.title}</b><span>{j.name}{j.needs ? `. ${j.needs}` : ""}</span></span><span>{j.pay}</span></li>)}
-        </ul>
+        <ul className="jobs16">{preview.map((j) => <JobCard key={j.title + j.platform + j.pay} j={j} />)}</ul>
+        <Accounts />
         <Link className="button" href={`/jobs/?field=${f.id}`}>See all {mine.length} roles</Link>
       </section>
 

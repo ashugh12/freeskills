@@ -1,0 +1,55 @@
+# need | The basics
+*Behaviour: Anything a person does that others could see.
+*Cognition: Thinking, remembering, deciding.
+*Emotion: A feeling with a body, a thought and an urge to act.
+*Motivation: What starts you and keeps you going.
+*Perception: How the brain makes sense of what the senses bring.
+*Attention: Choosing one thing and losing the rest.
+*Working memory: What you can hold in mind right now. It is little.
+*Long-term memory: What stays, and is rebuilt each time you use it.
+Personality: How a person usually thinks, feels and acts.
+Attitude: What you think and feel about something.
+*Conscious and unconscious: What you notice in your mind, and what you do not.
+*Nature and nurture: What we are born with, and what life adds.
+# tech | Theories and effects
+*Classical conditioning: Two things come together, and one starts to call the other.
+*Operant conditioning: What is rewarded happens more.
+*Reinforcement: Something that makes a behaviour more likely.
+*Schema: A pattern in the head that we use to understand new things.
+*Attachment: The early bond between a child and those who care for it.
+*Cognitive dissonance: The bad feeling when what you do and what you believe do not fit.
+*Confirmation bias: Seeing mostly what fits what you already think.
+*Availability heuristic: What comes to mind easily seems common.
+*Fundamental attribution error: Blaming the person and forgetting the situation.
+*Conformity: Doing as the group does.
+*Bystander effect: The more people watch, the less each one feels asked.
+*Self-efficacy: Believing that you can do this thing.
+*Growth mindset: Seeing ability as something that can grow. The effect is smaller than posters say.
+*Placebo effect: It helps because you expect help.
+Priming: One thing nudges how you see the next. Many famous results did not repeat.
+*Theory of mind: Knowing that others think something else.
+Neurotransmitter: A substance that carries a signal between nerve cells.
+Plasticity: The brain changes with use.
+*Stress: What happens when demands seem larger than what you have.
+Resilience: Getting back on your feet, with help.
+# build | Research and care
+*Hypothesis: A prediction that could turn out false.
+*Independent and dependent variable: What you change, and what you measure.
+*Control group: The people for whom nothing was changed.
+*Random assignment: Chance decides who is in which group.
+*Confounder: Something else that could explain the result.
+*Operational definition: Exactly how you will measure an idea.
+*Reliability: The same result each time.
+*Validity: You really measure what you say.
+*Effect size: How big the difference is, not only if there is one.
+*P-value: How odd the data would be if nothing were going on.
+*Replication: Somebody else repeats the study. Does it hold?
+*Preregistration: Writing the plan down before you see data.
+*WEIRD sample: People from Western, educated, industrialized, rich and democratic countries.
+*Informed consent: People know what will happen, and agree first.
+Debriefing: Telling people afterwards what the study was about.
+*Double blind: Neither the people nor the researchers know who got what.
+Meta-analysis: Many studies counted together.
+DSM and ICD: Books that define diagnoses. Only trained people may use them on somebody.
+CBT: A therapy that works on thoughts and habits.
+Self-report: People tell you about themselves. They may be wrong.

@@ -1,0 +1,58 @@
+# need | The basics
+*Phoneme: The smallest sound that changes a meaning.
+*Morpheme: The smallest part that has a meaning.
+*Syntax: How words are put in order.
+*Semantics: What words and sentences mean.
+*Pragmatics: What people mean by saying it.
+*Grammar: The rules speakers follow without thinking.
+*Dialect: A way of speaking in one place or group. It has full rules.
+*Register: Speaking differently to a friend and to a judge.
+*Mother tongue: The language you had first.
+*Source and target language: From which, and into which, you translate.
+*Fluency: Speaking without stopping to build each sentence.
+*Script: The signs a language is written in.
+*IPA: One alphabet for the sounds of all languages.
+# tech | How languages work and change
+*Philology: Studying a language through its old texts.
+*Etymology: Where a word comes from.
+*Cognate: Words with the same ancestor, such as mata and mother.
+*Loanword: A word taken from another language.
+*False friend: Looks the same, means something else.
+*Language family: Languages with one ancestor, such as Dravidian.
+*Case: A form that shows the job of a noun.
+*Gender: Classes of nouns. It has little to do with people.
+*Tense and aspect: When it happened, and how it unfolds.
+*Agreement: Words in a sentence match in form.
+*Word order: Subject, verb, object, or another order. Hindi puts the verb last.
+*Inflection: A word changes its form for grammar.
+*Ergative: Marking the doer in a special way, as Hindi does with ne.
+*Honorific: A form that shows respect, such as aap.
+*Code-switching: Moving between languages in one talk.
+*Creole: A full language born where several met.
+*Sandhi: Sounds melt together where words meet.
+*Language death: The last speaker is gone.
+Tone: The melody of a syllable changes its meaning.
+Corpus: A large collection of real texts or speech.
+Diglossia: One form for writing and speeches, another for home.
+Proto-language: An ancestor rebuilt from its children.
+Polysemy: One word with several related meanings.
+# build | Learning and translating
+*Comprehensible input: Language just a little above your level.
+*Spaced repetition: Seeing it again just before you forget.
+*Shadowing: Speaking along with a recording.
+*CEFR: Levels from A1 to C2.
+*Localization: Making something feel at home in another place.
+*Equivalence: The same effect, not the same words.
+*Untranslatable: Something the other language has no simple way to say.
+*Machine translation: A first draft without understanding.
+*Post-editing: Repairing a machine translation.
+*Back translation: Translating it back to find errors.
+*Glossary: Fixed translations for important words.
+*Adequacy and fluency: Is the meaning right, and does it sound right?
+*MQM: A list of error types that professionals use.
+*Interlinear gloss: Three lines: sentence, parts, translation.
+Subtitle limit: Few letters, few seconds. You must choose.
+Transcreation: Writing it new, so that it works there.
+Interpreter: Translates speech, in the moment.
+Style guide: How this client wants to sound.
+Low-resource language: Few texts for machines to learn from. Many Indian languages.

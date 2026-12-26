@@ -96,4 +96,13 @@ export const roleSample = {
   ],
 };
 
+/** Mercor lets a link open one listing and still say who sent you. This is the code behind the short link above. */
+const mercorCode = "51eaf95b-5508-4dc0-bb86-561f281ee01c";
+export const roleLink = (platform: string, list?: string) => { const p = platforms.find((x) => x.id === platform)!; return list ? `https://work.mercor.com/jobs/${list}?referralCode=${mercorCode}` : p.referral ?? p.url; };
+/** Where a new account starts, for the platforms with a referral link. */
+export const joins: { id: string; line: string }[] = [
+  { id: "begun", line: "For people with a few years of work behind them." },
+  { id: "mercor", line: "Lists for each field that stay open all year." },
+  { id: "micro1", line: "Many open roles, and most show the pay." },
+];
 export const hasReferrals = platforms.some((p) => p.referral);

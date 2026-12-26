@@ -13,7 +13,9 @@ import * as people from "../content/people/humanities";
 import { deeps } from "../content/deep";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
-import { platforms } from "../content/platforms";
+import { subjects } from "../content/people/subjects";
+import { jobs } from "../content/jobs";
+import { platforms, roleLink } from "../content/platforms";
 import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
@@ -21,6 +23,9 @@ const named = new Map<string, string>([
   ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
   ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
   ...Object.entries(libraries).flatMap(([k, l]) => l.reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `${k}/${x.slug}: ${t}`]))),
+  ...subjects.flatMap((s) => [...s.base.map((b): [string, string] => [b[3], `humanities/${s.id}, start: ${b[0]}`]), ...s.tools.map((t): [string, string] => [t[3], `humanities/${s.id}, tool: ${t[0]}`])]),
+  ...jobs.filter((j) => j.list).map((j): [string, string] => [roleLink(j.platform, j.list), `Mercor list: ${j.title}`]),
+  ...platforms.filter((p) => p.referral).map((p): [string, string] => [p.referral!, `referral: ${p.name}`]),
   ...people.reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `humanities/${x.slug}: ${t}`])),
   ...people.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `humanities video: ${v.title}`])),
   ...people.shelves.flatMap((g) => g.tools.map(([n, , u]): [string, string] => [u, `humanities tool: ${n}`])),

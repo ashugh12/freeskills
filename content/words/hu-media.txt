@@ -1,0 +1,58 @@
+# need | The basics
+*News: Something new that matters to somebody.
+*Source: Where you know it from.
+*Fact: Something that can be checked.
+*Opinion: A view. It should have a name on it.
+*Lead: The first sentence, with what matters most.
+*Headline: Short, true, and makes you look.
+*Angle: Which side of the topic you tell.
+*Quote: Their exact words.
+*Attribution: Saying who said it.
+*Deadline: When it must be done.
+*Editor: The first strict reader.
+*Audience: The people you write for.
+*Media literacy: Knowing who made it, why, and what it leaves out.
+# tech | Truth and tricks
+*Misinformation: Wrong, but not on purpose.
+*Disinformation: Wrong on purpose.
+*Deepfake: A made picture, voice or video of a real person.
+*Clickbait: The headline promises more than the text.
+*Framing: The same facts, shown in another light.
+*Agenda setting: Not what to think, but what to think about.
+*Echo chamber: You hear only your own side.
+*Algorithm: Decides what you see next.
+*Public interest: People need to know. Not only want to.
+*Conflict of interest: You gain if the story goes one way.
+*False balance: Treating a fact and a mistake as equal.
+*Inverted pyramid: The most important first.
+*Off the record: Not to be used. Agree before they speak.
+*Anonymous source: You know who. The reader does not. Say why.
+*Right of reply: They may answer before you publish.
+*Defamation: Harming a name with something untrue.
+*Embargo: Not before this hour.
+*Investigative journalism: Finding what somebody wants hidden.
+*Data journalism: Asking questions to a table.
+*Solutions journalism: What was tried, and did it work?
+Wire service: Sells news to other newsrooms.
+Native advertising: An advertisement dressed as an article.
+Press freedom: Reporting without fear.
+# build | Doing it
+*Verification: Checking before you publish.
+*Reverse image search: Where was this picture before?
+*Geolocation: Finding the place from what is in the picture.
+*Primary document: The paper itself, not talk about it.
+*Lateral reading: Leaving the page to see what others say about it.
+*Fact check: Going through each fact and its source.
+*Correction: Saying openly what was wrong.
+*Interview: Few questions, short ones, and silence.
+*Beat: The field you follow for years.
+*Pitch: Your story in three sentences, for an editor.
+*Nut graf: The paragraph that says why it matters.
+*Transcript: Speech written down.
+*Style guide: One way to write names, dates and numbers.
+*Newsletter: You go to the reader.
+*Podcast script: Written for the ear. Short sentences.
+*Caption: Who, where, when, and what we cannot see.
+AI disclosure: Saying where a machine helped.
+Open-source intelligence: Finding things in public places online.
+Press release: What a company wants you to print.

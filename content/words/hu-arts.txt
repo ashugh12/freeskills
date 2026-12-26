@@ -1,0 +1,58 @@
+# need | The basics
+*Composition: Where things are placed.
+*Line: A path for the eye.
+*Colour: Hue, how light it is and how strong it is.
+*Contrast: The difference that makes you look.
+*Space: What is near, far or empty.
+*Medium: What it is made of.
+*Style: What makes works of one hand or time look related.
+*Rhythm: Order in time.
+*Melody: One note after another, that you can sing.
+*Harmony: Notes sounding together.
+*Tempo: How fast.
+*Shot: Film from one cut to the next.
+*Editing: Joining shots to make sense and feeling.
+# tech | Seeing and hearing more
+*Perspective: Making depth on a flat surface.
+*Light and shadow: What gives things weight.
+*Iconography: What the signs in a picture stand for.
+*Abstract art: It does not show things. It shows form.
+*Perspective in miniatures: Mughal and Pahari painters showed several views at once.
+*Patron: Who paid, and what they wanted.
+*Renaissance: In Europe, old Greek and Roman ideas come alive again.
+*Modernism: Breaking old forms on purpose.
+*Raga: A set of notes with its own path, mood and time of day.
+*Tala: A cycle of beats.
+*Scale: The notes a piece may use.
+*Chord: Three or more notes at once.
+*Timbre: Why a flute is not a violin.
+*Dynamics: Loud and soft.
+*Form: The plan of a piece, such as verse and chorus.
+*Mise-en-scène: Everything placed in front of the camera.
+*Close-up: The face fills the frame.
+*Montage: Meaning made by joining pictures.
+*Diegetic sound: The people in the film can hear it.
+*Continuity: Cuts you do not notice.
+Jump cut: A cut you should notice.
+Genre: Horror, romance, documentary. Rules to follow or break.
+Curator: Chooses what hangs beside what.
+# build | Making
+*Sketch: A cheap way to be wrong.
+*Reference: What you look at while you work.
+*Portfolio: A few finished pieces, each with why and how.
+*Critique: What works, what does not, and one question.
+*Storyboard: The film in small drawings.
+*Colour palette: Few colours, chosen first.
+*Typography: How letters look and sit.
+*Grid: Hidden lines that keep order.
+*Mixing: Balancing the sounds.
+*Sampling: Using a piece of another recording. Ask first.
+*Copyright: Who may copy a work, and for how long.
+*Public domain: Free for everybody to use.
+*Creative Commons: The maker says what you may do.
+*Commission: Somebody pays you to make it.
+Artist statement: Five plain sentences about your work.
+Resolution: How many dots. Print needs more.
+Alt text: Words for people who cannot see the picture.
+Generative image: Made by a model from a description. Say so.
+Moodboard: Pictures that show the feeling you want.

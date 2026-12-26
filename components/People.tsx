@@ -1,7 +1,7 @@
 import { Shelves, Videos } from "@/components/BackendParts";
 import { RoleCards, Rooms } from "@/components/FrontendParts";
 import { Reader } from "@/components/Reader";
-import { Subjects } from "@/components/Subjects";
+import { ReadWay, Subjects } from "@/components/Subjects";
 import { TakeSkill } from "@/components/TakeSkill";
 import { Words } from "@/components/Words";
 import { packs, roles, shelves, videos } from "@/content/people/humanities";
@@ -15,8 +15,13 @@ export function People() {
     <>
       <section aria-labelledby="subjects">
         <h2 id="subjects">Pick your subject</h2>
-        <p className="muted">Start with the first card. It is for everybody.</p>
-        <Subjects list={packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} />
+        <p className="muted">Each one has its own page: keywords, courses, lessons, tools, a project and paid work.</p>
+        <Subjects list={packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map((r) => r.slug) }))} />
+      </section>
+      <section id="fluent" aria-labelledby="fluent-title">
+        <h2 id="fluent-title">Six habits to be fluent with AI</h2>
+        <p className="muted">For everybody, whatever you study. Read one, use it the same day.</p>
+        <ReadWay cards={packs[0].reads.map(({ slug, title, hook }) => ({ slug, title, hook }))} />
       </section>
       <section aria-labelledby="more-help">
         <h2 id="more-help">Words, tools and jobs</h2>
