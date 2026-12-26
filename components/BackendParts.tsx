@@ -1,4 +1,5 @@
 "use client";
+import { dot } from "@/lib/pieces";
 import { Mini } from "@/components/Mini";
 import { Away } from "@/components/Away";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
@@ -124,8 +125,8 @@ export function Videos({ videos }: { videos: typeof VideosData }) {
   return (
     <div className="videos">
       <div role="group" aria-label="Kinds of video">{videos.map((x, i) => <button key={x.id} type="button" className="pill" aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}</div>
-      <p className="lead">{g.line}.</p>
-      <ul key={g.id}>{g.list.map((v, i) => <li key={v.url} style={{ "--i": i } as CSSProperties}><span className="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg></span><h3><Out url={v.url}>{v.title}</Out></h3><p>{v.why}</p><p className="video-by">{v.by}{v.long && `, ${v.long}`}</p></li>)}</ul>
+      <p className="lead">{g.line}{dot(g.line)}</p>
+      <ul key={g.id}>{g.list.map((v, i) => <li key={v.url} style={{ "--i": i } as CSSProperties}><span className="play" aria-hidden="true">{/youtu|bilibili/.test(v.url) ? <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg> : <svg viewBox="0 0 24 24" className="book"><path d="M12 7c-2-1.600-5-2-8-2v13c3 0 6 .4 8 2 2-1.600 5-2 8-2V5c-3 0-6 .4-8 2zM12 7v13" /></svg>}</span><h3><Out url={v.url}>{v.title}</Out></h3><p>{v.why}</p><p className="video-by">{v.by}{v.long && `, ${v.long}`}</p></li>)}</ul>
     </div>
   );
 }

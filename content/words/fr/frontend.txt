@@ -1,0 +1,123 @@
+HTML: La structure d'une page : titres, texte, liens, formulaires.
+CSS: L'apparence d'une page : couleur, taille, espace et mise en page.
+JavaScript: Le langage qui fait réagir une page.
+Element: Un morceau de page, comme un bouton ou un paragraphe.
+Semantic HTML: Prendre l'élément qui dit ce qu'il est, comme nav ou button, pas seulement div.
+DOM: L'arbre vivant de la page en mémoire. JavaScript le lit et le change.
+Attribute: Une information en plus sur un élément, comme href sur un lien.
+Browser: Le programme qui fait une page de tes fichiers.
+URL: L'adresse d'une page ou d'un fichier.
+Viewport: La partie de la page que tu vois en ce moment.
+DevTools: Les outils du navigateur pour regarder dans une page et trouver les défauts.
+Box model: Chaque élément est une boîte : contenu, padding, bordure, marge.
+Specificity: Le score qui décide quelle règle CSS gagne.
+Cascade: L'ordre dans lequel les règles CSS se remplacent.
+Flexbox: Mise en page dans une seule direction, ligne ou colonne.
+Grid: Mise en page en lignes et colonnes à la fois.
+Responsive design: Une seule page qui va sur tous les écrans.
+Media query: Du CSS qui ne s'applique qu'à certaines tailles ou réglages.
+Position: Comment un élément est placé : static, relative, absolute, fixed ou sticky.
+Stacking context: Un groupe de couches. Un z-index ne compte que dans son groupe.
+Pseudo-class: Un état que tu peux styler, comme :hover ou :focus.
+Rem and em: Des tailles qui grandissent avec le texte. Rem suit la page, em suit le parent.
+Variable: Un nom pour une valeur.
+Let, const and var: Trois façons de nommer une valeur. D'abord const, let si elle change, et évite var.
+Function: Des étapes avec un nom, que tu peux relancer.
+Arrow function: Une fonction courte qui utilise le this de l'endroit où elle est écrite.
+Array: Une liste de valeurs dans l'ordre.
+Object: Des valeurs avec un nom, comme une personne et son âge.
+Condition: Du code qui ne tourne que si quelque chose est vrai.
+Event: Quelque chose s'est passé, comme un clic ou une touche.
+Event listener: Une fonction qui attend un événement.
+Scope: La partie du code où un nom peut être utilisé.
+Double and triple equals: Le double égal convertit d'abord les types. Le triple non, alors préfère-le.
+Map, filter and reduce: Trois méthodes de tableau : changer chaque élément, en garder certains, ou tout réunir.
+Accessibility: La page marche pour tous, aussi au clavier ou avec un lecteur d'écran.
+ARIA: Des attributs qui expliquent un contrôle maison à un lecteur d'écran. Le vrai HTML d'abord.
+Async and await: Des promises écrites pour se lire de haut en bas.
+Bento grid: Des cartes de tailles différentes dans une grille bien rangée.
+Breakpoint: La largeur où la mise en page change.
+Bundler: Réunit et réduit tes fichiers pour le navigateur.
+Cache: Une copie gardée, pour que la visite suivante soit plus rapide.
+Call stack: La liste des fonctions en cours, la plus récente en haut.
+Call, apply and bind: Trois façons de choisir ce qu'est this.
+Callback: Une fonction que tu donnes à une autre, pour qu'elle tourne plus tard.
+CDN: Des copies de tes fichiers sur des serveurs proches du visiteur.
+Closure: Une fonction qui se souvient des variables autour d'elle, même quand la fonction extérieure est finie.
+CLS: À quel point la page saute pendant le chargement.
+Code splitting: Couper ton JavaScript pour que chaque page ne charge que sa part.
+Component: Un morceau d'écran avec son apparence et son comportement.
+Context: Passer une valeur en profondeur dans l'arbre sans la donner à chaque niveau.
+Contrast: La différence entre le texte et le fond. Un texte normal demande au moins 4,5 pour 1.
+Controlled input: Un champ de formulaire dont la valeur vit dans le state.
+Cookies, localStorage and sessionStorage: Trois endroits pour garder des données. Seuls les cookies vont au serveur tout seuls.
+Core Web Vitals: Trois mesures de Google : la vitesse de chargement, de réponse, et la stabilité.
+CORS: La règle qui empêche une page de lire les données d'un autre site sans sa permission.
+Critical rendering path: Les étapes du HTML et du CSS jusqu'aux pixels à l'écran.
+Currying: Faire d'une fonction à plusieurs entrées une chaîne de fonctions à une entrée.
+Custom hook: Ta propre fonction qui partage une logique de state entre composants.
+Debounce: Attendre que la personne s'arrête, puis tourner une fois. Bien pour la recherche.
+Design system: Les règles et les morceaux communs de l'apparence d'un produit.
+Design token: Une valeur nommée, comme une couleur, utilisée partout.
+Destructuring: Sortir des valeurs d'un objet ou d'un tableau vers des noms.
+Easing: Comment un mouvement accélère et ralentit.
+Error boundary: Un composant React qui montre autre chose quand ses enfants échouent.
+Event bubbling: Un événement part de l'élément le plus profond et remonte par ses parents.
+Event delegation: Un seul listener sur le parent gère les événements de tous ses enfants.
+Event loop: Traite une tâche à la fois, puis prend la suivante dans la file.
+Fetch: La fonction du navigateur pour demander des données à un serveur.
+Focus state: La marque visible sur le contrôle que tu utilises.
+Generator: Une fonction qui peut s'arrêter et reprendre.
+Generic: Un type avec un trou, rempli quand tu l'utilises.
+Higher-order function: Une fonction qui prend ou renvoie une autre fonction.
+Hoisting: Les déclarations sont lues avant l'exécution. var commence à undefined, let et const ne peuvent pas servir trop tôt.
+Hook: Une fonction React, comme useState, qui donne mémoire ou effets à un composant.
+HTTP: Les règles pour demander à un serveur et recevoir une réponse.
+Hydration: Donner un comportement au HTML venu du serveur.
+Immutability: Faire une nouvelle copie au lieu de changer l'ancienne.
+INP: Le temps que met la page à répondre à un toucher. Vise 200 millisecondes.
+JSON: Du texte pour envoyer des données entre programmes.
+JSX: Du code qui ressemble au HTML, dans JavaScript.
+Key: Un nom stable pour chaque élément d'une liste, pour que React le suive.
+Lazy loading: Charger quelque chose seulement quand il le faut.
+LCP: Le moment où la plus grande chose de l'écran apparaît. Vise 2,5 secondes.
+Lifting state up: Déplacer le state vers le parent commun le plus proche, pour que deux composants soient d'accord.
+Loading, empty and error states: Les trois écrans qu'on oublie de dessiner.
+Memoization: Retenir un résultat, pour ne pas refaire le même travail.
+Memory leak: De la mémoire jamais rendue, souvent à cause d'un listener ou d'un timer oublié.
+Micro-interaction: Une petite réponse à une action, comme un cœur qui éclate.
+Microtask: Du travail venu d'une promise. Il passe avant la tâche normale suivante.
+Null and undefined: Vide exprès, et jamais reçu de valeur.
+Polyfill: Du code qui ajoute une fonction manquante à un vieux navigateur.
+Promise: Une valeur qui arrivera plus tard, ou échouera.
+Props: Les valeurs qu'un parent donne à un composant. Le composant ne doit pas les changer.
+Prototype: L'objet auquel un autre objet emprunte des propriétés.
+Pure function: Même entrée, même sortie, et rien ne change dehors.
+Reconciliation: Comment React compare l'ancien et le nouvel écran et ne change que la différence.
+Reflow and repaint: Recalculer les positions, et redessiner. Le reflow coûte plus.
+REST API: Des adresses sur un serveur que tu lis et changes avec GET, POST, PUT et DELETE.
+Same-origin policy: Une page ne peut lire que les données de son protocole, de son domaine et de son port.
+Server and client rendering: Fabriquer le HTML sur le serveur, ou dans le navigateur.
+Service worker: Un script entre la page et le réseau. Il permet des pages hors ligne.
+Set and Map: Une liste sans doublons, et des paires où la clé peut être n'importe quoi.
+Shadow DOM: Une partie fermée de la page dont les styles ne sortent pas.
+Shallow and deep copy: Une copie superficielle partage les objets intérieurs. Une copie profonde ne partage rien.
+Skeleton screen: Des formes grises qui gardent la place pendant que le contenu charge.
+Spread and rest: Trois points qui ouvrent une liste, ou réunissent plusieurs valeurs en une.
+Spring: Un mouvement avec du poids et du rebond, au lieu d'une durée fixe.
+State: Ce qu'un composant retient. Le changer redessine l'écran.
+Sticky header: Une barre qui reste pendant que la page défile.
+Strict mode: Des règles qui changent les fautes silencieuses en erreurs.
+Temporal dead zone: Le temps avant qu'une ligne let ou const s'exécute, quand son nom est interdit.
+This: L'objet sur lequel une fonction est appelée. Cela dépend de l'appel, pas de l'endroit où tu l'écris.
+Throttle: Tourner au plus une fois par période. Bien pour le défilement.
+Tree shaking: Laisser de côté le code que personne n'utilise.
+Type coercion: JavaScript change tout seul un type en un autre.
+Type scale: Un petit jeu de tailles de texte qui vont ensemble.
+TypeScript: JavaScript avec des types vérifiés.
+useEffect: Lance du code après l'affichage, pour garder au pas quelque chose hors de React.
+Virtual DOM: La copie de l'écran que garde React, pour trouver le plus petit changement.
+Visual hierarchy: Taille, épaisseur et espace qui montrent quoi lire d'abord.
+Web worker: Du JavaScript qui tourne à côté de la page, pour qu'un gros travail ne la fige pas.
+White space: Du vide qui donne son poids à ce qui compte.
+XSS: Le script de quelqu'un d'autre tourne sur ta page.

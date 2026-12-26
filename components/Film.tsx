@@ -7,6 +7,7 @@ import { CHAPTER, END, INTRO, LEAP } from "@/lib/film-times";
 import { play, rest as hush, setSound, wake } from "@/lib/sound";
 import type { Places, Stage } from "@/lib/stage";
 import { follow } from "@/lib/lang";
+import { pieces } from "@/lib/pieces";
 import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
@@ -26,7 +27,7 @@ const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(([name]) => name).join(" "); if (document.documentElement.dataset.shown !== now) document.documentElement.dataset.shown = now; };
 
 export function Film() {
-  const say = useSay(), lang = useLangNow();
+  const say = useSay(), lang = useLangNow(), gap = lang === "ja" || lang === "zh" ? "" : " ";
   const router = useRouter();
   const film = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -162,12 +163,12 @@ export function Film() {
         <h1>
           {chapters.map((c, i) => (
             <button key={c.line} type="button" aria-label={say(c.line)} aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={(e) => jump(i, e)}>
-              <span aria-hidden="true">{(lang !== "en" ? say(c.line).split(/( )/) : [...c.line]).map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
+              <span aria-hidden="true">{(lang !== "en" ? pieces(say(c.line)) : [...c.line]).map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
             </button>
           ))}
         </h1>
         <p className="lead" key={inside} data-new={inside >= 0 || undefined}>
-          {say(inside < 0 ? rest : chapters[inside].text).split(" ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w} </span>)}
+          {pieces(say(inside < 0 ? rest : chapters[inside].text)).filter((x) => x !== " ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w}{gap}</span>)}
         </p>
         <div className="film-actions">
           <a className="button" href={`${site.basePath}${follow(lang, "/learn/")}`} onClick={enter}>{say("Start free")}</a>

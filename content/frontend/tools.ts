@@ -87,4 +87,29 @@ export const videosIn: Partial<Record<Lang, typeof videos>> = { hi: [
     { title: "Chai aur JavaScript", by: "Chai aur Code", long: "playlist", why: "JavaScript को गहराई से, आराम से, interview की तैयारी के साथ।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37" },
     { title: "Chai aur React", by: "Chai aur Code", long: "playlist", why: "JavaScript के बाद। हर चीज़ project बनाकर सिखाई गई है।", url: "https://www.youtube.com/playlist?list=PLu71SKxNbfoDqgPchmvIsL4hTnJIrtige" },
   ] },
+], ja: [
+  { id: "own", name: "日本語で", line: "日本語で学べる、無料の教材", list: [
+    { title: "HTMLとCSSで初めての認定プロジェクト", by: "freeCodeCamp", long: "", why: "約2.5時間の動画。初めてのHTMLとCSSを一緒に書きます。", url: "https://www.youtube.com/watch?v=hft6dxPHPCU" },
+    { title: "ウェブ開発を学ぶ", by: "MDN", long: "", why: "最初の一歩から順番に読める、信頼できる教材。", url: "https://developer.mozilla.org/ja/docs/Learn_web_development" },
+    { title: "現代の JavaScript チュートリアル", by: "javascript.info", long: "", why: "最初の1行から難しい所まで。", url: "https://ja.javascript.info/" },
+    { title: "React を学ぶ", by: "React 公式", long: "", why: "JavaScriptに慣れたら次はここ。", url: "https://ja.react.dev/learn" },
+  ] },
+], de: [
+  { id: "own", name: "Auf Deutsch", line: "Kostenloses Lernmaterial auf Deutsch", list: [
+    { title: "HTML-Tutorials", by: "SELFHTML", long: "", why: "Seit Jahren die erste Adresse auf Deutsch. Fang mit dem Einstieg an.", url: "https://wiki.selfhtml.org/wiki/HTML/Tutorials" },
+    { title: "Webentwicklung lernen", by: "MDN", long: "", why: "Verlässlich und der Reihe nach, ab dem ersten Schritt.", url: "https://developer.mozilla.org/de/docs/Learn_web_development" },
+  ] },
+], fr: [
+  { id: "own", name: "En français", line: "Des cours gratuits en français", list: [
+    { title: "Apprendre le développement web", by: "MDN", long: "", why: "Fiable et dans l'ordre, dès le premier pas.", url: "https://developer.mozilla.org/fr/docs/Learn_web_development" },
+    { title: "Le tutoriel JavaScript moderne", by: "javascript.info", long: "", why: "De la première ligne aux parties difficiles.", url: "https://fr.javascript.info/" },
+    { title: "Apprendre React", by: "React, site officiel", long: "", why: "La suite, quand JavaScript te semble facile.", url: "https://fr.react.dev/learn" },
+  ] },
+], zh: [
+  { id: "own", name: "中文", line: "免费的中文教程", list: [
+    { title: "前端入门教程（HTML5 + CSS3）", by: "黑马程序员 pink 老师，B 站", long: "", why: "从零开始，边看边写。先学前几章就够动手了。", url: "https://www.bilibili.com/video/av80149248" },
+    { title: "学习 Web 开发", by: "MDN", long: "", why: "可靠，按顺序从第一步讲起。", url: "https://developer.mozilla.org/zh-CN/docs/Learn_web_development" },
+    { title: "现代 JavaScript 教程", by: "javascript.info", long: "", why: "从第一行代码到难点。", url: "https://zh.javascript.info/" },
+    { title: "学习 React", by: "React 官网", long: "", why: "熟悉 JavaScript 之后看这里。", url: "https://zh-hans.react.dev/learn" },
+  ] },
 ] };

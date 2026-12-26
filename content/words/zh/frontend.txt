@@ -1,0 +1,123 @@
+HTML: 页面的结构：标题、文字、链接、表单。
+CSS: 页面的外观：颜色、大小、间距和布局。
+JavaScript: 让页面作出反应的语言。
+Element: 元素。页面上的一块，比如按钮或段落。
+Semantic HTML: 语义化 HTML。使用能说明自己是什么的元素，比如 nav 或 button，而不是全用 div。
+DOM: 文档对象模型。内存中页面的活动树，JavaScript 读取并修改它。
+Attribute: 属性。元素上的附加信息，比如链接上的 href。
+Browser: 浏览器。把你的文件变成页面的程序。
+URL: 网址。一个页面或文件的地址。
+Viewport: 视口。你此刻能看到的那部分页面。
+DevTools: 开发者工具。浏览器自带的工具，用来查看页面内部、找出问题。
+Box model: 盒模型。每个元素都是一个盒子：内容、内边距、边框、外边距。
+Specificity: 优先级。决定哪条 CSS 规则获胜的分数。
+Cascade: 层叠。CSS 规则互相覆盖的顺序。
+Flexbox: 弹性布局。单一方向的布局，一行或一列。
+Grid: 网格布局。同时按行和列布局。
+Responsive design: 响应式设计。一个页面适应所有屏幕。
+Media query: 媒体查询。只在某些尺寸或设置下生效的 CSS。
+Position: 定位。元素如何放置：static、relative、absolute、fixed 或 sticky。
+Stacking context: 层叠上下文。一组图层。z-index 只在自己的组内比较。
+Pseudo-class: 伪类。可以写样式的状态，比如 :hover 或 :focus。
+Rem and em: 随文字变化的尺寸。rem 跟随页面，em 跟随父元素。
+Variable: 变量。给值起的名字。
+Let, const and var: 给值命名的三种方式。先用 const，要变就用 let，避免 var。
+Function: 函数。有名字的一组步骤，可以反复运行。
+Arrow function: 箭头函数。一种短函数，使用它书写位置的 this。
+Array: 数组。按顺序排列的一组值。
+Object: 对象。带名字的值，比如一个人和他的年龄。
+Condition: 条件判断。只有某件事为真时才运行的代码。
+Event: 事件。发生的事，比如点击或按键。
+Event listener: 事件监听器。等待某个事件的函数。
+Scope: 作用域。某个名字可以使用的代码范围。
+Double and triple equals: == 会先转换类型再比较，=== 不会，所以优先用 ===。
+Map, filter and reduce: 三个数组方法：逐个改变、留下一部分、合成一个。
+Accessibility: 无障碍。页面对所有人都可用，包括使用键盘或读屏软件的人。
+ARIA: 向读屏软件说明自制控件的属性。先用真正的 HTML。
+Async and await: 把 Promise 写成从上往下读的样子。
+Bento grid: 便当布局。大小不同的卡片，排在整齐的网格里。
+Breakpoint: 断点。布局发生变化的宽度。
+Bundler: 打包工具。把你的文件合并并压缩，交给浏览器。
+Cache: 缓存。保留的副本，让下次访问更快。
+Call stack: 调用栈。正在运行的函数列表，最新的在最上面。
+Call, apply and bind: 决定 this 是什么的三种方法。
+Callback: 回调函数。交给另一个函数、稍后再运行的函数。
+CDN: 内容分发网络。把文件副本放在离访客近的服务器上。
+Closure: 闭包。能记住周围变量的函数，即使外层函数已经结束。
+CLS: 累积布局偏移。页面加载时跳动了多少。
+Code splitting: 代码分割。把 JavaScript 切开，每个页面只加载自己那部分。
+Component: 组件。屏幕的一块，有自己的外观和行为。
+Context: 上下文。把值直接传到树的深处，不用逐层传递。
+Contrast: 对比度。文字与背景的差别。普通文字至少需要 4.5 比 1。
+Controlled input: 受控组件。值保存在 state 里的表单字段。
+Cookies, localStorage and sessionStorage: 三个存数据的地方。只有 cookie 会自动发给服务器。
+Core Web Vitals: 核心网页指标。Google 的三项指标：加载多快、响应多快、是否稳定。
+CORS: 跨源资源共享。未经允许，页面不能读取其他网站数据的规则。
+Critical rendering path: 关键渲染路径。从 HTML 和 CSS 到屏幕像素的步骤。
+Currying: 柯里化。把多个参数的函数变成一串只收一个参数的函数。
+Custom hook: 自定义 hook。你自己写的函数，在组件间共享状态逻辑。
+Debounce: 防抖。等对方停下来，再运行一次。适合搜索框。
+Design system: 设计系统。一个产品外观的共同规则和部件。
+Design token: 设计令牌。一个有名字的值，比如颜色，到处使用。
+Destructuring: 解构赋值。从对象或数组里取出值，直接起名。
+Easing: 缓动。动作如何加速和减速。
+Error boundary: 错误边界。子组件出错时显示其他内容的 React 组件。
+Event bubbling: 事件冒泡。事件从最里层的元素开始，沿着父元素往上传。
+Event delegation: 事件委托。父元素上的一个监听器，处理所有子元素的事件。
+Event loop: 事件循环。一次做一个任务，做完再从队列取下一个。
+Fetch: 浏览器向服务器请求数据的函数。
+Focus state: 焦点状态。标出你正在使用哪个控件的可见记号。
+Generator: 生成器。可以暂停再继续的函数。
+Generic: 泛型。带空位的类型，使用时才填上。
+Higher-order function: 高阶函数。接收或返回另一个函数的函数。
+Hoisting: 变量提升。代码运行前会先读取声明。var 从 undefined 开始，let 和 const 不能提前使用。
+Hook: 钩子。React 函数，比如 useState，给组件加上记忆或副作用。
+HTTP: 向服务器请求并得到回答的规则。
+Hydration: 水合。给服务器送来的 HTML 加上行为。
+Immutability: 不可变性。不改旧的，而是做一份新的。
+INP: 点击后页面多久响应。目标是 200 毫秒。
+JSON: 在程序之间传数据的文本格式。
+JSX: 写在 JavaScript 里、像 HTML 的代码。
+Key: 列表中每一项的固定名字，方便 React 跟踪。
+Lazy loading: 懒加载。需要时才加载。
+LCP: 屏幕上最大的内容出现的时刻。目标是 2.5 秒。
+Lifting state up: 状态提升。把 state 移到最近的共同父组件，让两个组件保持一致。
+Loading, empty and error states: 设计时常被忘记的三种画面。
+Memoization: 记忆化。记住结果，同样的工作不做第二次。
+Memory leak: 内存泄漏。一直没归还的内存，常因为忘了清理监听器或定时器。
+Micro-interaction: 微交互。对一个动作的小回应，比如跳动的爱心。
+Microtask: 微任务。来自 Promise 的任务，在下一个普通任务之前运行。
+Null and undefined: 一个是故意留空，一个是从未赋值。
+Polyfill: 垫片。给旧浏览器补上缺失功能的代码。
+Promise: 稍后会到来、也可能失败的值。
+Props: 父组件传给组件的值，组件不能修改它。
+Prototype: 原型。另一个对象从它那里借用属性的对象。
+Pure function: 纯函数。输入相同，输出就相同，而且不改变外部任何东西。
+Reconciliation: 协调。React 如何比较新旧画面，只更新不同之处。
+Reflow and repaint: 重排与重绘。重新计算位置，和重新绘制。reflow 代价更大。
+REST API: 服务器上的地址，用 GET、POST、PUT 和 DELETE 读取和修改。
+Same-origin policy: 同源策略。页面只能读取同协议、同域名、同端口的数据。
+Server and client rendering: 服务端渲染与客户端渲染。在服务器上生成 HTML，或在浏览器里生成。
+Service worker: 位于页面和网络之间的脚本，让离线页面成为可能。
+Set and Map: 集合与映射。没有重复的集合，以及什么都能当键的键值对。
+Shadow DOM: 影子 DOM。页面中封闭的一块，样式不会外泄。
+Shallow and deep copy: 浅拷贝与深拷贝。浅拷贝共享里面的对象，深拷贝什么都不共享。
+Skeleton screen: 骨架屏。内容加载时占位的灰色形状。
+Spread and rest: 展开与剩余运算符。三个点：展开一个列表，或把多个值收成一个。
+Spring: 弹簧动画。有重量和弹性的运动，而不是固定时长。
+State: 状态。组件记住的东西。改变它，画面就会重绘。
+Sticky header: 吸顶导航。页面滚动时仍停在原处的顶栏。
+Strict mode: 严格模式。把不声不响的错误变成报错的规则。
+Temporal dead zone: 暂时性死区。let 或 const 那一行运行之前，名字还不能使用的时间。
+This: 调用函数的那个对象。取决于怎么调用，而不是写在哪里。
+Throttle: 节流。一段时间内最多运行一次。适合滚动。
+Tree shaking: 摇树优化。去掉没人使用的代码。
+Type coercion: 隐式类型转换。JavaScript 自己把一种类型变成另一种。
+Type scale: 字号体系。一小组搭配协调的字号。
+TypeScript: 带类型检查的 JavaScript。
+useEffect: 绘制之后运行代码，让 React 之外的东西保持同步。
+Virtual DOM: 虚拟 DOM。React 自己保存的画面副本，用来找出最小的改动。
+Visual hierarchy: 视觉层级。用大小、粗细和间距告诉人先看什么。
+Web worker: 在页面旁边运行的 JavaScript，繁重工作不会卡住页面。
+White space: 留白。让重要内容更有分量的空白。
+XSS: 跨站脚本攻击。别人的脚本在你的页面上运行。
