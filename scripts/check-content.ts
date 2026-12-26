@@ -4,6 +4,7 @@ import { modules } from "../content/index";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { cards, plan, type Goal } from "../content/cards";
+import { branches } from "../content/branches";
 import { fields } from "../content/fields";
 import { jobs } from "../content/jobs";
 import { platforms } from "../content/platforms";
@@ -55,6 +56,13 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
 }
 if (new Set(cards.map((x) => x.id)).size !== cards.length) problems.push("two cards share an id");
 for (const x of cards.filter((k) => k.kind === "hackathon")) if (!x.until) problems.push(`${x.id}: a hackathon needs a last day`);
+const order = "watch,learn,deep,practise,prove";
+for (const b of branches) {
+  if (b.steps.map((s) => s.kind).join() !== order) problems.push(`${b.slug}: needs the steps ${order}`);
+  for (const s of b.steps) if (new URL(s.url).protocol !== "https:") problems.push(`${b.slug}: not https: ${s.url}`);
+  if (b.mix.length !== 2 || b.mix.some(([m]) => m === b.slug || !branches.some((x) => x.slug === m))) problems.push(`${b.slug}: needs two other branches to mix with`);
+}
+if (new Set(branches.map((b) => b.slug)).size !== branches.length) problems.push("two branches share a slug");
 const names = platforms.map((p) => p.name);
 if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");
 for (const p of platforms) for (const u of [p.url, p.referral, p.source]) if (u && new URL(u).protocol !== "https:") problems.push(`${p.id}: not https`);

@@ -35,6 +35,7 @@ Open http://localhost:3000.
 | Folder | What it holds |
 |---|---|
 | `content/cards.ts` | Every card on the Learn page: maps, certificates, hackathons, roles and advice. Give a hackathon its last day and it leaves by itself |
+| `content/branches.ts` | Tech and engineering branches: five trusted sources each, in order |
 | `content/fields.ts` | The five fields: examples, sample prompts, rubrics and resources |
 | `content/jobs.ts` | Roles by field and platform. Update the dates when you refresh it |
 | `content/tracks/` | Roles, one file each. Copy one to add a role |

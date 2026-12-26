@@ -74,7 +74,7 @@ export const branches: Branch[] = [
       ["Web Security Academy", "PortSwigger", "https://portswigger.net/web-security", "Free lessons and labs from the makers of Burp Suite."],
       ["Computer Systems Security, 6.858", "MIT OpenCourseWare", ocw("6-858-computer-systems-security-fall-2014"), "How secure systems are designed, and how they fail."],
       ["Bandit", "OverTheWire", "https://overthewire.org/wargames/bandit/", "A game that teaches the command line, level by level."],
-      ["picoCTF", "Carnegie Mellon University", "https://picoctf.org/", "Free challenges and a yearly contest for students."]),
+      ["CyLab Security Academy", "Carnegie Mellon University", "https://picoctf.org/", "Free security challenges for beginners. It used to be called picoCTF."]),
     mix: [["cloud", "Most systems to protect live there"], ["blockchain", "One mistake can cost a fortune"]],
   },
   {
@@ -84,11 +84,11 @@ export const branches: Branch[] = [
       ["Introduction to DevOps and SRE, LFS162", "Linux Foundation", "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/", "A free course on how modern teams ship and run software."],
       ["The SRE books", "Google", "https://sre.google/books/", "How Google keeps large systems reliable. Free to read online."],
       ["Learn Kubernetes Basics", "Kubernetes documentation", "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "Deploy, scale and update an app."],
-      ["AWS Educate", "Amazon Web Services", "https://aws.amazon.com/education/awseducate/", "Free cloud labs and digital badges."]),
+      ["AWS Educate", "Amazon Web Services", "https://aws.amazon.com/education/awseducate/", "Free cloud labs and digital badges, from age 13."]),
     mix: [["ai", "Models need serious machines"], ["cybersecurity", "Reliable also means safe"]],
   },
   {
-    slug: "blockchain", name: "Blockchain", short: "Blockchain", group: "Computing", line: "Build shared records that nobody owns. This is about building, not trading.",
+    slug: "blockchain", name: "Blockchain", short: "Blockchain", group: "Computing", line: "Build shared records that no single person owns.",
     steps: steps(
       ["Blockchain and Money, 15.S12", "MIT OpenCourseWare", ocw("15-s12-blockchain-and-money-fall-2018"), "Full lectures on what it is good for, and what it is not."],
       ["CryptoZombies", "CryptoZombies", "https://cryptozombies.io/", "Learn smart contracts by making a small game."],
@@ -113,8 +113,8 @@ export const branches: Branch[] = [
       ["The Efficient Engineer", "YouTube", "https://www.youtube.com/@TheEfficientEngineer", "Clear animations of stress, fluids, vibration and more."],
       ["Engineering Dynamics, 2.003SC", "MIT OpenCourseWare", ocw("2-003sc-engineering-dynamics-fall-2011"), "Made for studying alone, with videos and problems."],
       ["Design and Manufacturing I, 2.007", "MIT OpenCourseWare", ocw("2-007-design-and-manufacturing-i-spring-2009"), "How to design a machine that can really be built."],
-      ["CAD Basics", "Onshape Learning Center", "https://www.onshape.com/en/education/student-resources", "Model real parts in the browser, free for students."],
-      ["Formula Bharat", "Formula Bharat", "https://www.formulabharat.com/", "Student teams design, build and race a car."]),
+      ["CAD Basics", "Onshape Learning Center", "https://www.onshape.com/en/education/student-resources", "Model real parts in the browser, in short free lessons."],
+      ["Formula Bharat", "Formula Bharat", "https://www.formulabharat.com/", "University teams design, build and race a car.", "Registration for January 2027 is closed. The last one opened in April."]),
     mix: [["robotics", "Add motors, sensors and code"], ["aerospace", "The same physics, much lighter"]],
   },
   {
@@ -154,7 +154,7 @@ export const branches: Branch[] = [
       ["Introduction to Aerospace Engineering, 16.00", "MIT OpenCourseWare", ocw("16-00-introduction-to-aerospace-engineering-and-design-spring-2003"), "The first-year overview, with a design project."],
       ["Unified Engineering, 16.01 to 16.04", "MIT OpenCourseWare", ocw("16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006"), "Structures, fluids, propulsion and signals together."],
       ["OpenRocket", "Open source project", "https://openrocket.info/", "Design a model rocket and simulate its flight."],
-      ["NASA Space Apps Challenge", "NASA and partners", "https://www.spaceappschallenge.org/", "A yearly worldwide hackathon with open space data."]),
+      ["NASA Space Apps Challenge", "NASA and partners", "https://www.spaceappschallenge.org/", "A free yearly hackathon for all ages, with open space data.", "The 2026 event is over. The 2027 dates are not out yet."]),
     mix: [["mechanical", "Loads, heat and vibration"], ["data", "Satellites send a lot of it"]],
   },
   {
@@ -174,7 +174,7 @@ export const branches: Branch[] = [
       ["Fundamentals of Biology, 7.01SC", "MIT OpenCourseWare", ocw("7-01sc-fundamentals-of-biology-fall-2011"), "Made for studying alone, with videos and problems."],
       ["Computational and Systems Biology, 7.91J", "MIT OpenCourseWare", ocw("7-91j-foundations-of-computational-and-systems-biology-spring-2014"), "Genomes, proteins and the code behind them."],
       ["Rosalind", "Rosalind", "https://rosalind.info/problems/locations/", "Learn bioinformatics by solving small problems."],
-      ["iGEM", "iGEM Foundation", "https://igem.org/", "Teams of students design living systems for real problems."]),
+      ["iGEM", "iGEM Foundation", "https://igem.org/", "Teams of students design living systems for real problems.", "Teams pay a fee, usually through a university or school."]),
     mix: [["ai", "Proteins, images and drug discovery"], ["chemical", "Scale it up from the lab"]],
   },
   {
@@ -183,9 +183,13 @@ export const branches: Branch[] = [
       ["Real Engineering", "YouTube", "https://www.youtube.com/@RealEngineering", "The engineering behind energy, transport and more."],
       ["Introduction to Sustainable Energy, 22.081J", "MIT OpenCourseWare", ocw("22-081j-introduction-to-sustainable-energy-fall-2010"), "Every major source compared, with numbers."],
       ["Fundamentals of Photovoltaics, 2.627", "MIT OpenCourseWare", ocw("2-627-fundamentals-of-photovoltaics-fall-2013"), "How a solar cell works, from the physics to the factory."],
-      ["PVWatts calculator", "US National Renewable Energy Laboratory", "https://pvwatts.nrel.gov/", "Estimate what solar panels on your own roof would produce."],
+      ["PVWatts calculator", "National Laboratory of the Rockies, US", "https://pvwatts.nlr.gov/", "Estimate what solar panels on your own roof would produce."],
       nptel("renewable energy, solar or environmental engineering")),
     mix: [["electrical", "Everything meets at the grid"], ["civil", "Dams, wind farms and efficient buildings"]],
   },
 ];
-export const computing = branches.filter((b) => b.group === "Computing").map((b) => b.slug);
+
+/** Day when every address was last tested by hand and by the link check. */
+export const branchesTested = "26 December 2026";
+export const branch = (slug: string) => branches.find((b) => b.slug === slug)!;
+export const stepId = (b: Branch, s: BranchStep) => `tech/${b.slug}/${s.kind}`;

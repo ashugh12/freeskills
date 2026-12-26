@@ -83,6 +83,7 @@ export default async function FieldPage({ params }: Props) {
       {f.id === "tech" && (
         <section aria-labelledby="eng">
           <h2 id="eng">Go further: engineering roles</h2>
+          <p>Studying civil, mechanical, electrical or another branch? <Link href="/tech/">Find your branch</Link>.</p>
             <ul className="picks">{tracks.filter((t) => isEngineering(t.slug)).map((t) => <li key={t.slug}><Link href={`/roles/${t.slug}/`}>{t.title}</Link><p>{t.job}</p></li>)}</ul>
         </section>
       )}
