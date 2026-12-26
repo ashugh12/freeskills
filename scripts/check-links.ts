@@ -4,7 +4,9 @@ import { modules } from "../content/index";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
 import { aiTools, libs, repos } from "../content/frontend/tools";
-import { reads } from "../lib/reads";
+import { libraries } from "../lib/reads";
+import { langs } from "../content/backend/build";
+import * as back from "../content/backend/tools";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
@@ -14,7 +16,14 @@ import { tracks } from "../content/tracks/index";
 const named = new Map<string, string>([
   ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
   ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
-  ...reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `frontend/${x.slug}: ${t}`])),
+  ...Object.entries(libraries).flatMap(([k, l]) => l.reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `${k}/${x.slug}: ${t}`]))),
+  ...back.libs.map((l): [string, string] => [l.url, `backend library: ${l.name}`]),
+  ...back.shelves.flatMap((g) => g.tools.map(([n, , u]): [string, string] => [u, `backend tool: ${n}`])),
+  ...back.aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `backend AI tool: ${t.name}`])),
+  ...back.repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `backend repo: ${r.name}`]),
+  ...back.talks.map((t): [string, string] => [t.url, `backend talk: ${t.name}`]),
+  ...back.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `backend video: ${v.title} | ${v.by}`])),
+  ...langs.flatMap((l): [string, string][] => [[l.course[1], `backend course: ${l.course[0]} | ${l.course[2]}`], [l.docs[1], `backend guide: ${l.docs[0]}`]]),
   ...libs.map((l): [string, string] => [l.url, `frontend library: ${l.name}`]),
   ...aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `frontend AI tool: ${t.name}`])),
   ...repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `frontend repo: ${r.name}`]),

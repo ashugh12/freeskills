@@ -10,7 +10,9 @@ type Ask = { slug: string; list: string[] };
 /** Any card can open the reader. The texts load the first time one is opened. */
 export const openRead = (slug: string, list: string[]) => dispatchEvent(new CustomEvent<Ask>("open-read", { detail: { slug, list } }));
 
-export function Reader() {
+const texts: Record<string, () => Promise<{ reads: Read[] }>> = { frontend: () => import("@/lib/reads/frontend"), backend: () => import("@/lib/reads/backend") };
+
+export function Reader({ skill }: { skill: string }) {
   const done = useDone();
   const box = useRef<HTMLDialogElement>(null), body = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState<Read[] | null>(null), [ask, setAsk] = useState<Ask | null>(null);
@@ -18,11 +20,11 @@ export function Reader() {
     const open = (e: Event) => {
       setAsk((e as CustomEvent<Ask>).detail);
       if (!box.current!.open) box.current!.showModal();
-      import("@/lib/reads").then((m) => setAll(m.reads)).catch(() => {});
+      texts[skill]().then((m) => setAll(m.reads)).catch(() => {});
     };
     addEventListener("open-read", open);
     return () => removeEventListener("open-read", open);
-  }, []);
+  }, [skill]);
   useEffect(() => { body.current?.scrollTo(0, 0); }, [ask]);
   const close = useCallback(() => box.current?.close(), []);
   const r = ask && all?.find((x) => x.slug === ask.slug), at = ask ? ask.list.indexOf(ask.slug) : -1, next = ask?.list[at + 1], back = ask?.list[at - 1];
@@ -30,7 +32,7 @@ export function Reader() {
   return (
     <dialog className="reader" ref={box} aria-labelledby="reader-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }} onClose={() => setAsk(null)}>
       <div className="reader-in">
-        <header><span>{ask && ask.list.length > 1 ? `${at + 1} of ${ask.list.length}` : ""}</span>{ask && <Link href={`/tech/frontend/${ask.slug}/`}>Open as a page</Link>}<button type="button" onClick={close} aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
+        <header><span>{ask && ask.list.length > 1 ? `${at + 1} of ${ask.list.length}` : ""}</span>{ask && <Link href={`/tech/${skill}/${ask.slug}/`}>Open as a page</Link>}<button type="button" onClick={close} aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
         <div className="reader-body" ref={body}>
           {r ? <article key={r.slug}><h2 id="reader-title">{r.title}</h2><p className="read-hook">{r.hook}</p><ReadBody r={r} /></article> : <p id="reader-title" className="muted">Opening…</p>}
         </div>

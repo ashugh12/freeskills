@@ -5,6 +5,8 @@ import { cards } from "@/content/cards";
 import { areas, stageId, stages, type Skill, type Src } from "@/content/skills";
 import { notes, type Note } from "@/content/foundation-notes";
 import { tile } from "@/lib/branch-tiles";
+import { AiWork } from "@/components/AiWork";
+import { BackendHero, backendBody, OtherLang } from "@/components/BackendPage";
 import { deepBody, FrontendHero } from "@/components/FrontendPage";
 import { Reader } from "@/components/Reader";
 
@@ -17,9 +19,9 @@ const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; ta
 export function SkillPage({ k }: { k: Skill }) {
   const area = areas.find((a) => a.items.includes(k.slug))!;
   const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
-  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), deep = k.slug === "frontend";
+  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), deep = k.slug === "frontend" || k.slug === "backend", back = k.slug === "backend";
   const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
-    foundations: [`Done in ${days} days, not months`, <div key="f"><p className="lead days">Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</p><Sources list={k.foundations} numbered take={take} /><p className="fine">The days are our estimate for a beginner. Yours may differ.{deep && " AI can write the code for you, but you need this much to know when it is wrong."}</p></div>],
+    foundations: [`Done in ${days} days, not months`, <div key="f"><p className="lead days">Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</p><Sources list={k.foundations} numbered take={take} />{back && <OtherLang />}<p className="fine">The days are our estimate for a beginner. Yours may differ.{deep && " AI can write the code for you, but you need this much to know when it is wrong."}</p></div>],
     ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
     tools: ["The tools, and how they work", <ul key="t" className="kit">{k.tools.map((t) => <li key={t.name}><h3><Out url={t.url}>{t.name}</Out></h3><p>{t.use}</p><p className="kit-how"><b>How it works.</b> {t.how}</p></li>)}</ul>],
     build: ["Build one thing, then compete", <div key="b">
@@ -33,6 +35,7 @@ export function SkillPage({ k }: { k: Skill }) {
       <ul className="titles">{k.jobs.titles.map((t) => <li key={t}><Out url={search(t)}>{t}</Out></li>)}</ul>
       <p className="fine">Each one opens a live LinkedIn search. Also look at <Out url="https://www.ycombinator.com/jobs/role/software-engineer">startup jobs on Y Combinator</Out> and the monthly <Out url="https://news.ycombinator.com/submitted?id=whoishiring">Who is hiring thread</Out>.</p>
       {k.jobs.more && <Sources list={k.jobs.more} />}
+      <AiWork slug={k.slug} />
       <h3 className="sub">What job posts often ask for</h3>
       <ul className="asks">{k.jobs.ask.map((a) => <li key={a}>{a}</li>)}</ul>
       <h3 className="sub">Certificates worth having</h3>
@@ -49,10 +52,10 @@ export function SkillPage({ k }: { k: Skill }) {
       <Sources list={k.letters} />
     </div>],
   };
-  if (deep) Object.assign(body, deepBody({ k, compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
+  if (deep) Object.assign(body, (back ? backendBody : deepBody)({ k, compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
   return (
     <div className="skill wrap">
-      {deep ? <><FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /><Reader /></> : <header>
+      {deep ? <>{back ? <BackendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : <FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} />}<Reader skill={k.slug} /></> : <header>
         <BranchIcon slug={k.slug} />
         <div>
           <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>

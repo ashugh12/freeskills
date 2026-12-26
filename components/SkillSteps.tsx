@@ -43,7 +43,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
   return (
     <div className="steps" ref={top}>
       <nav aria-label="Steps"><ol className="walk">{stages.map((x, i) => {
-        const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || (i < at) ? "next" : "far";
+        const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || i === at - 1 ? "next" : "far";
         return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? ", done" : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button>{i === at && <span className="walk-qube" data-flip={i > 2} aria-hidden="true"><Qube size={58} mood={hop || all ? "happy" : "calm"} /><em key={x.key}>{says[x.key]}</em></span>}</li>;
       })}</ol></nav>
       <div className="step-panel" ref={panel}>
