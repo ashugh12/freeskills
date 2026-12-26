@@ -1,10 +1,11 @@
 "use client";
 import { Away } from "@/components/Away";
-import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CopyBox, useCopy } from "@/components/CopyBox";
 import { openRead, readId } from "@/components/Reader";
 import type { Card } from "@/content/frontend/types";
 import type { Lib, sizes as Sizes } from "@/content/frontend/tools";
+import { TreasurePath } from "@/components/TreasurePath";
 import { fullPrompt } from "@/lib/full-prompt";
 import { useDone } from "@/lib/progress";
 
@@ -31,8 +32,6 @@ export function Rooms({ rooms }: { rooms: { id: string; name: string; body: Reac
   );
 }
 
-const lean = (e: PointerEvent<HTMLElement>) => { if (e.pointerType !== "mouse") return; const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--rx", `${((e.clientY - b.top) / b.height - 0.5) * -11}deg`); e.currentTarget.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - 0.5) * 13}deg`); };
-const flat = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); };
 
 type PackCards = { id: string; name: string; line: string; cards: Card[] };
 /** One pack of cards at a time. The next one waits, closed. */
@@ -42,17 +41,12 @@ export function Packs({ packs }: { packs: PackCards[] }) {
   const [pick, setPick] = useState<number | null>(null);
   const first = packs.findIndex((p) => !full(p)), at = pick ?? (first < 0 ? packs.length - 1 : first), p = packs[at], next = packs[at + 1];
   const total = packs.reduce((n, x) => n + x.cards.length, 0), read = packs.flatMap((x) => x.cards).filter((c) => done.includes(readId(c.slug))).length;
+  const top = useRef<HTMLDivElement>(null);
   return (
-    <div className="packs">
+    <div className="packs" ref={top}>
       <div className="packs-row" role="group" aria-label="Packs">{packs.map((x, i) => <button key={x.id} type="button" title={x.name} aria-label={`${x.name}${full(x) ? ", finished" : ""}`} aria-pressed={i === at} data-full={full(x)} onClick={() => setPick(i)}><Icon id={x.id} /></button>)}</div>
       <div className="packs-head"><h3>{p.name}</h3><p>{p.line}</p></div>
-      <ul className="deal" key={p.id}>{p.cards.map((c, i) => (
-        <li key={c.slug} style={{ "--i": i } as CSSProperties}>
-          <button type="button" className="deal-card" data-tone={["white", "yellow", "blue", "ink"][(i + at) % 4]} data-read={done.includes(readId(c.slug))} onPointerMove={lean} onPointerLeave={flat} onClick={() => openRead(c.slug, p.cards.map((x) => x.slug))}><Icon id={p.id} /><strong>{c.title}</strong><span>{c.hook}</span>{done.includes(readId(c.slug)) && <i>Read</i>}</button>
-        </li>
-      ))}
-        {next && <li style={{ "--i": p.cards.length } as CSSProperties}><button type="button" className="deal-next" onClick={() => setPick(at + 1)}><Icon id={next.id} /><span>Next pack<strong>{next.name}</strong></span></button></li>}
-      </ul>
+      <TreasurePath key={p.id} stops={p.cards.map((c) => ({ ...c, read: done.includes(readId(c.slug)) }))} onOpen={(slug) => openRead(slug, p.cards.map((x) => x.slug))} next={next?.name} onNext={next && (() => { setPick(at + 1); top.current?.scrollIntoView({ block: "nearest" }); })} />
       <p className="packs-count" role="status">{read ? `${read} of ${total} read. Three a day is a good pace.` : `${total} short reads in ${packs.length} packs. Three a day is a good pace.`}</p>
     </div>
   );
@@ -144,7 +138,7 @@ type Role = { title: string; years: string; icon: string; line: string; skills: 
 export function RoleCards({ roles }: { roles: readonly Role[] }) {
   const [on, setOn] = useState("");
   return (
-    <ul className="turn">{roles.map((r) => (
+    <ul className="role-cards">{roles.map((r) => (
       <li key={r.title} data-on={on === r.title}>
         <button type="button" aria-expanded={on === r.title} onClick={() => setOn(on === r.title ? "" : r.title)}><Icon id={r.icon} /><strong>{r.title}</strong><span>{r.line}</span></button>
         <div className="turn-back"><p className="turn-years">{r.years}</p><ul>{r.skills.map((s) => <li key={s}>{s}</li>)}</ul><p><b>Show this:</b> {r.proof}</p><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(r.search)}`} target="_blank" rel="noopener noreferrer">See open jobs<span className="sr-only"> for {r.title} (opens in a new tab)</span></a></div>
