@@ -1,0 +1,106 @@
+# need | Motion and force
+Force: A push or a pull.
+Mass and weight: How much matter, and how hard gravity pulls it.
+*Newton's laws: Things keep moving, force gives acceleration, and every push is pushed back.
+*Torque: A twisting force: force times distance.
+Work: Force times the distance moved.
+*Power: Work per second.
+*Energy: What lets you do work. It changes form and is never lost.
+Friction: The force that resists sliding.
+Speed and velocity: How fast, and how fast in which direction.
+Acceleration: How quickly velocity changes.
+*Free body diagram: One part drawn alone, with every force on it.
+# need | Parts of a machine
+Shaft: A turning rod that carries power.
+*Bearing: Lets a shaft turn with little friction.
+*Gear: A toothed wheel that changes speed and torque.
+Belt and chain: Carry power between two shafts.
+Spring: Stores energy when bent or pressed.
+Bolt: Joins parts that must come apart again.
+*Weld: Joins metal by melting it.
+Key: A small piece that locks a gear to a shaft.
+*Clutch: Joins and separates an engine and a load.
+Brake: Turns movement into heat.
+*Cam: Turns rotation into a planned movement.
+Piston: Slides in a cylinder and takes or gives pressure.
+# need | Making things
+CAD: Drawing parts on a computer.
+*Tolerance: How far a size may be from perfect.
+*Lathe: The part turns and the tool cuts.
+*Milling: The tool turns and the part moves.
+Drilling: Makes round holes.
+Casting: Pouring metal into a mould.
+Forging: Shaping hot metal by force.
+*CNC: A machine that follows a program.
+*3D printing: Building a part layer by layer.
+Prototype: The first real version, made to learn.
+Workshop safety: Glasses, no gloves near turning tools, know the stop button.
+# tech | Strength in interviews
+*Stress: Force divided by area.
+*Strain: Change in length divided by the first length.
+*Hooke's law: Stress grows in step with strain, up to a limit.
+*Young's modulus: How stiff a material is.
+*Stress-strain curve: Shows spring back, yield, highest strength and break.
+*Yield and ultimate strength: Where it stays bent, and the most it can take.
+*Ductile and brittle: Bends before breaking, or breaks suddenly.
+*Hardness and toughness: Resists scratches, or resists cracks and blows.
+*Fatigue: Breaks after many small loads.
+*Stress concentration: Stress gathers at corners and holes.
+*Factor of safety: Strength divided by the expected load.
+*Von Mises stress: One number that tells if a ductile part will yield.
+*Bending moment: The bending effect inside a beam.
+*Torsion: Twisting along the length.
+*Buckling: A thin column bends sideways.
+*Creep: Slow stretching under load, faster when hot.
+# tech | Heat
+*First law of thermodynamics: Energy is never lost, only moved or changed.
+*Second law of thermodynamics: Heat flows from hot to cold by itself, never back.
+*Entropy: How spread out energy is. In a closed system it never falls.
+*Enthalpy: Internal energy plus pressure times volume.
+*Carnot efficiency: The best any heat engine could ever do.
+*Otto and Diesel cycle: Spark lights the fuel, or hot compressed air does.
+*Rankine cycle: How a steam power plant works.
+*Conduction, convection and radiation: Heat through solids, by moving fluid, or as rays.
+*Heat exchanger: Passes heat between two fluids that do not mix.
+*COP: Heat moved divided by work used, for fridges and heat pumps.
+*Two-stroke and four-stroke: Power every turn, or every second turn.
+# tech | Fluids and vibration
+*Viscosity: How thick a fluid is.
+*Reynolds number: Tells if flow is smooth or rough.
+*Laminar and turbulent flow: In smooth layers, or mixed and swirling.
+*Bernoulli's equation: Faster flow has lower pressure.
+*Cavitation: Bubbles in a pump that collapse and damage it.
+*Pump and compressor: Moves liquid, or squeezes gas.
+*Turbine: Takes energy from moving fluid.
+*Natural frequency: The rhythm at which something likes to shake.
+*Resonance: Small pushes at that rhythm grow large.
+*Damping: What takes the shaking away.
+*Degrees of freedom: How many ways it can move.
+*Governor and flywheel: One controls the average speed, the other smooths each turn.
+*Balancing: Removing the shake of a turning part.
+# build | Design it well
+*GD&T: Symbols that say how exact a shape must be.
+*Fit: Clearance, transition or interference between hole and shaft.
+*Design for manufacture: Shapes that are easy and cheap to make.
+Design for assembly: Fewer parts that only go together one way.
+*Finite element analysis: Cutting a part into small pieces to work out stress.
+*CFD: Working out flow on a computer.
+Mesh: Those small pieces. Finer where stress changes quickly.
+*FMEA: List how it can fail, how bad it is, and what you do.
+Bill of materials: Every part, how many and how much.
+Exploded view: A drawing with the parts pulled apart.
+Material selection: Strong, light, cheap: pick the right two.
+Surface finish: How smooth it is, and what that costs.
+# build | Machines in the world
+*Predictive maintenance: Repair just before it breaks, using sensors.
+*Lean: Remove work that adds nothing.
+*Six Sigma: Find and remove what makes results vary.
+*Kaizen: Small improvements all the time.
+Actuator: Turns a signal into movement.
+*PLC: A tough computer that runs machines.
+*Hydraulics and pneumatics: Force from liquid, or from air.
+Digital twin: A model that follows the real machine.
+Reverse engineering: Learning from a finished part.
+Test rig: A setup that repeats one load many times.
+Root cause: Why it really failed.
+Life cycle: From raw material to scrap.

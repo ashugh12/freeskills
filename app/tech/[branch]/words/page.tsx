@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
-import { skill, skills } from "@/content/skills";
+import { branches } from "@/content/branches";
+import { skills } from "@/content/skills";
 import { site } from "@/lib/site";
 import { wordsOf } from "@/lib/words";
 
+const all = [...skills, ...branches], of = (slug: string) => all.find((x) => x.slug === slug)!;
 type Props = { params: Promise<{ branch: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => skills.map(({ slug }) => ({ branch: slug }));
+export const generateStaticParams = () => all.map(({ slug }) => ({ branch: slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { branch } = await params, k = skill(branch)!, n = wordsOf(branch).length;
+  const { branch } = await params, k = of(branch), n = wordsOf(branch).length;
   return { title: `${n} ${k.name.toLowerCase()} keywords, explained simply`, description: `From A to Z, in plain words, with the ones asked in interviews marked. ${k.line}`, alternates: { canonical: `${site.url}/tech/${branch}/words/` } };
 }
 
 export default async function WordsPage({ params }: Props) {
-  const { branch } = await params, k = skill(branch)!, words = wordsOf(branch), letters = [...new Set(words.map((x) => x.w[0].toUpperCase()))];
+  const { branch } = await params, k = of(branch), words = wordsOf(branch), letters = [...new Set(words.map((x) => x.w[0].toUpperCase()))];
   return (
     <div className="glossary wrap">
       <p><Link href={`/tech/${branch}/`}>{k.name}</Link></p>

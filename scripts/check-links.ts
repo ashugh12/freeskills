@@ -4,6 +4,7 @@ import { modules } from "../content/index";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
 import { aiTools, libs, repos, videos as frontVideos } from "../content/frontend/tools";
+import { branchVideos } from "../content/branch-videos";
 import { docs, give } from "../content/guide";
 import { libraries } from "../lib/reads";
 import { langs } from "../content/backend/build";
@@ -37,6 +38,7 @@ const named = new Map<string, string>([
   ...skills.flatMap((k) => k.tools.map((t): [string, string] => [t.url, `${k.slug}: ${t.name}`])),
   ...Object.entries(docs).flatMap(([k, l]) => l.flatMap((d) => d.read.filter((r) => r[1] !== null).map(([t, u]): [string, string] => [u || d.home, `${k} docs, ${d.tool}: ${t}`]))),
   ...Object.entries(give).flatMap(([k, l]) => l.map((g): [string, string] => [`https://github.com/${g.repo}`, `${k} open source: ${g.name}`])),
+  ...Object.entries(branchVideos).flatMap(([k, l]) => l.flatMap((g) => g.list.map((v): [string, string] => [v.url, `${k} video: ${v.title} | ${v.by}`]))),
   ...frontVideos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `frontend video: ${v.title} | ${v.by}`])),
 ]);
 const urls = [...new Set([

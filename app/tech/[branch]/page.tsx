@@ -1,6 +1,13 @@
 import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import { AiWork } from "@/components/AiWork";
+import { Rooms } from "@/components/FrontendParts";
+import { Videos } from "@/components/BackendParts";
+import { TakeSkill } from "@/components/TakeSkill";
+import { Words } from "@/components/Words";
+import { branchVideos } from "@/content/branch-videos";
+import { jobs } from "@/content/jobs";
+import { wordsOf } from "@/lib/words";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
 import { Route } from "@/components/Branches";
@@ -23,31 +30,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BranchPage({ params }: Props) {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
   if (k) return <SkillPage k={k} />;
+  const words = wordsOf(b.slug), paid = jobs.some((j) => j.skills?.includes(b.slug));
   return (
     <div className="branch wrap">
       <TurnTo next={{ href: `/tech/${b.mix[0][0]}/`, label: tile(b.mix[0][0]).name }} />
       <header>
-        <p><Link href="/tech/">All skills</Link></p>
         <Picture slug={b.slug} big />
-        <h1>{b.name}</h1>
-        <p className="lead">{b.line}</p>
+        <div><p><Link href="/tech/">All skills</Link></p><h1>{b.name}</h1><p className="lead">{b.line}</p></div>
       </header>
-      <div>
-        <Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} />
-        <AiWork slug={b.slug} most={8} />
-        <section className="mix" aria-labelledby="mix">
-          <h2 id="mix">Mix it with</h2>
-          <p>Two skills together are harder to replace than one.</p>
-          <ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Picture slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
-        </section>
-        {b.ours && (
-          <section aria-labelledby="ours">
-            <h2 id="ours">Also on FreeSkills</h2>
-            <ul className="ours">{b.ours.map(([href, title]) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul>
-          </section>
-        )}
-        <p className="fine">Links tested {branchesTested}. Found a better source? <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer">Tell us<span className="sr-only"> (opens in a new tab)</span></a>.</p>
-      </div>
+      <TakeSkill url={`${site.basePath}/skills/${b.slug}.md`} name={b.name} words={words.length} what="the path and the free courses" />
+      <Rooms rooms={[
+        { id: "words", name: "Keywords", body: <Words slug={b.slug} words={words} /> },
+        { id: "path", name: "Learn it, in order", body: <Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} /> },
+        { id: "watch", name: "Free courses to watch", body: <Videos videos={branchVideos[b.slug]} /> },
+        ...(paid ? [{ id: "hired", name: "Get paid", body: <AiWork slug={b.slug} most={8} /> }] : []),
+        { id: "join", name: "Mix it", body: <section className="mix"><p className="lead">Two skills together are harder to replace than one.</p><ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Picture slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>{b.ours && <><h3 className="sub">Also on FreeSkills</h3><ul className="ours">{b.ours.map(([href, title]) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul></>}</section> },
+      ]} />
+      <p className="fine">Links tested {branchesTested}. Found a better source? <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer">Tell us<span className="sr-only"> (opens in a new tab)</span></a>.</p>
     </div>
   );
 }

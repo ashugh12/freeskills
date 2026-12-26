@@ -1,0 +1,109 @@
+# need | Loads and forces
+*Load: Anything that pushes on a structure.
+*Dead load: The weight of the structure itself.
+*Live load: People, furniture and cars that come and go.
+Wind load: The push and pull of the wind.
+*Seismic load: The shaking of an earthquake.
+Force: A push or a pull, in newtons.
+*Moment: The turning effect of a force: force times distance.
+*Equilibrium: All forces and moments cancel, so nothing moves.
+*Reaction: The push back from a support.
+*Free body diagram: One part drawn alone, with every force on it.
+Load path: The way a load travels down to the ground.
+# need | Parts of a structure
+Beam: A long part that carries load by bending.
+Column: An upright part that carries load down.
+Slab: A flat floor or roof.
+*Footing: The wide base that spreads load into the soil.
+Foundation: Everything that joins the building to the ground.
+Truss: A frame of triangles.
+Arch: A curve that turns load into compression.
+Retaining wall: Holds back soil.
+*Support types: Fixed, pinned or roller. Each stops different movements.
+Span: The distance between supports.
+Rebar: Steel bars inside concrete.
+# need | Materials and site
+*Concrete: Cement, sand, stone and water. Strong when pressed, weak when pulled.
+*Cement: The powder that hardens with water. It is one part of concrete.
+Aggregate: The sand and stone in concrete.
+*Reinforced concrete: Concrete with steel where it would be pulled apart.
+Steel: Strong both when pressed and when pulled.
+*Curing: Keeping new concrete wet so it gains strength.
+*Slump test: Shows how stiff fresh concrete is.
+Survey: Measuring land before building.
+Level: Height compared with a fixed point.
+*Benchmark: That fixed point of known height.
+Drawing: The agreed picture that everybody builds from.
+# tech | Strength in interviews
+*Stress: Force divided by area.
+*Strain: Change in length divided by the first length.
+*Young's modulus: Stress divided by strain. How stiff a material is.
+*Tension and compression: Pulled apart, and pressed together.
+*Shear force: The force that slides one part past the next.
+*Bending moment: The bending effect inside a beam.
+*Shear and moment diagram: Drawings of both along the beam.
+*Moment of inertia: How a shape resists bending. Height matters most.
+*Section modulus: Moment of inertia divided by the distance to the edge.
+*Neutral axis: The line in a bent beam that is neither pulled nor pressed.
+*Deflection: How far a beam bends down.
+*Buckling: A thin column suddenly bends sideways.
+*Yield strength: The stress where steel stops springing back.
+*Poisson's ratio: How much something gets thinner when pulled.
+*Factor of safety: Strength divided by the expected load.
+*Statically determinate: Can be solved with equilibrium alone.
+# tech | Concrete and steel design
+*Limit state design: Check collapse, and check daily use, separately.
+*Characteristic strength: The strength that 95 of 100 samples reach.
+*Concrete grade: M25 means 25 newtons per square millimetre after 28 days.
+*Water-cement ratio: Less water, stronger concrete, harder to place.
+*Cover: The concrete between steel and air. It stops rust and fire.
+*One-way and two-way slab: Bends mostly in one direction, or in both.
+*Under-reinforced: The steel yields first, so there is a warning before failure.
+*Stirrup: A closed bar that resists shear.
+*Development length: How long a bar must be inside to hold.
+*Lap length: How far two bars overlap.
+*Creep: Slow bending under a load that stays.
+*Shrinkage: Concrete gets smaller as it dries.
+*Prestressed concrete: Squeezed before it carries load.
+# tech | Soil, water and roads
+*Bearing capacity: How much load soil can take.
+*Settlement: The ground sinks under a building.
+*Consolidation: Clay slowly loses water and gets thinner.
+*Compaction: Pressing air out of soil.
+*Atterberg limits: The water content where soil turns plastic or liquid.
+*Standard penetration test: Blows needed to drive a tube into the ground.
+*Pile: A long post that reaches stronger ground.
+*Liquefaction: Wet sand acts like a liquid in an earthquake.
+*Reynolds number: Tells if flow is smooth or rough.
+*Bernoulli's equation: Pressure, speed and height share one energy.
+*Manning's equation: The speed of water in an open channel.
+*Hydrograph: River flow over time.
+*BOD: How much oxygen dirty water uses. High means polluted.
+*Superelevation: The tilt of a road in a curve.
+*CBR: A test for how strong the ground under a road is.
+# build | On a real project
+*BIM: One shared 3D model with data about each part.
+AutoCAD: Drawings in 2D.
+Revit: Buildings as a 3D model.
+STAAD.Pro and ETABS: Programs that work out forces in structures.
+*Bill of quantities: Every item, its amount and its price.
+*Critical path: The chain of tasks that decides the end date.
+*Gantt chart: Tasks as bars on a calendar.
+Tender: An offer to do the work for a price.
+Building code: The rules you must follow. In India, the IS codes.
+*Formwork: The mould for wet concrete.
+Site safety: Helmet, harness, edges and trenches. First, every day.
+Quality control: Testing what arrives and what is built.
+# build | Build better
+Embodied carbon: The CO2 from making the materials.
+Durability: How long it lasts in its real weather.
+Redundancy: Another path for the load when one part fails.
+Ductility: Bending far before breaking, so people can leave.
+*Expansion joint: A gap for growing and shrinking with heat.
+*Base isolation: Soft bearings between a building and a shaking ground.
+Damper: Takes energy out of movement.
+Finite element method: Cutting a shape into small pieces to work out stress.
+Structural health monitoring: Sensors that watch a bridge.
+Green building: Less energy, water and waste.
+Life cycle cost: Price to build, run, repair and remove.
+Forensic engineering: Finding out why it failed.

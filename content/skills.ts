@@ -356,7 +356,7 @@ export const skills: Skill[] = [
     build: { title: "A sensor that lasts a month", text: "Measure something at home and send it to a page. Start in the simulator. Then work out how long a battery would last, and double it." },
     compete: s("e-Yantra Robotics Competition", "IIT Bombay", "https://portal.e-yantra.org/", "Six months of real robot work for college students in India.", "Registration for 2026-27 is closed. The last one opened in August."), hackathons: ["hackground"],
     jobs: { titles: ["Embedded software engineer", "Firmware engineer", "IoT engineer"], ask: ["Good C", "Reading datasheets", "RTOS basics", "Debugging with hardware tools", "Something you built that works"] },
-    certificates: [s("NPTEL certification courses", "IITs and IISc, on SWAYAM", "https://onlinecourses.nptel.ac.in/", "Search for embedded systems. Free to join.", "Only the optional exam for the certificate costs money.")],
+    certificates: [s("Modern Embedded Systems Programming", "Quantum Leaps, YouTube", "https://www.youtube.com/playlist?list=PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM", "No certificate. Follow it, put your code online, and that is your proof."), s("NPTEL certification courses", "IITs and IISc, on SWAYAM", "https://onlinecourses.nptel.ac.in/", "Search for embedded systems. Free to join.", "Only the optional exam for the certificate costs money.")],
     next: [["ai-inference", "Small models on small chips"], ["robotics", "Make it move"]],
     people: [["Georgi Gerganov", "ggerganov", "Runs AI on small machines"]],
     letters: [s("Interrupt", "Memfault", "https://interrupt.memfault.com/", "Deep, practical articles on firmware, with a community.")],

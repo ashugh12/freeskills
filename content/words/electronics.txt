@@ -1,0 +1,110 @@
+# need | First ideas
+*Voltage: The push that moves charge.
+*Current: The flow of charge.
+*Resistance: How hard it is for current to pass.
+*Ohm's law: Voltage equals current times resistance.
+Ground: The shared zero.
+Signal: A voltage that carries information.
+*Analogue and digital: Any value, or only zero and one.
+Breadboard: Try circuits without soldering.
+Soldering: Joining parts with melted metal.
+Multimeter: Measures voltage, current and resistance.
+Oscilloscope: Shows a voltage over time.
+Datasheet: The full description of a part.
+# need | Parts
+*Resistor: Limits current.
+*Capacitor: Stores a little charge and smooths voltage.
+*Inductor: Resists changes of current.
+*Diode: Lets current pass one way.
+*LED: A diode that gives light. It needs a resistor.
+*Transistor: A switch or amplifier with no moving parts.
+*Integrated circuit: Many parts on one chip.
+*Op-amp: Amplifies the difference between two inputs.
+Voltage regulator: Gives a steady voltage.
+Crystal: Gives a steady rhythm.
+Sensor: Turns the world into a signal.
+# need | Zeros and ones
+*Bit and byte: One zero or one, and eight of them.
+*Binary: Counting with two digits.
+*Logic gate: AND, OR, NOT and their friends.
+*Truth table: Every input with its output.
+*NAND: Every other gate can be made from it.
+*Boolean algebra: Rules for making logic simpler.
+Clock: The beat that everything follows.
+Memory: Keeps bits.
+Processor: Reads instructions and does them.
+Board: The card that joins the parts.
+# tech | Transistors in interviews
+*Semiconductor: Conducts when we want it to. Silicon is common.
+*Doping: Adding a few other atoms to change how silicon conducts.
+*P-N junction: Where two kinds of silicon meet.
+*Depletion region: The empty zone at that border.
+*Zener diode: Holds a steady voltage in reverse.
+*BJT: A small current controls a large one.
+*MOSFET: A voltage controls the current.
+*Threshold voltage: The gate voltage where it starts to conduct.
+*Saturation region: Current stays nearly the same when the voltage rises.
+*CMOS: Pairs of transistors where one is always off, so little power is used.
+*Short channel effects: Small transistors stop behaving like the simple model.
+*Leakage: Current that flows when it is off.
+*Biasing: Setting the resting point of a transistor.
+# tech | Digital design
+*Combinational and sequential: Only the inputs count, or memory counts too.
+*Latch and flip-flop: Changes while enabled, or only at the clock edge.
+*Setup and hold time: Data must be still before and after the edge.
+*Metastability: Caught between zero and one.
+*Finite state machine: Clear states and the events between them.
+*Mealy and Moore: Output from state and input, or from state alone.
+*Multiplexer: Chooses one of many inputs.
+*Counter: Counts clock beats.
+*Shift register: Passes bits along.
+*Karnaugh map: Making logic simpler by looking.
+*Propagation delay: How long a gate needs.
+*Critical path: The slowest path. It sets the highest clock speed.
+*Clock domain crossing: Moving data between two rhythms.
+*FIFO: First in, first out. Joins a fast and a slow side.
+# tech | Chips
+*RTL: Describing how data moves between registers.
+*Verilog: A language for hardware.
+*Blocking and non-blocking: One after another, or all at the clock edge.
+*FPGA: A chip whose wiring you can change.
+*ASIC: A chip made for one job.
+*Synthesis: Turning code into gates.
+*Static timing analysis: Checking every path without running it.
+*Place and route: Where gates go and how they are joined.
+*DRC and LVS: Can it be made, and is it what we drew?
+*Tape-out: Sending the design to the factory.
+*Testbench: Code that tries your design.
+*UVM: A shared way to build large testbenches.
+*Clock gating: Stopping the beat where nothing happens.
+*Scan chain: A way to test a finished chip.
+Yield: The share of chips that work.
+# build | Signals and boards
+*ADC and DAC: Voltage to number, and number to voltage.
+*Nyquist rate: Measure at more than twice the highest frequency.
+*Filter: Keeps some frequencies. Low-pass keeps the slow ones.
+*Gain and bandwidth: How much louder, and up to which frequency.
+*Noise: What you did not want in the signal.
+*Impedance matching: Joining parts so that signals do not bounce back.
+PCB: The printed board that holds the parts.
+Schematic: The drawing of the circuit.
+Decoupling capacitor: Keeps power steady near a chip.
+Ground plane: A wide layer of ground under the signals.
+Signal integrity: The shape of the signal survives the trip.
+EMI: Unwanted signals through the air.
+KiCad: Free software for boards.
+SPICE: Trying a circuit on a computer.
+# build | From idea to product
+Bring-up: The first careful hours with a new board.
+Test point: A place to touch with a probe.
+Bill of materials: Every part and its price.
+*Moore's law: Transistors on a chip doubled about every two years.
+Process node: The name of a chip generation, such as 5 nm.
+Heat sink: Carries heat away.
+Power budget: What each part may use.
+IP core: A ready block you put in your chip.
+RISC-V: An open instruction set anybody may use.
+Open silicon: Free tools and shared designs for real chips.
+Second source: Another maker for the same part.
+Design review: Others look before you pay for boards.
+ESD: A small spark that can destroy a chip.

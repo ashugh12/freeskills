@@ -1,0 +1,121 @@
+# need | Learning from examples
+*Artificial intelligence: Machines doing things that seem to need thinking.
+*Machine learning: Finding rules from examples, not writing them.
+*Deep learning: Machine learning with many layers.
+Data: The examples.
+*Feature: One fact about an example that the model uses.
+*Label: The right answer for an example.
+*Model: The learned rule.
+*Training: Showing examples and correcting mistakes.
+*Inference: Using the finished model.
+Prediction: The model's answer.
+Algorithm: Steps that solve a problem.
+# need | Kinds of learning
+*Supervised learning: Examples with answers.
+*Unsupervised learning: Examples without answers. Find groups.
+*Reinforcement learning: Trying, and getting rewards.
+*Self-supervised learning: The data hides its own answers, such as the next word.
+*Classification: Which group?
+*Regression: Which number?
+*Clustering: Which ones are alike?
+Dataset: All examples together.
+*Training, validation and test set: Learn, choose, and check once at the end.
+Baseline: The simple answer you must beat.
+Notebook: Code, notes and charts in one page.
+# need | Tools
+Python: The usual language.
+NumPy: Fast sums on many numbers.
+pandas: Tables in Python.
+scikit-learn: Classic models, ready to use.
+PyTorch: The usual library for deep learning.
+Kaggle: Data, contests and free computers.
+GPU: A chip that does many small sums at once.
+Vector: A list of numbers.
+Matrix: A table of numbers.
+Hugging Face: Where open models are shared.
+Prompt: What you give a language model.
+# tech | How learning works
+*Loss function: How wrong the model is, as one number.
+*Gradient descent: Small steps that make the loss smaller.
+*Learning rate: How big the steps are.
+*Backpropagation: Finding out which weights caused the mistake.
+*Epoch and batch: All data once, and a small part of it.
+*Overfitting: Learned by heart, fails on new examples.
+*Underfitting: Too simple to see the pattern.
+*Bias and variance: Too simple, or too nervous.
+*Regularization: A small punishment for being complicated.
+*L1 and L2: L1 sets some weights to zero. L2 keeps all of them small.
+*Dropout: Switching off random parts in training.
+*Early stopping: Stop when new examples stop improving.
+*Cross-validation: Testing on each part in turn.
+*Data leakage: The answer hides in the input.
+*Class imbalance: One answer is much more common.
+*Hyperparameter: A setting you choose before training.
+# tech | Classic models
+*Linear regression: The straight line that fits best.
+*Logistic regression: A line that answers yes or no.
+*Decision tree: Questions, one after another.
+*Random forest: Many trees vote.
+*Gradient boosting: Each new tree repairs the last ones. XGBoost is common.
+*K-nearest neighbours: Do what the closest examples do.
+*Support vector machine: The widest gap between two groups.
+*Naive Bayes: Quick chances, as if all facts were independent.
+*K-means: Groups around centres.
+*PCA: Fewer numbers, most of the information.
+*Ensemble: Several models together.
+*Bagging and boosting: Side by side, or one after another.
+*Feature scaling: Bringing numbers to a similar size.
+*One-hot encoding: A word as zeros and a single one.
+# tech | Neural networks
+*Neuron: Adds its inputs, then decides how much to pass on.
+*Activation function: Adds a bend, such as ReLU.
+*Softmax: Turns scores into chances.
+*CNN: Looks for small patterns in pictures.
+*RNN and LSTM: Read one step after another and remember.
+*Transformer: Looks at all words at once.
+*Attention: Which other words matter for this one?
+*Embedding: A list of numbers that stands for meaning.
+*Token: A piece of a word.
+*Batch normalization: Keeps numbers in a good range between layers.
+*Vanishing gradient: Corrections get too small in early layers.
+*Transfer learning: Start from a model that already knows something.
+*Fine-tuning: Train it a little more for your job.
+*GAN: One makes, one judges.
+*Diffusion model: Learns to remove noise until a picture appears.
+*Autoencoder: Squeeze and rebuild.
+# tech | Is it good?
+*Accuracy: The share of right answers.
+*Precision: Of all you flagged, how many were right?
+*Recall: Of all you should have found, how many did you find?
+*F1 score: Balances those two.
+*Confusion matrix: Which mistakes it makes.
+*ROC and AUC: How well it separates, at every limit.
+*MAE and RMSE: The average mistake, and one that punishes large ones.
+*A/B test: Two versions for two groups of real users.
+*Perplexity: How surprised a language model is.
+# build | With language models
+*LLM: Predicts the next piece of text, very well.
+*Context window: How much it can see at once.
+*Hallucination: A confident answer that is not true.
+*RAG: Find the text first, then answer from it.
+*Prompt engineering: Asking clearly, with examples.
+*Few-shot: Examples in the prompt.
+*Agent: A model that uses tools until the task is done.
+*Quantization: Smaller numbers, less memory.
+*LoRA: Cheap fine-tuning of a small added part.
+*RLHF: Learning from what people prefer.
+Eval: A repeatable test of quality.
+Open weights: A model you can download and run.
+# build | In real life
+*MLOps: Keeping models running and up to date.
+*Data drift: The world changes and the model does not.
+Data pipeline: Fresh, clean examples, by themselves.
+Model card: What it is for, and what it is bad at.
+*Bias in data: Unfair examples make unfair answers.
+*Explainability: Why did it say that?
+Privacy: Do not train on what is not yours to use.
+Human in the loop: A person decides what matters.
+Latency: How long people wait.
+Annotation: People writing the labels.
+Synthetic data: Examples made by a computer.
+Reproducibility: Same data and code, same result.

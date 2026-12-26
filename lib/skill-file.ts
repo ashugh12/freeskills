@@ -4,6 +4,8 @@ import { deeps } from "@/content/deep";
 import { blanksOf, stepsOf } from "@/content/deep/tools";
 import { notes } from "@/content/foundation-notes";
 import { docs, give } from "@/content/guide";
+import { branches, stepNames } from "@/content/branches";
+import { branchVideos } from "@/content/branch-videos";
 import { skill } from "@/content/skills";
 import { fill, type Blank, type Step } from "@/lib/full-prompt";
 import { site } from "@/lib/site";
@@ -14,9 +16,53 @@ function making(slug: string): { blanks: Blank[]; steps: Step[]; stack?: string 
   return slug === "frontend" ? { blanks: frontBlanks, steps: frontSteps } : slug === "backend" ? { blanks: backBlanks, steps: backSteps } : { blanks: blanksOf(d.make.blanks), steps: stepsOf(d.make), stack: d.make.stack };
 }
 
+const levels = ["Need to know", "Technical", "For building"];
+const wordList = (slug: string) => levels.map((n, l) => `### ${n}\n${wordsOf(slug).filter((x) => x.level === l).map((x) => `- ${x.w}${x.ask ? " *" : ""}: ${x.m}`).join("\n")}`).join("\n\n");
+const help = `1. First ask what the person can do already and how much time they have. One question at a time.
+2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
+3. Let them do the work. Give a hint before a solution.
+4. Use the keywords below in the right place, and explain each one the first time.
+5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
+6. Send them to the sources listed below first.
+7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.`;
+/** The shorter pages: keywords, five sources in order, and videos. */
+function branchFile(slug: string): string {
+  const b = branches.find((x) => x.slug === slug)!;
+  return `---
+name: ${slug}
+description: Teaches ${b.name.toLowerCase()}. Use it when somebody wants to learn this field, prepare for an exam or interview, understand a term, or plan a first project.
+---
+
+# ${b.name}
+
+${b.line}
+
+From FreeSkills, free and open source: ${site.url}/tech/${slug}/
+
+## How to help
+
+${help}
+${b.group === "Engineering" ? "8. For anything people will build, plug in, eat, breathe or stand on, say that a qualified engineer and the local rules must check it.\n" : ""}
+## The path
+
+${b.steps.map((s, i) => `${i + 1}. ${stepNames[s.kind]}: ${s.title}, ${s.by} (${s.url}). ${s.line}`).join("\n")}
+
+## Free videos
+
+${branchVideos[slug].flatMap((g) => g.list).map((v) => `- ${v.title}, ${v.by} (${v.url}). ${v.why}`).join("\n")}
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+${wordList(slug)}
+`;
+}
+
 /** One skill as a single text, for any AI chat. It also works as a SKILL.md file. */
 export function skillFile(slug: string): string {
-  const k = skill(slug)!, words = wordsOf(slug), take = notes[slug], m = making(slug), names = ["Need to know", "Technical", "For building"];
+  if (!skill(slug)) return branchFile(slug);
+  const k = skill(slug)!, words = wordsOf(slug), take = notes[slug], m = making(slug);
   const word = (id: string) => (id === "stack" ? m.stack ?? "the tools we agreed on" : `[${m.blanks.find((b) => b.id === id)?.label.replace(/\?$/, "").toLowerCase() ?? id}]`);
   return `---
 name: ${slug}
@@ -51,7 +97,7 @@ ${docs[slug].map((d) => `### ${d.tool}\n${d.read.map(([t, u, why]) => `- ${t}${u
 
 A star marks a word that is often asked in interviews.
 
-${names.map((n, l) => `### ${n}\n${words.filter((x) => x.level === l).map((x) => `- ${x.w}${x.ask ? " *" : ""}: ${x.m}`).join("\n")}`).join("\n\n")}
+${wordList(slug)}
 
 ## Building something
 

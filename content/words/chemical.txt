@@ -1,0 +1,113 @@
+# need | The plant
+*Process: Steps that turn raw material into product.
+*Unit operation: One physical step, such as mixing, heating or drying.
+Reactor: Where the chemistry happens.
+Feed and product: What goes in, and what comes out.
+By-product: Made at the same time, wanted or not.
+*Batch and continuous: One pot at a time, or flowing day and night.
+Pump: Moves liquid.
+Valve: Opens, closes or sets a flow.
+Tank: Keeps material.
+Pipe: The road between units.
+*Process flow diagram: The main equipment and flows.
+*P&ID: The detailed drawing with every pipe, valve and instrument.
+# need | Balances
+*Mass balance: In equals out, plus what stays inside.
+*Energy balance: The same for energy.
+Flow rate: How much passes in each second.
+Concentration: How much is in the mixture.
+*Mole: A counted amount of particles.
+*Limiting reactant: What runs out first.
+*Excess: What you add too much of, on purpose.
+*Conversion: The share of feed that reacted.
+*Yield: The share that became what you want.
+*Selectivity: Wanted product compared with unwanted.
+*Recycle: Unused feed goes round again.
+*Purge: A small stream out, so that rubbish does not build up.
+# need | Conditions and safety
+Temperature: How hot. Reactions change with it.
+Pressure: Force on each area.
+pH: How sour or basic.
+Catalyst: Makes it faster and is not used up.
+Safety data sheet: The dangers of a material and what to do.
+Protective equipment: The last barrier, not the first.
+Flammable: Catches fire easily.
+Toxic: Harms the body.
+Ventilation: Fresh air that carries danger away.
+Fume hood: A closed bench with its own air.
+Label: Never use what has none.
+# tech | Thermodynamics and flow
+*First law of thermodynamics: Energy is never lost.
+*Second law of thermodynamics: Entropy of everything together never falls.
+*Enthalpy: Heat content at steady pressure.
+*Entropy: How spread out energy is.
+*Gibbs free energy: Negative means it can happen by itself.
+*Le Chatelier's principle: A balance shifts against the change.
+*Equilibrium constant: Where the balance ends.
+*Ideal gas law: Pressure times volume follows temperature and amount.
+*Vapour pressure: How much a liquid wants to become gas.
+*Raoult's law: Each part of an ideal mixture gives its share of vapour pressure.
+*Azeotrope: A mixture that boils without changing.
+*Viscosity: How thick a fluid is.
+*Reynolds number: Smooth or rough flow.
+*Pressure drop: What friction in a pipe costs.
+*NPSH: Pressure a pump needs at its inlet, so the liquid does not boil.
+*Cavitation: Bubbles that collapse and damage a pump.
+# tech | Heat and separation
+*Heat exchanger: Passes heat between two fluids.
+*LMTD: The right average temperature difference for it.
+*Fouling: Dirt on the surface that slows heat.
+*Co-current and counter-current: Same direction, or against each other. Against is usually better.
+*Distillation: Separating by boiling point.
+*Relative volatility: How easy that separation is.
+*McCabe-Thiele: Drawing steps to count the stages.
+*Reflux ratio: How much goes back into the column.
+*Flooding: Too much vapour pushes the liquid up.
+*Absorption and adsorption: Into a liquid, or onto a surface.
+*Extraction: Moving something into another liquid.
+*Fick's law: Things spread from much to little.
+*Filtration: Holding solids back.
+*Crystallization: Growing pure solids from a solution.
+*Drying: Taking liquid out of a solid.
+# tech | Reactors and control
+*Reaction rate: How fast it goes.
+*Order of reaction: How the rate follows concentration.
+*Arrhenius equation: How the rate grows with temperature.
+*Activation energy: The hill to climb first.
+*CSTR: A stirred tank with steady flow.
+*Plug flow reactor: A tube where each slice moves on alone.
+*Residence time: How long material stays inside.
+*Exothermic and endothermic: Gives heat, or takes it.
+*Thermal runaway: Heat makes it faster, which makes more heat.
+*Fluidized bed: Solids float in rising gas.
+*PID controller: Corrects from the error now, before, and how it changes.
+*Set point: The value you want.
+*Cascade control: One controller tells another what to aim for.
+*Feedforward: Correct before the disturbance arrives.
+# build | Safe and real
+*HAZOP: Asking "what if more, less or none?" for every part.
+*Inherently safer design: Use less, or something milder.
+*Relief valve: Opens before the vessel breaks.
+*Layers of protection: Several barriers, each on its own.
+*LEL and UEL: Between these two, a gas can burn.
+*Interlock: Stops an unsafe step by itself.
+Permit to work: Written permission before a risky job.
+Near miss: Nothing happened this time. Report it.
+*Scale-up: What works in a glass may not work in a tank.
+Pilot plant: The middle size, to learn before you pay.
+Aspen Plus and DWSIM: Programs that model a whole process.
+Techno-economic analysis: Does it make money?
+# build | Better processes
+*Heat integration: Hot streams warm cold ones.
+*Pinch analysis: Finds how little heat you really need.
+*Green chemistry: Less waste, less danger, from the start.
+Atom economy: How much of the feed ends in the product.
+Life cycle assessment: All effects, from raw material to waste.
+Electrolyser: Splits water with electricity.
+Carbon capture: Taking CO2 out of a gas.
+Membrane: A thin wall that lets some things pass.
+Bioprocess: Cells do the chemistry.
+Good manufacturing practice: Rules for medicine and food.
+Quality by design: Know what matters before you make it.
+Digital twin: A model that follows the real plant.
+Operator: The person who knows the plant best. Ask them.
