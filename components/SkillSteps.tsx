@@ -8,6 +8,7 @@ import { Qube } from "@/components/Qube";
 import { Row } from "@/components/Row";
 import { LearnCard } from "@/components/LearnCard";
 import type { Card } from "@/content/cards";
+import { countEvent } from "@/lib/count";
 import { toggleDone, useDone } from "@/lib/progress";
 import { enter } from "@/lib/turn";
 
@@ -46,7 +47,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
   const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
   const finish = () => {
     if (hop) return;
-    if (!is) toggleDone(s.id);
+    if (!is) { toggleDone(s.id); countEvent(`done/${s.id.replace("skill/", "")}`); }
     setHop(true);
     setTimeout(() => { setHop(false); if (next) go(at + 1); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620);
   };

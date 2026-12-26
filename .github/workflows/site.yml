@@ -53,8 +53,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: last
-          key: site-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: site-
+          # A site built for another address would open without its files, so each address remembers its own.
+          key: site${{ steps.pages.outputs.base_path }}-${{ steps.pages.outputs.host }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site${{ steps.pages.outputs.base_path }}-${{ steps.pages.outputs.host }}-
       - name: Prepare both steps
         id: two
         run: |
@@ -93,4 +94,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: last
-          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+          key: site${{ steps.pages.outputs.base_path }}-${{ steps.pages.outputs.host }}-${{ github.run_id }}-${{ github.run_attempt }}
