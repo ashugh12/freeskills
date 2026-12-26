@@ -72,5 +72,5 @@ await Promise.all(Array.from({ length: 8 }, async () => { for (let u = queue.shi
 
 console.log(`Titles found\n${titles.sort().join("\n")}`);
 if (unsure.length) console.log(`\nCould not check\n${unsure.sort().join("\n")}`);
-if (gone.length) { console.error(`\nGone\n${gone.sort().join("\n")}`); process.exit(1); }
+if (gone.length) { console.error(`\nGone\n${gone.sort().join("\n")}`); process.exitCode = 1; }
 console.log(`\n${urls.length} links tested, none are gone`);
