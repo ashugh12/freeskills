@@ -17,4 +17,5 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npx tsx scripts/tmp-x.ts || true
       - run: npm run links

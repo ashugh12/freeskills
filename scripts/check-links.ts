@@ -2,13 +2,18 @@
 // Other errors are only printed, because many sites block automated visits.
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
+import { skills } from "../content/skills";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
 import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
-const named = new Map(branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])));
+const named = new Map<string, string>([
+  ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
+  ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
+  ...skills.flatMap((k) => k.tools.map((t): [string, string] => [t.url, `${k.slug}: ${t.name}`])),
+]);
 const urls = [...new Set([
   ...named.keys(),
   ...modules.flatMap((m) => [...(m.watch ? [m.watch.url] : []), ...m.read.map((r) => r.url)]),

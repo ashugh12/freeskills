@@ -9,7 +9,7 @@ export type Branch = {
   group: "Computing" | "Engineering";
   line: string;
   steps: BranchStep[];
-  /** Branches that combine well with this one. */
+  /** Skills or branches that combine well with this one. */
   mix: [slug: string, why: string][];
   /** Our own pages that go further. */
   ours?: [href: string, title: string][];
@@ -36,17 +36,6 @@ export const branches: Branch[] = [
     ours: [["/foundations/", "21 modules, from a first neuron to agents"], ["/roles/eval-engineer/", "Eval engineer"], ["/roles/agent-harness-engineer/", "Agent harness engineer"]],
   },
   {
-    slug: "web", name: "Web and app development", short: "Web and apps", group: "Computing", line: "Build things people can open today.",
-    steps: steps(
-      ["HTML and CSS for beginners", "freeCodeCamp, YouTube", "https://www.youtube.com/watch?v=dX8396ZmSPk", "Make your first page while you watch."],
-      ["The Odin Project", "Open source community", "https://www.theodinproject.com/", "A full path from zero to web developer, built around projects."],
-      ["Full Stack Open", "University of Helsinki", "https://fullstackopen.com/en/", "Modern React, servers and databases, at university level."],
-      ["Frontend Mentor", "Frontend Mentor", "https://www.frontendmentor.io/", "Real designs to rebuild. Some of them are paid."],
-      ["Web certifications", "freeCodeCamp", "https://www.freecodecamp.org/learn/", "Free certificates that you earn by building projects."]),
-    mix: [["ai", "Put a model behind a useful page"], ["blockchain", "Build the part that people touch"]],
-    ours: [["/roles/open-source/", "Get your first pull request merged"], ["/earn/", "Find your first paying customer"]],
-  },
-  {
     slug: "software", name: "Computer science and software", short: "Software", group: "Computing", line: "Learn the ideas under every program.",
     steps: steps(
       ["Algorithms and data structures", "freeCodeCamp, YouTube", "https://www.youtube.com/watch?v=8hly31xKli0", "The classic ideas, explained slowly."],
@@ -58,36 +47,6 @@ export const branches: Branch[] = [
     ours: [["/roles/open-source/", "Read a long codebase"], ["/repos/", "Real projects, explained"]],
   },
   {
-    slug: "data", name: "Data science and data engineering", short: "Data", group: "Computing", line: "Turn messy tables into decisions.",
-    steps: steps(
-      ["SQL for beginners", "freeCodeCamp, YouTube", "https://www.youtube.com/watch?v=HXV3zeQKqGY", "The language that almost every data job asks for."],
-      ["Python, Pandas and visualisation", "Kaggle Learn", "https://www.kaggle.com/learn", "Short courses that run in the browser."],
-      ["Data Engineering Zoomcamp", "DataTalks.Club, GitHub", "https://github.com/DataTalksClub/data-engineering-zoomcamp", "Build real pipelines, with a final project."],
-      ["SQLBolt", "SQLBolt", "https://sqlbolt.com/", "Quick interactive exercises, one idea at a time."],
-      ["Kaggle competitions", "Kaggle", "https://www.kaggle.com/competitions", "Start with the ones marked Getting Started."]),
-    mix: [["energy", "Forecast demand and output"], ["civil", "Read what sensors say about a bridge"]],
-  },
-  {
-    slug: "cybersecurity", name: "Cybersecurity", short: "Security", group: "Computing", line: "Find the weak point before somebody else does.",
-    steps: steps(
-      ["Security+ video course", "Professor Messer", "https://www.professormesser.com/", "Free videos that cover the basics of the whole field."],
-      ["Web Security Academy", "PortSwigger", "https://portswigger.net/web-security", "Free lessons and labs from the makers of Burp Suite."],
-      ["Computer Systems Security, 6.858", "MIT OpenCourseWare", ocw("6-858-computer-systems-security-fall-2014"), "How secure systems are designed, and how they fail."],
-      ["Bandit", "OverTheWire", "https://overthewire.org/wargames/bandit/", "A game that teaches the command line, level by level."],
-      ["CyLab Security Academy", "Carnegie Mellon University", "https://picoctf.org/", "Free security challenges for beginners. It used to be called picoCTF."]),
-    mix: [["cloud", "Most systems to protect live there"], ["blockchain", "One mistake can cost a fortune"]],
-  },
-  {
-    slug: "cloud", name: "Cloud and infrastructure", short: "Cloud", group: "Computing", line: "Keep software running for everyone, all day.",
-    steps: steps(
-      ["Docker and Kubernetes fundamentals", "freeCodeCamp, YouTube", "https://www.youtube.com/watch?v=kTp5xUtcalw", "What containers are and why everybody uses them."],
-      ["Introduction to DevOps and SRE, LFS162", "Linux Foundation", "https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/", "A free course on how modern teams ship and run software."],
-      ["The SRE books", "Google", "https://sre.google/books/", "How Google keeps large systems reliable. Free to read online."],
-      ["Learn Kubernetes Basics", "Kubernetes documentation", "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "Deploy, scale and update an app."],
-      ["AWS Educate", "Amazon Web Services", "https://aws.amazon.com/education/awseducate/", "Free cloud labs and digital badges, from age 13."]),
-    mix: [["ai", "Models need serious machines"], ["cybersecurity", "Reliable also means safe"]],
-  },
-  {
     slug: "blockchain", name: "Blockchain", short: "Blockchain", group: "Computing", line: "Build shared records that no single person owns.",
     steps: steps(
       ["Blockchain and Money, 15.S12", "MIT OpenCourseWare", ocw("15-s12-blockchain-and-money-fall-2018"), "Full lectures on what it is good for, and what it is not."],
@@ -95,7 +54,7 @@ export const branches: Branch[] = [
       ["Cyfrin Updraft", "Cyfrin", "https://updraft.cyfrin.io/courses", "Free courses from the basics to contract security."],
       ["Ethernaut", "OpenZeppelin", "https://ethernaut.openzeppelin.com/", "Break contracts on purpose, so yours do not break."],
       ["ETHGlobal events", "ETHGlobal", "https://ethglobal.com/events", "Hackathons online and around the world."]),
-    mix: [["cybersecurity", "Audits are a job of their own"], ["web", "Someone has to build the interface"]],
+    mix: [["security", "Audits are a job of their own"], ["frontend", "Someone has to build the interface"]],
   },
   {
     slug: "civil", name: "Civil engineering", short: "Civil", group: "Engineering", line: "Bridges, buildings, roads and water.",
@@ -105,7 +64,7 @@ export const branches: Branch[] = [
       ["Design of Concrete Structures, 1.054", "MIT OpenCourseWare", ocw("1-054-mechanics-and-design-of-concrete-structures-spring-2004"), "How concrete behaves and how to design with it."],
       ["Free beam calculator", "SkyCiv", "https://skyciv.com/free-beam-calculator/", "Solve a beam by hand, then check yourself."],
       nptel("structural analysis, geotechnical or water resources")),
-    mix: [["data", "Watch a structure with sensors"], ["energy", "Buildings use a large share of it"]],
+    mix: [["data-engineer", "Watch a structure with sensors"], ["energy", "Buildings use a large share of it"]],
   },
   {
     slug: "mechanical", name: "Mechanical engineering", short: "Mechanical", group: "Engineering", line: "Machines, motion, heat and materials.",
@@ -155,7 +114,7 @@ export const branches: Branch[] = [
       ["Unified Engineering, 16.01 to 16.04", "MIT OpenCourseWare", ocw("16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006"), "Structures, fluids, propulsion and signals together."],
       ["OpenRocket", "Open source project", "https://openrocket.info/", "Design a model rocket and simulate its flight."],
       ["NASA Space Apps Challenge", "NASA and partners", "https://www.spaceappschallenge.org/", "A free yearly hackathon for all ages, with open space data.", "The 2026 event is over. The 2027 dates are not out yet."]),
-    mix: [["mechanical", "Loads, heat and vibration"], ["data", "Satellites send a lot of it"]],
+    mix: [["mechanical", "Loads, heat and vibration"], ["data-engineer", "Satellites send a lot of it"]],
   },
   {
     slug: "chemical", name: "Chemical engineering", short: "Chemical", group: "Engineering", line: "Turn raw materials into useful things, safely.",
