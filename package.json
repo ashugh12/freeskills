@@ -7,7 +7,8 @@
     "build": "next build",
     "links": "tsx scripts/check-links.ts",
     "check": "tsc --noEmit && tsx scripts/check-content.ts",
-    "check:site": "tsx scripts/check-site.ts"
+    "check:site": "tsx scripts/check-site.ts",
+    "openings": "tsx scripts/read-openings.ts"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^6.0.0",

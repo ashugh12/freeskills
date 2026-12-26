@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
+import { JobTypes } from "@/components/JobTypes";
 import { JobBoard } from "@/components/JobBoard";
 import { formatDate } from "@/components/Lesson";
 import { fields } from "@/content/fields";
@@ -10,8 +11,8 @@ import { tile } from "@/lib/branch-tiles";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "All jobs: paid AI work in every field",
-  description: "One place for paid AI work in tech, business, humanities, law and medicine, with advertised pay, and live searches for ordinary jobs.",
+  title: "Jobs: contract, full time and internships",
+  description: "Paid AI contract work with advertised pay in tech, business, humanities, law and medicine, plus full-time roles and internships from company job boards.",
   alternates: { canonical: `${site.url}/jobs/` },
 };
 
@@ -26,8 +27,8 @@ export default function Jobs() {
   const used = platforms.filter((p) => p.id in jobSources), tagged = new Set(jobs.flatMap((j) => j.skills ?? []));
   return (
     <div className="jobs-page wrap">
-      <h1>All jobs</h1>
-      <p className="lead">Every kind of paid AI work we found, in one place.</p>
+      <h1>Jobs</h1>
+      <JobTypes on="contract" />
       <p className="disclosure"><b>Learning a skill does not guarantee work.</b> Pay is as advertised, in US dollars an hour. This is contract work for adults, and many roles need a degree, a licence or a certain country.</p>
       <JobBoard
         jobs={mixed}

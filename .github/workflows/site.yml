@@ -23,6 +23,18 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      # Open roles from companies' own public job boards. If they do not answer, the last good list is used again.
+      - uses: actions/cache/restore@v4
+        with:
+          path: openings-last
+          key: openings-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: openings-
+      - run: npm run openings -- openings-last/open-jobs.json
+      - run: rm -rf openings-last && mkdir openings-last && cp content/open-jobs.json openings-last/
+      - uses: actions/cache/save@v4
+        with:
+          path: openings-last
+          key: openings-${{ github.run_id }}-${{ github.run_attempt }}
       # Gives the right address with or without the custom domain.
       - id: pages
         uses: actions/configure-pages@v5

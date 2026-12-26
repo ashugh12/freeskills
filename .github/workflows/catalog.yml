@@ -12,6 +12,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      # The real openings, so that the pages are tested with what visitors will see.
+      - run: npm run openings
+        env:
+          SHOW: 1
       - run: npm run build
       - run: npm run check
       - run: npm run check:site
