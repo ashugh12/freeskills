@@ -1,0 +1,132 @@
+# need | The page
+HTML: The structure of a page: headings, text, links, forms.
+CSS: The look of a page: colour, size, space and layout.
+JavaScript: The language that makes a page react.
+Element: One piece of a page, such as a button or a paragraph.
+*Semantic HTML: Using the element that says what it is, such as nav or button, not only div.
+*DOM: The live tree of the page in memory. JavaScript reads and changes this tree.
+Attribute: Extra information on an element, such as href on a link.
+Browser: The program that turns your files into a page.
+URL: The address of one page or file.
+*Viewport: The part of the page you can see right now.
+DevTools: The browser's own tools for looking inside a page and finding faults.
+# need | Layout and style
+*Box model: Every element is a box: content, padding, border, margin.
+*Specificity: The score that decides which CSS rule wins.
+*Cascade: The order in which CSS rules override each other.
+*Flexbox: Layout in one direction, a row or a column.
+*Grid: Layout in rows and columns together.
+*Responsive design: One page that fits every screen.
+*Media query: CSS that applies only at some sizes or settings.
+*Position: How an element is placed: static, relative, absolute, fixed or sticky.
+*Rem and em: Sizes that grow with the text. Rem follows the page, em follows the parent.
+*Stacking context: A group of layers. A z-index only competes inside its own group.
+Pseudo-class: A state you can style, such as :hover or :focus.
+# need | JavaScript first
+Variable: A name for a value.
+*Let, const and var: Three ways to name a value. Use const first, let when it changes, and avoid var.
+Function: Steps with a name that you can run again.
+*Arrow function: A short function that uses the this of the place where it was written.
+Array: A list of values in order.
+Object: Values with names, such as a person with an age.
+*Event: Something that happened, such as a click or a key press.
+*Event listener: A function that waits for an event.
+Condition: Code that runs only when something is true.
+*Scope: The part of the code where a name can be used.
+*Double and triple equals: Double equals converts types first. Triple equals does not, so prefer it.
+*Map, filter and reduce: Three array methods: change each item, keep some, or combine all.
+# tech | JavaScript, the interview part
+*Closure: A function that remembers the variables around it, even after the outer function has ended.
+*Hoisting: Declarations are read before the code runs. Var starts as undefined, let and const cannot be used early.
+*This: The object a function was called on. It depends on the call, not on where you wrote it.
+*Prototype: The object that another object borrows properties from.
+*Event loop: Runs one task at a time, then takes the next one waiting in the queue.
+*Call stack: The list of functions that are running now, the newest on top.
+*Promise: A value that will arrive later, or fail.
+*Async and await: Promises written so that they read from top to bottom.
+*Microtask: Work from a promise. It runs before the next normal task.
+*Event bubbling: An event starts at the deepest element and travels up through its parents.
+*Event delegation: One listener on the parent handles events for all its children.
+*Debounce: Wait until somebody stops, then run once. Good for search boxes.
+*Throttle: Run at most once in a period. Good for scrolling.
+*Shallow and deep copy: A shallow copy shares the inner objects. A deep copy shares nothing.
+*Call, apply and bind: Three ways to choose what this is.
+*Currying: Turning a function with many inputs into a chain of functions with one input each.
+# tech | React and frameworks
+*Component: A piece of the screen with its own look and behaviour.
+*Props: Values a parent hands to a component. The component must not change them.
+*State: What a component remembers. Changing it draws the screen again.
+*Hook: A React function, such as useState, that adds memory or effects to a component.
+*useEffect: Runs code after drawing, to keep something outside React in step.
+*Virtual DOM: React's own copy of the screen, used to find the smallest change.
+*Reconciliation: How React compares the old and new screen and updates only what differs.
+*Key: A stable name for each item in a list, so React can follow it.
+*Controlled input: A form field whose value lives in state.
+*Lifting state up: Moving state to the closest shared parent, so two components agree.
+*Context: Passing a value deep into the tree without handing it through each level.
+*Memoization: Remembering a result, so the same work is not done twice.
+JSX: HTML-like code inside JavaScript.
+# tech | How pages reach people
+*HTTP: The rules for asking a server and getting an answer.
+*REST API: Addresses on a server that you read and change with GET, POST, PUT and DELETE.
+JSON: Text for sending data between programs.
+Fetch: The browser's function for asking a server for data.
+*CORS: The rule that stops a page reading another site's data unless that site allows it.
+*Cookies, localStorage and sessionStorage: Three places to keep data. Only cookies travel to the server by themselves.
+*Critical rendering path: The steps from HTML and CSS to pixels on the screen.
+*Reflow and repaint: Working out positions again, and drawing again. Reflow costs more.
+*Server and client rendering: Making the HTML on the server, or in the browser.
+*Hydration: Adding behaviour to HTML that came from the server.
+Cache: A kept copy, so the next visit is faster.
+CDN: Copies of your files on servers near the visitor.
+# build | Make it fast and usable
+*Accessibility: The page works for everybody, also with a keyboard or a screen reader.
+*ARIA: Attributes that explain a custom control to a screen reader. Real HTML comes first.
+Focus state: The visible mark on the control you are using now.
+*Core Web Vitals: Three Google measures: how fast it loads, answers and stays still.
+*LCP: The moment the largest thing on the screen appears. Aim for 2.5 seconds.
+*INP: How long the page takes to answer a tap. Aim for 200 milliseconds.
+*CLS: How much the page jumps while loading.
+*Lazy loading: Loading something only when it is needed.
+*Code splitting: Cutting your JavaScript so each page loads only its own part.
+*Tree shaking: Leaving out code that nobody uses.
+Contrast: The difference between text and background. Normal text needs at least 4.5 to 1.
+Loading, empty and error states: The three screens people forget to design.
+# build | Words that make AI build better
+Visual hierarchy: Size, weight and space that show what to read first.
+White space: Empty room that gives the important thing its weight.
+Design token: One named value, such as a colour, used everywhere.
+Design system: The shared rules and parts of a product's look.
+Type scale: A small set of text sizes that belong together.
+Bento grid: Cards of different sizes in one tidy grid.
+Easing: How a movement speeds up and slows down.
+Spring: Movement with weight and bounce, instead of a fixed time.
+Micro-interaction: A small answer to one action, such as a heart that pops.
+Skeleton screen: Grey shapes that hold the place while content loads.
+Sticky header: A bar that stays while the page scrolls.
+Breakpoint: The width at which the layout changes.
+# tech | More JavaScript
+*Callback: A function you hand to another function, to be run later.
+*Higher-order function: A function that takes or returns another function.
+*Pure function: Same input, same output, and it changes nothing outside.
+*Spread and rest: Three dots that open a list, or collect many values into one.
+*Destructuring: Taking values out of an object or array into names.
+*Null and undefined: Empty on purpose, and never given a value.
+*Set and Map: A list with no repeats, and pairs where a key can be anything.
+*Strict mode: Rules that turn quiet mistakes into errors.
+*Temporal dead zone: The time before a let or const line runs, when its name cannot be used.
+*Type coercion: JavaScript changing one type into another by itself.
+*Generator: A function that can pause and continue.
+*Memory leak: Memory that is never given back, often from a forgotten listener or timer.
+*Immutability: Making a new copy instead of changing the old one.
+*Polyfill: Code that adds a missing feature to an old browser.
+*Web worker: JavaScript that runs beside the page, so heavy work does not freeze it.
+*Service worker: A script between the page and the network. It makes offline pages possible.
+*TypeScript: JavaScript with checked types.
+*Generic: A type with a blank that is filled in when you use it.
+*XSS: Somebody else's script runs on your page.
+*Same-origin policy: A page may read only data from its own protocol, domain and port.
+Bundler: Joins and shrinks your files for the browser.
+*Shadow DOM: A closed part of the page whose styles do not leak.
+*Custom hook: Your own function that shares state logic between components.
+*Error boundary: A React component that shows something else when its children fail.

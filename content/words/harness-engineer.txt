@@ -1,0 +1,121 @@
+# need | The idea
+Model: Predicts text. Alone, it can do nothing.
+*Harness: Everything around the model: loop, tools, memory, limits.
+*Agent: A model inside a harness, working until the task is done.
+*Agent loop: Ask the model, run its tool, add the result, repeat.
+*Tool call: The model's request to run something.
+Tool result: What your code sends back.
+*System prompt: Standing instructions for the whole run.
+*Token: A piece of a word. The unit of size and cost.
+*Context window: All the model can see at once.
+Stop condition: The rule that ends the loop.
+Trajectory: The full path of one run.
+# need | The tools inside
+Shell: Text commands to the computer.
+Exit code: Zero means it worked. Any other number means it failed.
+Standard output and error: The two streams of text a command prints.
+Working directory: The folder where commands run.
+File edit tool: Changes a part of a file, not the whole file.
+Search tool: Finds text in many files.
+Diff: Exactly what changed.
+Patch: A diff that can be applied.
+Repository: The code and its history.
+Test runner: Runs all checks and says what failed.
+Container: A program with everything it needs, in its own box.
+# need | Your code
+Python or TypeScript: The usual languages for a harness.
+API request: One call to the model.
+*Function calling: The model answers with a function name and inputs.
+JSON schema: Describes what a tool accepts.
+Parsing: Turning text into data your code can use.
+*Streaming: Receiving the answer piece by piece.
+Exception: An error your code must handle.
+Timeout: The longest you wait for a command.
+Environment variable: A setting or key outside the code.
+Configuration file: Settings people can change without code.
+Log file: The record of each run.
+# tech | Managing context
+*Context engineering: Choosing what the model sees at each step.
+*Compaction: Replacing old turns with a summary.
+*Context rot: Answers get worse when the context is long and messy.
+*Prompt caching: A repeated beginning costs less and is faster.
+Prefix stability: Keeping the beginning unchanged, so the cache works.
+Truncation: Cutting a long tool result, and saying so.
+Progressive disclosure: Show a short list first, and details only when asked.
+Scratchpad: A file where the agent keeps notes.
+Rules file: Project instructions the agent reads first, such as AGENTS.md or CLAUDE.md.
+Skill file: Instructions for one kind of task, loaded only when needed.
+Retrieval: Finding the right piece just in time.
+Token budget: How much each part may use.
+# tech | Control and safety
+*Sandbox: A closed place where commands cannot do harm.
+*Permission model: Which actions run, which ask, which are forbidden.
+Allowlist: Only what is on the list may run.
+*Prompt injection: Text in a file or page that tries to give orders.
+*Human in the loop: A person approves risky steps.
+Read-only mode: Look, but change nothing.
+Network policy: Which addresses the sandbox may reach.
+Secret scanning: Keeping keys out of prompts and logs.
+Hook: Your own code that runs before or after a tool.
+*Idempotency: Safe to run twice.
+Kill switch: Stops a run at once.
+# tech | Bigger designs
+*Subagent: A helper with its own context that returns only a result.
+*Orchestrator: Splits the work and joins the answers.
+*Handoff: Passing the task to another agent.
+Plan mode: Writing the plan before touching anything.
+Parallel tool calls: Several tools at once, when they do not depend on each other.
+Checkpoint: Saved state to return to.
+Git worktree: A second working folder of the same repository.
+Background task: Work that goes on while the loop continues.
+*MCP: An open standard for plugging tools into AI apps.
+*Verification loop: The agent runs a check and repairs until it passes.
+Model swap: Changing the model without changing the harness.
+# build | Measure it
+*SWE-bench: Real GitHub issues that an agent must repair.
+Terminal-Bench: Tasks an agent must finish in a terminal.
+*Eval: A repeatable test of quality.
+*Pass rate: The share of tasks that end correctly.
+*Variance: The same task can end differently. Run it several times.
+Ablation: Remove one part and measure what it was worth.
+Trace viewer: Shows each step, its time and its cost.
+Token cost per task: What one finished task costs.
+Failure category: A name for a kind of failure, so you can count it.
+Regression test: Proof that an old fault stays repaired.
+Baseline: The simple version you must beat.
+# build | Make it pleasant
+*Tool description: Words that teach the model when and how to use a tool.
+*Helpful error: A tool error that says what to do next.
+Retry with feedback: Send the error back, so the model can correct itself.
+Loop detection: Notice when the agent repeats itself.
+Steering: The user adds a word while the agent works.
+Interrupt: Stop now, keep the state.
+Resume: Continue an earlier run.
+Status line: One line that says what is happening.
+Diff review: Showing changes before they are kept.
+Undo: One step back to safety.
+Dry run: Show what would happen, without doing it.
+Sensible default: Works well before anybody changes a setting.
+# tech | More for interviews
+*Agent state: Everything a run needs in order to continue.
+*Attention: How a model decides which earlier words matter now.
+*Backoff: Waiting longer after each failed call.
+*Concurrency: Handling several runs in the same period.
+*Deterministic: Same input, same result. Your harness should be, even if the model is not.
+*Event sourcing: Saving each event, so any state can be rebuilt.
+*Headless mode: Running without a person or a screen.
+*Lost in the middle: Models often miss facts in the middle of a long context.
+*Memory: What is kept between runs, usually in files.
+*Middleware: Code between the loop and each tool call.
+*Minimal harness: The smallest loop that works. A good first project.
+*Provider abstraction: One interface for models from several companies.
+*Reasoning effort: How long the model may think before it answers.
+*Replay: Running a saved trace again to find a fault.
+*Reward hacking: Passing the test without doing the task, such as deleting the test.
+*Rate limit: How many calls you may make in a period.
+*Structured output: An answer in a fixed shape your code can read.
+*Test-time compute: Spending more work at answer time to get a better result.
+Computer use: The model looks at a screen and controls mouse and keyboard.
+Durable execution: A run that survives a restart.
+Fork: Copy a run at one point and try another way.
+REPL: Type a line, see the result, repeat.

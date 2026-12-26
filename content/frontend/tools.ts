@@ -57,3 +57,24 @@ export const repos: { name: string; repo: string; why: string; read: string }[] 
   { name: "Awesome design systems", repo: "alexpate/awesome-design-systems", why: "How big teams write down their rules", read: "Compare how two of them describe a button" },
   { name: "Playwright", repo: "microsoft/playwright", why: "Tests that act like a person", read: "Write one test for your best page" },
 ];
+
+/** Free videos. Titles and channels were read from YouTube. */
+export const videos: { id: string; name: string; line: string; list: { title: string; by: string; long: string; why: string; url: string }[] }[] = [
+  { id: "how", name: "How to learn", line: "Before you choose a course", list: [
+    { title: "How I would learn to code, if I could start over", by: "Namanh Kapur", long: "", why: "Choose an order and keep to it.", url: "https://www.youtube.com/watch?v=k9WqpQp8VSU" },
+    { title: "100+ web development things you should know", by: "Fireship", long: "", why: "Hear the keywords once, quickly. You will meet them again.", url: "https://www.youtube.com/watch?v=erEgovG9WBs" },
+  ] },
+  { id: "style", name: "Layout", line: "Where beginners lose the most time", list: [
+    { title: "Learn flexbox the easy way", by: "Kevin Powell", long: "", why: "The clearest start for rows and columns.", url: "https://www.youtube.com/watch?v=u044iM9xsWU" },
+    { title: "Learn CSS Grid the easy way", by: "Kevin Powell", long: "", why: "Watch it after flexbox, not before.", url: "https://www.youtube.com/watch?v=rg7Fvvl3taU" },
+  ] },
+  { id: "script", name: "JavaScript", line: "What interviews ask about", list: [
+    { title: "Namaste JavaScript", by: "Akshay Saini", long: "a playlist", why: "Closures, hoisting and the event loop, slowly and with drawings.", url: "https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP" },
+    { title: "What the heck is the event loop anyway?", by: "Philip Roberts, JSConf", long: "", why: "After this talk, async code makes sense.", url: "https://www.youtube.com/watch?v=8aGhZQkoFbQ" },
+  ] },
+  { id: "app", name: "React and more", line: "When plain JavaScript feels easy", list: [
+    { title: "Learn React JS, full beginner's tutorial", by: "freeCodeCamp", long: "", why: "You build while you watch.", url: "https://www.youtube.com/watch?v=x4rFhThSX04" },
+    { title: "Learn TypeScript, full tutorial", by: "freeCodeCamp", long: "", why: "Most job posts ask for it.", url: "https://www.youtube.com/watch?v=30LWjhZzg50" },
+    { title: "Complete guide to open source", by: "freeCodeCamp", long: "", why: "Your first pull request, step by step.", url: "https://www.youtube.com/watch?v=yzeVMecydCE" },
+  ] },
+];

@@ -1,0 +1,106 @@
+# need | The basics
+*Inference: Running a trained model to get an answer.
+Training: Teaching the model before that.
+*Token: A piece of a word.
+Prompt: The text that goes in.
+Weights: The learned numbers in the model.
+Parameter: One of those numbers. "7B" means seven billion.
+*GPU: A chip that does many small sums at once.
+*VRAM: The memory on the GPU. Often the first limit.
+Tensor: A table of numbers with any number of sides.
+Layer: One stage of the model.
+Model server: A program that keeps a model ready and answers requests.
+# need | What users feel
+*Latency: How long one request takes.
+*Throughput: How much work is finished each second.
+*Time to first token: How long until the first word appears.
+*Time per output token: The pace of the words after that.
+*Streaming: Sending words as they are made.
+Concurrent users: People asking at the same moment.
+Queue: Requests that wait for a place.
+Timeout: When you stop waiting.
+p50 and p99: The middle user's wait, and the wait that 99 of 100 stay under.
+Cost per million tokens: The usual price unit.
+Uptime: How much of the time it works.
+# need | The computer
+CPU: The general chip. It feeds the GPU.
+Memory bandwidth: How fast numbers reach the chip. Often the real limit.
+FLOPS: Sums per second.
+PCIe: The road between CPU and GPU.
+NVLink: A fast road between GPUs.
+Core: One worker inside a chip.
+Cache: Small, very fast memory.
+CUDA: NVIDIA's way to program its GPUs.
+PyTorch: The usual library for models.
+Container: The server and all it needs in one box.
+Benchmark: A fair, repeatable speed test.
+# tech | Inside a language model
+*Transformer: The design behind today's language models.
+*Attention: Each word looks at the earlier words that matter.
+*Multi-head attention: Several attentions side by side.
+*Prefill: Reading the prompt, all tokens together. Limited by sums.
+*Decode: Writing the answer, one token at a time. Limited by memory speed.
+*KV cache: Saved attention results, so old tokens are not worked out again.
+*Autoregressive: Each new token depends on all before it.
+*Positional encoding: Tells the model the order of words. RoPE is common.
+*Feed-forward network: The part of each layer that works on one token alone.
+*Mixture of experts: Only a few parts of the model work on each token.
+*Logits: Raw scores for each possible next token.
+*Softmax: Turns scores into chances.
+*Grouped-query attention: Heads share keys and values, so the KV cache is smaller.
+# tech | Making it faster
+*Continuous batching: New requests join as soon as others finish.
+*Static batching: Everybody waits for the longest answer.
+*PagedAttention: Stores the KV cache in small pages, so little memory is wasted.
+*Quantization: Fewer bits per number, for less memory and more speed.
+*INT8, INT4 and FP16: Common number sizes, from 4 to 16 bits.
+*Speculative decoding: A small model guesses, the large one checks several tokens at once.
+*Prefix caching: Reusing the work for a repeated beginning.
+*Flash attention: The same attention, arranged to move less data.
+*Kernel fusion: Joining several GPU steps into one.
+*Distillation: Teaching a small model to copy a large one.
+*Pruning: Removing parts that matter little.
+*Chunked prefill: Cutting a long prompt into parts, so others keep moving.
+*Disaggregated serving: Prefill and decode on different machines.
+Compilation: Turning the model into code for one chip.
+# tech | More than one GPU
+*Tensor parallelism: Each layer is split over several GPUs.
+*Pipeline parallelism: Each GPU has some of the layers.
+*Data parallelism: Each GPU has the whole model and its own requests.
+All-reduce: GPUs share their numbers and all get the sum.
+Interconnect: The roads between GPUs.
+Replica: One full copy of the server.
+Offloading: Moving parts to slower memory.
+KV cache transfer: Sending the cache between machines.
+Autoscaling: Adding and removing copies with demand.
+Load balancing: Sending each request to a good copy.
+Cache-aware routing: Sending a request to the copy that already knows its beginning.
+# build | Do the sums
+*Model memory: Parameters times bytes. 7 billion at 2 bytes is 14 GB.
+*KV cache size: Layers, heads, length and users multiplied. It grows with each token.
+*Compute-bound and memory-bound: Waiting for sums, or waiting for data.
+*Roofline model: A drawing that shows which of the two limits you.
+Utilization: How busy the GPU is. High can still be wasteful.
+*Amdahl's law: The part you cannot speed up sets the limit.
+Batch size trade-off: Bigger batches finish more, and make each user wait longer.
+Goodput: Work finished within the promised time.
+Little's law: People inside equals arrivals per second times seconds each stays.
+Profiling: Measuring where the time goes, before changing anything.
+Bottleneck: The slowest part. Only that one matters now.
+# build | Serve real people
+*SLO: The speed and quality you promise yourself.
+Admission control: Refuse early instead of failing late.
+Warm-up: Running a few requests before real ones.
+Cold start: The wait while a model loads.
+Rate limit: A cap per user.
+Structured decoding: Allowing only tokens that fit a fixed shape.
+*Sampling: How the next token is chosen: greedy, top-k or top-p.
+Quality check: Making sure a faster version still answers well.
+Fallback model: A smaller one when the large one is full.
+Canary release: A few users get the new version first.
+Observability: Numbers and traces that let you ask why.
+OpenAI-compatible API: The common shape of requests that most tools accept.
+On-device: Running on a phone or laptop.
+GGUF: A file format for models in llama.cpp.
+LoRA serving: One base model with many small add-ons.
+Tokens per watt: How much work you get from the power.

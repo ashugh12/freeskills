@@ -46,8 +46,8 @@ export const skills: Skill[] = [
     day: "Turn a design into a page that is fast, works on every screen and is easy to use.",
     foundations: [
       s("HTML and CSS for beginners", "freeCodeCamp, YouTube", "https://www.youtube.com/watch?v=dX8396ZmSPk", "Make your first page while you watch."),
+      s("Learn CSS", "Google, web.dev", "https://web.dev/learn/css", "Short modules with small tests. Made by the Chrome team."),
       s("The modern JavaScript tutorial", "javascript.info", "https://javascript.info/", "The language, from the first line to the hard parts."),
-      s("Learn web development", "MDN, by Mozilla", "https://developer.mozilla.org/en-US/docs/Learn_web_development", "The reference that working developers open every day."),
     ],
     ideas: [["Component", "A piece of the screen with its own look and behaviour, used again and again."], ["State", "What the page remembers right now, such as an open menu."], ["Rendering", "Turning code and data into what you see. It can happen on the server or in the browser."], ["Responsive layout", "One page that rearranges itself for any screen."], ["Accessibility", "It works with a keyboard and a screen reader too."], ["Core Web Vitals", "Three measures of how fast and steady a page feels."]],
     tools: [
@@ -366,7 +366,7 @@ export const skills: Skill[] = [
 
 export const skill = (slug: string) => skills.find((x) => x.slug === slug);
 /** The six steps on every skill page. */
-export const stages = [["foundations", "Foundations"], ["ideas", "Ideas"], ["tools", "Tools"], ["build", "Build"], ["hired", "Get hired"], ["grow", "Keep growing"]] as const;
+export const stages = [["words", "Keywords"], ["foundations", "Foundations"], ["ideas", "Ideas"], ["tools", "Tools"], ["build", "Build"], ["hired", "Get hired"], ["grow", "Keep growing"]] as const;
 export const stageId = (slug: string, stage: string) => `skill/${slug}/${stage}`;
 
 /** What someone chooses first. Each entry is a skill here or a branch in branches.ts. */
