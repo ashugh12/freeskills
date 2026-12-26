@@ -7,6 +7,7 @@ import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
 import { Continue } from "@/components/HomeMap";
 import { cards } from "@/content/cards";
+import { dailies } from "@/content/daily";
 import { areaDoors } from "@/lib/branch-tiles";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
@@ -32,7 +33,7 @@ export default function Learn() {
         ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
-      <ForYou cards={cards} doors={areaDoors}>
+      <ForYou cards={cards} doors={areaDoors} dailies={dailies}>
       <section className="start-here wrap" aria-labelledby="start-here">
         <Link href="/roles/everyday-ai/">
           <span className="start-pile" aria-hidden="true"><i>Your week, planned</i><i>That email, sent</i><i>The sheet, fixed</i></span>
