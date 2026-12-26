@@ -1,17 +1,23 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Burst } from "@/components/Burst";
+import { Qube } from "@/components/Qube";
 import { LearnCard } from "@/components/LearnCard";
 import type { Card } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
 
 type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode };
+const signs: Record<string, string> = {
+  foundations: "M3 20h12v8H3zM17 20h12v8H17zM10 10h12v8H10z", ideas: "M11 24h10M12 28h8M10 19a9 9 0 1 1 12 0c-1 1-1 2-1 5H11c0-3 0-4-1-5z", tools: "M20 4a7 7 0 0 0-6 10L4 24l4 4 10-10a7 7 0 0 0 10-6l-4 3-4-1-1-4z",
+  build: "M4 28h24M7 28V12h8v16M15 28V4h10v24M19 9h2M19 14h2M19 19h2", hired: "M4 11h24v16H4zM11 11V6h10v5M4 18h24", grow: "M16 29V13M16 19c-8 0-11-5-11-11 8 0 11 5 11 11zM16 14c0-6 4-9 11-9 0 7-4 9-11 9",
+};
+const says: Record<string, string> = { foundations: "Days, not months.", ideas: "Read three. Then rest.", tools: "Pick one. Skip the rest.", build: "Make it yours.", hired: "Turn the cards.", grow: "Fifteen minutes. That is all." };
+const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={signs[id]} /></svg>;
 
-/** One step on the screen at a time. Finished steps fill in. */
+/** A path with our cube on it. What is done stays small, the next stop is visible, the rest are only dots. */
 export function SkillSteps({ stages }: { stages: Stage[] }) {
   const done = useDone();
-  const [at, setAt] = useState(0);
-  const [just, setJust] = useState(false);
+  const [at, setAt] = useState(0), [hop, setHop] = useState(false);
   const top = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const t = setTimeout(() => {
@@ -27,21 +33,30 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
     setAt(i); history.replaceState(null, "", `#${stages[i].key}`);
     setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
   };
-  const s = stages[at], is = done.includes(s.id), next = stages[at + 1];
-  const finish = () => { if (!is) { toggleDone(s.id); setJust(true); setTimeout(() => setJust(false), 900); } if (next) go(at + 1); };
+  const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
+  const finish = () => {
+    if (hop) return;
+    if (!is) toggleDone(s.id);
+    setHop(true);
+    setTimeout(() => { setHop(false); if (next) go(at + 1); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620);
+  };
   return (
     <div className="steps" ref={top}>
-      <nav aria-label="Steps"><ol>{stages.map((x, i) => (
-        <li key={x.id}><button type="button" aria-current={i === at ? "step" : undefined} data-done={done.includes(x.id)} onClick={() => go(i)}><i aria-hidden="true">{done.includes(x.id) ? <svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11" /></svg> : i + 1}</i><span>{x.title}</span>{done.includes(x.id) && <span className="sr-only"> (done)</span>}</button></li>
-      ))}</ol></nav>
+      <nav aria-label="Steps"><ol className="walk">{stages.map((x, i) => {
+        const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || (i < at) ? "next" : "far";
+        return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? ", done" : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button>{i === at && <span className="walk-qube" data-flip={i > 2} aria-hidden="true"><Qube size={58} mood={hop || all ? "happy" : "calm"} /><em key={x.key}>{says[x.key]}</em></span>}</li>;
+      })}</ol></nav>
       <div className="step-panel" ref={panel}>
         {stages.map((x, i) => <section key={x.id} hidden={i !== at} aria-labelledby={`ask-${x.key}`}><h2 id={`ask-${x.key}`} data-ask tabIndex={-1}>{x.ask}</h2>{x.body}</section>)}
       </div>
-      <p className="step-foot">
-        {just && <Burst />}
-        <button type="button" className="button" onClick={finish} disabled={is && !next}>{next ? `${is ? "Next" : "Done. Next"}: ${next.title}` : is ? "All six steps done" : "Finish the last step"}</button>
+      <div className="onward-row">
+        <button type="button" className="onward" data-hop={hop} onClick={finish} disabled={is && !next}>
+          {hop && <Burst />}<Qube size={92} mood={is || hop ? "happy" : "calm"} />
+          <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All six steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
+          {next && <Sign id={next.key} />}
+        </button>
         {is && <button type="button" className="text-button" onClick={() => toggleDone(s.id)}>Not done yet</button>}
-      </p>
+      </div>
     </div>
   );
 }

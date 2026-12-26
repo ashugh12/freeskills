@@ -3,6 +3,8 @@
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
+import { aiTools, libs, repos } from "../content/frontend/tools";
+import { reads } from "../lib/reads";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
@@ -12,6 +14,10 @@ import { tracks } from "../content/tracks/index";
 const named = new Map<string, string>([
   ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
   ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
+  ...reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `frontend/${x.slug}: ${t}`])),
+  ...libs.map((l): [string, string] => [l.url, `frontend library: ${l.name}`]),
+  ...aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `frontend AI tool: ${t.name}`])),
+  ...repos.map((r): [string, string] => [`https://github.com/${r.repo}`, `frontend repo: ${r.name}`]),
   ...skills.flatMap((k) => k.tools.map((t): [string, string] => [t.url, `${k.slug}: ${t.name}`])),
 ]);
 const urls = [...new Set([

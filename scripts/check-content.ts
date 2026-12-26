@@ -5,6 +5,10 @@ import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { cards, plan, type Goal } from "../content/cards";
 import { branches } from "../content/branches";
+import { blanks, steps } from "../content/frontend/build";
+import { libs } from "../content/frontend/tools";
+import { notes } from "../content/foundation-notes";
+import { reads } from "../lib/reads";
 import { areas, skills } from "../content/skills";
 import { fields } from "../content/fields";
 import { jobs } from "../content/jobs";
@@ -65,6 +69,11 @@ for (const b of branches) {
   if (b.mix.length !== 2 || b.mix.some(([m]) => m === b.slug || !known.has(m))) problems.push(`${b.slug}: needs two others to mix with`);
 }
 if (known.size !== branches.length + skills.length) problems.push("two skills or branches share a slug");
+if (new Set(reads.map((r) => r.slug)).size !== reads.length) problems.push("two reading cards share a slug");
+for (const r of reads) { if (r.points.length < 3 || !r.hook || !r.what) problems.push(`${r.slug}: is incomplete`); for (const [, u] of r.links ?? []) if (!u.startsWith("https://")) problems.push(`${r.slug}: not https ${u}`); }
+for (const s of steps) for (const m of s.prompt.matchAll(/\{(\w+)\}/g)) if (!blanks.some((b) => b.id === m[1])) problems.push(`prompt ${s.id}: unknown blank ${m[1]}`);
+for (const l of libs) for (const o of l.on) if ((libs.find((x) => x.id === o)?.row ?? 99) >= l.row) problems.push(`${l.id}: must stand on a lower row than ${o}`);
+for (const k of skills) if (notes[k.slug]?.length !== 3) problems.push(`${k.slug}: needs study notes for its foundations`);
 const listed = areas.flatMap((a) => a.items);
 if ([...listed].sort().join() !== [...known].sort().join()) problems.push("every skill and branch must be in exactly one area");
 for (const k of skills) {

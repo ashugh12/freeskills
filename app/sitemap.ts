@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
 import { repoGuides } from "@/content/repo-guides";
+import { reads } from "@/lib/reads";
 import { skills } from "@/content/skills";
 import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
@@ -9,5 +10,5 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/learn/", "/earn/", "/jobs/", ...fields.map((f) => `/fields/${f.id}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)].map((p) => ({ url: site.url + p }));
+  return ["/", "/learn/", "/earn/", "/jobs/", ...fields.map((f) => `/fields/${f.id}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...reads.map((x) => `/tech/frontend/${x.slug}/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)].map((p) => ({ url: site.url + p }));
 }
