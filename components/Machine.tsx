@@ -27,7 +27,7 @@ export function Machine({ scene: s }: { scene: Scene }) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = stage.current!, c = canvas.current!, g = c.getContext("2d")!, at: Record<string, { x: number; y: number; r: number }> = {};
     let W = 0, H = 0, raf = 0, last = 0, due = 0, seen = false, tall = false;
-    const dots: Dot[] = [], ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a2c40";
+    const dots: Dot[] = [], ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#17171b";
     const measure = () => {
       const b = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio); if (!b.width) return;
       W = b.width; H = b.height; c.width = W * k; c.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); tall = W < 700;
@@ -72,7 +72,7 @@ export function Machine({ scene: s }: { scene: Scene }) {
       g.clearRect(0, 0, W, H); g.strokeStyle = "#c9cbd4"; g.lineWidth = 3; g.lineCap = "round"; g.setLineDash([0.1, 9]);
       const way = s.way.filter((id) => at[id]); g.beginPath(); way.forEach((id, i) => (i ? g.lineTo(at[id].x, at[id].y) : g.moveTo(at[id].x, at[id].y))); g.stroke(); g.setLineDash([]);
       const half = way.indexOf(s.nodes.find((n) => n.me)!.id);
-      for (const d of dots) { g.save(); g.translate(d.x, d.y); if (d.ink) g.rotate(d.spin); g.fillStyle = d.ink ? ink : d.at >= half && !d.stuck ? "#ffd481" : "#8ba3ef"; g.beginPath(); g.roundRect(-4.6, -4.6, 9.2, 9.2, 2.6); g.fill(); g.restore(); }
+      for (const d of dots) { g.save(); g.translate(d.x, d.y); if (d.ink) g.rotate(d.spin); g.fillStyle = d.ink ? ink : d.at >= half && !d.stuck ? "#6f62b5" : "#c8c0ec"; g.beginPath(); g.roundRect(-4.6, -4.6, 9.2, 9.2, 2.6); g.fill(); g.restore(); }
     };
     const frame = (now: number) => { raf = 0; const dt = Math.min(40, now - (last || now)); last = now; step(dt / 2); step(dt / 2); paint(); if (seen) raf = requestAnimationFrame(frame); };
     measure();

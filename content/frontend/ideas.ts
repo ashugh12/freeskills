@@ -59,7 +59,7 @@ export const packs: Pack[] = [
     { slug: "design-tokens", title: "Lock the choices", hook: "Name each colour, size and speed once.",
       what: "Tokens are named design decisions. Without them AI invents a new grey in every file. With them, the tenth screen still looks like the first.",
       points: ["Name by job, not by look: surface, text, accent, danger.", "Keep few: about 6 colours, 6 text sizes, 8 spaces, 3 corners, 3 speeds.", "Put them in one file and tell AI to use nothing else.", "Add a short rules file that your AI tool reads every time."],
-      copy: { label: "Tokens in plain CSS", text: ":root {\n  --surface: #ffffff;\n  --text: #17171b;\n  --quiet: #5b5c66;\n  --accent: #ffc61a;\n  --space-s: 8px;\n  --space-m: 16px;\n  --space-l: 48px;\n  --corner: 16px;\n  --quick: 160ms;\n  --calm: 420ms;\n}" },
+      copy: { label: "Tokens in plain CSS", text: ":root {\n  --surface: #ffffff;\n  --text: #17171b;\n  --quiet: #5b5c66;\n  --accent: #9f92de;\n  --space-s: 8px;\n  --space-m: 16px;\n  --space-l: 48px;\n  --corner: 16px;\n  --quick: 160ms;\n  --calm: 420ms;\n}" },
       mistake: "Naming a token blue-500. The day it turns green, the name lies.", tryIt: "Count the different greys in your project. Get it down to three." },
     { slug: "critique-loop", title: "Critique, then ask again", hook: "The first answer is a draft.",
       what: "Good results come from the third round, not from a longer first prompt. Look at the real screen, name one problem precisely, and ask for one change.",

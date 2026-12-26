@@ -40,7 +40,7 @@ export default function Earn() {
       <section aria-labelledby="plan">
         <h2 id="plan">Your first paying customer</h2>
         <p className="muted">Most of this happens away from the screen. Tap a step to look inside.</p>
-        <QuestMap mapId="earn" steps={plan} color="#0b6b43" remember={false} />
+        <QuestMap mapId="earn" steps={plan} color="#6558ad" remember={false} />
       </section>
 
       <section aria-labelledby="ways">

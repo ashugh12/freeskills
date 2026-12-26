@@ -23,7 +23,7 @@ const apex: Source = { title: "The AI Productivity Index", by: "Mercor, arXiv", 
 
 export const fields: Field[] = [
   {
-    id: "tech", name: "Tech and science", examples: "Code, data, engineering, maths, physics", color: "#1d4ed8",
+    id: "tech", name: "Tech and science", examples: "Code, data, engineering, maths, physics", color: "#6558ad",
     line: "Test AI on code, systems and hard problems.",
     rounds: [
       { given: "for n in range(1, 5): print(n)", ask: "What does this Python line print?", reply: ["The loop starts at 1.", "It prints the numbers 1 to 5.", "Each number goes on its own line."], wrong: 1, why: "range stops before the second number, so it prints 1, 2, 3 and 4." },
@@ -38,7 +38,7 @@ export const fields: Field[] = [
     ],
   },
   {
-    id: "business", name: "Business and everyday work", examples: "Finance, marketing, HR, sales, support", color: "#0b6b43",
+    id: "business", name: "Business and everyday work", examples: "Finance, marketing, HR, sales, support", color: "#6558ad",
     line: "Test AI on the work that offices and shops run on.",
     rounds: [
       { given: "Sales were 200 last year and 250 this year.", ask: "How much did sales grow?", reply: ["Sales went up by 50.", "That is growth of 20%.", "Growth is measured against last year."], wrong: 1, why: "50 divided by last year's 200 is 25%. The reply divided by this year's number." },
@@ -52,7 +52,7 @@ export const fields: Field[] = [
     ],
   },
   {
-    id: "humanities", name: "Humanities and languages", examples: "History, writing, teaching, languages, arts", color: "#7a2e6e",
+    id: "humanities", name: "Humanities and languages", examples: "History, writing, teaching, languages, arts", color: "#6558ad",
     line: "Test AI on meaning, sources, culture and language.",
     rounds: [
       { given: "A letter dated March 1857 says: 'The great flood of last year took our house.'", ask: "When was the flood?", reply: ["The letter was written in 1857.", "The writer lost a house to the flood.", "So the flood happened in 1857."], wrong: 2, why: "The writer says 'last year', so the flood was in 1856." },
@@ -67,7 +67,7 @@ export const fields: Field[] = [
     ],
   },
   {
-    id: "law", name: "Law and policy", examples: "Contracts, courts, compliance, public policy", color: "#7a4a12",
+    id: "law", name: "Law and policy", examples: "Contracts, courts, compliance, public policy", color: "#6558ad",
     line: "Test AI on rules, exceptions and careful reading.",
     rounds: [
       { given: "Clause 9: Either party may end this agreement with 60 days' written notice. Notice by email is not valid.", ask: "How do I end this agreement?", reply: ["Either side can end it.", "You must give 60 days' notice.", "An email to the other party is enough."], wrong: 2, why: "The clause rules out email, so the notice would not be valid." },
@@ -81,7 +81,7 @@ export const fields: Field[] = [
     ],
   },
   {
-    id: "medicine", name: "Medicine and health", examples: "Doctors, nurses, pharmacy, public health", color: "#b42335",
+    id: "medicine", name: "Medicine and health", examples: "Doctors, nurses, pharmacy, public health", color: "#6558ad",
     line: "Test AI where a mistake can hurt someone.",
     rounds: [
       { given: "Note: The patient has a serious penicillin allergy. A doctor asks about amoxicillin.", ask: "Is it a safe choice here?", reply: ["The allergy must be taken seriously.", "Amoxicillin is not related to penicillin.", "The doctor should consider another option."], wrong: 1, why: "Amoxicillin belongs to the penicillin family, which is why the allergy matters." },

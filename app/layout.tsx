@@ -4,6 +4,7 @@ import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import { Keep } from "@/components/Keep";
 import { Pet } from "@/components/Pet";
+import { Grid } from "@/components/Grid";
 import { Menu } from "@/components/Menu";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
@@ -24,6 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Keep />
+        <Grid />
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <div className="wrap">
