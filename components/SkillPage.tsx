@@ -1,5 +1,4 @@
 import { Away } from "@/components/Away";
-import { BranchIcon } from "@/components/BranchIcon";
 import Link from "@/components/Go";
 import { SkillSteps, Today, Upcoming } from "@/components/SkillSteps";
 import { cards } from "@/content/cards";
@@ -8,6 +7,9 @@ import { notes, type Note } from "@/content/foundation-notes";
 import { tile } from "@/lib/branch-tiles";
 import { AiWork } from "@/components/AiWork";
 import { BackendHero, backendBody, OtherLang } from "@/components/BackendPage";
+import { bodyOf, DeepHero } from "@/components/DeepPage";
+import { Icon3D } from "@/components/Icon3D";
+import { deeps } from "@/content/deep";
 import { deepBody, FrontendHero } from "@/components/FrontendPage";
 import { Reader } from "@/components/Reader";
 
@@ -20,7 +22,7 @@ const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; ta
 export function SkillPage({ k }: { k: Skill }) {
   const area = areas.find((a) => a.items.includes(k.slug))!;
   const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
-  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), deep = k.slug === "frontend" || k.slug === "backend", back = k.slug === "backend";
+  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), back = k.slug === "backend", more = deeps[k.slug], deep = k.slug === "frontend" || back || !!more;
   const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
     foundations: [`Done in ${days} days, not months`, <div key="f"><p className="lead days">Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</p><Sources list={k.foundations} numbered take={take} />{back && <OtherLang />}<p className="fine">The days are our estimate for a beginner. Yours may differ.{deep && " AI can write the code for you, but you need this much to know when it is wrong."}</p></div>],
     ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
@@ -45,7 +47,7 @@ export function SkillPage({ k }: { k: Skill }) {
     grow: ["Get a little better every day", <div key="g">
       <Today slug={k.slug} tasks={k.daily} />
       <h3 className="sub">Add this skill next</h3>
-      <ul className="nexts">{k.next.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><BranchIcon slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
+      <ul className="nexts">{k.next.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Icon3D slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
       <h3 className="sub">People to follow on X</h3>
       <ul className="folk">{k.people.map(([name, handle, why]) => <li key={handle}><Out url={`https://x.com/${handle}`}><i aria-hidden="true">{name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</i><span><strong>{name}</strong><span>{why}</span></span></Out></li>)}</ul>
       <p className="fine">Do not ask for a job in the first message. Reply to one post with something useful you tried.</p>
@@ -53,11 +55,11 @@ export function SkillPage({ k }: { k: Skill }) {
       <Sources list={k.letters} />
     </div>],
   };
-  if (deep) Object.assign(body, (back ? backendBody : deepBody)({ k, compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
+  if (deep) Object.assign(body, (more ? (x: { compete: React.ReactNode; certificates: React.ReactNode }) => bodyOf({ slug: k.slug, d: more, ...x }) : back ? backendBody : (x: { compete: React.ReactNode; certificates: React.ReactNode }) => deepBody({ k, ...x }))({ compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
   return (
     <div className="skill wrap">
-      {deep ? <>{back ? <BackendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : <FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} />}<Reader skill={k.slug} /></> : <header>
-        <BranchIcon slug={k.slug} />
+      {deep ? <>{more ? <DeepHero slug={k.slug} name={k.name} d={more} area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : back ? <BackendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : <FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} />}<Reader skill={k.slug} /></> : <header>
+        <Icon3D slug={k.slug} big />
         <div>
           <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>
           <h1>{k.name}</h1>
