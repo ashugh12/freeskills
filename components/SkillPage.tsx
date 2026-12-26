@@ -1,0 +1,62 @@
+import { BranchIcon } from "@/components/BranchIcon";
+import Link from "@/components/Go";
+import { SkillSteps, Today, Upcoming } from "@/components/SkillSteps";
+import { cards } from "@/content/cards";
+import { areas, stageId, stages, type Skill, type Src } from "@/content/skills";
+import { tile } from "@/lib/branch-tiles";
+
+const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+const Sources = ({ list, numbered }: { list: Src[]; numbered?: boolean }) => {
+  const rows = list.map((r) => <li key={r.url + r.title}><h3><Out url={r.url}>{r.title}</Out></h3><p>{r.line}</p>{r.note && <p className="src-note">{r.note}</p>}<p className="src-by">{r.by}</p></li>);
+  return numbered ? <ol className="srcs numbered">{rows}</ol> : <ul className="srcs">{rows}</ul>;
+};
+
+export function SkillPage({ k }: { k: Skill }) {
+  const area = areas.find((a) => a.items.includes(k.slug))!;
+  const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
+  const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
+    foundations: ["Start with these three, in order", <Sources key="f" list={k.foundations} numbered />],
+    ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
+    tools: ["The tools, and how they work", <ul key="t" className="kit">{k.tools.map((t) => <li key={t.name}><h3><Out url={t.url}>{t.name}</Out></h3><p>{t.use}</p><p className="kit-how"><b>How it works.</b> {t.how}</p></li>)}</ul>],
+    build: ["Build one thing, then compete", <div key="b">
+      <div className="make"><h3>{k.build.title}</h3><p>{k.build.text}</p>{k.ours && <Link href={k.ours.href}>{k.ours.title}</Link>}</div>
+      <h3 className="sub">Test yourself against others</h3>
+      <Sources list={[k.compete]} />
+      <Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} />
+    </div>],
+    hired: ["Get paid for it", <div key="h">
+      <h3 className="sub">Search for these titles</h3>
+      <ul className="titles">{k.jobs.titles.map((t) => <li key={t}><Out url={search(t)}>{t}</Out></li>)}</ul>
+      <p className="fine">Each one opens a live LinkedIn search. Also look at <Out url="https://www.ycombinator.com/jobs/role/software-engineer">startup jobs on Y Combinator</Out> and the monthly <Out url="https://news.ycombinator.com/submitted?id=whoishiring">Who is hiring thread</Out>.</p>
+      {k.jobs.more && <Sources list={k.jobs.more} />}
+      <h3 className="sub">What job posts often ask for</h3>
+      <ul className="asks">{k.jobs.ask.map((a) => <li key={a}>{a}</li>)}</ul>
+      <h3 className="sub">Certificates worth having</h3>
+      <Sources list={k.certificates} />
+    </div>],
+    grow: ["Get a little better every day", <div key="g">
+      <Today slug={k.slug} tasks={k.daily} />
+      <h3 className="sub">Add this skill next</h3>
+      <ul className="nexts">{k.next.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><BranchIcon slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>
+      <h3 className="sub">People to follow on X</h3>
+      <ul className="folk">{k.people.map(([name, handle, why]) => <li key={handle}><Out url={`https://x.com/${handle}`}><i aria-hidden="true">{name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</i><span><strong>{name}</strong><span>{why}</span></span></Out></li>)}</ul>
+      <p className="fine">Do not ask for a job in the first message. Reply to one post with something useful you tried.</p>
+      <h3 className="sub">Newsletters to read</h3>
+      <Sources list={k.letters} />
+    </div>],
+  };
+  return (
+    <div className="skill wrap">
+      <header>
+        <BranchIcon slug={k.slug} />
+        <div>
+          <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>
+          <h1>{k.name}</h1>
+          <p className="lead">{k.line}</p>
+          <p className="day"><b>A normal day.</b> {k.day}</p>
+        </div>
+      </header>
+      <SkillSteps stages={stages.map(([key, title]) => ({ key, title, id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
+    </div>
+  );
+}

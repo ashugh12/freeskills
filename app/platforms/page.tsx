@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { formatDate } from "@/components/Lesson";
 import { SignedUp } from "@/components/SignedUp";
 import { hasReferrals, platforms, roleSample } from "@/content/platforms";

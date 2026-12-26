@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Go";
 import { DoneMark } from "@/components/Progress";
 import { repoGuides } from "@/content/repo-guides";
 import type { Repo } from "@/content/repos";

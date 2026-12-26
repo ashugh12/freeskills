@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mark } from "@/components/Mark";
 import { Burst } from "@/components/Burst";

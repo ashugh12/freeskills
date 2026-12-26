@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LearnCard, MiniCard } from "@/components/LearnCard";
-import { BranchTiles, type Tile } from "@/components/Branches";
+import { Doors, type Door } from "@/components/Branches";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
 const KEY = "freeskills-you";
@@ -16,7 +16,7 @@ const words: Record<string, string> = { tech: "Tech and science", business: "Bus
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, tiles, children }: { cards: Card[]; tiles: Tile[]; children: ReactNode }) {
+export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[]; children: ReactNode }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState("");
@@ -68,12 +68,12 @@ export function ForYou({ cards, tiles, children }: { cards: Card[]; tiles: Tile[
 
   if (ready) {
     const first = chosen[0]?.kind === "map" ? chosen[0] : null;
-    // Someone who does not code gets the branches first, because most of our maps need code.
+    // Someone who does not code gets the skills first, because most of our maps need code.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
-        <h2 id="your-branch">Which branch is yours?</h2>
-        <p>Five trusted sources for each, in order.</p>
-        <BranchTiles tiles={tiles} small />
+        <h2 id="your-branch">Pick one skill to get good at</h2>
+        <p>Start with the area. Then choose one skill and take it step by step.</p>
+        <Doors doors={doors} />
       </section>
     );
     return (

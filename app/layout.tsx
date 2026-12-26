@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import { Keep } from "@/components/Keep";
 import { Menu } from "@/components/Menu";
 import { Mark } from "@/components/Mark";
 import { site } from "@/lib/site";
@@ -19,6 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
+        <Keep />
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <div className="wrap">

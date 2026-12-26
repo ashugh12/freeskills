@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { useState, type ReactNode } from "react";
 
 const ink = { fill: "none", stroke: "#17171b", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;

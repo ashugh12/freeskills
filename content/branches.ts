@@ -150,5 +150,4 @@ export const branches: Branch[] = [
 
 /** Day when every address was last tested by hand and by the link check. */
 export const branchesTested = "26 December 2026";
-export const branch = (slug: string) => branches.find((b) => b.slug === slug)!;
 export const stepId = (b: Branch, s: BranchStep) => `tech/${b.slug}/${s.kind}`;

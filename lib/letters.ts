@@ -10,11 +10,11 @@ export function createLetters(root: HTMLElement): Letters {
     // offsetLeft ignores the transform, so this is always the resting place.
     all.forEach((l) => { const p = l.el.offsetParent as HTMLElement, q = p.getBoundingClientRect(); l.hx = q.left - base.left + l.el.offsetLeft + l.el.offsetWidth / 2; l.hy = q.top - base.top + l.el.offsetTop + l.el.offsetHeight / 2; });
   };
-  const show = (l: Letter) => { l.hidden = false; l.el.style.opacity = "1"; };
+  const show = (l: Letter) => { l.hidden = false; l.el.style.color = ""; };
   measure();
   return {
     measure,
-    hide: () => all.forEach((l) => { Object.assign(l, { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, still: true, hidden: true }); l.el.style.opacity = "0"; paint(l); }),
+    hide: () => all.forEach((l) => { Object.assign(l, { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, still: true, hidden: true }); l.el.style.color = "var(--pale)"; paint(l); }),
     settle: () => all.forEach((l) => { Object.assign(l, { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, still: true }); show(l); paint(l); }),
     trace: (line, x, right) => all.forEach((l) => {
       if (!l.hidden || l.line > line || (l.line === line && (right ? l.hx > x : l.hx < x))) return;

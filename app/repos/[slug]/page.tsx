@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { Answer } from "@/components/Answer";
 import { Code } from "@/components/Code";
 import { formatDate } from "@/components/Lesson";

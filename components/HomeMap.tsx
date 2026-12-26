@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Go";
 import { useEffect, useState, type CSSProperties } from "react";
 import { isDone } from "@/components/QuestMap";
 import { readLastMap } from "@/lib/last-map";
