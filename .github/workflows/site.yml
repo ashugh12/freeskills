@@ -31,9 +31,45 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_ORIGIN: ${{ steps.pages.outputs.origin }}
       - run: npm run check
+      # GitHub can serve a new page a moment before the new files it needs, and then remembers "not found".
+      # So the new files go out first, beside the old pages. The new pages follow.
+      - name: Get the last published site
+        uses: actions/cache/restore@v4
+        with:
+          path: last
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-
+      - name: Prepare both steps
+        id: two
+        run: |
+          mkdir -p keep && cp -r out keep/
+          if [ -f last/out/index.html ]; then
+            mkdir first && cp -r last/out/. first/ && cp -r out/_next/. first/_next/
+            cp -rn last/out/_next/static/. out/_next/static/ || true
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.two.outputs.ready == 'yes'
+        with:
+          name: files-first
+          path: first
+      - name: Deploy the new files
+        if: steps.two.outputs.ready == 'yes'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: files-first
+      - name: Let them reach every server
+        if: steps.two.outputs.ready == 'yes'
+        run: sleep 45
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - run: rm -rf last && mv keep last
+      - name: Remember this site for next time
+        uses: actions/cache/save@v4
+        with:
+          path: last
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
