@@ -1,0 +1,98 @@
+Force: धक्का या खिंचाव।
+Mass and weight: कितना पदार्थ है, और gravity उसे कितना खींचती है।
+Newton's laws: चलती चीज़ चलती रहती है, force से acceleration मिलता है, और हर धक्के का वापसी धक्का होता है।
+Torque: घुमाने वाला force: force गुणा दूरी।
+Work: Force गुणा जितनी दूरी चली।
+Power: हर second का work।
+Energy: जिससे काम हो सके। रूप बदलती है, कभी ख़त्म नहीं होती।
+Friction: Force जो फिसलने का विरोध करता है।
+Speed and velocity: कितना तेज़, और किस दिशा में कितना तेज़।
+Acceleration: Velocity कितनी जल्दी बदलती है।
+Free body diagram: एक हिस्सा अकेला बनाया हुआ, उस पर लगे हर force के साथ।
+Shaft: घूमती छड़ जो power ले जाती है।
+Bearing: Shaft को कम friction में घूमने देता है।
+Gear: दाँतों वाला पहिया जो speed और torque बदलता है।
+Belt and chain: दो shafts के बीच power ले जाते हैं।
+Spring: मुड़ने या दबने पर energy जमा करती है।
+Bolt: ऐसे parts जोड़ता है जिन्हें फिर खोलना हो।
+Weld: धातु को पिघलाकर जोड़ता है।
+Key: छोटा टुकड़ा जो gear को shaft से जकड़ देता है।
+Clutch: Engine और load को जोड़ता और अलग करता है।
+Brake: हरकत को गर्मी में बदलता है।
+Cam: घूमने को सोची हुई हरकत में बदलता है।
+Piston: Cylinder में फिसलता है और pressure लेता या देता है।
+CAD: Computer पर parts बनाना।
+Tolerance: Size perfect से कितना दूर हो सकता है।
+Lathe: Part घूमता है और tool काटता है।
+Milling: Tool घूमता है और part चलता है।
+Drilling: गोल छेद बनाता है।
+Casting: पिघली धातु को साँचे में डालना।
+Forging: गर्म धातु को force से आकार देना।
+CNC: Machine जो program के हिसाब से चलती है।
+3D printing: Part को परत दर परत बनाना।
+Prototype: पहला असली version, सीखने के लिए बना।
+Workshop safety: चश्मा पहनें, घूमते tools के पास दस्ताने नहीं, stop button कहाँ है जानें।
+Stress: Force भाग area।
+Strain: लंबाई का बदलाव भाग पहली लंबाई।
+Hooke's law: एक सीमा तक stress, strain के साथ-साथ बढ़ता है।
+Young's modulus: Material कितना कड़ा है।
+Stress-strain curve: दिखाता है: वापस लौटना, yield, सबसे ज़्यादा मज़बूती और टूटना।
+Yield and ultimate strength: जहाँ से मुड़ा ही रह जाता है, और ज़्यादा से ज़्यादा जितना सह सकता है।
+Ductile and brittle: टूटने से पहले मुड़ता है, या अचानक टूट जाता है।
+Hardness and toughness: खरोंच का विरोध, या दरार और चोट का विरोध।
+Fatigue: बहुत सारे छोटे loads के बाद टूटना।
+Stress concentration: Stress कोनों और छेदों पर जमा हो जाता है।
+Factor of safety: मज़बूती भाग जितने load की उम्मीद है।
+Von Mises stress: एक number जो बताए कि ductile part yield करेगा या नहीं।
+Bending moment: Beam के अंदर का मोड़ने वाला असर।
+Torsion: लंबाई के साथ मरोड़।
+Buckling: पतला column बगल में मुड़ जाता है।
+Creep: Load के नीचे धीरे-धीरे खिंचना, गर्मी में और तेज़।
+First law of thermodynamics: Energy कभी ख़त्म नहीं होती, बस जगह या रूप बदलती है।
+Second law of thermodynamics: गर्मी अपने आप गर्म से ठंडे की तरफ़ जाती है, उल्टी नहीं।
+Entropy: Energy कितनी बिखरी है। बंद system में यह कभी घटती नहीं।
+Enthalpy: अंदर की energy + pressure गुणा volume।
+Carnot efficiency: कोई heat engine ज़्यादा से ज़्यादा कितना अच्छा हो सकता है।
+Otto and Diesel cycle: Spark से ईंधन जलता है, या दबी हुई गर्म हवा से।
+Rankine cycle: Steam power plant कैसे चलता है।
+Conduction, convection and radiation: गर्मी ठोस से, चलते fluid से, या किरणों से जाती है।
+Heat exchanger: दो fluids के बीच गर्मी पहुँचाता है, जो आपस में नहीं मिलते।
+COP: पहुँचाई गई गर्मी भाग लगा हुआ work, fridge और heat pump के लिए।
+Two-stroke and four-stroke: हर चक्कर में power, या हर दूसरे चक्कर में।
+Viscosity: Fluid कितना गाढ़ा है।
+Reynolds number: बताता है कि बहाव शांत है या उथल-पुथल वाला।
+Laminar and turbulent flow: शांत परतों में, या घुलता-घूमता हुआ।
+Bernoulli's equation: तेज़ बहाव में pressure कम होता है।
+Cavitation: Pump में बुलबुले जो फूटकर उसे नुकसान पहुँचाते हैं।
+Pump and compressor: Liquid चलाता है, या gas को दबाता है।
+Turbine: चलते fluid से energy लेती है।
+Natural frequency: वह ताल जिस पर कोई चीज़ हिलना चाहती है।
+Resonance: उसी ताल पर छोटे धक्के बड़े हो जाते हैं।
+Damping: जो हिलना कम कर दे।
+Degrees of freedom: कितने तरीकों से हिल सकता है।
+Governor and flywheel: एक औसत speed सँभालता है, दूसरा हर चक्कर को एक सा रखता है।
+Balancing: घूमते part का हिलना ख़त्म करना।
+GD&T: निशान जो बताते हैं कि shape कितना सटीक होना चाहिए।
+Fit: छेद और shaft के बीच clearance, transition या interference।
+Design for manufacture: ऐसे shapes जिन्हें बनाना आसान और सस्ता हो।
+Design for assembly: कम parts, जो सिर्फ़ एक ही तरह से जुड़ें।
+Finite element analysis: Stress निकालने के लिए part को छोटे टुकड़ों में काटना।
+CFD: Computer पर बहाव निकालना।
+Mesh: वही छोटे टुकड़े। जहाँ stress जल्दी बदले, वहाँ और छोटे।
+FMEA: लिखो कि यह कैसे fail हो सकता है, कितना बुरा होगा, और आप क्या करेंगे।
+Bill of materials: हर part, कितने और कितने के।
+Exploded view: Drawing जिसमें parts अलग-अलग खींचकर दिखाए हों।
+Material selection: मज़बूत, हल्का, सस्ता: सही दो चुनें।
+Surface finish: कितना चिकना है, और उसकी कीमत क्या है।
+Predictive maintenance: Sensors की मदद से टूटने से ठीक पहले मरम्मत।
+Lean: वह काम हटाओ जिससे कुछ नहीं जुड़ता।
+Six Sigma: जिससे नतीजे बदलते रहते हैं, उसे ढूँढकर हटाओ।
+Kaizen: हमेशा छोटे-छोटे सुधार।
+Actuator: Signal को हरकत में बदलता है।
+PLC: मज़बूत computer जो machines चलाता है।
+Hydraulics and pneumatics: Liquid से force, या हवा से।
+Digital twin: Model जो असली machine के साथ-साथ चलता है।
+Reverse engineering: बनी हुई चीज़ को देखकर सीखना।
+Test rig: ढाँचा जो एक ही load कई बार दोहराए।
+Root cause: सच में fail क्यों हुआ।
+Life cycle: कच्चे माल से कबाड़ तक।

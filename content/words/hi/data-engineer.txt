@@ -1,0 +1,104 @@
+Database: Data को सुरक्षित रखता है और जल्दी ढूँढ देता है।
+Table: एक तरह की चीज़ों की जानकारी, rows और columns में।
+Row and column: एक record, और हर record की एक जानकारी।
+Schema: Data का सोचा हुआ ढाँचा।
+Primary key: वह value जिससे एक row पहचानी जाती है।
+Foreign key: वह value जो दूसरी table की किसी row की तरफ़ इशारा करती है।
+CSV: Text में एक सादी table।
+JSON: एक के अंदर एक data, text के रूप में।
+Parquet: File जो data को column के हिसाब से रखती है। छोटी, और पढ़ने में तेज़।
+Structured and unstructured data: Table में बैठता है, या नहीं बैठता, जैसे photos।
+Null: कोई value नहीं।
+SELECT: Columns चुनो।
+WHERE: कुछ rows रखो।
+GROUP BY: हर group का एक नतीजा।
+HAVING: गिनने के बाद कुछ groups रखो।
+Inner join: सिर्फ़ वे rows जो दोनों तरफ़ मिलती हैं।
+Left join: बाईं table की सारी rows, और जहाँ मेल हो वहाँ दाईं भी।
+Aggregate: कई rows से एक number, जैसे जोड़।
+Subquery: सवाल के अंदर सवाल।
+CTE: Query की शुरुआत में नाम वाला step, WITH के साथ।
+Union: एक नतीजे के नीचे दूसरा रखना।
+Distinct: दोहराई हुई rows हटाना।
+Source: जहाँ से data आता है।
+Pipeline: Steps जो data को ले जाते और बदलते हैं।
+ETL: निकालो, बदलो, फिर load करो।
+ELT: पहले load करो, warehouse के अंदर बदलो।
+Ingestion: Data को अंदर लाना।
+Transformation: साफ़ करना और नया आकार देना।
+Batch: बहुत सी rows एक साथ, जैसे हर रात।
+Streaming: हर event, जैसे ही वह हो।
+Schedule: Pipeline कब चलती है।
+Dashboard: फ़ैसला लेने वालों के लिए numbers का page।
+Python: SQL के साथ चलने वाली आम language।
+Window function: आसपास की rows पर जोड़ या rank, उन्हें एक किए बिना।
+ROW_NUMBER, RANK and DENSE_RANK: Values बराबर हों, तो rows को number देने के तीन तरीके।
+LAG and LEAD: पिछली या अगली row की value।
+Partition by: हर group के लिए नए सिरे से शुरू।
+Index: सहायक जो rows जल्दी ढूँढता है।
+Execution plan: Database जो steps लेगा।
+Self join: Table का खुद से join।
+Cross join: हर row, हर row के साथ।
+UNION and UNION ALL: दोहराव हटाओ, या रहने दो। ALL तेज़ है।
+WHERE and HAVING: Group बनाने से पहले, और बाद में।
+DELETE, TRUNCATE and DROP: कुछ rows हटाओ, सारी rows हटाओ, या table ही हटा दो।
+Deduplication: कई बराबर rows में से एक रखना।
+Pivot: Rows को columns में बदलना।
+Data warehouse: पूरी company के सवालों के लिए एक जगह।
+Data lake: हर तरह की कच्ची files।
+Lakehouse: Lake की files, जिनके ऊपर tables और transactions हों।
+OLTP and OLAP: बहुत से छोटे बदलाव, या थोड़े से बड़े सवाल।
+Star schema: बीच में एक fact table, और चारों तरफ़ उसकी जानकारी।
+Fact table: जो हुआ, जैसे sales।
+Dimension table: कौन, क्या, कहाँ और कब।
+Snowflake schema: Star, जिसकी जानकारी और टुकड़ों में बँटी हो।
+Slowly changing dimension: जानकारी बदलने पर पुराना इतिहास भी रखना।
+Normalization and denormalization: एक बार रखो, या speed के लिए दोहराओ।
+Grain: एक row का मतलब क्या है। सबसे पहले यही तय करें।
+Surrogate key: Id जो आपने बनाई, source ने नहीं।
+Columnar storage: Column के हिसाब से रखा data, जोड़ के लिए अच्छा।
+Medallion: Bronze कच्चा, silver साफ़, gold तैयार।
+Partitioning: Table को तारीख़ या जगह से बाँटना, ताकि query कम पढ़े।
+Clustering: मिलती-जुलती rows को पास रखना।
+Spark: एक बड़े काम को कई machines से करता है।
+Shuffle: Rows को machines के बीच हिलाना। अक्सर सबसे धीमा हिस्सा।
+Data skew: एक ही machine को ज़्यादातर rows मिल जाती हैं।
+Broadcast join: छोटी table को हर machine पर भेज दो।
+Lazy evaluation: नतीजे की ज़रूरत पड़ने तक कुछ नहीं चलता।
+Kafka: Events का टिकाऊ log, जिसे कई programs पढ़ सकें।
+Topic, partition and offset: Stream का नाम, उसके हिस्से, और उसमें आपकी जगह।
+Consumer group: Programs जो पढ़ने का काम बाँट लेते हैं।
+Exactly once: हर event एक ही बार गिना जाए, गड़बड़ के बाद भी।
+Watermark: देर से आने वाले events का कितना इंतज़ार करना है।
+Tumbling and sliding window: एक के बाद एक समय के टुकड़े, या एक-दूसरे पर चढ़े हुए।
+Change data capture: Database का हर बदलाव आगे भेजना।
+Apache Iceberg: Lake की files के लिए खुला table format।
+Idempotency: दो बार चलाने पर भी वही नतीजा।
+Backfill: Pipeline को पुरानी तारीख़ों के लिए चलाना।
+Incremental load: सिर्फ़ नई और बदली हुई rows।
+DAG: Steps और arrows, बिना किसी गोल चक्कर के। Airflow का plan।
+Orchestration: Steps को क्रम से चलाना, fail हो तो दोबारा।
+Data quality test: एक नियम, जैसे कोई id ख़ाली न हो।
+Freshness: सबसे नई row कितनी पुरानी है।
+Schema evolution: पढ़ने वालों को तोड़े बिना ढाँचा बदलना।
+Data contract: Source अपने data के बारे में क्या वादा करता है।
+Lineage: कोई number कहाँ से आया।
+Dead letter table: टूटी हुई rows यहाँ जाती हैं, ताकि उन्हें देखा जा सके।
+Atomic publish: पढ़ने वालों को पुरानी table दिखे या नई, आधी कभी नहीं।
+Late-arriving data: कल की rows जो आज आईं।
+Metric definition: Active user जैसे number का एक ही लिखा हुआ मतलब।
+Semantic layer: Tables के ऊपर साझा definitions।
+Data catalogue: Tables, उनके मालिक और मतलब की list।
+Documentation: हर column का क्या मतलब है।
+Data governance: कौन क्या देख और बदल सकता है।
+PII: Data जिससे इंसान पहचाना जाए। कम रखें और बचाकर रखें।
+Masking: निजी values छुपाना।
+Cost per query: हर सवाल का खर्च।
+Materialization: नतीजे को सिर्फ़ view नहीं, table बनाकर save करना।
+View and materialized view: Saved सवाल, या saved जवाब।
+Reverse ETL: Warehouse का data रोज़ के tools में वापस भेजना।
+Feature store: Machine learning के लिए तैयार inputs।
+Reconciliation: जाँचना कि जोड़ source से मेल खाते हैं।
+SLA: Data कब तक तैयार होना चाहिए।
+Single source of truth: एक table जिस पर सबको भरोसा हो।
+dbt model: एक SQL file जो एक table बनाती है।

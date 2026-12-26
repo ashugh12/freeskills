@@ -1,0 +1,100 @@
+Cell: जीवन की सबसे छोटी इकाई।
+DNA: लंबा molecule जिसमें निर्देश रहते हैं।
+Gene: उसका एक हिस्सा, एक निर्देश के साथ।
+Genome: पूरा का पूरा।
+RNA: काम वाली copy।
+Protein: मुड़ी हुई chain जो काम करती है।
+Amino acid: Proteins की ईंट। आम तौर पर 20 तरह के होते हैं।
+Enzyme: Protein जो reaction को तेज़ करता है।
+Chromosome: DNA का एक बँधा हुआ टुकड़ा।
+Prokaryote and eukaryote: बिना nucleus वाला, या nucleus वाला।
+Bacteria: सादे, अकेले cells। बहुत से फ़ायदेमंद हैं।
+Virus: खोल के अंदर निर्देश। खुद की copy बनाने के लिए इसे cell चाहिए।
+Pipette: बहुत छोटी मात्रा को सटीक तरीके से ले जाता है।
+Culture: जानबूझकर उगाए गए cells।
+Medium: उनका खाना।
+Sterile technique: बाकी जीवों को बाहर रखना।
+Incubator: गर्म और एक सा।
+Centrifuge: इतना घुमाता है कि भारी चीज़ें नीचे बैठ जाएँ।
+Microscope: छोटी चीज़ों को दिखाता है।
+Control: वही test, बिना उस बदलाव के।
+Sample: वह हिस्सा जिसे आप देखते हैं।
+Lab notebook: आपने सच में क्या किया, उसी दिन लिखा हुआ।
+Biosafety level: कितना सँभलकर रहना है, 1 से 4 तक।
+Central dogma: DNA से RNA, RNA से protein।
+Transcription: DNA की copy RNA में बनती है।
+Translation: RNA पढ़कर protein बनता है।
+Codon: तीन अक्षर जिनका मतलब एक amino acid है।
+Mutation: अक्षरों में बदलाव।
+Base pairing: A के साथ T, और G के साथ C।
+Replication: बँटने से पहले पूरे DNA की copy बनाना।
+Gene expression: कोई निर्देश कितना इस्तेमाल होता है।
+Heredity: जो अगली पीढ़ी को मिलता है।
+Evolution: लंबे समय में छोटे बदलाव और चुनाव।
+Metabolism: Cell के अंदर की सारी chemistry।
+PCR: DNA के एक टुकड़े की बहुत सारी copies बनाता है।
+qPCR: Copy बनाते-बनाते गिनता भी है।
+Gel electrophoresis: DNA को size के हिसाब से अलग करता है।
+Restriction enzyme: DNA को एक छोटे शब्द पर काटता है।
+Ligase: DNA को जोड़ता है।
+Plasmid: DNA का छोटा छल्ला जो gene ले जाता है।
+Cloning: Gene को cells में डालना, ताकि वे उसकी copy बनाएँ।
+Transformation and transfection: DNA bacteria में, या जानवरों के cells में।
+CRISPR: DNA में एक जगह ढूँढकर उसे काटता है।
+Guide RNA: CRISPR को बताता है कि कहाँ।
+Sanger and next-generation sequencing: एक टुकड़ा पढ़ता है, या लाखों एक साथ।
+Western blot: एक protein दिखाता है।
+ELISA: Antibodies और रंग से protein नापता है।
+Chromatography: बहते-बहते मिश्रण को अलग करता है।
+Flow cytometry: Cells को एक-एक करके गिनता और छाँटता है।
+Antibody: एक निशाने को पकड़ लेती है।
+Antigen: वही निशाना।
+Monoclonal antibody: बहुत सारी एक जैसी antibodies, दवा के रूप में बनी।
+Vaccine: शरीर को दिखाता है कि किससे लड़ना है।
+mRNA vaccine: निर्देश देता है, और निशाना आपके cells बनाते हैं।
+Stem cell: अब भी दूसरी तरह का cell बन सकता है।
+Gene therapy: Gene को ठीक करना या जोड़ना।
+CAR-T: Patient के अपने immune cells, cancer के ख़िलाफ़ तैयार किए हुए।
+Clinical trial phases: सुरक्षित है, काम करती है, अभी वाली से बेहतर है, और मंज़ूरी के बाद।
+Biomarker: कुछ जिसे नापकर सेहत के बारे में पता चले।
+Receptor: Cell पर लगा ताला।
+Pharmacokinetics: शरीर दवा के साथ क्या करता है।
+Biosimilar: Biological दवा की बहुत करीबी copy।
+Bioinformatics: Computers के साथ biology।
+Sequence alignment: तुलना के लिए दो sequences को साथ-साथ रखना।
+BLAST: मिलते-जुलते sequences जल्दी ढूँढता है।
+FASTA and FASTQ: Text के रूप में sequences, और वही quality scores के साथ।
+Read: Sequencer से मिला एक छोटा टुकड़ा।
+Assembly: Reads को जोड़कर पूरा बनाना।
+Variant calling: ढूँढना कि genome कहाँ अलग है।
+RNA-seq: हर gene कितना इस्तेमाल होता है।
+Single-cell sequencing: वही, cell दर cell।
+Phylogenetic tree: कौन किसका रिश्तेदार है।
+Protein folding: Chain से आकार तक।
+AlphaFold: उस आकार का अंदाज़ा लगाता है।
+P-value and multiple testing: 20,000 genes जाँचो, तो कुछ सिर्फ़ किस्मत से ख़ास दिखेंगे।
+Fermentation: कुछ बनाने के लिए tank में cells उगाना।
+Bioreactor: वही tank।
+Fed-batch: थोड़ा-थोड़ा करके खाना देना।
+Upstream and downstream: उगाना, और फिर साफ़ करना।
+Growth curve: रुकना, तेज़ी से बढ़ना, ठहरना, मरना।
+Titre: हर litre में कितना product।
+Expression system: Cells जो इसे बनाते हैं, जैसे E. coli, yeast या CHO।
+Inclusion body: Protein जो गलत मुड़कर गाँठ बन गया।
+Yield: सारे steps के बाद जो बचता है।
+GMP: सुरक्षित दवा बनाने के नियम।
+Cold chain: पूरे रास्ते ठंडा रखा हुआ।
+Scale-up: Flask से tank तक।
+Synthetic biology: जाने हुए हिस्सों से नए काम बनाना।
+Promoter: Gene के आगे लगा switch।
+Reporter gene: चमकता है, ताकि दिखे कि काम हो रहा है।
+Biosensor: जीवित हिस्से जो कुछ पहचान लें।
+Codon optimization: वही protein, पर cell की पसंद के हिसाब से लिखा हुआ।
+Directed evolution: बहुत सारे random बदलाव, सबसे अच्छे रखो, दोहराओ।
+Design, build, test, learn: काम का चक्कर।
+Biobank: रखे हुए samples और उनका data।
+Bioethics: करना चाहिए या नहीं, सिर्फ़ यह नहीं कि कर सकते हैं।
+Informed consent: लोग पहले जानते हैं और हाँ कहते हैं।
+Biosecurity: ख़तरनाक biology को नुकसान और गलत इस्तेमाल से दूर रखना।
+Reproducibility: कोई और भी वही नतीजा पाए।
+Patent: कुछ समय तक दूसरों को रोकने का हक।

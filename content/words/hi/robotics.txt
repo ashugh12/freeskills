@@ -1,0 +1,96 @@
+Robot: Machine जो महसूस करे, फ़ैसला ले और चले।
+Sensor: Robot को दुनिया के बारे में बताता है।
+Actuator: उसे चलाता है।
+Controller: Computer जो फ़ैसला लेता है।
+Chassis: शरीर जो सब कुछ थामे रखता है।
+Battery: उसकी energy, और अक्सर उसकी सीमा।
+Degrees of freedom: कितने तरीकों से हिल सकता है।
+End effector: बाँह के सिरे पर लगा tool।
+Gripper: हाथ जो पकड़ता है।
+Joint and link: जहाँ मुड़ता है, और उनके बीच का हिस्सा।
+Payload: कितना वज़न उठा सकता है।
+DC motor: सादी और तेज़।
+Servo motor: एक angle पर जाती है और वहीं टिकती है।
+Stepper motor: छोटे-छोटे सटीक कदमों में चलती है।
+Encoder: गिनता है कि कुछ कितना घूमा।
+Gearbox: कम speed, ज़्यादा force।
+Motor driver: Motor को वह current देता है जो छोटी chip नहीं दे सकती।
+PWM: Speed तय करने के लिए तेज़ी से on-off।
+Differential drive: दो पहिये अलग speed पर चलें, तो वह मुड़ता है।
+Torque: घुमाने वाला force।
+Speed: कितनी तेज़ चलता है।
+Emergency stop: एक button जो हमेशा काम करे।
+Arduino: Sensors और motors के लिए सादा board।
+Raspberry Pi: छोटा सा पूरा computer।
+Python and C++: दो आम languages।
+ROS 2: Robots के लिए साझा software के हिस्से।
+Simulator: कुछ तोड़े बिना practice।
+Loop: महसूस करो, सोचो, करो, फिर से।
+Coordinate: कोई चीज़ कहाँ है।
+Map: Robot को जगह के बारे में जो पता है।
+Obstacle: जिसे उसे छूना नहीं है।
+Teleoperation: कोई इंसान उसे दूर से चलाता है।
+Autonomy: वह अकेले कितना कर लेता है।
+Odometry: पहियों के घूमने से जगह निकालना। गलती बढ़ती जाती है।
+IMU: घूमना और acceleration नापता है।
+LiDAR: रोशनी से दूरी नापता है।
+GPS: Satellites से जगह। घर के अंदर अच्छा नहीं।
+Sensor fusion: कई कमज़ोर sensors जोड़कर एक अच्छा अंदाज़ा।
+Kalman filter: अंदाज़ा लगाओ, नापो, सुधारो।
+Extended Kalman filter: वही, टेढ़ी चाल के लिए।
+Particle filter: बहुत सारे अंदाज़े, और अच्छे वाले बचते हैं।
+Localization: जाने हुए नक्शे पर अपनी जगह ढूँढना।
+SLAM: नक्शा बनाना और अपनी जगह ढूँढना, दोनों एक साथ।
+Loop closure: "मैं यहाँ पहले आ चुका हूँ।" इससे नक्शा सुधरता है।
+Occupancy grid: चौकोर ख़ानों का नक्शा: ख़ाली, भरा या पता नहीं।
+Drift: छोटी गलतियाँ जो जुड़ती जाती हैं।
+Forward kinematics: Joint angles से हाथ की जगह।
+Inverse kinematics: चाही हुई जगह से angles।
+Homogeneous transform: घुमाने और खिसकाने के लिए एक matrix।
+Rotation matrix: घुमाव, numbers में लिखा हुआ।
+Quaternion: घुमाव के लिए चार numbers, जिनमें कोई अटकी हुई हालत नहीं।
+Gimbal lock: दो axes एक line में आ जाते हैं, और एक दिशा खो जाती है।
+Jacobian: Joints की speed को हाथ की speed से जोड़ता है।
+Singularity: वह मुद्रा जिसमें बाँह एक दिशा खो देती है।
+DH parameters: हर joint के चार numbers।
+Workspace: हाथ जहाँ-जहाँ पहुँच सकता है।
+Dynamics: हरकत के पीछे के forces।
+Holonomic: एक साथ किसी भी दिशा में चल सकता है। Car नहीं चल सकती।
+Open and closed loop: करो और उम्मीद रखो, या नापो और सुधारो।
+PID controller: अभी की गलती, पहले की गलती, और उसके बदलने की रफ़्तार से सुधारता है।
+Overshoot: आगे निकल जाता है और वापस आता है।
+Path planning: कुछ छुए बिना रास्ता ढूँढना।
+A star: अच्छे अंदाज़े की मदद से छोटा रास्ता ढूँढता है।
+Dijkstra: हर दिशा में देखकर सबसे छोटा रास्ता ढूँढता है।
+RRT: लक्ष्य तक पहुँचने तक random शाखाएँ बढ़ाता है।
+Trajectory: रास्ता, समय के साथ।
+Cost map: कहाँ जाना ख़तरनाक या धीमा है।
+Model predictive control: थोड़ा आगे का plan बनाओ, पहला कदम करो, फिर plan बनाओ।
+Behaviour tree: फ़ैसले, छोटे कामों के tree के रूप में।
+Finite state machine: साफ़ states, और उनके बीच के events।
+Impedance control: छूने पर मुलायम spring जैसा बर्ताव।
+Node: ROS में एक छोटा program।
+Topic: Messages की नाम वाली धारा।
+Service and action: एक छोटा सवाल, या progress वाला लंबा काम।
+Publisher and subscriber: एक बोलता है, बाकी सुनते हैं।
+TF: सारे coordinate frames का हिसाब रखता है।
+URDF: File जो robot के शरीर का विवरण देती है।
+Launch file: कई nodes एक साथ चालू करती है।
+Rosbag: Recording जिसे फिर से चला सकते हैं।
+Gazebo: Simulator जो ROS के साथ चलता है।
+RViz: दिखाता है कि robot क्या मान रहा है।
+Nav2: ROS 2 के लिए बना-बनाया navigation।
+MoveIt: बाँहों के लिए बनी-बनाई planning।
+Computer vision: तस्वीरों में चीज़ें ढूँढना।
+Camera calibration: जानना कि आपका lens दुनिया को कैसे मोड़ता है।
+Depth camera: दूरी वाली तस्वीर।
+Object detection: क्या है, और कहाँ है?
+Sim-to-real gap: Simulator में तो चला था।
+Imitation learning: किसी इंसान को देखकर सीखना।
+Reinforcement learning: कोशिश और reward से सीखना।
+Real time: हर बार समय पर।
+Latency: देखने और चलने के बीच की देरी।
+Fail-safe: कुछ टूटे, तो सुरक्षित तरीके से रुक जाता है।
+Cobot: लोगों के साथ काम करने के लिए बना।
+Field test: कीचड़, धूप और बच्चे। असली परीक्षा।
+Mean time between failures: कितनी देर चलता है, जब तक उसे आपकी ज़रूरत न पड़े।

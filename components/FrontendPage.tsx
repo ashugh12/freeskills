@@ -9,7 +9,7 @@ import { Playground } from "@/components/Playground";
 import { blanks, joins, roles, steps, think } from "@/content/frontend/build";
 import { packs } from "@/content/frontend/ideas";
 import { kit } from "@/content/frontend/kit";
-import { aiNote, aiTools, libs, repos, sizes, sizesNote, videos, videosHindi } from "@/content/frontend/tools";
+import { aiNote, aiTools, libs, repos, sizes, sizesNote, videos, videosIn } from "@/content/frontend/tools";
 import type { Lang } from "@/lib/lang";
 import { translate } from "@/lib/translate";
 import type { Skill } from "@/content/skills";
@@ -35,7 +35,7 @@ export const FrontendHero = ({ area, lang }: { area: ReactNode; lang: Lang }) =>
 export const deepBody = ({ k, lang, compete, certificates }: { k: Skill; lang: Lang; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => { const tr = <X,>(x: X) => translate(lang, x); return ({
   ideas: [tr("Know enough to judge"), <Rooms key="i" rooms={[
     { id: "read", name: tr("Read"), body: <Packs packs={tr(packs).map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(brief) }))} /> },
-    { id: "watch", name: tr("Watch"), body: <Videos videos={lang === "hi" ? [...videosHindi, ...tr(videos)] : videos} /> },
+    { id: "watch", name: tr("Watch"), body: <Videos videos={[...(videosIn[lang] ?? []), ...tr(videos)]} /> },
   ]} />],
   tools: [tr("Pick tools on purpose"), <Rooms key="t" rooms={[
     { id: "stack", name: tr("What stands on what"), body: <><p className="lead"><T>Tap a library. What it needs lights up below it.</T></p><Stack libs={tr(libs)} /></> },

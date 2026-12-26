@@ -1,0 +1,105 @@
+Process: Steps जो कच्चे माल को product में बदलते हैं।
+Unit operation: एक भौतिक step, जैसे मिलाना, गर्म करना या सुखाना।
+Reactor: जहाँ chemistry होती है।
+Feed and product: जो अंदर जाता है, और जो बाहर आता है।
+By-product: साथ में बनी चीज़, चाहिए हो या न हो।
+Batch and continuous: एक बार में एक बर्तन, या दिन-रात बहता हुआ।
+Pump: Liquid को चलाता है।
+Valve: बहाव को खोलता, बंद करता या तय करता है।
+Tank: Material रखता है।
+Pipe: Units के बीच की सड़क।
+Process flow diagram: मुख्य machines और बहाव।
+P&ID: पूरी drawing, हर pipe, valve और instrument के साथ।
+Mass balance: जो अंदर गया = जो बाहर आया + जो अंदर रह गया।
+Energy balance: वही बात, energy के लिए।
+Flow rate: हर second कितना गुज़रता है।
+Concentration: मिश्रण में कितना है।
+Mole: कणों की गिनी हुई मात्रा।
+Limiting reactant: जो सबसे पहले ख़त्म हो जाता है।
+Excess: जो आप जानबूझकर ज़्यादा डालते हैं।
+Conversion: Feed का वह हिस्सा जिसने react किया।
+Yield: वह हिस्सा जो आपकी चाही चीज़ बना।
+Selectivity: चाहा हुआ product, अनचाहे की तुलना में।
+Recycle: बचा हुआ feed फिर से घूमता है।
+Purge: छोटी सी धारा बाहर, ताकि कचरा जमा न हो।
+Temperature: कितना गर्म। Reactions इसके साथ बदलती हैं।
+Pressure: हर area पर force।
+pH: कितना खट्टा या क्षारीय।
+Catalyst: काम तेज़ करता है और खुद ख़त्म नहीं होता।
+Safety data sheet: Material के ख़तरे और क्या करना है।
+Protective equipment: आख़िरी बचाव, पहला नहीं।
+Flammable: आसानी से आग पकड़ता है।
+Toxic: शरीर को नुकसान पहुँचाता है।
+Ventilation: ताज़ी हवा जो ख़तरे को दूर ले जाए।
+Fume hood: अपनी हवा वाली बंद मेज़।
+Label: जिस पर label न हो, उसे कभी इस्तेमाल न करें।
+First law of thermodynamics: Energy कभी ख़त्म नहीं होती।
+Second law of thermodynamics: सब कुछ मिलाकर entropy कभी घटती नहीं।
+Enthalpy: स्थिर pressure पर गर्मी की मात्रा।
+Entropy: Energy कितनी बिखरी है।
+Gibbs free energy: Negative मतलब यह अपने आप हो सकता है।
+Le Chatelier's principle: संतुलन उस तरफ़ खिसकता है जो बदलाव का विरोध करे।
+Equilibrium constant: संतुलन कहाँ जाकर रुकता है।
+Ideal gas law: Pressure गुणा volume, temperature और मात्रा के साथ चलता है।
+Vapour pressure: Liquid कितना gas बनना चाहता है।
+Raoult's law: आदर्श मिश्रण का हर हिस्सा अपने हिस्से का vapour pressure देता है।
+Azeotrope: मिश्रण जो उबलने पर भी नहीं बदलता।
+Viscosity: Fluid कितना गाढ़ा है।
+Reynolds number: शांत या उथल-पुथल वाला बहाव।
+Pressure drop: Pipe के friction से कितना pressure जाता है।
+NPSH: Pump के मुँह पर ज़रूरी pressure, ताकि liquid उबल न जाए।
+Cavitation: बुलबुले जो फूटकर pump को नुकसान पहुँचाते हैं।
+Heat exchanger: दो fluids के बीच गर्मी पहुँचाता है।
+LMTD: उसके लिए temperature के फ़र्क का सही औसत।
+Fouling: सतह पर गंदगी जो गर्मी को धीमा करे।
+Co-current and counter-current: एक ही दिशा में, या आमने-सामने। आम तौर पर आमने-सामने बेहतर है।
+Distillation: Boiling point से अलग करना।
+Relative volatility: वह अलग करना कितना आसान है।
+McCabe-Thiele: Stages गिनने के लिए सीढ़ियाँ बनाना।
+Reflux ratio: कितना वापस column में जाता है।
+Flooding: बहुत ज़्यादा vapour liquid को ऊपर धकेल देती है।
+Absorption and adsorption: Liquid के अंदर, या सतह के ऊपर।
+Extraction: किसी चीज़ को दूसरे liquid में ले जाना।
+Fick's law: चीज़ें ज़्यादा से कम की तरफ़ फैलती हैं।
+Filtration: ठोस को रोक लेना।
+Crystallization: घोल से शुद्ध ठोस उगाना।
+Drying: ठोस से liquid निकालना।
+Reaction rate: कितनी तेज़ चलती है।
+Order of reaction: Concentration के साथ rate कैसे बदलता है।
+Arrhenius equation: Temperature के साथ rate कैसे बढ़ता है।
+Activation energy: पहले चढ़ने वाली पहाड़ी।
+CSTR: हिलाया जाता tank, एक से बहाव के साथ।
+Plug flow reactor: Tube जिसमें हर टुकड़ा अकेला आगे बढ़ता है।
+Residence time: Material कितनी देर अंदर रहता है।
+Exothermic and endothermic: गर्मी देता है, या लेता है।
+Thermal runaway: गर्मी इसे तेज़ करती है, जिससे और गर्मी बनती है।
+Fluidized bed: उठती gas में तैरते ठोस कण।
+PID controller: अभी की गलती, पहले की गलती, और उसके बदलने की रफ़्तार से सुधारता है।
+Set point: वह value जो आप चाहते हैं।
+Cascade control: एक controller दूसरे को बताता है कि लक्ष्य क्या रखना है।
+Feedforward: गड़बड़ी पहुँचने से पहले ही सुधार दो।
+HAZOP: हर हिस्से के लिए पूछना: "ज़्यादा, कम या बिल्कुल न हो तो?"
+Inherently safer design: कम इस्तेमाल करो, या कोई नरम चीज़ लो।
+Relief valve: बर्तन फटने से पहले खुल जाता है।
+Layers of protection: कई बचाव, हर एक अपने दम पर।
+LEL and UEL: इन दोनों के बीच gas जल सकती है।
+Interlock: असुरक्षित कदम को अपने आप रोक देता है।
+Permit to work: जोखिम वाले काम से पहले लिखित इजाज़त।
+Near miss: इस बार कुछ नहीं हुआ। फिर भी बताएँ।
+Scale-up: जो गिलास में चलता है, वह tank में शायद न चले।
+Pilot plant: बीच का size, ताकि पैसे लगाने से पहले सीख सकें।
+Aspen Plus and DWSIM: Programs जो पूरे process का model बनाते हैं।
+Techno-economic analysis: क्या इससे कमाई होगी?
+Heat integration: गर्म धाराएँ ठंडी धाराओं को गर्म करती हैं।
+Pinch analysis: पता करता है कि सच में कितनी कम गर्मी चाहिए।
+Green chemistry: शुरू से ही कम कचरा, कम ख़तरा।
+Atom economy: Feed का कितना हिस्सा product में पहुँचता है।
+Life cycle assessment: सारे असर, कच्चे माल से कचरे तक।
+Electrolyser: बिजली से पानी को तोड़ता है।
+Carbon capture: Gas में से CO2 निकालना।
+Membrane: पतली दीवार जो कुछ चीज़ों को जाने देती है।
+Bioprocess: Chemistry cells करते हैं।
+Good manufacturing practice: दवा और खाने के नियम।
+Quality by design: बनाने से पहले जानें कि क्या मायने रखता है।
+Digital twin: Model जो असली plant के साथ-साथ चलता है।
+Operator: वह इंसान जो plant को सबसे अच्छा जानता है। उससे पूछें।

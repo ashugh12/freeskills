@@ -1,5 +1,5 @@
 import "@fontsource-variable/anek-devanagari";
 import "@fontsource/kalam/devanagari-700.css";
-import { Hindi } from "@/components/Hindi";
+import { Speak } from "@/components/speak/hi";
 
-export default function Layout({ children }: { children: React.ReactNode }) { return <Hindi>{children}</Hindi>; }
+export default function Layout({ children }: { children: React.ReactNode }) { return <Speak>{children}</Speak>; }

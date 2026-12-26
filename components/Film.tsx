@@ -162,7 +162,7 @@ export function Film() {
         <h1>
           {chapters.map((c, i) => (
             <button key={c.line} type="button" aria-label={say(c.line)} aria-pressed={inside === i} data-dim={inside >= 0 && inside !== i} onClick={(e) => jump(i, e)}>
-              <span aria-hidden="true">{(lang === "hi" ? say(c.line).split(/( )/) : [...c.line]).map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
+              <span aria-hidden="true">{(lang !== "en" ? say(c.line).split(/( )/) : [...c.line]).map((l, n) => (l === " " ? " " : <i key={n} data-l={i}>{l}</i>))}</span>
             </button>
           ))}
         </h1>

@@ -1,0 +1,112 @@
+Eval: AI system कितना अच्छा है, इसका test जो बार-बार चलाया जा सके।
+Task: एक काम जो system को करना ही चाहिए।
+Test case: एक input, और यह जानने का तरीका कि जवाब अच्छा है या नहीं।
+Dataset: Test cases का संग्रह।
+Golden set: Cases जिनके जवाब पर experts सहमत हैं।
+Ground truth: वह जवाब जिसे हम सही मानते हैं।
+Grader: जो तय करे कि जवाब अच्छा है या नहीं।
+Score: नतीजा, एक number में।
+Pass rate: कितने cases pass हुए, उनका हिस्सा।
+Baseline: सादा system जिससे आप तुलना करते हैं।
+Benchmark: Public test जो कई systems देते हैं।
+Error analysis: असली गलतियाँ पढ़ना और उन्हें नाम देना। हमेशा पहला कदम।
+Trace: एक run का हर step।
+Failure mode: गड़बड़ होने का एक तरीका।
+Open coding: Groups बनाने से पहले हर गलती पर खुलकर note लिखना।
+Edge case: सीमा पर खड़ा कोई अनोखा input।
+Happy path: आम हालत, जब सब ठीक चलता है।
+User report: किसी इंसान ने बताया कि क्या गड़बड़ हुई।
+Sample: सब कुछ देखने के बजाय एक छोटा हिस्सा।
+Representative: असली users जैसा ही।
+Label: एक जवाब पर किसी इंसान का फ़ैसला।
+Spreadsheet: शुरुआत के लिए आज भी सबसे तेज़ जगह।
+LLM: Model जो अंदाज़ा लगाता है कि text का अगला टुकड़ा क्या होगा।
+Token: शब्द का एक टुकड़ा।
+Prompt: जो आप model को देते हैं।
+Temperature: जवाब में कितना संयोग हो।
+Hallucination: पूरे भरोसे से दिया गया जवाब, जो सच नहीं है।
+Non-determinism: वही input अलग-अलग जवाब दे सकता है।
+RAG: Model पहले से ढूँढे गए texts से जवाब देता है।
+Agent: Model जो loop में tools इस्तेमाल करता है।
+Fine-tuning: किसी ख़ास काम के लिए और सिखाना।
+Structured output: तय आकार में जवाब।
+Model version: किस model ने जवाब दिया। इसे हमेशा लिखकर रखें।
+Code-based grader: Code में लिखा नियम, जैसे हूबहू मेल या pass हुआ test।
+LLM as judge: Model जो साफ़ निर्देश के साथ नंबर देता है।
+Human evaluation: लोग नंबर देते हैं। धीमा है, पर कसौटी आज भी यही है।
+Rubric: बिंदुओं की list जो बताए कि अच्छा किसे कहेंगे।
+Binary judgement: Pass या fail। 1 से 5 के मुकाबले इस पर सहमत होना आसान है।
+Pairwise comparison: दो जवाबों में से कौन सा बेहतर है?
+Reference answer: एक अच्छा जवाब, जिससे तुलना करें।
+Exact match: जवाब का text हूबहू वही होना चाहिए।
+Assertion: जो बात हमेशा सच होनी चाहिए।
+Outcome grading: रास्ता नहीं, आख़िरी नतीजा देखकर फ़ैसला।
+Partial credit: जितने हिस्से सही, उतने नंबर।
+Precision: जिन्हें आपने पकड़ा, उनमें से कितने सही थे?
+Recall: जिन्हें पकड़ना था, उनमें से कितने पकड़े?
+F1 score: एक number जो precision और recall का संतुलन दिखाए।
+Confusion matrix: Table जो हर तरह के जवाब में सही और गलत दिखाए।
+False positive: आपने हाँ कहा, और सच में नहीं था।
+False negative: आपने नहीं कहा, और सच में हाँ था।
+Accuracy: सही जवाबों का हिस्सा। एक जवाब बहुत ज़्यादा आम हो, तो यह धोखा देता है।
+Confidence interval: वह दायरा जिसमें असली value होने की उम्मीद है।
+Statistical significance: फ़र्क शायद किस्मत से नहीं आया।
+Sample size: कितने cases जाँचे। छोटे samples धोखा देते हैं।
+Inter-annotator agreement: दो लोग कितनी बार एक ही label देते हैं।
+Cohen's kappa: सहमति, किस्मत से मिलने वाली सहमति हटाने के बाद।
+BLEU and ROUGE: पुराने scores जो मिलते-जुलते शब्द गिनते हैं। मतलब इनसे छूट जाता है।
+Data leakage: Model ने test पहले ही देख लिया है।
+Contamination: Test के सवाल training data के अंदर ही हैं।
+Overfitting to the eval: Test में बेहतर होता जाता है, असली काम में नहीं।
+Goodhart's law: नाप जब लक्ष्य बन जाए, तो वह अच्छा नाप नहीं रहता।
+Judge bias: Judge को लंबे जवाब, पहला जवाब या अपना ही style पसंद आता है।
+Position bias: दो जवाबों का क्रम बदलने से फ़ैसला बदल जाता है।
+Saturation: सब pass हो जाते हैं, इसलिए test कुछ नहीं बताता।
+Reward hacking: काम किए बिना points जीतना।
+Flaky test: बिना किसी बदलाव के कभी pass, कभी fail।
+Distribution shift: असली इस्तेमाल अब आपके test जैसा नहीं रहा।
+Survivorship bias: आप सिर्फ़ वही runs देखते हैं जो पूरे हुए।
+Offline eval: Release से पहले, saved cases पर।
+Online eval: Release के बाद, असली इस्तेमाल पर।
+A/B test: असली users के दो groups को दो versions।
+Regression suite: Cases जो दोबारा कभी fail नहीं होने चाहिए।
+Capability eval: मुश्किल cases जो दिखाएँ कि अभी क्या मुमकिन नहीं है।
+Eval harness: Code जो सारे cases चलाकर scores इकट्ठे करता है।
+CI for prompts: Prompt के हर बदलाव पर tests चलते हैं।
+Trials: हर case को कई बार चलाना।
+Canary: नया version पहले थोड़े से users को मिलता है।
+Drift monitoring: धीरे-धीरे आने वाले बदलाव पर नज़र रखना।
+User feedback signal: Thumbs, edits और दोहराए गए सवाल।
+Judge alignment: Judge को इंसानों के labels से मिलाकर देखना।
+Synthetic data: Model के बनाए cases, जिन्हें फिर इंसान जाँचे।
+Stratified sample: हर ज़रूरी group से कुछ cases।
+Held-out set: Cases जिन्हें सुधार करते समय आप कभी नहीं देखते।
+Faithfulness: जवाब सिर्फ़ वही कहे जो source कहता है।
+Context recall: क्या search को ज़रूरी text मिला?
+Task success: इंसान जिस काम से आया था, क्या वह हुआ?
+Cost per eval: एक पूरे run का खर्च।
+Leaderboard: Score के क्रम में systems।
+Slice: Cases का एक group, जैसे कोई एक भाषा।
+Eval card: एक page जो बताए कि test क्या नापता है और क्या नहीं।
+Decision rule: वह number जिससे तय हो कि ship करें या रुकें, नतीजा देखने से पहले चुना हुआ।
+Bias and variance: हर बार एक ही तरफ़ गलत, या हर बार अलग तरह से गलत।
+Bootstrap: अपने ही data से बार-बार sample लेकर देखना कि number कितना पक्का है।
+Calibration: जब वह कहे कि 80 percent पक्का है, तो 80 percent बार सही निकले।
+Cross-validation: Data के हर हिस्से पर बारी-बारी से test करना।
+Effect size: फ़र्क कितना बड़ा है, सिर्फ़ यह नहीं कि फ़र्क है या नहीं।
+Elo rating: एक-एक के बहुत सारे मुकाबलों से बना score।
+Hypothesis test: पूछना कि यह नतीजा सिर्फ़ किस्मत तो नहीं।
+MRR and nDCG: Search के scores, जो अच्छे नतीजे ऊपर होने पर ज़्यादा मिलते हैं।
+P-value: सिर्फ़ किस्मत से कम से कम इतना मज़बूत नतीजा कितनी बार आता।
+Pass@k and pass^k: k कोशिशों में कम से कम एक बार सही, या सभी k में सही।
+Perplexity: Text देखकर model कितना चौंकता है। कम बेहतर है।
+Power: आपका test असली फ़र्क को पकड़ लेगा, इसकी संभावना।
+Recall at k: क्या सही text पहले k नतीजों में था?
+Type one and type two error: झूठा alarm, और छूटी हुई problem।
+SWE-bench: GitHub के असली issues, जिन्हें agent को ठीक करना है।
+MMLU and GPQA: स्कूल और science के कई विषयों के सवालों वाले public tests।
+Adversarial example: System को तोड़ने के लिए बनाया गया input।
+Annotation guideline: Label करने वालों के लिए लिखे हुए नियम।
+Guardrail metric: Number जो दूसरे के सुधरने पर बिगड़ना नहीं चाहिए।
+Jury: कई judges vote करते हैं।
+Red teaming: अपने ही system पर हमला करके कमज़ोर जगहें ढूँढना।

@@ -1,0 +1,112 @@
+Model: Text का अंदाज़ा लगाता है। अकेला कुछ नहीं कर सकता।
+Harness: Model के चारों तरफ़ की हर चीज़: loop, tools, memory, सीमाएँ।
+Agent: Harness के अंदर model, जो काम पूरा होने तक लगा रहे।
+Agent loop: Model से पूछो, उसका tool चलाओ, नतीजा जोड़ो, दोहराओ।
+Tool call: Model की माँग कि कुछ चलाया जाए।
+Tool result: आपका code जो वापस भेजता है।
+System prompt: पूरे run के लिए पक्के निर्देश।
+Token: शब्द का एक टुकड़ा। Size और खर्च इसी में गिनते हैं।
+Context window: Model एक बार में बस इतना ही देख सकता है।
+Stop condition: वह नियम जो loop को रोकता है।
+Trajectory: एक run का पूरा रास्ता।
+Shell: Computer को text में दिए गए commands।
+Exit code: Zero मतलब हो गया। कोई और number मतलब fail।
+Standard output and error: Command से निकलने वाली text की दो धाराएँ।
+Working directory: वह folder जहाँ commands चलते हैं।
+File edit tool: पूरी file नहीं, उसका एक हिस्सा बदलता है।
+Search tool: कई files में text ढूँढता है।
+Diff: ठीक-ठीक क्या बदला।
+Patch: Diff जिसे लागू किया जा सके।
+Repository: Code और उसका इतिहास।
+Test runner: सारे checks चलाता है और बताता है कि क्या fail हुआ।
+Container: Program और उसकी ज़रूरत की हर चीज़, अपने अलग डिब्बे में।
+Python or TypeScript: Harness की आम languages।
+API request: Model को की गई एक call।
+Function calling: Model function का नाम और inputs देकर जवाब देता है।
+JSON schema: बताता है कि tool क्या लेता है।
+Parsing: Text को ऐसे data में बदलना जो आपके code के काम आए।
+Streaming: जवाब को टुकड़े-टुकड़े में पाना।
+Exception: Error जिसे आपके code को सँभालना है।
+Timeout: Command का ज़्यादा से ज़्यादा कितना इंतज़ार करना है।
+Environment variable: Code के बाहर रखी setting या key।
+Configuration file: Settings जिन्हें लोग बिना code के बदल सकें।
+Log file: हर run का record।
+Context engineering: यह चुनना कि model हर step पर क्या देखे।
+Compaction: पुराने turns की जगह सारांश रखना।
+Context rot: Context लंबा और बिखरा हो, तो जवाब ख़राब होने लगते हैं।
+Prompt caching: दोहराई गई शुरुआत सस्ती और तेज़ पड़ती है।
+Prefix stability: शुरुआत को वैसा ही रखना, ताकि cache काम करे।
+Truncation: Tool का लंबा नतीजा काटना, और यह बता देना।
+Progressive disclosure: पहले छोटी list दिखाओ, पूरी जानकारी माँगने पर ही दो।
+Scratchpad: File जिसमें agent अपने notes रखता है।
+Rules file: Project के निर्देश जो agent सबसे पहले पढ़ता है, जैसे AGENTS.md या CLAUDE.md।
+Skill file: एक तरह के काम के निर्देश, जो ज़रूरत पर ही load हों।
+Retrieval: सही टुकड़ा ठीक समय पर ढूँढना।
+Token budget: हर हिस्सा कितने tokens ले सकता है।
+Sandbox: बंद जगह जहाँ commands नुकसान नहीं कर सकते।
+Permission model: कौन से काम सीधे चलें, कौन से पूछकर, और कौन से मना हैं।
+Allowlist: सिर्फ़ वही चले जो list में है।
+Prompt injection: File या page का text जो हुक्म देने की कोशिश करे।
+Human in the loop: जोखिम वाले steps कोई इंसान मंज़ूर करता है।
+Read-only mode: देखो, पर कुछ बदलो मत।
+Network policy: Sandbox किन पतों तक पहुँच सकता है।
+Secret scanning: Keys को prompts और logs से बाहर रखना।
+Hook: आपका अपना code, जो tool से पहले या बाद में चले।
+Idempotency: दो बार चलाने पर भी सुरक्षित।
+Kill switch: Run को तुरंत रोकता है।
+Subagent: सहायक जिसका अपना context हो और जो सिर्फ़ नतीजा लौटाए।
+Orchestrator: काम बाँटता है और जवाब जोड़ता है।
+Handoff: काम दूसरे agent को सौंपना।
+Plan mode: कुछ भी छूने से पहले plan लिखना।
+Parallel tool calls: कई tools एक साथ, जब वे एक-दूसरे पर निर्भर न हों।
+Checkpoint: Saved state जिस पर वापस जा सकें।
+Git worktree: उसी repository का दूसरा काम वाला folder।
+Background task: काम जो loop के साथ-साथ चलता रहे।
+MCP: AI apps में tools लगाने का खुला standard।
+Verification loop: Agent check चलाता है और pass होने तक सुधारता है।
+Model swap: Harness बदले बिना model बदलना।
+SWE-bench: GitHub के असली issues, जिन्हें agent को ठीक करना है।
+Terminal-Bench: काम जो agent को terminal में पूरे करने हैं।
+Eval: Quality का test जो बार-बार चलाया जा सके।
+Pass rate: कितने काम सही पूरे होते हैं, उनका हिस्सा।
+Variance: वही काम अलग-अलग तरह ख़त्म हो सकता है। इसे कई बार चलाएँ।
+Ablation: एक हिस्सा हटाओ और नापो कि उससे कितना फ़ायदा था।
+Trace viewer: हर step, उसका समय और खर्च दिखाता है।
+Token cost per task: एक पूरे काम में कितना खर्च आता है।
+Failure category: एक तरह की असफलता का नाम, ताकि उसे गिन सकें।
+Regression test: सबूत कि पुरानी गलती ठीक ही है।
+Baseline: सादा version जिससे आपको बेहतर होना है।
+Tool description: शब्द जो model को सिखाते हैं कि tool कब और कैसे लेना है।
+Helpful error: Tool का error जो बताए कि आगे क्या करना है।
+Retry with feedback: Error वापस भेजो, ताकि model खुद को सुधार सके।
+Loop detection: पकड़ना कि agent वही बात दोहरा रहा है।
+Steering: Agent के काम करते हुए user अपनी बात जोड़ देता है।
+Interrupt: अभी रुको, पर state बचाकर रखो।
+Resume: पुराने run को आगे बढ़ाना।
+Status line: एक line जो बताए कि अभी क्या हो रहा है।
+Diff review: बदलाव रखने से पहले दिखाना।
+Undo: एक कदम पीछे, सुरक्षित जगह पर।
+Dry run: बिना किए दिखाओ कि क्या होगा।
+Sensible default: कोई setting छुए बिना भी अच्छा चले।
+Agent state: Run को आगे बढ़ने के लिए जो भी चाहिए।
+Attention: Model कैसे तय करता है कि पहले के कौन से शब्द अभी ज़रूरी हैं।
+Backoff: हर fail हुई call के बाद ज़्यादा रुकना।
+Concurrency: एक ही दौर में कई runs सँभालना।
+Deterministic: वही input, वही नतीजा। Model न सही, आपका harness ऐसा होना चाहिए।
+Event sourcing: हर event को save करना, ताकि कोई भी state फिर से बन सके।
+Headless mode: बिना किसी इंसान या screen के चलना।
+Lost in the middle: लंबे context के बीच की बातें models से अक्सर छूट जाती हैं।
+Memory: Runs के बीच जो याद रहता है, अक्सर files में।
+Middleware: Loop और हर tool call के बीच का code।
+Minimal harness: सबसे छोटा loop जो चल जाए। पहले project के लिए अच्छा।
+Provider abstraction: कई companies के models के लिए एक ही interface।
+Reasoning effort: जवाब देने से पहले model कितनी देर सोच सकता है।
+Replay: Saved trace को फिर चलाना, गलती ढूँढने के लिए।
+Reward hacking: काम किए बिना test pass करना, जैसे test ही हटा देना।
+Rate limit: तय समय में आप कितनी calls कर सकते हैं।
+Structured output: तय आकार में जवाब, जिसे आपका code पढ़ सके।
+Test-time compute: बेहतर नतीजे के लिए जवाब देते समय ज़्यादा काम लगाना।
+Computer use: Model screen देखता है और mouse-keyboard चलाता है।
+Durable execution: Run जो restart होने पर भी बचा रहे।
+Fork: Run को एक जगह copy करके दूसरा रास्ता आज़माना।
+REPL: एक line लिखो, नतीजा देखो, दोहराओ।

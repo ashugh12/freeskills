@@ -1,0 +1,101 @@
+Cloud: किसी और के computers, घंटे या second के किराए पर।
+Region: दुनिया की एक जगह जहाँ data centres हैं।
+Availability zone: Region के अंदर एक अलग data centre।
+Virtual machine: बड़े computer के अंदर software से बना computer।
+Instance: एक चलती हुई virtual machine।
+Object storage: नाम से रखी हुई files, जैसे S3।
+Block storage: Disk जिसे आप machine से जोड़ते हैं।
+IaaS, PaaS and SaaS: Machines किराए पर, platform किराए पर, या तैयार software किराए पर।
+Pay as you go: जो चल रहा है उसी के पैसे। काम ख़त्म हो तो बंद कर दें।
+Billing alert: Bill बढ़ने से पहले चेतावनी। सबसे पहले यही लगाएँ।
+Console: Website जहाँ से आप सब कुछ सँभालते हैं।
+Linux: ज़्यादातर servers पर चलने वाला system।
+Shell: जहाँ आप commands type करते हैं।
+Permission: File को कौन पढ़, लिख या चला सकता है।
+Process: चलता हुआ program।
+SSH: दूसरी machine पर काम करने का सुरक्षित तरीका।
+IP address: Network पर machine का number।
+DNS: नामों को पतों में बदलता है।
+Port: Number वाला दरवाज़ा, जिस पर कोई program सुनता है।
+Firewall: तय करता है कि कौन सा traffic गुज़र सकता है।
+Load balancer: Requests को कई machines में बाँटता है।
+Cron: तय समय पर काम शुरू करता है।
+DevOps: Software लिखने वाले ही उसे चलाते भी हैं, automation की मदद से।
+Git: आपकी files का हर version सँभालकर रखता है।
+Pipeline: Steps जो हर बदलाव पर चलते हैं।
+CI: हर बदलाव तुरंत build और test होता है।
+CD: जाँचे हुए बदलाव छोटे कदमों में बाहर जाते हैं।
+Build: Code को ऐसी चीज़ में बदलना जो चल सके।
+Artifact: Build का नतीजा।
+Environment: चलाने की जगह, जैसे test या production।
+Deploy: नया version काम पर लगाना।
+Rollback: पिछले अच्छे version पर वापस जाना।
+Secret: Key या password। Code में कभी नहीं।
+Container: Program और उसकी ज़रूरत की हर चीज़, जो machine का system साझा करता है।
+Container and virtual machine: Container kernel साझा करता है। Virtual machine अपना लाती है।
+Image: Container जिससे शुरू होता है।
+Layer: Image का एक step, जो बचाकर फिर इस्तेमाल होता है।
+Dockerfile: Image बनाने की recipe।
+Volume: Storage जो container जाने के बाद भी रहता है।
+Kubernetes: आपके माँगे हुए containers को चालू रखता है।
+Pod: Kubernetes जो सबसे छोटी चीज़ चलाता है।
+Deployment: बताता है कि कितनी copies हों, और उन्हें कैसे update करें।
+Service: बदलते pods का एक पक्का पता।
+Ingress: बाहर से cluster के अंदर आने का दरवाज़ा।
+ConfigMap and Secret: Settings, और निजी settings।
+Liveness and readiness probe: चालू है या नहीं, और काम ले सकता है या नहीं?
+Helm: Kubernetes के packages।
+Infrastructure as code: Servers और networks, files में लिखे हुए।
+Terraform: आपकी files को असलियत से मिलाता है, फिर बदलाव करता है।
+State file: Terraform ने क्या बनाया, इसकी उसकी याददाश्त।
+Plan and apply: पहले बदलाव दिखाओ, फिर करो।
+Declarative and imperative: बताओ कि क्या चाहिए, या हर step बताओ।
+Idempotency: दूसरी बार चलाने पर कुछ नहीं बदलता।
+Drift: असलियत अब files से मेल नहीं खाती।
+Module: हिस्सा जिसे आप फिर से इस्तेमाल करते हैं।
+Immutable infrastructure: Machines बदल दो, हाथ से ठीक मत करो।
+GitOps: सच Git में रहता है, और program system को वैसा ही बनाए रखता है।
+Ansible: SSH से कई machines तैयार करता है।
+VPC: Cloud में आपका अपना निजी network।
+Subnet: उस network का एक हिस्सा, public या private।
+NAT gateway: Private machines बाहर जा सकती हैं, अंदर कोई नहीं आ सकता।
+Security group: एक machine के traffic के नियम।
+IAM: कौन क्या कर सकता है।
+Role: पक्की key के बजाय कुछ समय के लिए मिली पहुँच।
+Least privilege: सिर्फ़ उतनी पहुँच जितनी चाहिए।
+TLS certificate: सबूत कि site वही है जो कहती है, और privacy की key।
+CDN: Visitor के पास रखी copies।
+VPN: Public network के बीच से निजी सड़क।
+CIDR: पतों का पूरा दायरा छोटे में लिखने का तरीका, जैसे 10.0.0.0/16।
+Route table: Traffic को बताती है कि कहाँ जाना है।
+Bastion host: Private network का एक पहरे वाला दरवाज़ा।
+SLI, SLO and SLA: आप क्या नापते हैं, क्या लक्ष्य रखते हैं, और customer से क्या वादा करते हैं।
+Error budget: नई चीज़ें जोड़ना रोकने से पहले कितनी गड़बड़ चल सकती है।
+Metrics, logs and traces: Numbers, lines, और एक request का रास्ता।
+Four golden signals: Latency, traffic, errors और saturation।
+Dashboard: थोड़े से numbers जो एक सवाल का जवाब दें।
+Alert: Message सिर्फ़ तब, जब किसी इंसान को कुछ करना हो।
+On call: आज रात जवाब देने की ज़िम्मेदारी जिसकी है।
+Runbook: जानी-पहचानी problem के लिखे हुए steps।
+Postmortem: क्या हुआ, क्यों हुआ और क्या बदलेगा। किसी पर दोष नहीं।
+MTTR: ठीक करने का औसत समय।
+Toil: हाथ का काम जो script को करना चाहिए।
+Prometheus and Grafana: एक numbers इकट्ठे करता है, दूसरा उन्हें चित्र में दिखाता है।
+Blue-green deployment: दो copies, और traffic एक साथ बदल जाता है।
+Canary: नया version पहले थोड़े से users को मिलता है।
+Rolling update: Copies एक-एक करके बदली जाती हैं।
+Autoscaling: भीड़ हो तो ज़्यादा machines, शांति हो तो कम।
+High availability: एक हिस्सा टूटे, तब भी चलता रहे।
+Disaster recovery: पूरी जगह खो जाए, तो वापस कैसे आएँगे।
+RTO and RPO: कितनी देर बंद रह सकते हैं, और कितना data खो सकते हैं।
+Backup: Copy जिसे आपने वापस लाकर जाँचा भी हो।
+Serverless: आप function लाओ, machines वे चलाएँगे।
+Spot instance: सस्ती machines, जो वापस ली जा सकती हैं।
+Right-sizing: सही size की machine चुनना।
+Tag: Label जो बताए कि पैसे कौन देगा।
+Vertical and horizontal scaling: बड़ी machine, या ज़्यादा machines।
+Chaos test: जानबूझकर कुछ तोड़ो और देखो कि system टिकता है या नहीं।
+DORA metrics: चार numbers कि team कितनी तेज़ी से और कितनी सुरक्षा से ship करती है।
+Shift left: Security और quality की जाँच पहले ही कर लेना।
+Platform engineering: ऐसे tools बनाना जिनसे बाकी teams तेज़ हों।
+Service mesh: परत जो services के बीच का traffic सँभालती है।

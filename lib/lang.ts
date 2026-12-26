@@ -1,17 +1,34 @@
 /** Languages of the site. English lives at the root, the others under their own address. */
-export type Lang = "en" | "hi";
-export const langs: { id: Lang; name: string; ask: string; yes: string; no: string }[] = [
-  { id: "en", name: "English", ask: "Read this in English?", yes: "Yes, in English", no: "No, thanks" },
-  { id: "hi", name: "हिन्दी", ask: "यह page हिन्दी में भी है। हिन्दी में पढ़ें?", yes: "हाँ, हिन्दी में", no: "नहीं, English ठीक है" },
+export type Lang = "en" | "hi" | "ja" | "de" | "fr" | "zh";
+type Info = { id: Lang; name: string; ask: string; yes: string; no: string; zones: string[] };
+export const langs: Info[] = [
+  { id: "en", name: "English", ask: "Read this in English?", yes: "Yes, in English", no: "No, thanks", zones: [] },
+  { id: "hi", name: "हिन्दी", ask: "यह page हिन्दी में भी है। हिन्दी में पढ़ें?", yes: "हाँ, हिन्दी में", no: "नहीं, English ठीक है", zones: ["Asia/Kolkata", "Asia/Calcutta"] },
 ];
-/** Pages that exist in Hindi. Every other link leads to the English page. */
-export const inHindi = ["/", "/learn/", "/tech/", "/tech/frontend/", "/tech/frontend/words/"];
-export const langOf = (path: string): Lang => (path === "/hi" || path.startsWith("/hi/") ? "hi" : "en");
+/** The pages every language has, and the languages that have the keywords of every skill. */
+export const shared = ["/", "/learn/", "/tech/", "/tech/frontend/", "/tech/frontend/words/"];
+export const allWords: Lang[] = ["hi"];
+const words = /^\/tech\/[\w-]+\/words\/$/, skill = /^\/tech\/[\w-]+\/$/;
+export const has = (lang: Lang, path: string) => lang === "en" || shared.includes(path) || (allWords.includes(lang) && words.test(path));
+export const langOf = (path: string): Lang => langs.find((l) => l.id !== "en" && (path === `/${l.id}` || path.startsWith(`/${l.id}/`)))?.id ?? "en";
 /** The address without its language. */
-export const bare = (path: string) => (langOf(path) === "hi" ? path.slice(3) || "/" : path);
-/** The same page in another language, or null when it does not exist yet. */
-export const twin = (path: string, to: Lang) => { const p = bare(path); return to === "en" ? p : inHindi.includes(p) ? `/hi${p}` : null; };
+export const bare = (path: string) => (langOf(path) === "en" ? path : path.slice(3) || "/");
+/** The same page in another language. A skill that is not translated yet leads to its keywords. Null when there is nothing. */
+export const twin = (path: string, to: Lang) => {
+  const p = bare(path);
+  if (to === "en") return p;
+  if (has(to, p)) return `/${to}${p}`;
+  return skill.test(p) && has(to, `${p}words/`) ? `/${to}${p}words/` : null;
+};
 /** Keeps somebody in their language when the next page has it. */
-export const follow = (lang: Lang, href: string) => { if (lang === "en" || !href.startsWith("/")) return href; const at = href.search(/[?#]/), p = at < 0 ? href : href.slice(0, at); return inHindi.includes(p) ? `/hi${href}` : href; };
+export const follow = (lang: Lang, href: string) => { if (lang === "en" || !href.startsWith("/")) return href; const at = href.search(/[?#]/), p = at < 0 ? href : href.slice(0, at), to = twin(p, lang); return to ? to + (at < 0 ? "" : href.slice(at)) : href; };
 /** For the head of a page: where its other languages are. */
-export const languages = (root: string, path: string) => ({ canonical: `${root}${path}`, languages: { en: `${root}${bare(path)}`, hi: `${root}/hi${bare(path)}`, "x-default": `${root}${bare(path)}` } });
+export const languages = (root: string, path: string) => {
+  const p = bare(path), there = langs.filter((l) => has(l.id, p));
+  return { canonical: `${root}${path}`, ...(there.length > 1 ? { languages: { ...Object.fromEntries(there.map((l) => [l.id, `${root}${twin(p, l.id)}`])), "x-default": `${root}${p}` } } : {}) };
+};
+/** The language to offer: the first one of the browser that we have, else the one of the clock. English is offered to nobody. */
+export const guess = (browser: readonly string[], zone: string): Lang | null => {
+  for (const b of browser) { const id = b.slice(0, 2).toLowerCase(); if (id !== "en" && langs.some((l) => l.id === id)) return id as Lang; }
+  return langs.find((l) => l.zones.includes(zone))?.id ?? null;
+};

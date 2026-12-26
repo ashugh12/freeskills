@@ -1,0 +1,113 @@
+Frontend: वह हिस्सा जिसे लोग देखते और छूते हैं।
+Backend: वह हिस्सा जो data और नियम सँभालता है।
+Full stack: एक इंसान जो दोनों तरफ़ का काम पूरा कर सके।
+Client and server: एक माँगता है, दूसरा जवाब देता है।
+Request and response: HTTP में सवाल और उसका जवाब।
+API: दो programs के बात करने का तय तरीका।
+Database: Server फिर से चालू होने पर भी data यहीं रहता है।
+Hosting: Internet पर वह computer जिस पर आपकी site चलती है।
+Domain: वह नाम जो लोग type करते हैं।
+Deploy: नया version online डालना।
+Repository: आपके code का folder और उसका पूरा इतिहास।
+HTML: Page का ढाँचा।
+CSS: Page कैसा दिखता है।
+DOM: Page का live tree, जिसे JavaScript बदलता है।
+Component: Screen का टुकड़ा जिसे आप बार-बार इस्तेमाल करते हैं।
+Props: Parent जो values component को देता है।
+State: Screen को अभी जो याद है।
+Responsive design: एक ही page जो हर screen पर ठीक बैठे।
+Event: कुछ हुआ, जैसे click।
+Form: जहाँ लोग आपको जानकारी देते हैं।
+Accessibility: सबके काम आए, बिना mouse वालों के भी।
+Router: तय करता है कि किस पते पर कौन सी screen दिखे।
+Table: एक तरह की चीज़ों की जानकारी, rows और columns में।
+Primary key: वह value जिससे एक row पहचानी जाती है।
+Foreign key: वह value जो दूसरी table की किसी row की तरफ़ इशारा करती है।
+Join: दो tables की आपस में जुड़ी rows को मिलाना।
+Schema: आपके data का सोचा हुआ ढाँचा।
+CRUD: बनाना, पढ़ना, बदलना, हटाना। ज़्यादातर apps यही चार काम हैं।
+JSON: Programs के बीच data भेजने का text format।
+SQL: Database से पूछने की language।
+ORM: Code जो rows को objects में और objects को rows में बदलता है।
+Seed data: काम और testing के लिए नमूने की rows।
+Migration: Database के ढाँचे में हुआ बदलाव, जो लिखकर रखा गया हो।
+Closure: ऐसा function जो अपने आसपास के variables याद रखता है।
+Event loop: एक बार में एक task चलाता है, फिर queue से अगला उठाता है।
+Promise: ऐसी value जो बाद में आएगी, या fail हो जाएगी।
+Async and await: Promises जो ऊपर से नीचे सीधे पढ़े जाएँ।
+Hoisting: Code चलने से पहले declarations पढ़ लिए जाते हैं।
+This: वह object जिस पर function बुलाया गया।
+Event delegation: Parent पर एक listener, जो सारे बच्चों को सँभाल ले।
+Debounce: रुको जब तक कोई रुक न जाए, फिर एक बार चलो।
+TypeScript: JavaScript, जिसमें types की जाँच होती है।
+Interface: Object के आकार पर आपसी सहमति।
+Module: File जो कुछ नाम बाँटती है और बाकी छुपा लेती है।
+Node.js: Browser के बाहर JavaScript, जो एक साथ कई चीज़ों का इंतज़ार अच्छे से करता है।
+REST: हर चीज़ का एक पता है, और method बताता है कि क्या करना है।
+GraphQL: Client ठीक वही fields माँगता है जो उसे चाहिए।
+Status code: नतीजे का number। 2xx हो गया, 4xx client की गलती, 5xx server की गलती।
+CORS: वह नियम जो page को बिना इजाज़त दूसरी site का data पढ़ने से रोकता है।
+Cookie: छोटी सी value जो browser हर request के साथ वापस भेजता है।
+Session: Server याद रखता है कि आप कौन हैं।
+JWT: Sign किया हुआ token जो बताता है कि आप कौन हैं।
+Authentication and authorization: आप कौन हैं, और आप क्या कर सकते हैं।
+WebSocket: खुली line जिस पर दोनों तरफ़ से बात हो सके।
+Server and client rendering: HTML server पर बने, या browser में।
+Hydration: Server से आए HTML में जान डालना, ताकि वह काम करे।
+Server action: Function जो server पर चलता है और form से बुलाया जाता है।
+Hashing: एकतरफ़ा बदलाव, जिसे वापस नहीं खोल सकते। Passwords के लिए।
+SQL injection: Input जो आपकी query का हिस्सा बन जाए।
+XSS: किसी और की script आपके page पर चल जाना।
+CSRF: दूसरी site आपके browser से request भिजवा दे।
+Transaction: कई बदलाव जो या तो सब हों, या एक भी न हो।
+Index: सहायक जो rows जल्दी ढूँढता है।
+N+1 query: List के लिए एक query, फिर हर item के लिए एक और।
+Validation: Input को server पर जाँचना, चाहे form ने पहले जाँचा हो।
+Row level security: Database खुद तय करता है कि कौन सा user कौन सी rows देख सकता है।
+Environment variable: Code के बाहर रखी setting या key।
+Race condition: नतीजा इस पर निर्भर है कि पहले कौन पहुँचा।
+Vertical slice: एक छोटा feature जो screen से database तक पूरा चले।
+MVP: सबसे छोटा version जो सच में किसी के काम आए।
+CI and CD: हर बदलाव पर checks चलते हैं, फिर नया version बाहर जाता है।
+Unit, integration and end-to-end test: एक टुकड़ा, कई टुकड़े साथ में, या user की तरह पूरा रास्ता।
+Pull request: आपका बदलाव, जिसे दूसरों से जाँचने को कहते हैं।
+Preview deploy: एक बदलाव के लिए site की निजी copy।
+Feature flag: Switch जो कोई चीज़ सिर्फ़ कुछ लोगों को दिखाता है।
+Rollback: पिछले अच्छे version पर वापस जाना।
+Monorepo: एक ही repository में कई projects।
+Edge function: छोटा server code जो visitor के पास चलता है।
+Error tracking: Tool जो बताता है कि किसी user को गड़बड़ी मिली।
+Caching: तैयार जवाब पास में रखना।
+CDN: आपकी files की copies, visitor के पास।
+Pagination: लंबी list को pages में भेजना।
+Optimistic update: नतीजा तुरंत दिखाओ, और server मना करे तो वापस ले लो।
+Lazy loading: चीज़ को तभी load करना जब ज़रूरत हो।
+Core Web Vitals: Page कितनी जल्दी खुलता है, जवाब देता है और स्थिर रहता है।
+SEO: Search में मिलना।
+Webhook: दूसरी service आपकी service को बुलाती है, जैसे payment के बाद।
+Multi-tenant: एक app में कई customers, हर एक को सिर्फ़ अपना data दिखे।
+Onboarding: पहले कुछ मिनट, जब तक नए user को कोई काम की चीज़ न मिल जाए।
+Funnel: लोग कौन से steps लेते हैं, और कहाँ छोड़ देते हैं।
+Idempotency: दो बार करने का नतीजा भी वही, जो एक बार का। Payments के लिए बहुत ज़रूरी।
+ACID: Transaction के चार वादे: सब या कुछ नहीं, सही, अलग-अलग, और पक्का saved।
+Arrow function: छोटा function, जो उसी जगह का this रखता है जहाँ लिखा गया था।
+Box model: Content, padding, border और margin।
+Context: किसी value को component tree में गहराई तक पहुँचाना।
+Dependency injection: किसी हिस्से को उसकी ज़रूरत की चीज़ बाहर से देना, ताकि बदली जा सके।
+Error boundary: Screen का कोई हिस्सा टूटे, तो कुछ और दिखाता है।
+Flexbox and grid: एक दिशा में layout, या दो दिशाओं में।
+Git merge and rebase: दो इतिहास जोड़ो, या अपने commits ऊपर फिर से लगाओ।
+Hook: React function जो memory या effects देता है।
+Middleware: Code जो हर request से पहले या बाद में चलता है।
+MVC: Data, screen और control को अलग रखना।
+Load balancer: Requests को कई servers में बाँटता है।
+Message queue: कामों की line, जिससे workers तैयार होने पर काम उठाते हैं।
+Memoization: नतीजा याद रखना।
+Null and undefined: जानबूझकर ख़ाली, और जिसे value कभी दी ही नहीं गई।
+OAuth: Password बताए बिना दूसरी service से sign in करना।
+Rate limiting: तय समय में requests की सीमा।
+SQL and NoSQL: पक्के नियमों वाली tables, या लचीले documents।
+Stateless: Server requests के बीच कुछ याद नहीं रखता।
+Virtual DOM: Screen की React वाली copy, जिससे सबसे छोटा बदलाव मिलता है।
+Design token: नाम वाली एक value, जैसे कोई रंग, जो हर जगह इस्तेमाल हो।
+Docker: आपका app हर machine पर एक जैसा चलाता है।

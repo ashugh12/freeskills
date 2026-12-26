@@ -4,6 +4,7 @@ import { modules } from "../content/index";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { cards, plan, type Goal } from "../content/cards";
+import { has, langs } from "../lib/lang";
 import { wordsOf } from "../lib/words";
 import { branches } from "../content/branches";
 import { blanks, steps } from "../content/frontend/build";
@@ -89,6 +90,7 @@ for (const [slug, d] of Object.entries(deeps)) {
   if (s.nodes.filter((n) => n.me).length !== 1 || d.make.blanks.length !== 6 || d.think.length !== 5 || d.roles.length !== 6) problems.push(`${slug}: is incomplete`);
 }
 for (const k of skills) if (!jobs.some((j) => j.skills?.includes(k.slug))) problems.push(`${k.slug}: no role names this skill`);
+for (const { id } of langs) if (id !== "en") for (const k of [...skills, ...branches]) if (has(id, `/tech/${k.slug}/words/`)) wordsOf(k.slug).forEach((x, i) => { if (wordsOf(k.slug, id)[i].m === x.m) problems.push(`${id}, ${k.slug}: "${x.w}" has no meaning yet`); });
 for (const k of [...skills, ...branches]) { const w = wordsOf(k.slug), seen = new Set<string>(); if (w.length < 90) problems.push(`${k.slug}: only ${w.length} keywords`); for (const x of w) { const key = x.w.toLowerCase(); if (seen.has(key)) problems.push(`${k.slug}: "${x.w}" is there twice`); seen.add(key); } }
 for (const j of jobs) if ((j.skills?.length ?? 0) > 4) problems.push(`role ${j.title}: on ${j.skills!.length} skill pages, so it is not specific to any`);
 for (const x of cases) if (!reads.some((r) => r.slug === x.read)) problems.push(`case ${x.id}: unknown card ${x.read}`);

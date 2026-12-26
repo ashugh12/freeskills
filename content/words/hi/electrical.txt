@@ -1,0 +1,98 @@
+Voltage: Charge को चलाने वाला धक्का, volts में।
+Current: Charge का बहाव, amperes में।
+Resistance: Current का गुज़रना कितना मुश्किल है, ohms में।
+Ohm's law: Voltage बराबर current गुणा resistance।
+Power: Voltage गुणा current, watts में।
+Energy: Power गुणा समय। आपका bill kilowatt hours गिनता है।
+AC and DC: दिशा बदलने वाला current, या हमेशा एक ही तरफ़ जाने वाला।
+Frequency: हर second कितने बदलाव। भारत में 50 hertz, US में 60।
+Circuit: Current के लिए बंद रास्ता।
+Short circuit: रास्ता जिसमें लगभग कोई resistance नहीं। ख़तरनाक।
+Series and parallel: एक रास्ता, या कई।
+Resistor: Current की सीमा बाँधता है।
+Capacitor: Electric field में energy जमा करता है।
+Inductor: Magnetic field में energy जमा करता है।
+Switch: रास्ता खोलता और बंद करता है।
+Fuse: पिघलकर circuit तोड़ देता है।
+Circuit breaker: Circuit खोल देता है, और फिर से बंद किया जा सकता है।
+Relay: Switch जो छोटे current से चलता है।
+Transformer: AC voltage को बढ़ाता या घटाता है।
+Motor and generator: बिजली से हरकत, और हरकत से बिजली।
+Cable: Insulation वाली धातु। बहुत पतली हो तो गर्म हो जाती है।
+Battery: Energy को chemistry के रूप में रखती है।
+Earthing: Fault के लिए ज़मीन तक सुरक्षित रास्ता।
+Live, neutral and earth: Socket के तीन तार।
+RCD or RCCB: Current leak हो, जैसे किसी इंसान से होकर, तो बिजली काट देता है।
+Insulation: Current को उसकी जगह पर ही रखता है।
+Multimeter: Voltage, current और resistance नापता है।
+Ammeter and voltmeter: पहला series में, दूसरा parallel में।
+Clamp meter: तार काटे बिना current नापता है।
+Lockout: जब तक कोई काम कर रहा हो, switch पर ताला।
+Isolation: छूने से पहले बंद, जाँचकर पक्का, और earth किया हुआ।
+Rating plate: Machine पर लिखी हुई सीमाएँ।
+Kirchhoff's current law: जितना अंदर आता है, उतना ही बाहर जाता है।
+Kirchhoff's voltage law: Loop के सारे voltages का जोड़ zero।
+Thevenin's theorem: हर linear circuit एक source और एक resistor जैसा दिखता है।
+Norton's theorem: वही बात, current source के साथ।
+Superposition: हर source को अलग से निकालो, फिर जोड़ो।
+Maximum power transfer: Load resistance बराबर source resistance।
+Impedance: AC के लिए resistance, phase के साथ।
+Reactance: Inductors और capacitors से आया हिस्सा।
+Resonance: एक frequency पर दोनों का असर कट जाता है।
+RMS value: वह DC value जो उतनी ही गर्मी दे।
+Phasor: AC value, तीर के रूप में।
+Time constant: Circuit कितनी जल्दी जवाब देता है: RC, या L भाग R।
+Laplace transform: मुश्किल equations को आसान बनाता है।
+Faraday's law: बदलता magnetic field voltage बनाता है।
+Lenz's law: पैदा हुआ current उसी बदलाव से लड़ता है जिसने उसे बनाया।
+Induction motor: Field घूमता है, और rotor थोड़ा धीरे पीछे चलता है।
+Slip: कितना धीरे।
+Synchronous machine: Rotor बिल्कुल field के साथ घूमता है।
+Back EMF: घूमती motor अपनी supply के ख़िलाफ़ voltage बनाती है।
+Star and delta: Three-phase windings जोड़ने के दो तरीके।
+Star-delta starter: Motor को कम current में शुरू करता है।
+Transformer losses: Copper losses load के साथ बढ़ते हैं। Iron losses हमेशा रहते हैं।
+Open and short circuit test: पहले से iron losses, दूसरे से copper losses नापते हैं।
+Voltage regulation: Load लगने पर voltage कितना गिरता है।
+Why transformers are rated in kVA: Losses voltage और current पर निर्भर हैं, power factor पर नहीं।
+BLDC motor: Brushes नहीं। Switching electronics करता है।
+Three-phase power: तीन waves, बराबर दूरी पर। एक सी चलती है और ले जाना सस्ता है।
+Power factor: Real power भाग apparent power।
+Real, reactive and apparent power: काम करती है, आगे-पीछे चलती है, और दोनों मिलाकर।
+High voltage transmission: उतनी ही power के लिए कम current, इसलिए कम नुकसान।
+Substation: Voltage बदलता है और lines जोड़ता-काटता है।
+Load flow: Network में हर जगह का voltage और power।
+Fault: Current वहाँ जाता है जहाँ नहीं जाना चाहिए।
+Protection relay: Fault पकड़ता है और breaker खोलता है।
+Corona: High-voltage line के आसपास की हवा चमकने लगती है और power जाती है।
+Skin effect: AC ज़्यादातर तार की सतह के पास बहता है।
+Per unit system: Values किसी base के हिस्से के रूप में, ताकि networks की तुलना आसान हो।
+Peak load and base load: सबसे ज़्यादा माँग, और वह हिस्सा जो हमेशा रहता है।
+HVDC: बहुत लंबी lines और समुद्री cables के लिए DC।
+Load shedding: बाकी को बचाने के लिए कुछ users की बिजली काटना।
+Diode: Current को एक ही तरफ़ जाने देता है।
+Rectifier: AC से DC।
+Inverter: DC से AC।
+Buck and boost converter: DC voltage को घटाता है, या बढ़ाता है।
+MOSFET and IGBT: तेज़ electronic switches। दूसरा ज़्यादा power के लिए।
+PWM: औसत तय करने के लिए तेज़ switching।
+Feedback: नतीजा नापो और सुधारो।
+PID controller: अभी की गलती, पहले की गलती, और उसके बदलने की रफ़्तार से सुधारता है।
+Transfer function: Output भाग input, Laplace की दुनिया में।
+Stability: टिक जाता है, और ज़्यादा झूलता नहीं जाता।
+PLC and SCADA: एक machines चलाता है, दूसरा पूरे plant पर नज़र रखता है।
+Harmonics: Extra frequencies जो cables और machines को गर्म करती हैं।
+Variable frequency drive: Motor की speed बदलता है और बिजली बचाता है।
+Smart meter: बार-बार नापता है और खुद बता देता है।
+Net metering: आपकी solar बिजली से आपका bill घटता है।
+Smart grid: Network जो नापता है और उस पर कदम उठाता है।
+Battery storage: Energy को दोपहर से शाम तक पहुँचाता है।
+Microgrid: छोटा network जो अकेला भी चल सके।
+EV charger: AC धीरे charge करता है, DC जल्दी।
+Single line diagram: तीन phases को एक ही line से दिखाता network का चित्र।
+Load calculation: Cable चुनने से पहले, जो साथ चल सकता है उसका जोड़।
+Voltage drop: Cable के रास्ते में जो खो जाता है।
+Selectivity: सिर्फ़ fault के सबसे पास वाला breaker खुलता है।
+Arc flash: Fault, गर्मी और रोशनी के धमाके के रूप में। दूरी रखें।
+Commissioning: पहली बार चलाने से पहले सब कुछ जाँचना।
+MATLAB Simulink: Systems को blocks के रूप में बनाना और जाँचना।
