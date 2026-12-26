@@ -33,6 +33,8 @@ export type Deep = {
   scene: Scene;
   teacher: { who: string; stack: string; project: string; stages: string[]; faults: string; safe: string };
   packs: Pack[];
+  /** Reads that are drawn as a path, by address: who talks to whom. */
+  patterns?: Record<string, string[]>;
   videos: typeof videos;
   shelves: typeof shelves;
   cases: typeof cases;

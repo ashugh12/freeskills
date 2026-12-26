@@ -1,4 +1,5 @@
 "use client";
+import { Row } from "@/components/Row";
 import { useLangNow, useSay } from "@/lib/say";
 import { Away } from "@/components/Away";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -20,6 +21,7 @@ const P: Record<string, string> = {
   docs: "M7 3h13l6 6v20H7zM20 3v6h6M12 15h9M12 20h9M12 25h5",
   think: "M11 24h10M12 28h8M10 19a9 9 0 1 1 12 0c-1 1-1 2-1 5H11c0-3 0-4-1-5z", make: "M5 27l12-12M14 6l12 12 3-3L17 3zM3 25l4 4", join: "M12 20l8-8M14 9l3-3a6 6 0 0 1 9 9l-3 3M18 23l-3 3a6 6 0 0 1-9-9l3-3", compete: "M9 4h14v9a7 7 0 0 1-14 0zM9 7H4c0 5 2 7 5 7M23 7h5c0 5-2 7-5 7M16 20v5M10 28h12",
   seed: "M16 28c-7 0-9-5-9-9 0-7 9-15 9-15s9 8 9 15c0 4-2 9-9 9z", leaf: "M16 29V14M16 19C7 19 4 13 4 7c8 0 12 4 12 12zM16 15c0-6 4-9 12-9 0 7-4 10-12 10", tree: "M16 29v-9M16 3l9 12h-5l6 7H6l6-7H7z", pen: "M5 27l2-8L21 5l6 6-14 14zM18 8l6 6", star: "M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z",
+  patterns: "M6 8h6v6H6zM20 8h6v6h-6zM13 20h6v6h-6zM12 11h8M10 14l4 6M22 14l-4 6", memory: "M7 9c0-5 18-5 18 0v14c0 5-18 5-18 0zM7 9c0 5 18 5 18 0M7 16c0 5 18 5 18 0", hands: "M11 17V8a2 2 0 0 1 4 0v7M15 14V6a2 2 0 0 1 4 0v9M19 15V9a2 2 0 0 1 4 0v10c0 5-3 8-7 8s-6-2-8-6l-2-4c1-2 3-1 5 1", coding: "M12 10l-6 6 6 6M20 10l6 6-6 6M18 7l-4 18", wide: "M16 5a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM5 16h22M16 5c5 6 5 16 0 22M16 5c-5 6-5 16 0 22", interview: "M5 7h16v11H12l-5 4v-4H5zM24 12h3v11h-2v3l-4-3h-7",
 };
 export const Icon = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={P[id]} /></svg>;
 
@@ -147,12 +149,12 @@ export function RoleCards({ roles }: { roles: readonly Role[] }) {
   const say = useSay();
   const [on, setOn] = useState("");
   return (
-    <ul className="role-cards">{roles.map((r) => (
+    <Row className="role-cards">{roles.map((r) => (
       <li key={r.title} data-on={on === r.title}>
         <button type="button" aria-expanded={on === r.title} onClick={() => setOn(on === r.title ? "" : r.title)}><Icon id={r.icon} /><strong>{r.title}</strong><span>{r.line}</span></button>
         <div className="turn-back"><p className="turn-years">{r.years}</p><ul>{r.skills.map((s) => <li key={s}>{s}</li>)}</ul><p><b>{say("Show this:")}</b> {r.proof}</p><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(r.search)}`} target="_blank" rel="noopener noreferrer">{say("See open jobs")}<span className="sr-only">{say(" for {title} (opens in a new tab)", { title: r.title })}</span></a></div>
       </li>
-    ))}</ul>
+    ))}</Row>
   );
 }
 export { useCopy };

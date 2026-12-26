@@ -5,6 +5,7 @@ import { Icon as Picture } from "@/components/Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Burst } from "@/components/Burst";
 import { Qube } from "@/components/Qube";
+import { Row } from "@/components/Row";
 import { LearnCard } from "@/components/LearnCard";
 import type { Card } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
@@ -102,5 +103,5 @@ export function Upcoming({ cards }: { cards: Card[] }) {
   useEffect(() => { const t = setTimeout(() => setNow(day()), 0); return () => clearTimeout(t); }, []);
   const open = cards.filter((c) => !now || !c.until || c.until >= now);
   if (!open.length) return null;
-  return <ul className="you-board">{open.map((c, i) => <LearnCard key={c.id} card={c} order={i} />)}</ul>;
+  return <Row className="you-board">{open.map((c, i) => <LearnCard key={c.id} card={c} order={i} />)}</Row>;
 }
