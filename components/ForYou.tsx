@@ -68,7 +68,7 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
 
   if (ready) {
     const first = chosen[0]?.kind === "map" ? chosen[0] : null;
-    // Someone who does not code gets the skills first, because most of our maps need code.
+    // The skills come first. The plan below them is smaller.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
         <h2 id="your-branch">Pick one skill to get good at</h2>
@@ -81,9 +81,8 @@ export function ForYou({ cards, doors, children }: { cards: Card[]; doors: Door[
         <section className="you wrap" aria-labelledby="you">
           <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
-          {answers.code === "no" && mine}
-          <ul className="you-board" ref={board}>{chosen.map((x, i) => <LearnCard key={x.id} card={x} order={i} first={x === first} />)}</ul>
-          {answers.code === "yes" && mine}
+          {mine}
+          <ul className="you-board you-plan" ref={board}>{chosen.map((x, i) => <LearnCard key={x.id} card={x} order={i} first={x === first} />)}</ul>
           <div className="you-more">
             <p>{chosen.length} chosen from {open.length}. Finish the first one before you open the others.</p>
             <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
