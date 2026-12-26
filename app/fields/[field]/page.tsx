@@ -1,3 +1,4 @@
+import { Away } from "@/components/Away";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { CSSProperties } from "react";
@@ -58,7 +59,7 @@ export default async function FieldPage({ params }: Props) {
         <ul className="picks">
           {f.resources.map((r) => (
             <li key={r.url}>
-              {r.internal ? <Link href={r.url}>{r.title}</Link> : <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<span className="sr-only"> (opens in a new tab)</span></a>}
+              {r.internal ? <Link href={r.url}>{r.title}</Link> : <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}<Away url={r.url} /></a>}
               <p>{r.why}</p>
               <p className="by">{r.by}. {r.internal ? "On this site" : checkedLabel(r)}</p>
             </li>

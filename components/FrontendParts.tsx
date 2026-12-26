@@ -1,4 +1,5 @@
 "use client";
+import { Away } from "@/components/Away";
 import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { CopyBox, useCopy } from "@/components/CopyBox";
 import { Qube } from "@/components/Qube";
@@ -69,7 +70,7 @@ export function Stack({ libs, start = "shadcn" }: { libs: Lib[]; start?: string 
         <h3>{l.name}</h3><p>{l.job}</p>
         <p className="stack-on">{l.on.length ? <>Stands on <b>{l.on.map((x) => by(x).name).join(" and ")}</b>.</> : "The ground floor."} {above.length > 0 && `${above.length} ${above.length === 1 ? "other here needs" : "others here need"} it.`}</p>
         <dl><div><dt>How it works</dt><dd>{l.how}</dd></div><div><dt>Choose it for</dt><dd>{l.pick}</dd></div><div><dt>Skip it if</dt><dd>{l.skip}</dd></div></dl>
-        <a href={l.url} target="_blank" rel="noopener noreferrer">Read the documentation<span className="sr-only"> (opens in a new tab)</span></a>
+        <a href={l.url} target="_blank" rel="noopener noreferrer">Read the documentation<Away url={l.url} /></a>
       </div>
     </div>
   );

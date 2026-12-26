@@ -1,3 +1,4 @@
+import { Away } from "@/components/Away";
 import { BranchIcon } from "@/components/BranchIcon";
 import Link from "@/components/Go";
 import { SkillSteps, Today, Upcoming } from "@/components/SkillSteps";
@@ -10,7 +11,7 @@ import { BackendHero, backendBody, OtherLang } from "@/components/BackendPage";
 import { deepBody, FrontendHero } from "@/components/FrontendPage";
 import { Reader } from "@/components/Reader";
 
-const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
 const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; take?: readonly Note[] }) => {
   const rows = list.map((r, i) => <li key={r.url + r.title}><h3><Out url={r.url}>{r.title}</Out></h3><p>{r.line}</p>{take && <div className="take"><p className="take-days"><b>{take[i].days}</b> {take[i].days === 1 ? "day" : "days"}</p><div><p><b>You must take</b></p><ul>{take[i].must.map((m) => <li key={m}>{m}</li>)}</ul>{take[i].skip && <p className="take-skip"><b>Leave for later.</b> {take[i].skip}</p>}</div></div>}{r.note && <p className="src-note">{r.note}</p>}<p className="src-by">{r.by}</p></li>);
   return numbered ? <ol className="srcs numbered">{rows}</ol> : <ul className="srcs">{rows}</ul>;
