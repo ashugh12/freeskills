@@ -19,19 +19,19 @@ const read: Record<keyof typeof boards, (slug: string) => Promise<Raw[] | null>>
 };
 
 const INTERN = /\b(intern|interns|internship|co-?op|apprentice(ship)?|working student|werkstudent|trainee)\b/i;
-const SENIOR = /\b(senior|snr|sr|staff|principal|lead|director|head|vp|vice president|chief|president|distinguished|fellow|architect|partner|expert|(engineering|general|area|regional|group) manager|manager of|manager,? (engineering|software)|iii|iv|v)\b/i;
+const SENIOR = /\b(senior|snr|sr|staff|principal|lead|director|head|vp|vice president|chief|president|distinguished|fellow|architect|partner|expert|(engineering|general|area|regional|group) manager|manager of|manager,? (engineering|software)|(zonal|national|country|group product) manager|supervisor|iii|iv|v)\b/i;
 const OTHER = /\b(contract|contractor|temporary|temp|part[- ]time|freelance|seasonal|fixed[- ]term|talent (pool|community|network)|general (application|interest)|future (opportunities|openings))\b/i;
 const PLAIN = /^[\x20-\x7E\u00C0-\u017F\u2013\u2014\u2019]+$/;
 const INDIA = /\b(india|bengaluru|bangalore|hyderabad|mumbai|pune|gurgaon|gurugram|delhi|noida|chennai|kolkata|indore|ahmedabad)\b/i;
 const fieldOf = (t: string): Opening["field"] =>
   /\b(legal|counsel|attorney|lawyer|paralegal|compliance|privacy|regulatory|public policy|policy)\b/i.test(t) && !/engineer/i.test(t) ? "law"
   : /\b(clinical|nurse|physician|medical|patient|pharmac\w*|therapist|care (navigator|coordinator)|health coach)\b/i.test(t) && !/(software|data|machine learning|platform) engineer|developer/i.test(t) ? "medicine"
-  : /\b(engineer\w*|developer|software|data|machine learning|ml|ai research\w*|research (scientist|engineer|intern)|scientist|security|devops|sre|reliability|firmware|hardware|embedded|robot\w*|quant\w*|programmer|it support|technician|analytics|infrastructure|cloud|qa|trader|mechanical|electrical|manufacturing|avionics|propulsion|biolog\w*|chem\w*)\b/i.test(t) ? "tech"
+  : /\b(engineer\w*|developer|software|data|machine learning|ml|ai research\w*|research (scientist|engineer|intern)|scientist|security|devops|sre|reliability|firmware|hardware|embedded|robot\w*|quant\w*|programmer|it support|technician|analytics|infrastructure|cloud|qa|trader|civil|mechatronics|composites?|cyber ?security|mechanical|electrical|manufacturing|avionics|propulsion|biolog\w*|chem\w*)\b/i.test(t) ? "tech"
   : /\b(teacher|teaching|writer|editor\w*|content|curriculum|translat\w*|linguist\w*|language|learning designer|education\w*|communications|journalis\w*|video|illustrat\w*|designer|design|creative|community|localization)\b/i.test(t) ? "humanities" : "business";
 const skillMap: [string, RegExp][] = [
   ["frontend", /\b(front[- ]?end|ui engineer|web (engineer|developer)|react)\b/i], ["backend", /\b(back[- ]?end|api engineer|distributed systems)\b/i], ["full-stack", /\bfull[- ]?stack\b/i], ["cloud", /\b(devops|sre|site reliability|cloud|platform engineer|infrastructure engineer|kubernetes)\b/i],
-  ["data-engineer", /\b(data engineer\w*|analytics engineer|data platform|data infrastructure|data analyst|business intelligence)\b/i], ["security", /\b(security|penetration|threat|soc analyst)\b/i], ["ai", /\b(machine learning|ml|ai research\w*|research scientist|applied scientist|data scientist|deep learning|computer vision|nlp)\b/i], ["agentic-engineer", /\b(agent\w*|forward deployed|applied ai|ai engineer)\b/i], ["ai-inference", /\b(inference|model performance|gpu kernel)\b/i], ["ai-infra", /\b(ml infrastructure|training infrastructure|gpu|hpc)\b/i], ["rl-engineer", /\b(reinforcement|rl|post-?training)\b/i], ["eval-engineer", /\b(evals?|evaluation)\b/i],
-  ["quant", /\b(quant\w*|trader|trading)\b/i], ["embedded", /\b(embedded|firmware)\b/i], ["electronics", /\b(hardware|asic|fpga|rtl|silicon|pcb|electronics)\b/i], ["electrical", /\b(electrical|power (systems|electronics))\b/i], ["mechanical", /\b(mechanical|manufacturing|cad)\b/i], ["robotics", /\b(robot\w*|autonomy|controls|perception|slam)\b/i], ["aerospace", /\b(aerospace|avionics|propulsion|flight|spacecraft|satellite)\b/i], ["biotech", /\b(biolog\w*|bioinformatic\w*|genom\w*|protein)\b/i], ["chemical", /\b(chemi\w*|process engineer)\b/i], ["energy", /\b(energy|battery|solar|grid)\b/i], ["blockchain", /\b(blockchain|smart contract|solidity|web3|crypto\w*)\b/i], ["software", /\bsoftware (engineer|developer)|\b(sde|programmer|mobile|ios|android)\b/i],
+  ["data-engineer", /\b(data engineer\w*|analytics engineer|data platform|data infrastructure|data analyst|business intelligence)\b/i], ["security", /\b(cyber ?security|security|penetration|threat|soc analyst)\b/i], ["ai", /\b(machine learning|ml|ai research\w*|research scientist|applied scientist|data scien(ce|tist)|deep learning|computer vision|nlp)\b/i], ["agentic-engineer", /\b(agent\w*|forward deployed|applied ai|ai engineer)\b/i], ["ai-inference", /\b(inference|model performance|gpu kernel)\b/i], ["ai-infra", /\b(ml infrastructure|training infrastructure|gpu|hpc)\b/i], ["rl-engineer", /\b(reinforcement|rl|post-?training)\b/i], ["eval-engineer", /\b(evals?|evaluation)\b/i],
+  ["quant", /\b(quant\w*|trader|trading)\b/i], ["embedded", /\b(embedded|firmware)\b/i], ["electronics", /\b(hardware|asic|fpga|rtl|silicon|pcb|electronics)\b/i], ["electrical", /\b(electrical|power (systems|electronics))\b/i], ["civil", /\b(civil|structural|geotechnical|construction)\b/i], ["mechanical", /\b(mechanical|mechatronics|thermal|manufacturing|cad)\b/i], ["robotics", /\b(robot\w*|autonomy|controls|perception|slam)\b/i], ["aerospace", /\b(aerospace|avionics|propulsion|flight|spacecraft|satellite)\b/i], ["biotech", /\b(biolog\w*|bioinformatic\w*|genom\w*|protein)\b/i], ["chemical", /\b(chemi\w*|process engineer)\b/i], ["energy", /\b(energy|battery|solar|grid)\b/i], ["blockchain", /\b(blockchain|smart contract|solidity|web3|crypto\w*)\b/i], ["software", /\bsoftware (engineer|developer)|\b(sde|programmer|mobile|ios|android)\b/i],
 ];
 const tidy = (s: string) => s.replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/\s+/g, " ").trim();
 
@@ -44,18 +44,18 @@ async function main() {
     for (const r of list) {
       if (!r.title || !r.url?.startsWith("https://") || !PLAIN.test(r.title) || r.title.length > 110) continue;
       const intern = /^intern/i.test(r.kind ?? "") || INTERN.test(r.title), title = tidy(r.title);
-      if (OTHER.test(title) || (!intern && (SENIOR.test(title) || /part|contract|temp|fixed/i.test(r.kind ?? "")))) continue;
-      const place = tidy(r.place).slice(0, 60), key = `${company}|${title.toLowerCase()}`, stamp = r.posted ? new Date(r.posted).getTime() : 0, india = INDIA.test(r.place), had = made.get(key);
+      if (OTHER.test(title) || (!intern && /^(manager|mgr)\b,/i.test(title)) || (!intern && (SENIOR.test(title) || /part|contract|temp|fixed/i.test(r.kind ?? "")))) continue;
+      const place = (tidy(r.place).length > 60 ? tidy(r.place).slice(0, 60).replace(/[,;|]?[^,;|]*$/, "") : tidy(r.place)), key = `${company}|${title.toLowerCase()}`, stamp = r.posted ? new Date(r.posted).getTime() : 0, india = INDIA.test(r.place), had = made.get(key);
       if (had) { had.more++; if (india && !had.india) Object.assign(had, { india, place, url: r.url }); had.stamp = Math.max(had.stamp, stamp || 0); continue; }
       const field = fieldOf(title);
       made.set(key, { title, company, url: r.url, type: intern ? "intern" : "full", field, skills: field === "tech" ? skillMap.filter(([, x]) => x.test(title)).map(([k]) => k).slice(0, 3) : [], place, more: 0, india, remote: r.remote || /\bremote\b/i.test(r.place), posted: "", stamp: stamp || 0, ...(r.pay ? { pay: tidy(r.pay).slice(0, 48) } : {}) });
     }
   }));
   // India first within a company, then the newest. A few from each company, so that no company fills the page.
-  const count = new Map<string, number>(), full = new Map<string, number>(), limit = { full: 7, intern: 14 }, total = { full: 700, intern: 400 };
+  const count = new Map<string, number>(), full = new Map<string, number>(), limit = { full: 6, intern: 14 }, total = { full: 560, intern: 360 }, share: Record<string, number> = { "full|business": 190, "intern|business": 110 };
   const jobs = [...made.values()].filter((j) => j.stamp > Date.now() - 200 * 864e5 || !j.stamp).sort((a, b) => +b.india - +a.india || b.stamp - a.stamp).filter((j) => {
-    const k = `${j.company}|${j.type}|${j.india}`, n = count.get(k) ?? 0, t = full.get(j.type) ?? 0;
-    if (n >= limit[j.type] * (j.india ? 2 : 1) || t >= total[j.type]) return false; count.set(k, n + 1); full.set(j.type, t + 1); return true;
+    const k = `${j.company}|${j.type}|${j.india}|${j.field === "business"}`, n = count.get(k) ?? 0, t = full.get(j.type) ?? 0, f = `${j.type}|${j.field}`, u = full.get(f) ?? 0;
+    if (n >= limit[j.type] * (j.india ? 2 : 1) || t >= total[j.type] || u >= (share[f] ?? 999)) return false; full.set(f, u + 1); count.set(k, n + 1); full.set(j.type, t + 1); return true;
   }).sort((a, b) => b.stamp - a.stamp).map(({ stamp, ...j }): Opening => ({ ...j, posted: stamp ? new Date(stamp).toISOString().slice(0, 10) : "" }));
   const n = (t: string) => jobs.filter((j) => j.type === t).length;
   console.log(`${answered} of ${all.length} boards answered. Full time ${n("full")}, internships ${n("intern")}, India ${jobs.filter((j) => j.india).length}, remote ${jobs.filter((j) => j.remote).length}`);
