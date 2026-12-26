@@ -3,19 +3,23 @@ import Link from "@/components/Go";
 import { SkillSteps, Today, Upcoming } from "@/components/SkillSteps";
 import { cards } from "@/content/cards";
 import { areas, stageId, stages, type Skill, type Src } from "@/content/skills";
+import { notes, type Note } from "@/content/foundation-notes";
 import { tile } from "@/lib/branch-tiles";
+import { deepBody, FrontendHero } from "@/components/FrontendPage";
+import { Reader } from "@/components/Reader";
 
 const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
-const Sources = ({ list, numbered }: { list: Src[]; numbered?: boolean }) => {
-  const rows = list.map((r) => <li key={r.url + r.title}><h3><Out url={r.url}>{r.title}</Out></h3><p>{r.line}</p>{r.note && <p className="src-note">{r.note}</p>}<p className="src-by">{r.by}</p></li>);
+const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; take?: readonly Note[] }) => {
+  const rows = list.map((r, i) => <li key={r.url + r.title}><h3><Out url={r.url}>{r.title}</Out></h3><p>{r.line}</p>{take && <div className="take"><p className="take-days"><b>{take[i].days}</b> {take[i].days === 1 ? "day" : "days"}</p><div><p><b>You must take</b></p><ul>{take[i].must.map((m) => <li key={m}>{m}</li>)}</ul>{take[i].skip && <p className="take-skip"><b>Leave for later.</b> {take[i].skip}</p>}</div></div>}{r.note && <p className="src-note">{r.note}</p>}<p className="src-by">{r.by}</p></li>);
   return numbered ? <ol className="srcs numbered">{rows}</ol> : <ul className="srcs">{rows}</ul>;
 };
 
 export function SkillPage({ k }: { k: Skill }) {
   const area = areas.find((a) => a.items.includes(k.slug))!;
   const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
+  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), deep = k.slug === "frontend";
   const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
-    foundations: ["Start with these three, in order", <Sources key="f" list={k.foundations} numbered />],
+    foundations: [`Done in ${days} days, not months`, <div key="f"><p className="lead days">Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</p><Sources list={k.foundations} numbered take={take} /><p className="fine">The days are our estimate for a beginner. Yours may differ.{deep && " AI can write the code for you, but you need this much to know when it is wrong."}</p></div>],
     ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
     tools: ["The tools, and how they work", <ul key="t" className="kit">{k.tools.map((t) => <li key={t.name}><h3><Out url={t.url}>{t.name}</Out></h3><p>{t.use}</p><p className="kit-how"><b>How it works.</b> {t.how}</p></li>)}</ul>],
     build: ["Build one thing, then compete", <div key="b">
@@ -45,9 +49,10 @@ export function SkillPage({ k }: { k: Skill }) {
       <Sources list={k.letters} />
     </div>],
   };
+  if (deep) Object.assign(body, deepBody({ k, compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => cards.find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
   return (
     <div className="skill wrap">
-      <header>
+      {deep ? <><FrontendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /><Reader /></> : <header>
         <BranchIcon slug={k.slug} />
         <div>
           <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>
@@ -55,7 +60,7 @@ export function SkillPage({ k }: { k: Skill }) {
           <p className="lead">{k.line}</p>
           <p className="day"><b>A normal day.</b> {k.day}</p>
         </div>
-      </header>
+      </header>}
       <SkillSteps stages={stages.map(([key, title]) => ({ key, title, id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
     </div>
   );

@@ -1,0 +1,131 @@
+"use client";
+import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { CopyBox, useCopy } from "@/components/CopyBox";
+import { Qube } from "@/components/Qube";
+import { openRead, readId } from "@/components/Reader";
+import type { roles as Roles } from "@/content/frontend/build";
+import type { Card } from "@/content/frontend/types";
+import type { Lib, sizes as Sizes } from "@/content/frontend/tools";
+import { useDone } from "@/lib/progress";
+
+const P: Record<string, string> = {
+  people: "M9 11a4 4 0 1 0 .1 0M3 25c0-5 3-8 6-8s6 3 6 8M22 9a4 4 0 1 0 .1 0M18 17c6-3 11 1 11 8", eye: "M2 16c5-9 23-9 28 0-5 9-23 9-28 0zM16 12a4 4 0 1 0 .1 0", prompt: "M4 6h24v15H14l-6 6v-6H4zM9 11h14M9 16h8", page: "M4 5h24v22H4zM4 11h24M8 8h.1", apps: "M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM23 18v10M18 23h10",
+  motion: "M3 24c6-20 9 2 13-8s6-9 13-8M25 4l4 4-4 4", fast: "M4 24a13 13 0 1 1 24 0M16 22l7-9", everyone: "M16 5a2.500 2.500 0 1 0 .1 0M6 12l10 2 10-2M16 14v7M16 21l-5 8M16 21l5 8", search: "M14 5a9 9 0 1 0 .1 0M21 21l8 8", "ai-search": "M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z", ready: "M16 3l11 4v8c0 8-5 12-11 14C10 27 5 23 5 15V7zM11 16l4 4 7-8",
+  stack: "M16 4l12 6-12 6-12-6zM4 16l12 6 12-6M4 22l12 6 12-6", weight: "M8 28h16l3-17H5zM16 11a4 4 0 1 0-.1 0", bot: "M6 11h20v15H6zM16 5v6M11 17v2M21 17v2M2 17v4M30 17v4", repo: "M9 6v20M9 20c12 0 14-4 14-9M9 4a2 2 0 1 0 .1 0M9 25a2 2 0 1 0 .1 0M23 8a2 2 0 1 0 .1 0",
+  think: "M11 24h10M12 28h8M10 19a9 9 0 1 1 12 0c-1 1-1 2-1 5H11c0-3 0-4-1-5z", make: "M5 27l12-12M14 6l12 12 3-3L17 3zM3 25l4 4", join: "M12 20l8-8M14 9l3-3a6 6 0 0 1 9 9l-3 3M18 23l-3 3a6 6 0 0 1-9-9l3-3", compete: "M9 4h14v9a7 7 0 0 1-14 0zM9 7H4c0 5 2 7 5 7M23 7h5c0 5-2 7-5 7M16 20v5M10 28h12",
+  seed: "M16 28c-7 0-9-5-9-9 0-7 9-15 9-15s9 8 9 15c0 4-2 9-9 9z", leaf: "M16 29V14M16 19C7 19 4 13 4 7c8 0 12 4 12 12zM16 15c0-6 4-9 12-9 0 7-4 10-12 10", tree: "M16 29v-9M16 3l9 12h-5l6 7H6l6-7H7z", pen: "M5 27l2-8L21 5l6 6-14 14zM18 8l6 6", star: "M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z",
+};
+export const Icon = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={P[id]} /></svg>;
+
+/** A few parts of one step. Only one is open. */
+export function Rooms({ rooms }: { rooms: { id: string; name: string; body: ReactNode }[] }) {
+  const [at, setAt] = useState(0);
+  return (
+    <div className="rooms">
+      <div className="rooms-pick" role="group" aria-label="Parts of this step">{rooms.map((r, i) => <button key={r.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}><Icon id={r.id} /><span>{r.name}</span></button>)}</div>
+      {rooms.map((r, i) => <div key={r.id} hidden={i !== at} className="room">{r.body}</div>)}
+    </div>
+  );
+}
+
+const lean = (e: PointerEvent<HTMLElement>) => { if (e.pointerType !== "mouse") return; const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--rx", `${((e.clientY - b.top) / b.height - 0.5) * -11}deg`); e.currentTarget.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - 0.5) * 13}deg`); };
+const flat = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); };
+
+type PackCards = { id: string; name: string; line: string; cards: Card[] };
+/** One pack of cards at a time. The next one waits, closed. */
+export function Packs({ packs }: { packs: PackCards[] }) {
+  const done = useDone();
+  const full = (p: PackCards) => p.cards.every((c) => done.includes(readId(c.slug)));
+  const [pick, setPick] = useState<number | null>(null);
+  const first = packs.findIndex((p) => !full(p)), at = pick ?? (first < 0 ? packs.length - 1 : first), p = packs[at], next = packs[at + 1];
+  const total = packs.reduce((n, x) => n + x.cards.length, 0), read = packs.flatMap((x) => x.cards).filter((c) => done.includes(readId(c.slug))).length;
+  return (
+    <div className="packs">
+      <div className="packs-row" role="group" aria-label="Packs">{packs.map((x, i) => <button key={x.id} type="button" title={x.name} aria-label={`${x.name}${full(x) ? ", finished" : ""}`} aria-pressed={i === at} data-full={full(x)} onClick={() => setPick(i)}><Icon id={x.id} /></button>)}</div>
+      <div className="packs-head"><h3>{p.name}</h3><p>{p.line}</p></div>
+      <ul className="deal" key={p.id}>{p.cards.map((c, i) => (
+        <li key={c.slug} style={{ "--i": i } as CSSProperties}>
+          <button type="button" className="deal-card" data-tone={["white", "yellow", "blue", "ink"][(i + at) % 4]} data-read={done.includes(readId(c.slug))} onPointerMove={lean} onPointerLeave={flat} onClick={() => openRead(c.slug, p.cards.map((x) => x.slug))}><Icon id={p.id} /><strong>{c.title}</strong><span>{c.hook}</span>{done.includes(readId(c.slug)) && <i>Read</i>}</button>
+        </li>
+      ))}
+        {next && <li style={{ "--i": p.cards.length } as CSSProperties}><button type="button" className="deal-next" onClick={() => setPick(at + 1)}><Qube mood={full(p) ? "happy" : "calm"} size={66} /><span>Next pack<strong>{next.name}</strong></span></button></li>}
+      </ul>
+      <p className="packs-count" role="status">{read ? `${read} of ${total} read. Three a day is a good pace.` : `${total} short reads in ${packs.length} packs. Three a day is a good pace.`}</p>
+    </div>
+  );
+}
+
+/** Tap one library: what it stands on and what stands on it light up. */
+export function Stack({ libs }: { libs: Lib[] }) {
+  const [on, setOn] = useState("shadcn");
+  const by = (id: string) => libs.find((l) => l.id === id)!;
+  const below = (id: string): string[] => by(id).on.flatMap((x) => [x, ...below(x)]), above = libs.filter((l) => below(l.id).includes(on)).map((l) => l.id), under = below(on), l = by(on);
+  const rows = [...new Set(libs.map((x) => x.row))].sort((a, b) => b - a);
+  return (
+    <div className="stack">
+      <div className="stack-rows">{rows.map((r) => <div key={r}>{libs.filter((x) => x.row === r).map((x) => <button key={x.id} type="button" aria-pressed={x.id === on} data-link={under.includes(x.id) ? "under" : above.includes(x.id) ? "above" : undefined} onClick={() => setOn(x.id)}>{x.name}</button>)}</div>)}</div>
+      <div className="stack-info" role="status">
+        <h3>{l.name}</h3><p>{l.job}</p>
+        <p className="stack-on">{l.on.length ? <>Stands on <b>{l.on.map((x) => by(x).name).join(" and ")}</b>.</> : "The ground floor."} {above.length > 0 && `${above.length} ${above.length === 1 ? "other here needs" : "others here need"} it.`}</p>
+        <dl><div><dt>How it works</dt><dd>{l.how}</dd></div><div><dt>Choose it for</dt><dd>{l.pick}</dd></div><div><dt>Skip it if</dt><dd>{l.skip}</dd></div></dl>
+        <a href={l.url} target="_blank" rel="noopener noreferrer">Read the documentation<span className="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  );
+}
+
+const SLOW = 1.6e6 / 8 / 1024; // KB per second on slow mobile internet
+/** Real sizes as a race. The bars run at a tenth of the true speed. */
+export function Race({ sizes, note }: { sizes: typeof Sizes; note: string }) {
+  const groups = [...new Set(sizes.map((s) => s.group))];
+  const [g, setG] = useState(groups[0]), [run, setRun] = useState(0);
+  const here = sizes.filter((s) => s.group === g), most = Math.max(...here.map((s) => s.kb));
+  return (
+    <div className="race">
+      <div className="race-top"><div role="group" aria-label="Kind of library">{groups.map((x) => <button key={x} type="button" className="pill" aria-pressed={x === g} onClick={() => { setG(x); setRun(0); }}>{x}</button>)}</div><button type="button" className="button small" onClick={() => setRun(run + 1)}>Race them</button></div>
+      <ol key={`${g}${run}`} data-run={run > 0}>{here.map((s) => <li key={s.name}><span><b>{s.name}</b> <small>{s.version}</small></span><span className="race-lane"><i style={{ width: `${Math.max(1.5, (s.kb / most) * 100)}%`, "--t": `${(s.kb / SLOW) * 4}s` } as CSSProperties} /></span><span className="race-num">{s.kb ? `${s.kb} KB` : "0 KB"}<small>{s.kb ? `${(s.kb / SLOW).toFixed(2)} s` : "no wait"}</small></span></li>)}</ol>
+      <p className="fine">The time is for downloading on slow mobile internet, 1.6 megabits a second. The phone must then also read and run it. {note}</p>
+      <p>Lighter is not always better. A heavy tool you really use can beat three light ones you fight with.</p>
+    </div>
+  );
+}
+
+type Step = { id: string; title: string; why: string; prompt: string; check: string };
+/** Six blanks once, then one finished prompt at a time. Nothing leaves the page. */
+export function PromptLab({ blanks, steps }: { blanks: { id: string; label: string; example: string }[]; steps: Step[] }) {
+  const [v, setV] = useState<Record<string, string>>({}), [at, setAt] = useState(0);
+  const s = steps[at], parts = s.prompt.split(/\{(\w+)\}/), word = (id: string) => v[id]?.trim() || blanks.find((b) => b.id === id)!.example;
+  const text = parts.map((p, i) => (i % 2 ? word(p) : p)).join(""), filled = blanks.filter((b) => v[b.id]?.trim()).length;
+  return (
+    <div className="lab">
+      <form onSubmit={(e) => e.preventDefault()}><p>Fill these once. All six prompts change.</p>{blanks.map((b) => <label key={b.id}><span>{b.label}</span><input value={v[b.id] ?? ""} placeholder={b.example} onChange={(e) => setV({ ...v, [b.id]: e.target.value })} /></label>)}</form>
+      <div className="lab-out">
+        <div className="lab-steps" role="group" aria-label="Prompts">{steps.map((x, i) => <button key={x.id} type="button" aria-pressed={i === at} aria-label={`${i + 1}. ${x.title}`} onClick={() => setAt(i)}>{i + 1}</button>)}</div>
+        <h3>{s.title}</h3><p>{s.why}</p>
+        <CopyBox label={filled < blanks.length ? `Prompt ${at + 1}. The example fills what you left empty` : `Prompt ${at + 1}`} text={text}>{parts.map((p, i) => (i % 2 ? <mark key={i}>{word(p)}</mark> : p))}</CopyBox>
+        <p className="lab-check"><b>Before you go on</b>{s.check}</p>
+        {at < steps.length - 1 && <button type="button" className="button quiet" onClick={() => setAt(at + 1)}>Next prompt: {steps[at + 1].title}</button>}
+      </div>
+    </div>
+  );
+}
+
+/** A dot travels along the path, to show who talks to whom. */
+const Relay = ({ path }: { path: string[] }) => <span className="relay" aria-label={path.join(", then ")} role="img">{path.map((p, i) => <span key={i} aria-hidden="true">{p}</span>)}<i aria-hidden="true" /></span>;
+export const Joins = ({ cards }: { cards: (Card & { path: string[] })[] }) => (
+  <ul className="joins">{cards.map((c) => <li key={c.slug}><button type="button" onClick={() => openRead(c.slug, cards.map((x) => x.slug))}><Relay path={c.path} /><strong>{c.title}</strong><span>{c.hook}</span></button></li>)}</ul>
+);
+
+/** Point at a role, or tap it, and it turns over. */
+export function RoleCards({ roles }: { roles: typeof Roles }) {
+  const [on, setOn] = useState("");
+  return (
+    <ul className="turn">{roles.map((r) => (
+      <li key={r.title} data-on={on === r.title}>
+        <button type="button" aria-expanded={on === r.title} onClick={() => setOn(on === r.title ? "" : r.title)}><Icon id={r.icon} /><strong>{r.title}</strong><span>{r.line}</span></button>
+        <div className="turn-back"><p className="turn-years">{r.years}</p><ul>{r.skills.map((s) => <li key={s}>{s}</li>)}</ul><p><b>Show this:</b> {r.proof}</p><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(r.search)}`} target="_blank" rel="noopener noreferrer">See open jobs<span className="sr-only"> for {r.title} (opens in a new tab)</span></a></div>
+      </li>
+    ))}</ul>
+  );
+}
+export { useCopy };
