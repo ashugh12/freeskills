@@ -76,7 +76,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 /** One short exercise a day. Days are counted, but nothing is lost when one is missed. */
-export function Today({ slug, tasks }: { slug: string; tasks: readonly string[] }) {
+export function Today({ slug, tasks, toy }: { slug: string; tasks: readonly string[]; toy?: ReactNode }) {
   const say = useSay();
   const key = `freeskills-daily:${slug}`;
   const [now, setNow] = useState(""), [days, setDays] = useState<string[]>([]);
@@ -88,7 +88,7 @@ export function Today({ slug, tasks }: { slug: string; tasks: readonly string[] 
   const mark = () => { const v = did ? days.filter((d) => d !== now) : [...days, now]; setDays(v); try { localStorage.setItem(key, JSON.stringify(v)); } catch {} };
   return (
     <div className="today" data-did={did}>
-      <Picture slug="today" />
+      {toy ?? <Picture slug="today" />}
       <p className="today-kind">{say("Today, 15 minutes")}</p>
       <p className="today-task" style={{ visibility: now ? "visible" : "hidden" }}>{tasks[n]}</p>
       <button type="button" className="button small" aria-pressed={did} onClick={mark}>{did ? say("Done for today") : say("I did it")}</button>

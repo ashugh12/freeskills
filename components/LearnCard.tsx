@@ -3,7 +3,7 @@ import { useSay } from "@/lib/say";
 import type { CSSProperties } from "react";
 import type { Card, Kind } from "@/content/cards";
 
-const names: Record<Kind, string> = { map: "Learn", certificate: "Certificate", hackathon: "Hackathon", repo: "Real code", role: "Paid work", read: "Worth reading", advice: "From someone who did it" };
+const names: Record<Kind, string> = { map: "Learn", certificate: "Certificate", hackathon: "Hackathon", repo: "Real code", join: "Join in", role: "Paid work", read: "Worth reading", advice: "From someone who did it" };
 const inside = (href: string) => href.startsWith("/");
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -20,6 +20,7 @@ function Sign({ card }: { card: Card }) {
     <svg className="sign" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14v36M18 34c18 0 26-4 26-16" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" /><circle cx="18" cy="12" r="8" fill="#9f92de" /><circle cx="18" cy="52" r="8" fill="#9f92de" /><circle cx="44" cy="14" r="8" fill="#c8c0ec" /></svg>
   );
   if (card.kind === "advice") return <svg className="sign" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 28C4 12 12 4 26 2v9c-6 2-9 5-9 9h9v24H4zM36 28C36 12 44 4 58 2v9c-6 2-9 5-9 9h9v24H36z" fill="currentColor" /></svg>;
+  if (card.kind === "join") return <svg className="sign" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h20c-4 11 12 11 8 0h20v18c11-4 11 12 0 8v18H6z" fill="#c8c0ec" /></svg>;
   if (card.kind === "hackathon") { const [d, m] = card.big!.split(" "); return <span className="sign date"><b>{d}</b>{m}</span>; }
   return <span className="sign number">{card.big}</span>;
 }

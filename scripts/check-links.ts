@@ -9,6 +9,7 @@ import { docs, give } from "../content/guide";
 import { libraries } from "../lib/reads";
 import { langs } from "../content/backend/build";
 import * as back from "../content/backend/tools";
+import * as people from "../content/people/humanities";
 import { deeps } from "../content/deep";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
@@ -20,6 +21,9 @@ const named = new Map<string, string>([
   ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),
   ...skills.flatMap((k) => [...k.foundations, k.compete, ...k.certificates, ...k.letters, ...(k.jobs.more ?? [])].map((s): [string, string] => [s.url, `${k.slug}: ${s.title}`])),
   ...Object.entries(libraries).flatMap(([k, l]) => l.reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `${k}/${x.slug}: ${t}`]))),
+  ...people.reads.flatMap((x) => (x.links ?? []).map(([t, u]): [string, string] => [u, `humanities/${x.slug}: ${t}`])),
+  ...people.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `humanities video: ${v.title}`])),
+  ...people.shelves.flatMap((g) => g.tools.map(([n, , u]): [string, string] => [u, `humanities tool: ${n}`])),
   ...back.libs.map((l): [string, string] => [l.url, `backend library: ${l.name}`]),
   ...back.shelves.flatMap((g) => g.tools.map(([n, , u]): [string, string] => [u, `backend tool: ${n}`])),
   ...back.aiTools.flatMap((g) => g.tools.map((t): [string, string] => [t.url, `backend AI tool: ${t.name}`])),

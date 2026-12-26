@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
 import { repoGuides } from "@/content/repo-guides";
+import { reads as people } from "@/content/people/humanities";
 import { libraries } from "@/lib/reads";
 import { skills } from "@/content/skills";
 import { branches } from "@/content/branches";
@@ -12,6 +13,6 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const english = ["/", "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)];
+  const english = ["/", "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/fields/humanities/words/", ...people.map((r) => `/fields/humanities/${r.slug}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/platforms/", "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)];
   return [...english, ...langs.filter((l) => l.id !== "en").flatMap((l) => english.filter((p) => has(l.id, p)).map((p) => `/${l.id}${p}`))].map((p) => ({ url: site.url + p }));
 }

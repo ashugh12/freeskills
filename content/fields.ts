@@ -52,8 +52,8 @@ export const fields: Field[] = [
     ],
   },
   {
-    id: "humanities", name: "Humanities and languages", examples: "History, writing, teaching, languages, arts", color: "#6558ad",
-    line: "Test AI on meaning, sources, culture and language.",
+    id: "humanities", name: "Humanities and languages", examples: "Psychology, sociology, philosophy, history, languages, teaching, arts", color: "#6558ad",
+    line: "Psychology, history, languages, arts. Study people and ideas with AI, and stay the one who thinks.",
     rounds: [
       { given: "A letter dated March 1857 says: 'The great flood of last year took our house.'", ask: "When was the flood?", reply: ["The letter was written in 1857.", "The writer lost a house to the flood.", "So the flood happened in 1857."], wrong: 2, why: "The writer says 'last year', so the flood was in 1856." },
       { given: "The Hindi word कल (kal).", ask: "What does it mean?", reply: ["It can mean tomorrow.", "It never refers to the past.", "The verb helps you decide."], wrong: 1, why: "कल can mean yesterday or tomorrow. The rest of the sentence tells you which." },

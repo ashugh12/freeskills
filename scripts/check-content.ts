@@ -15,8 +15,9 @@ import * as back from "../content/backend/build";
 import { cases, libs as backLibs } from "../content/backend/tools";
 import { simulate } from "../lib/server-model";
 import { runScene } from "../lib/scene";
+import * as people from "../content/people/humanities";
 import { deeps } from "../content/deep";
-const reads = Object.values(libraries).flatMap((l) => l.reads);
+const reads = [...Object.values(libraries).flatMap((l) => l.reads), ...people.reads];
 import { areas, skills } from "../content/skills";
 import { fields } from "../content/fields";
 import { jobs } from "../content/jobs";
@@ -24,6 +25,8 @@ import { platforms } from "../content/platforms";
 import { tracks } from "../content/tracks/index";
 
 const problems: string[] = [];
+if (cards.find((x) => x.id === "subjects")!.big !== String(people.reads.length)) problems.push(`humanities: the card must say ${people.reads.length} lessons`);
+if (new Set(wordsOf("humanities").map((x) => x.w.toLowerCase())).size !== wordsOf("humanities").length || wordsOf("humanities").some((x) => !x.m)) problems.push("humanities: a keyword is there twice or empty");
 const slugs = new Set<string>();
 for (const m of modules) {
   const say = (text: string) => problems.push(`${m.slug}: ${text}`);
