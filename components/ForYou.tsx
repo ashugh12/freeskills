@@ -1,0 +1,111 @@
+"use client";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { LearnCard, MiniCard } from "@/components/LearnCard";
+import { fits, plan, type Answers, type Card } from "@/content/cards";
+
+const KEY = "freeskills-you";
+type Q = { id: keyof Answers; ask: string; options: [value: string | number, label: string, more?: string][] };
+const questions: Q[] = [
+  { id: "field", ask: "What do you know best?", options: [["tech", "Tech and science", "Code, data, engineering, maths"], ["business", "Business", "Finance, sales, marketing, HR"], ["humanities", "Humanities", "Teaching, writing, languages"], ["law", "Law", "Contracts, compliance, policy"], ["medicine", "Medicine", "Doctors, nurses, pharmacy"]] },
+  { id: "code", ask: "Do you code?", options: [["yes", "Yes", "Even a little Python counts"], ["no", "No", "You do not need it here"]] },
+  { id: "goal", ask: "What do you want first?", options: [["work", "Do my work better"], ["build", "Build something"], ["proof", "Prove my skill", "Certificates and public work"], ["earn", "Get paid"]] },
+  { id: "hours", ask: "How much time do you have?", options: [[1, "An hour a week"], [3, "Three hours a week"], [6, "Six hours or more"]] },
+];
+const words: Record<string, string> = { tech: "Tech and science", business: "Business", humanities: "Humanities", law: "Law", medicine: "Medicine", yes: "I code", no: "I do not code", work: "Do my work better", build: "Build something", proof: "Prove my skill", earn: "Get paid", 1: "1 hour a week", 3: "3 hours a week", 6: "6 hours or more" };
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+export function ForYou({ cards, children }: { cards: Card[]; children: ReactNode }) {
+  const [answers, setAnswers] = useState<Answers>({});
+  const [at, setAt] = useState(0);
+  const [now, setNow] = useState("");
+  const [all, setAll] = useState(false);
+  const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLUListElement>(null), head = useRef<HTMLHeadingElement>(null);
+  const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
+  const open = useMemo(() => cards.filter((x) => !x.until || !now || x.until >= now), [cards, now]);
+  const ready = at >= questions.length;
+  const chosen = useMemo(() => (ready ? plan(open, answers) : []), [ready, open, answers]);
+  const left = open.filter((x) => fits(x, answers)).length;
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setNow(today());
+      try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); setAt(questions.length); } } catch {}
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => { if (moved.current) head.current?.focus({ preventScroll: true }); }, [at]);
+
+  // Deal the plan: every card travels from its place on the wall to its place on the page.
+  useLayoutEffect(() => {
+    const start = from.current;
+    if (!ready || !start || !board.current) return;
+    from.current = null;
+    [...board.current.children].forEach((el, i) => {
+      const b = el.getBoundingClientRect(), a = start.get((el as HTMLElement).dataset.card!), x = a ? a.left + a.width / 2 - b.left - b.width / 2 : 0, y = a ? a.top + a.height / 2 - b.top - b.height / 2 : 500;
+      el.animate([
+        { transform: `translate(${x}px, ${y}px) rotate(${i % 2 ? 24 : -20}deg) scale(${a ? Math.min(1, a.width / b.width) : 0.5})`, opacity: a ? 1 : 0 },
+        { transform: `translate(${x * 0.2}px, ${y * 0.2 - 46}px) rotate(${i % 2 ? -4 : 4}deg) scale(1.04)`, opacity: 1, offset: 0.62 },
+        { transform: "none", opacity: 1 },
+      ], { duration: 820, delay: i * 75, easing: "cubic-bezier(.3, .7, .2, 1)", fill: "backwards" });
+    });
+  }, [ready, chosen]);
+
+  const choose = (q: Q, value: string | number) => {
+    const next = { ...answers, [q.id]: value } as Answers;
+    moved.current = true; setAnswers(next);
+    if (at < questions.length - 1) { setAt(at + 1); return; }
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+    const deal = () => {
+      if (!calm()) from.current = new Map([...wall.current!.querySelectorAll<HTMLElement>("[data-mini]")].map((el) => [el.dataset.mini!, el.getBoundingClientRect()]));
+      setAt(questions.length); scrollTo({ top: 0 });
+    };
+    if (calm()) deal(); else setTimeout(deal, 520); // let the last cards fall first
+  };
+  const back = () => { moved.current = true; const keep = { ...answers }; for (const q of questions.slice(at - 1)) delete keep[q.id]; setAnswers(keep); setAt(at - 1); };
+  const again = () => { moved.current = true; setAnswers({}); setAt(0); setAll(false); try { localStorage.removeItem(KEY); } catch {} };
+
+  if (ready) {
+    const first = chosen[0]?.kind === "map" ? chosen[0] : null;
+    return (
+      <>
+        <section className="you wrap" aria-labelledby="you">
+          <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
+          <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
+          <ul className="you-board" ref={board}>{chosen.map((x, i) => <LearnCard key={x.id} card={x} order={i} first={x === first} />)}</ul>
+          <div className="you-more">
+            <p>{chosen.length} chosen from {open.length}. Finish the first one before you open the others.</p>
+            <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
+          </div>
+        </section>
+        <div hidden={!all}>{children}</div>
+      </>
+    );
+  }
+  const q = questions[at];
+  return (
+    <>
+      <section className="ask" aria-labelledby="ask">
+        <div className="wall" aria-hidden="true">
+          <div ref={wall}>{open.map((x, i) => (
+            <div key={x.id} data-mini={x.id} data-kind={x.kind} data-out={!fits(x, answers)} style={{ "--d": `${(i * 37) % 260}ms`, "--r": `${((i * 53) % 9) - 4}deg` } as CSSProperties}><MiniCard card={x} /></div>
+          ))}</div>
+        </div>
+        <div className="ask-card">
+          <div className="ask-top">
+            <h1 id="ask">Find what to learn next</h1>
+            <span className="ask-steps" role="img" aria-label={`Question ${at + 1} of ${questions.length}`}>{questions.map((x, i) => <i key={x.id} className={i <= at ? "on" : ""} />)}</span>
+          </div>
+          <h2 ref={head} tabIndex={-1} key={q.id}>{q.ask}</h2>
+          <div className="ask-options" key={`${q.id}-options`} data-many={q.options.length > 3}>
+            {q.options.map(([value, label, more], i) => (
+              <button key={value} type="button" style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
+            ))}
+          </div>
+          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span>{at > 0 && <button type="button" className="text-button" onClick={back}>Back</button>}<button type="button" className="text-button" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>Skip, show me everything</button></p>
+        </div>
+      </section>
+      <div id="everything" hidden={!all}>{children}</div>
+    </>
+  );
+}

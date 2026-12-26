@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FieldIcon } from "@/components/FieldIcon";
+import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
 import { Continue } from "@/components/HomeMap";
+import { cards } from "@/content/cards";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
 import { repoGroups } from "@/content/repos";
@@ -12,8 +14,8 @@ import { fieldSteps, trackSteps } from "@/lib/steps";
 import { isEngineering, tracks } from "@/content/tracks";
 
 export const metadata: Metadata = {
-  title: "Everything you can learn",
-  description: "A beginner course on everyday AI, free maps for five fields and four AI engineering roles, plus open source, repos explained and foundations.",
+  title: "Find what to learn next",
+  description: "Answer four questions and get a short plan: free lessons, certificates, hackathons and paid work that fit you. Or browse free maps for five fields and four AI engineering roles, plus open source, repos explained and foundations.",
   alternates: { canonical: `${site.url}/learn/` },
 };
 
@@ -23,16 +25,12 @@ export default function Learn() {
   const repos = repoGroups.reduce((n, g) => n + g.repos.length, 0);
   return (
     <>
-      <section className="home-hero wrap">
-        <h1>What do you want to learn?</h1>
-        <p className="lead">New to AI? Start with the first card. Otherwise, pick the field you know.</p>
-      </section>
-
       <Continue maps={[
         ...fields.map((f) => ({ id: f.id as string, name: f.name, color: f.color, steps: fieldSteps(f).map(({ id, title, href }) => ({ id, title, href })) })),
         ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
+      <ForYou cards={cards}>
       <section className="start-here wrap" aria-labelledby="start-here">
         <Link href="/roles/everyday-ai/">
           <span className="start-pile" aria-hidden="true"><i>Your week, planned</i><i>That email, sent</i><i>The sheet, fixed</i></span>
@@ -85,6 +83,7 @@ export default function Learn() {
         <Link href="/foundations/"><strong>Foundations</strong><span>21 modules, from a first neuron to agents</span></Link>
         <Link href="/platforms/"><strong>Platforms</strong><span>What to know before you sign up</span></Link>
       </section>
+      </ForYou>
     </>
   );
 }

@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
+import { cards, plan, type Goal } from "../content/cards";
 import { fields } from "../content/fields";
 import { jobs } from "../content/jobs";
 import { platforms } from "../content/platforms";
@@ -46,6 +47,14 @@ for (const f of fields) {
   for (const r of f.rounds) if (!r.reply[r.wrong]) problems.push(`${f.id}: a round has a bad answer index`);
   if (!jobs.some((j) => j.field === f.id)) problems.push(`${f.id}: has no roles`);
 }
+// Every possible set of answers must give a real plan that starts with a map.
+for (const f of fields) for (const code of ["yes", "no"] as const) for (const goal of ["work", "build", "proof", "earn"] as Goal[]) for (const hours of [1, 3, 6] as const) {
+  const lasting = plan(cards.filter((x) => !x.until), { field: f.id, code, goal, hours });
+  if (lasting.length < 3) problems.push(`plan ${f.id}/${code}/${goal}/${hours}: only ${lasting.length} cards`);
+  else if (lasting[0].kind !== "map") problems.push(`plan ${f.id}/${code}/${goal}/${hours}: has no map to start with`);
+}
+if (new Set(cards.map((x) => x.id)).size !== cards.length) problems.push("two cards share an id");
+for (const x of cards.filter((k) => k.kind === "hackathon")) if (!x.until) problems.push(`${x.id}: a hackathon needs a last day`);
 const names = platforms.map((p) => p.name);
 if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).join()) problems.push("platforms must be in alphabetical order");
 for (const p of platforms) for (const u of [p.url, p.referral, p.source]) if (u && new URL(u).protocol !== "https:") problems.push(`${p.id}: not https`);
