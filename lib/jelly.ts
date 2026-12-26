@@ -43,7 +43,7 @@ export class World {
   private shape(b: Soft) {
     const n = b.pts.length; let x = 0, y = 0; for (const p of b.pts) { x += p.x; y += p.y; } x /= n; y /= n;
     let c = 0, s = 0; b.pts.forEach((p, i) => { const q = b.rest[i]; c += (p.x - x) * q.x + (p.y - y) * q.y; s += (p.y - y) * q.x - (p.x - x) * q.y; });
-    const a = Math.atan2(s, c), up = b.person && !b.held ? a * 0.965 : a, cos = Math.cos(up), sin = Math.sin(up), fx = b.squash ? 1.2 : 1, fy = b.squash ? 0.72 : 1, k = b.person ? 0.07 : 0.11;
+    const a = Math.atan2(s, c), up = b.person && !b.held ? a * 0.965 : a, cos = Math.cos(up), sin = Math.sin(up), fx = b.squash ? 1.2 : 1, fy = b.squash ? 0.72 : 1, k = b.person ? 0.08 : 0.2;
     let wx = 0, wy = 0, rx = 0, ry = 0;
     b.pts.forEach((p, i) => {
       const q = b.rest[i], gx = q.x * fx, gy = q.y * fy + (b.squash ? b.r * 0.26 : 0);
@@ -67,13 +67,16 @@ export class World {
     const rub = (p: P) => { p.px += (p.x - p.px) * 0.16; };
     for (const p of b.pts) {
       if (p.y > this.h) { p.y = this.h; rub(p); low = true; }
-      if (p.y < 0 && p.py >= 0) p.y = 0; if (p.x < 0) p.x = 0; else if (p.x > this.w) p.x = this.w;
+      
       for (const s of this.solids) {
         const top = s.y; if (p.x <= s.x || p.x >= s.x + s.w || p.y <= top || p.y >= s.y + s.h) continue;
         const u = p.y - top, d = s.y + s.h - p.y, l = p.x - s.x, r = s.x + s.w - p.x, m = b.x < s.x ? l : b.x > s.x + s.w ? r : b.y < s.y + s.h / 2 ? u : d;
         if (m === u) { p.y = top; rub(p); low = true; } else if (m === d) p.y = s.y + s.h; else if (m === l) p.x = s.x; else p.x = s.x + s.w;
       }
     }
+    // There is no wall. What leaves on one side comes back on the other.
+    const far = b.r * 1.7, way = b.held ? 0 : b.x < -far ? this.w + far * 2 : b.x > this.w + far ? -this.w - far * 2 : 0;
+    if (way) { b.x += way; for (const p of b.pts) { p.x += way; p.px += way; } }
     if (low && !b.ground && b.fall > 420) this.land?.(b.x, b.y + b.r, Math.min(1.1, (b.fall / 1500) * (b.r / 48)));
     b.ground = low; b.fall = b.pts.reduce((n, p) => n + p.y - p.py, 0) / b.pts.length / STEP;
   }

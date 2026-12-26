@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
@@ -54,7 +55,7 @@ export function Reader({ skill }: { skill: string }) {
         <div className="reader-body" ref={body}>
           {r ? <article key={r.slug}><h2 id="reader-title">{r.title}</h2><p className="read-hook">{r.hook}</p><ReadBody r={r} /></article> : <p id="reader-title" className="muted">Opening…</p>}
         </div>
-        <footer>{back && <button type="button" className="text-button" onClick={() => setAsk({ ...ask!, slug: back })}>Back</button>}<button type="button" className="button" onClick={got}>{next ? "Got it, next" : "Got it"}</button></footer>
+        <footer>{back && <Mini icon="back" onClick={() => setAsk({ ...ask!, slug: back })}>Back</Mini>}<button type="button" className="button" onClick={got}>{next ? "Got it, next" : "Got it"}</button></footer>
       </div>
     </dialog>
   );

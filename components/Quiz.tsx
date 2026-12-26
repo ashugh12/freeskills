@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useState } from "react";
 import type { Question } from "@/content/types";
 
@@ -37,7 +38,7 @@ export function Quiz({ questions }: { questions: Question[] }) {
       {answered === questions.length && (
         <p className="score">
           {right} of {questions.length} correct.{" "}
-          <button type="button" className="text-button" onClick={() => setPicked({})}>Try again</button>
+          <Mini icon="again" onClick={() => setPicked({})}>Try again</Mini>
         </p>
       )}
     </div>

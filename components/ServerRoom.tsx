@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Qube, type Mood } from "@/components/Qube";
 import { openRead } from "@/components/Reader";
@@ -149,7 +150,7 @@ export function ServerRoom() {
       {all && <div className="room3-all">
         {switches.map(([k, name]) => <button key={k} type="button" className="pill" aria-pressed={!!setup[k]} onClick={() => change({ [k]: !setup[k] })}>{name}</button>)}
         {([["servers", 1024, "server"], ["shards", 16, "database"]] as const).map(([k, most, name]) => <span key={k} className="room3-step"><button type="button" disabled={setup[k] <= 1} aria-label={`Fewer ${name}s`} onClick={() => change({ [k]: setup[k] / 4 })}>−</button>{words(setup[k])} {setup[k] === 1 ? name : `${name}s`}<button type="button" disabled={setup[k] >= most} aria-label={`More ${name}s`} onClick={() => change({ [k]: setup[k] * 4 })}>+</button></span>)}
-        <button type="button" className="text-button" onClick={() => { setSetup(START); setV(12); }}>Start again</button>
+        <Mini icon="again" onClick={() => { setSetup(START); setV(12); }}>Start again</Mini>
       </div>}
       <p className="fine">A simple model, not a measurement. One server answers 2,000 requests a second, and one database 10,000 quick questions, or 400 without an index. Nine of ten requests only read. Tap a machine to read about it.</p>
     </section>
