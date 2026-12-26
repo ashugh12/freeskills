@@ -751,3 +751,37 @@ article a { overflow-wrap: anywhere; }
 @media (min-width: 961px) { .lc:not(.lc-first):last-child:nth-child(3n) { grid-column: span 2; } .lc:not(.lc-first):last-child:nth-child(3n+2) { grid-column: 1 / -1; min-height: 220px; } }
 @media (min-width: 621px) and (max-width: 960px) { .lc:not(.lc-first):last-child:nth-child(2n) { grid-column: 1 / -1; min-height: 220px; } }
 .lc-first:hover, .lc:last-child:hover { transform: translateY(-4px) !important; }
+
+/* Tech and engineering */
+.branch-icon { width: 56px; height: 56px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .branch-icon .hue { fill: #ffc61a; }
+.tech { padding-block: 60px 90px; } .tech h1, .branch h1 { font-size: clamp(42px, 6.4vw, 76px); line-height: 1; letter-spacing: -0.045em; margin-bottom: 18px; } .tech .lead { max-width: 34em; }
+.tech section { margin-top: 48px; } .tech h2 { font-size: 26px; margin-bottom: 16px; } .tech .promise { margin-top: 44px; }
+.bt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.bt a { height: 100%; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-content: center; align-items: center; padding: 20px 22px; border-radius: 22px; background: var(--mist); color: var(--ink); text-decoration: none; transition: background .2s; }
+.bt strong { font-size: 20px; line-height: 1.2; font-weight: 600; } .bt a > span { min-width: 0; } .bt strong, .bt span span { display: block; } .bt span span { font-size: 16px; line-height: 1.4; color: var(--soft); margin-top: 4px; } .bt span .branch-count { color: var(--ink); font-weight: 600; font-size: 15px; }
+.bt a:hover { background: #dce8f8; } .bt .mixes a { background: #ffd84d; } .bt .mixes span span { color: var(--ink); } .bt .mixes .hue { fill: #fff; }
+.bt-small { grid-template-columns: repeat(4, 1fr); gap: 10px; } .bt-small a { grid-template-columns: 34px 1fr; column-gap: 11px; padding: 12px 14px; border-radius: 15px; } .bt-small .branch-icon { width: 34px; height: 34px; } .bt-small strong { font-size: 16px; } .bt-small span .branch-count { font-size: 14px; margin: 0; }
+.your-branch { margin-top: 48px; } .your-branch h2 { font-size: 28px; margin-bottom: 6px; } .your-branch > p { color: var(--soft); }
+.tech-door { padding-block: 10px 60px; } .tech-door h2 { margin-bottom: 6px; } .tech-door > p { color: var(--soft); }
+.branch { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; padding-block: 52px 90px; align-items: start; }
+.branch header { position: sticky; top: 110px; } .branch h1 { font-size: clamp(40px, 4.6vw, 60px); } .branch header .branch-icon { width: 104px; height: 104px; margin: 10px 0 20px; } .branch h2 { font-size: 26px; }
+.route { list-style: none; margin: 0; padding: 0; } .route li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding-bottom: 16px; }
+.route li:not(:last-child)::before { content: ""; position: absolute; left: 26px; top: 40px; bottom: -14px; width: 4px; background: var(--line); } .route li.is-done::before { background: var(--ink); }
+.route-tick { position: relative; width: 56px; height: 56px; margin-top: 18px; border-radius: 17px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; transition: transform .15s; } .route-tick:hover { background: #fff6d6; } .route-tick:active { transform: scale(.92); }
+.is-done .route-tick { background: var(--ink); } .route-tick svg { width: 28px; display: block; margin: auto; fill: none; stroke: #ffc61a; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.route-card { position: relative; padding: 20px 24px; border-radius: 22px; background: var(--mist); transition: background .3s; } .route .is-next .route-card { background: #ffd84d; }
+.route-card p { margin: 0; line-height: 1.45; } .route-kind { font-size: 15px; font-weight: 600; } .route-card h2 { font-size: 25px; line-height: 1.15; margin: 6px 0 8px; } .route-card h2 a { color: inherit; text-decoration-thickness: 2px; }
+.route-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; } .route-card .route-note { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--ink); font-size: 16px; } .route-card .route-by { margin-top: 10px; font-size: 15px; color: #45464f; }
+.route-status { margin: 8px 0 0 76px; color: var(--soft); font-size: 16px; }
+.branch section { margin-top: 52px; } .mix > p { color: var(--soft); margin: 8px 0 16px; } .mix ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mix a { height: 100%; display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; background: #dce8f8; color: var(--ink); text-decoration: none; line-height: 1.4; font-size: 16px; } .mix a:hover { background: #cbdcf4; } .mix strong { display: block; font-size: 18px; line-height: 1.25; }
+.ours { margin: 14px 0 0; padding-left: 20px; } .ours li { margin-bottom: 6px; } .branch .fine { margin-top: 44px; }
+@media (max-width: 960px) { .bt:not(.bt-small) { grid-template-columns: 1fr 1fr; } .branch { grid-template-columns: 1fr; gap: 36px; } .branch header { position: static; } .branch header .branch-icon { width: 76px; height: 76px; margin: 0 0 12px; } }
+@media (max-width: 620px) {
+  .tech { padding-top: 38px; } .bt:not(.bt-small) { grid-template-columns: 1fr; gap: 10px; } .bt:not(.bt-small) a { padding: 16px 18px; } .bt-small { grid-template-columns: 1fr 1fr; }
+  .branch { padding-top: 32px; } .route li { grid-template-columns: 44px 1fr; gap: 12px; } .route-tick { width: 44px; height: 44px; border-radius: 14px; } .route li:not(:last-child)::before { left: 20px; } .route-card { padding: 17px 18px; } .route-card h2 { font-size: 22px; } .route-status { margin-left: 56px; } .mix ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .route-tick, .route-card, .bt a { transition: none; } }
+.your-branch + .you-board { margin-top: 48px; }
+@media (min-width: 961px) { .bt:not(.bt-small) li:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+@media (min-width: 621px) and (max-width: 960px) { .bt:not(.bt-small) li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

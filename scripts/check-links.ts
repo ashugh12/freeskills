@@ -1,13 +1,16 @@
-// Opens every outside link and fails if a page is gone (404 or 410).
+// Opens every outside link and fails if a page is gone (404 or 410) or a YouTube video was removed.
 // Other errors are only printed, because many sites block automated visits.
 import { modules } from "../content/index";
+import { branches } from "../content/branches";
 import { cards } from "../content/cards";
 import { fields } from "../content/fields";
 import { platforms } from "../content/platforms";
 import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
+const named = new Map(branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])));
 const urls = [...new Set([
+  ...named.keys(),
   ...modules.flatMap((m) => [...(m.watch ? [m.watch.url] : []), ...m.read.map((r) => r.url)]),
   ...tracks.flatMap((t) => [t.opportunity.example.url, ...t.lessons.flatMap((l) => l.read.map((r) => r.url))]),
   ...fields.flatMap((f) => f.resources.filter((r) => !r.internal).map((r) => r.url)),
@@ -15,17 +18,25 @@ const urls = [...new Set([
   ...platforms.flatMap((p) => [p.url, p.source]),
   ...repoGroups.flatMap((g) => g.repos.flatMap((r) => [repoUrl(r), firstUrl(r)])),
 ])];
+const video = (url: string) => /youtube\.com\/(watch|playlist)|youtu\.be\//.test(url);
 
-const gone: string[] = [];
-for (const url of urls) {
+const gone: string[] = [], unsure: string[] = [], titles: string[] = [];
+async function test(url: string) {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { "user-agent": "FreeSkills link check" } });
-    await response.body?.cancel();
-    if (response.status === 404 || response.status === 410) gone.push(`${response.status} ${url}`);
-    else if (!response.ok) console.log(`could not check (${response.status}): ${url}`);
-  } catch (error) {
-    console.log(`could not check (${(error as Error).name}): ${url}`);
-  }
+    // YouTube shows a normal page for a removed video, but its oEmbed service answers with an error.
+    const ask = video(url) ? `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}` : url;
+    const response = await fetch(ask, { signal: AbortSignal.timeout(25000), headers: { "user-agent": "Mozilla/5.0 (compatible; FreeSkills link check)" } });
+    const body = response.ok ? await response.text() : "";
+    if (response.status === 404 || response.status === 410 || (video(url) && response.status === 400)) gone.push(`${response.status} ${named.get(url) ?? ""} ${url}`);
+    else if (!response.ok) unsure.push(`${response.status} ${named.get(url) ?? ""} ${url}`);
+    else if (video(url)) { const v = JSON.parse(body) as { title: string; author_name: string }; titles.push(`${named.get(url) ?? url} => ${v.title} | ${v.author_name}`); }
+    else if (named.has(url)) titles.push(`${named.get(url)} => ${(/<title[^>]*>([^<]*)/i.exec(body)?.[1] ?? "no title").trim().slice(0, 110)}`);
+  } catch (error) { unsure.push(`${(error as Error).name} ${named.get(url) ?? ""} ${url}`); }
 }
-if (gone.length) { console.error(`Gone:\n${gone.join("\n")}`); process.exit(1); }
-console.log(`${urls.length} links tested, none are gone`);
+const queue = [...urls];
+await Promise.all(Array.from({ length: 8 }, async () => { for (let u = queue.shift(); u; u = queue.shift()) await test(u); }));
+
+console.log(`Titles found\n${titles.sort().join("\n")}`);
+if (unsure.length) console.log(`\nCould not check\n${unsure.sort().join("\n")}`);
+if (gone.length) { console.error(`\nGone\n${gone.sort().join("\n")}`); process.exit(1); }
+console.log(`\n${urls.length} links tested, none are gone`);

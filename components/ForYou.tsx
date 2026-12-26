@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LearnCard, MiniCard } from "@/components/LearnCard";
+import { BranchTiles, type Tile } from "@/components/Branches";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
 const KEY = "freeskills-you";
 type Q = { id: keyof Answers; ask: string; options: [value: string | number, label: string, more?: string][] };
 const questions: Q[] = [
-  { id: "field", ask: "What do you know best?", options: [["tech", "Tech and science", "Code, data, engineering, maths"], ["business", "Business", "Finance, sales, marketing, HR"], ["humanities", "Humanities", "Teaching, writing, languages"], ["law", "Law", "Contracts, compliance, policy"], ["medicine", "Medicine", "Doctors, nurses, pharmacy"]] },
+  { id: "field", ask: "What do you know best?", options: [["tech", "Tech and science", "Code, data, civil, mechanical, electrical"], ["business", "Business", "Finance, sales, marketing, HR"], ["humanities", "Humanities", "Teaching, writing, languages"], ["law", "Law", "Contracts, compliance, policy"], ["medicine", "Medicine", "Doctors, nurses, pharmacy"]] },
   { id: "code", ask: "Do you code?", options: [["yes", "Yes", "Even a little Python counts"], ["no", "No", "You do not need it here"]] },
   { id: "goal", ask: "What do you want first?", options: [["work", "Do my work better"], ["build", "Build something"], ["proof", "Prove my skill", "Certificates and public work"], ["earn", "Get paid"]] },
   { id: "hours", ask: "How much time do you have?", options: [[1, "An hour a week"], [3, "Three hours a week"], [6, "Six hours or more"]] },
@@ -15,7 +16,7 @@ const words: Record<string, string> = { tech: "Tech and science", business: "Bus
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, children }: { cards: Card[]; children: ReactNode }) {
+export function ForYou({ cards, tiles, children }: { cards: Card[]; tiles: Tile[]; children: ReactNode }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState("");
@@ -67,12 +68,22 @@ export function ForYou({ cards, children }: { cards: Card[]; children: ReactNode
 
   if (ready) {
     const first = chosen[0]?.kind === "map" ? chosen[0] : null;
+    // Someone who does not code gets the branches first, because most of our maps need code.
+    const mine = answers.field === "tech" && (
+      <section className="your-branch" aria-labelledby="your-branch">
+        <h2 id="your-branch">Which branch is yours?</h2>
+        <p>Five trusted sources for each, in order.</p>
+        <BranchTiles tiles={tiles} small />
+      </section>
+    );
     return (
       <>
         <section className="you wrap" aria-labelledby="you">
           <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
+          {answers.code === "no" && mine}
           <ul className="you-board" ref={board}>{chosen.map((x, i) => <LearnCard key={x.id} card={x} order={i} first={x === first} />)}</ul>
+          {answers.code === "yes" && mine}
           <div className="you-more">
             <p>{chosen.length} chosen from {open.length}. Finish the first one before you open the others.</p>
             <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
