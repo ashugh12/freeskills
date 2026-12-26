@@ -1,3 +1,4 @@
+import { Away } from "@/components/Away";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { Joins, Packs, PromptLab, Race, RoleCards, Rooms, Stack } from "@/components/FrontendParts";
@@ -9,7 +10,7 @@ import { aiNote, aiTools, libs, repos, sizes, sizesNote } from "@/content/fronte
 import type { Skill } from "@/content/skills";
 
 const brief = ({ slug, title, hook }: { slug: string; title: string; hook: string }) => ({ slug, title, hook });
-const Out = ({ url, children }: { url: string; children: ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+const Out = ({ url, children }: { url: string; children: ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
 
 type Group = { id: string; name: string; line: string; tools: { name: string; by: string; url: string; best: string; gives: string; watch: string }[] };
 export const AiTools = ({ groups }: { groups: Group[] }) => <div className="ai-tools">{groups.map((g) => <section key={g.id}><h3>{g.name}</h3><p>{g.line}</p><ul>{g.tools.map((t) => <li key={t.name}><h4><Out url={t.url}>{t.name}</Out> <small>{t.by}</small></h4><p>{t.best}.</p><p><b>You get</b> {t.gives.charAt(0).toLowerCase() + t.gives.slice(1)}.</p><p><b>Watch out.</b> {t.watch}</p></li>)}</ul></section>)}</div>;

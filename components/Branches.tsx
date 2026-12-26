@@ -1,4 +1,5 @@
 "use client";
+import { Away } from "@/components/Away";
 import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BranchIcon } from "@/components/BranchIcon";
@@ -74,7 +75,7 @@ export function Route({ steps }: { steps: RouteStep[] }) {
               <div className="route-card">
                 {just === s.id && is && <Burst />}
                 <p className="route-kind">{s.kind}</p>
-                <h2><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<span className="sr-only"> (opens in a new tab)</span></a></h2>
+                <h2><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<Away url={s.url} /></a></h2>
                 <p>{s.line}</p>
                 {s.note && <p className="route-note">{s.note}</p>}
                 <p className="route-by">{s.by}</p>

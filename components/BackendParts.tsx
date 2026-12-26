@@ -1,4 +1,5 @@
 "use client";
+import { Away } from "@/components/Away";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useCopy } from "@/components/CopyBox";
 import { Icon, PromptLab } from "@/components/FrontendParts";
@@ -7,7 +8,7 @@ import { openRead } from "@/components/Reader";
 import { blanks, hours, langs, levels, steps, teacher } from "@/content/backend/build";
 import type { cases as Cases, far as Far, shelves as ShelvesData, talks as TalksData, videos as VideosData } from "@/content/backend/tools";
 
-const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
+const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
 
 /* The language is chosen once and used on the whole page. */
 const KEY = "freeskills-lang", CHANGED = "freeskills-lang-changed";

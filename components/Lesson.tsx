@@ -1,3 +1,4 @@
+import { Away } from "@/components/Away";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
@@ -20,7 +21,7 @@ function ResourceRow({ item, kind }: { item: Resource; kind: string }) {
     <li>
       <span className="kind">{kind}</span>
       <div>
-        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<span className="sr-only"> (opens in a new tab)</span></a>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<Away url={item.url} /></a>
         <p className="by">{item.by}</p>
         <p>{item.why}</p>
         <p className="by">{checkedLabel(item)}</p>
