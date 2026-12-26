@@ -21,7 +21,6 @@ type S = [title: string, by: string, url: string, line: string, note?: string];
 const steps = (watch: S, learn: S, deep: S, practise: S, prove: S): BranchStep[] =>
   ([["watch", watch], ["learn", learn], ["deep", deep], ["practise", practise], ["prove", prove]] as [StepKind, S][]).map(([kind, [title, by, url, line, note]]) => ({ kind, title, by, url, line, note }));
 const ocw = (path: string) => `https://ocw.mit.edu/courses/${path}/`;
-const nptel = (what: string): S => ["NPTEL certification courses", "IITs and IISc, on SWAYAM", "https://onlinecourses.nptel.ac.in/", `Search for ${what}. Courses are free to join.`, "Only the optional exam for the certificate costs money. Check the current fee and dates."];
 
 export const branches: Branch[] = [
   {
@@ -63,7 +62,7 @@ export const branches: Branch[] = [
       ["Solid Mechanics, 1.050", "MIT OpenCourseWare", ocw("1-050-solid-mechanics-fall-2004"), "Forces, stress and strain: the base of every structure."],
       ["Design of Concrete Structures, 1.054", "MIT OpenCourseWare", ocw("1-054-mechanics-and-design-of-concrete-structures-spring-2004"), "How concrete behaves and how to design with it."],
       ["Free beam calculator", "SkyCiv", "https://skyciv.com/free-beam-calculator/", "Solve a beam by hand, then check yourself."],
-      nptel("structural analysis, geotechnical or water resources")),
+      ["The Bridge Designer", "Free educational software", "https://bridgedesigner.org/", "Design a bridge that passes the load test at the lowest cost. Put the design and your reasons online."]),
     mix: [["data-engineer", "Watch a structure with sensors"], ["energy", "Buildings use a large share of it"]],
   },
   {
@@ -83,7 +82,7 @@ export const branches: Branch[] = [
       ["Circuits and Electronics, 6.002", "MIT OpenCourseWare", ocw("6-002-circuits-and-electronics-spring-2007"), "Full lectures on the course where many engineers begin."],
       ["Electric Power Systems, 6.061", "MIT OpenCourseWare", ocw("6-061-introduction-to-electric-power-systems-spring-2011"), "Three-phase power, machines and the grid."],
       ["Circuit simulator", "Paul Falstad", "https://www.falstad.com/circuit/", "Draw a circuit and watch the current move."],
-      nptel("power systems, machines or control")),
+      ["pandapower", "Open source project", "https://www.pandapower.org/", "Model the grid of a small town in Python. Show where it is overloaded, and repair it."]),
     mix: [["energy", "Solar and storage need the grid"], ["electronics", "From kilovolts to millivolts"]],
   },
   {
@@ -123,7 +122,7 @@ export const branches: Branch[] = [
       ["LearnChemE", "University of Colorado Boulder", "https://learncheme.com/", "Self-study modules and interactive simulations."],
       ["Reaction Engineering, 10.37", "MIT OpenCourseWare", ocw("10-37-chemical-and-biological-reaction-engineering-spring-2007"), "How to design a reactor, with notes and exams."],
       ["DWSIM", "Open source project", "https://dwsim.org/", "A free simulator for chemical processes."],
-      nptel("thermodynamics, mass transfer or process control")),
+      ["Learn from a real accident", "US Chemical Safety Board", "https://www.csb.gov/investigations/completed-investigations/", "Read one investigation. Write one page on what you would have changed, and publish it."]),
     mix: [["energy", "Batteries and hydrogen are chemistry"], ["biotech", "Cells can be reactors too"]],
   },
   {
@@ -139,11 +138,11 @@ export const branches: Branch[] = [
   {
     slug: "energy", name: "Energy and environment", short: "Energy", group: "Engineering", line: "Make power cleaner and use less of it.",
     steps: steps(
-      ["Real Engineering", "YouTube", "https://www.youtube.com/@RealEngineering", "The engineering behind energy, transport and more."],
+      ["Understand Energy", "Stanford University", "https://understand-energy.stanford.edu/", "Every source and use of energy, from a course taught for decades."],
       ["Introduction to Sustainable Energy, 22.081J", "MIT OpenCourseWare", ocw("22-081j-introduction-to-sustainable-energy-fall-2010"), "Every major source compared, with numbers."],
       ["Fundamentals of Photovoltaics, 2.627", "MIT OpenCourseWare", ocw("2-627-fundamentals-of-photovoltaics-fall-2013"), "How a solar cell works, from the physics to the factory."],
       ["PVWatts calculator", "National Laboratory of the Rockies, US", "https://pvwatts.nlr.gov/", "Estimate what solar panels on your own roof would produce."],
-      nptel("renewable energy, solar or environmental engineering")),
+      ["Solar Decathlon India", "Solar Decathlon India", "https://solardecathlonindia.in/", "Student teams design buildings that make as much energy as they use.", "For college teams in India. Check the dates on the site."]),
     mix: [["electrical", "Everything meets at the grid"], ["civil", "Dams, wind farms and efficient buildings"]],
   },
 ];

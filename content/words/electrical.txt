@@ -1,0 +1,106 @@
+# need | First ideas
+*Voltage: The push that moves charge, in volts.
+*Current: The flow of charge, in amperes.
+*Resistance: How hard it is for current to pass, in ohms.
+*Ohm's law: Voltage equals current times resistance.
+*Power: Voltage times current, in watts.
+Energy: Power times time. Your bill counts kilowatt hours.
+*AC and DC: Current that changes direction, or always goes one way.
+*Frequency: Changes per second. 50 hertz in India, 60 in the US.
+Circuit: A closed path for current.
+Short circuit: A path with almost no resistance. Dangerous.
+*Series and parallel: One path, or several.
+# need | Parts
+*Resistor: Limits current.
+*Capacitor: Stores energy in an electric field.
+*Inductor: Stores energy in a magnetic field.
+Switch: Opens and closes a path.
+*Fuse: Melts and breaks the circuit.
+*Circuit breaker: Opens the circuit, and can be closed again.
+*Relay: A switch moved by a small current.
+*Transformer: Changes AC voltage up or down.
+*Motor and generator: Electricity to movement, and movement to electricity.
+Cable: Metal with insulation. Too thin gets hot.
+Battery: Stores energy as chemistry.
+# need | Safety and measuring
+*Earthing: A safe path to the ground for a fault.
+Live, neutral and earth: The three wires of a socket.
+*RCD or RCCB: Cuts power when current leaks, for example through a person.
+Insulation: Keeps current where it belongs.
+Multimeter: Measures voltage, current and resistance.
+*Ammeter and voltmeter: The first in series, the second in parallel.
+Clamp meter: Measures current without cutting the wire.
+Lockout: A lock on the switch while somebody works.
+Isolation: Off, proved dead, and earthed before you touch.
+Rating plate: The limits written on a machine.
+# tech | Circuits in interviews
+*Kirchhoff's current law: What flows in flows out.
+*Kirchhoff's voltage law: Voltages around a loop add to zero.
+*Thevenin's theorem: Any linear circuit looks like one source and one resistor.
+*Norton's theorem: The same with a current source.
+*Superposition: Work out each source alone, then add.
+*Maximum power transfer: Load resistance equals source resistance.
+*Impedance: Resistance for AC, with a phase.
+*Reactance: The part from inductors and capacitors.
+*Resonance: Their effects cancel at one frequency.
+*RMS value: The DC value that gives the same heat.
+*Phasor: An AC value drawn as an arrow.
+*Time constant: How quickly a circuit reacts: RC, or L divided by R.
+*Laplace transform: Turns difficult equations into easier ones.
+# tech | Machines
+*Faraday's law: A changing magnetic field makes voltage.
+*Lenz's law: The induced current fights the change that made it.
+*Induction motor: The field turns, and the rotor follows a little slower.
+*Slip: How much slower.
+*Synchronous machine: The rotor turns exactly with the field.
+*Back EMF: A turning motor makes voltage against its supply.
+*Star and delta: Two ways to join three-phase windings.
+*Star-delta starter: Starts a motor with less current.
+*Transformer losses: Copper losses grow with load. Iron losses are always there.
+*Open and short circuit test: Measure iron losses, then copper losses.
+*Voltage regulation: How much the voltage falls when loaded.
+*Why transformers are rated in kVA: Losses depend on voltage and current, not on power factor.
+*BLDC motor: No brushes. Electronics do the switching.
+# tech | The grid
+*Three-phase power: Three waves, evenly spaced. Smooth and cheap to carry.
+*Power factor: Real power divided by apparent power.
+*Real, reactive and apparent power: Does work, moves back and forth, and both together.
+*High voltage transmission: Less current for the same power, so less is lost.
+*Substation: Changes voltage and switches lines.
+*Load flow: Voltages and power everywhere in a network.
+*Fault: Current goes where it should not.
+*Protection relay: Notices a fault and opens the breaker.
+*Corona: Air around a high-voltage line begins to glow and lose power.
+*Skin effect: AC flows mostly near the surface of a wire.
+*Per unit system: Values as shares of a base, so networks are easy to compare.
+*Peak load and base load: The highest demand, and the part that is always there.
+*HVDC: DC for very long lines and sea cables.
+*Load shedding: Switching some users off to save the rest.
+# build | Power electronics and control
+*Diode: Lets current pass one way.
+*Rectifier: AC to DC.
+*Inverter: DC to AC.
+*Buck and boost converter: Lowers, or raises, a DC voltage.
+*MOSFET and IGBT: Fast electronic switches. The second for higher power.
+*PWM: Fast switching to set an average.
+*Feedback: Measure the result and correct it.
+*PID controller: Corrects from the error now, before, and how it changes.
+*Transfer function: Output divided by input, in the Laplace world.
+*Stability: It settles, instead of swinging more and more.
+*PLC and SCADA: One controls machines, the other watches a whole plant.
+*Harmonics: Extra frequencies that heat cables and machines.
+Variable frequency drive: Changes a motor's speed and saves energy.
+# build | Today's work
+Smart meter: Measures often and reports by itself.
+Net metering: Your solar power lowers your bill.
+*Smart grid: A network that measures and reacts.
+Battery storage: Moves energy from noon to evening.
+Microgrid: A small network that can run alone.
+EV charger: AC charges slowly, DC quickly.
+*Single line diagram: A network drawn with one line for three phases.
+Load calculation: Adding what may run together, before choosing cables.
+*Voltage drop: What is lost along a cable.
+Selectivity: Only the breaker nearest the fault opens.
+Arc flash: A fault as a burst of heat and light. Keep distance.
+Commissioning: Testing everything before first use.
+MATLAB Simulink: Building and testing systems as blocks.

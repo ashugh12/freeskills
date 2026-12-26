@@ -1,0 +1,104 @@
+# need | The robot
+*Robot: A machine that senses, decides and moves.
+Sensor: Tells the robot about the world.
+*Actuator: Makes it move.
+Controller: The computer that decides.
+Chassis: The body that holds everything.
+Battery: Its energy, and often its limit.
+*Degrees of freedom: How many ways it can move.
+*End effector: The tool at the end of an arm.
+Gripper: A hand that holds.
+Joint and link: Where it bends, and the part between.
+Payload: What it can carry.
+# need | Moving
+DC motor: Simple and fast.
+*Servo motor: Goes to an angle and holds it.
+*Stepper motor: Moves in small exact steps.
+*Encoder: Counts how far something turned.
+Gearbox: Less speed, more force.
+Motor driver: Gives a motor the current a small chip cannot.
+*PWM: Fast on and off, to set speed.
+*Differential drive: Two wheels at different speeds make it turn.
+Torque: Turning force.
+Speed: How fast it moves.
+Emergency stop: One button that always works.
+# need | The brain
+Arduino: A simple board for sensors and motors.
+Raspberry Pi: A small full computer.
+Python and C++: The two usual languages.
+*ROS 2: Shared software parts for robots.
+Simulator: Practise without breaking anything.
+Loop: Sense, think, act, again.
+Coordinate: Where something is.
+Map: What the robot knows about the place.
+Obstacle: What it must not touch.
+Teleoperation: A person drives it from far away.
+Autonomy: How much it does alone.
+# tech | Where am I?
+*Odometry: Working out position from wheel turns. The error grows.
+*IMU: Measures turning and acceleration.
+*LiDAR: Measures distance with light.
+*GPS: Position from satellites. Not good indoors.
+*Sensor fusion: Joining several weak senses into a good one.
+*Kalman filter: Guess, measure, correct.
+*Extended Kalman filter: The same for curved movement.
+*Particle filter: Many guesses, and the good ones survive.
+*Localization: Finding your place on a known map.
+*SLAM: Making the map and finding your place at once.
+*Loop closure: "I have been here before." It repairs the map.
+*Occupancy grid: A map of squares: free, full or unknown.
+*Drift: Small errors that add up.
+# tech | Arms and movement
+*Forward kinematics: From joint angles to the hand's position.
+*Inverse kinematics: From a wanted position to the angles.
+*Homogeneous transform: One matrix for turning and moving.
+*Rotation matrix: A turn written as numbers.
+*Quaternion: Four numbers for a turn, with no locked position.
+*Gimbal lock: Two axes line up, and one direction is lost.
+*Jacobian: Joins joint speeds to hand speed.
+*Singularity: A pose where the arm loses a direction.
+*DH parameters: Four numbers for each joint.
+*Workspace: Everywhere the hand can reach.
+*Dynamics: The forces behind the movement.
+*Holonomic: Can move in any direction at once. A car cannot.
+# tech | Deciding and correcting
+*Open and closed loop: Act and hope, or measure and correct.
+*PID controller: Corrects from the error now, before, and how it changes.
+*Overshoot: It goes too far and comes back.
+*Path planning: Finding a way without touching anything.
+*A star: Finds a short path, guided by a good guess.
+*Dijkstra: Finds the shortest path by looking in all directions.
+*RRT: Grows random branches until it reaches the goal.
+*Trajectory: A path with times.
+*Cost map: Where it is dangerous or slow to go.
+*Model predictive control: Plan a little ahead, do the first step, plan again.
+*Behaviour tree: Decisions as a tree of small tasks.
+*Finite state machine: Clear states and the events between them.
+*Impedance control: Acting like a soft spring when touching.
+# build | Software for robots
+*Node: One small program in ROS.
+*Topic: A named stream of messages.
+*Service and action: A quick question, or a long job with progress.
+*Publisher and subscriber: One speaks, others listen.
+*TF: Keeps track of all coordinate frames.
+*URDF: A file that describes the robot's body.
+Launch file: Starts many nodes together.
+Rosbag: A recording you can play again.
+Gazebo: A simulator that works with ROS.
+RViz: Shows what the robot believes.
+Nav2: Ready navigation for ROS 2.
+MoveIt: Ready planning for arms.
+# build | Out of the lab
+*Computer vision: Finding things in pictures.
+*Camera calibration: Learning how your lens bends the world.
+Depth camera: A picture with distances.
+Object detection: What is it, and where?
+*Sim-to-real gap: It worked in the simulator.
+*Imitation learning: Learning from a person's example.
+*Reinforcement learning: Learning from trial and reward.
+Real time: On time, every time.
+Latency: The delay between seeing and moving.
+Fail-safe: When something breaks, it stops safely.
+Cobot: Made to work beside people.
+Field test: Mud, sun and children. The real exam.
+Mean time between failures: How long it runs before it needs you.

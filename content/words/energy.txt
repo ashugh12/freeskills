@@ -1,0 +1,109 @@
+# need | Counting energy
+*Energy: What lets you do work, in joules or kilowatt hours.
+*Power: Energy per second, in watts.
+*Kilowatt and kilowatt hour: How fast, and how much.
+*Efficiency: What you get out, divided by what you put in.
+Fuel: Something that gives energy when used.
+Electricity: Energy that is easy to move and use.
+Heat: Energy that flows from hot to cold.
+Demand: How much people use now.
+Supply: How much is made now. It must match demand.
+Peak: The highest demand of the day.
+Meter: Counts what you use.
+# need | Sources
+*Renewable: Comes back by itself, such as sun and wind.
+*Fossil fuel: Coal, oil and gas. Old plants and animals.
+Solar: Energy from sunlight.
+Wind: Energy from moving air.
+Hydropower: Energy from falling water.
+*Nuclear fission: Splitting heavy atoms gives heat.
+Biomass: Wood, crops and waste.
+Geothermal: Heat from below.
+Hydrogen: Carries energy. It must be made first.
+Tidal: Energy from the sea's rise and fall.
+Battery: Stores electricity as chemistry.
+# need | The environment
+*Greenhouse gas: Holds heat near the Earth.
+*Carbon dioxide: The most important one from fuel.
+*Methane: Much stronger for a shorter time.
+Climate and weather: Many years, and today.
+*Carbon footprint: All greenhouse gases from one thing or person.
+Emission: What is let out into the air.
+Pollution: Harmful material in air, water or soil.
+*Net zero: No more goes in than is taken out.
+Recycling: Using the material again.
+Water cycle: Rain, river, sea and cloud.
+Ecosystem: Living things and their place, together.
+# tech | Solar and wind in interviews
+*Photovoltaic effect: Light moves electrons in a cell.
+*Solar cell, module and array: One piece, one panel, many panels.
+*Irradiance: Sunlight on each square metre. About 1,000 watts at best on the ground.
+*Peak sun hours: A day's sun, counted as hours of full sun.
+*I-V curve: What current a panel gives at each voltage.
+*MPPT: Finds the point with the most power.
+*Fill factor: How square that curve is.
+*Inverter: Turns the panel's DC into AC.
+*Tilt and azimuth: How steep, and which direction.
+*Bifacial: Makes power from both sides.
+*Performance ratio: Real output, compared with perfect.
+*Betz limit: A wind turbine can take at most 59.3 per cent.
+*Wind power and speed: Double the wind speed, eight times the power.
+*Capacity factor: Real output, divided by full power all the time.
+*Cut-in and cut-out speed: Where a turbine starts and where it stops for safety.
+# tech | Grid and storage
+*Base load and peak load: Always needed, and needed for a few hours.
+*Dispatchable: You can switch it on when you want.
+*Intermittent: Comes and goes with sun and wind.
+*Duck curve: Low demand at noon, then a steep climb in the evening.
+*Curtailment: Clean power that is thrown away.
+*Demand response: Using less, or later, when power is short.
+*Lithium-ion: The common battery now.
+*State of charge: How full.
+*Depth of discharge: How much of it you use.
+*C-rate: How fast you charge or empty it.
+*Round-trip efficiency: What comes back from storage.
+*Pumped hydro: Water up at noon, down in the evening. The largest storage today.
+*Frequency regulation: Small quick corrections, all day.
+*Fuel cell: Hydrogen and oxygen to electricity and water.
+*Electrolysis: The opposite.
+# tech | Heat, buildings and law
+*Carnot efficiency: The best any heat engine could do.
+*Heat pump: Moves heat instead of making it.
+*COP: Heat moved, divided by electricity used.
+*Combined heat and power: Uses the waste heat too.
+*U-value: How quickly heat passes a wall. Low is good.
+*Insulation: Slows heat.
+*Energy audit: Finding where energy is lost.
+*Carbon capture and storage: Taking CO2 and keeping it underground.
+*Carbon tax and carbon market: A price for each tonne, or a limited number of rights.
+*Environmental impact assessment: What will it do, before we build.
+*Scope 1, 2 and 3: What you burn, the power you buy, and everything else.
+*Life cycle assessment: From raw material to waste.
+*BOD and COD: How much oxygen dirty water uses.
+# build | Is it worth it?
+*LCOE: The whole cost, divided by all the energy it will make.
+*Payback period: Years until it has paid for itself.
+*Net metering: Your extra power lowers your bill.
+Feed-in tariff: A fixed price for power you send out.
+*Power purchase agreement: A long contract to buy power.
+CAPEX and OPEX: Money to build, and money each year.
+Subsidy: Public money that lowers the price.
+Bankable: A bank will lend money for it.
+Energy yield: What it really makes in a year.
+Site survey: Sun, shade, roof and cables.
+Shading analysis: One shadow can hurt many panels.
+Degradation: A little less each year.
+# build | Design and care
+System sizing: Start with the load, not with the panel.
+Off-grid and hybrid: Alone, or together with the grid and a battery.
+Days of autonomy: How long the battery lasts without sun.
+Charge controller: Protects the battery.
+PVsyst and SAM: Programs that plan solar plants.
+HOMER: Compares mixes of sources.
+Microgrid: A small network that can run alone.
+Critical minerals: Lithium, cobalt and others we depend on.
+Second life: Old car batteries as home storage.
+Circular economy: Waste of one is material of another.
+Just transition: Nobody is left behind.
+Rebound effect: It is cheaper, so people use more.
+Greenwashing: Sounds green, and is not.

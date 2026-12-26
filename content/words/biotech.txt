@@ -1,0 +1,108 @@
+# need | Life in small parts
+*Cell: The smallest living unit.
+*DNA: The long molecule that keeps the instructions.
+*Gene: One part of it, with one instruction.
+*Genome: All of it.
+*RNA: A working copy.
+*Protein: A folded chain that does the work.
+*Amino acid: The building block of proteins. There are 20 usual ones.
+*Enzyme: A protein that makes a reaction faster.
+Chromosome: One packed piece of DNA.
+*Prokaryote and eukaryote: Without a nucleus, or with one.
+Bacteria: Simple single cells. Many are helpful.
+Virus: Instructions in a shell. It needs a cell to copy itself.
+# need | In the lab
+Pipette: Moves very small amounts exactly.
+Culture: Cells grown on purpose.
+Medium: Their food.
+*Sterile technique: Keeping other life out.
+Incubator: Warm and steady.
+Centrifuge: Spins until heavy things settle.
+Microscope: Makes small things visible.
+*Control: The same test without the change.
+Sample: The part you look at.
+Lab notebook: What you really did, on the day you did it.
+Biosafety level: How careful you must be, from 1 to 4.
+# need | How instructions work
+*Central dogma: DNA to RNA to protein.
+*Transcription: DNA is copied to RNA.
+*Translation: RNA is read to make a protein.
+*Codon: Three letters that mean one amino acid.
+*Mutation: A change in the letters.
+*Base pairing: A with T, and G with C.
+*Replication: Copying all the DNA before dividing.
+Gene expression: How much an instruction is used.
+Heredity: What is passed on.
+Evolution: Small changes and selection over a long time.
+Metabolism: All the chemistry inside a cell.
+# tech | Methods in interviews
+*PCR: Copies one piece of DNA many times.
+*qPCR: Counts it while copying.
+*Gel electrophoresis: Sorts DNA by size.
+*Restriction enzyme: Cuts DNA at one short word.
+*Ligase: Glues DNA together.
+*Plasmid: A small ring of DNA that carries a gene.
+*Cloning: Putting a gene into cells so they copy it.
+*Transformation and transfection: DNA into bacteria, or into animal cells.
+*CRISPR: Finds a place in DNA and cuts it.
+*Guide RNA: Tells CRISPR where.
+*Sanger and next-generation sequencing: Reads one piece, or millions at once.
+*Western blot: Shows one protein.
+*ELISA: Measures a protein with antibodies and colour.
+*Chromatography: Separates a mixture as it flows.
+*Flow cytometry: Counts and sorts cells one by one.
+# tech | Bodies and medicine
+*Antibody: Holds on to one target.
+*Antigen: That target.
+*Monoclonal antibody: Many equal antibodies, made as medicine.
+*Vaccine: Shows the body what to fight.
+*mRNA vaccine: Gives the instruction, and your cells make the target.
+*Stem cell: Can still become other kinds of cell.
+*Gene therapy: Repairing or adding a gene.
+*CAR-T: A patient's own immune cells, trained against cancer.
+*Clinical trial phases: Safe, does it work, better than now, and after approval.
+*Biomarker: Something you measure that tells about health.
+*Receptor: The lock on a cell.
+*Pharmacokinetics: What the body does to a drug.
+*Biosimilar: A close copy of a biological medicine.
+# tech | Code and data
+*Bioinformatics: Biology with computers.
+*Sequence alignment: Lining up two sequences to compare them.
+*BLAST: Finds similar sequences quickly.
+*FASTA and FASTQ: Sequences as text, and the same with quality scores.
+*Read: One short piece from a sequencer.
+*Assembly: Joining reads into a whole.
+*Variant calling: Finding where a genome differs.
+*RNA-seq: How much each gene is used.
+*Single-cell sequencing: The same, cell by cell.
+*Phylogenetic tree: Who is related to whom.
+*Protein folding: From chain to shape.
+*AlphaFold: Predicts that shape.
+*P-value and multiple testing: Test 20,000 genes and some look special by luck.
+# build | Making it at scale
+*Fermentation: Growing cells in a tank to make something.
+*Bioreactor: That tank.
+*Fed-batch: Feeding little by little.
+*Upstream and downstream: Growing it, and cleaning it.
+*Growth curve: Lag, fast growth, rest, death.
+*Titre: How much product in each litre.
+*Expression system: The cells that make it, such as E. coli, yeast or CHO.
+Inclusion body: Protein that folded badly into a lump.
+Yield: What is left after all the steps.
+*GMP: Rules for making medicine safely.
+Cold chain: Kept cold all the way.
+Scale-up: From a flask to a tank.
+# build | Design with life
+*Synthetic biology: Building new functions from known parts.
+Promoter: The switch in front of a gene.
+Reporter gene: Glows, so that you see it works.
+Biosensor: Living parts that notice something.
+Codon optimization: The same protein, written the way the cell likes.
+Directed evolution: Many random changes, keep the best, repeat.
+Design, build, test, learn: The loop of the work.
+Biobank: Kept samples with their data.
+Bioethics: Should we, not only can we.
+Informed consent: People know and agree first.
+Biosecurity: Keeping dangerous biology from harm and misuse.
+Reproducibility: Somebody else gets your result.
+Patent: The right to stop others for a time.

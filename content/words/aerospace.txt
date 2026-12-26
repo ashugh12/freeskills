@@ -1,0 +1,109 @@
+# need | Why it flies
+*Lift: The force that holds it up.
+*Drag: The force that holds it back.
+*Thrust: The push forward.
+Weight: Gravity's pull.
+*Four forces: Lift, weight, thrust and drag. In steady flight they balance.
+*Aerofoil: The shape of a wing, cut across.
+*Angle of attack: Between the wing and the air that meets it.
+*Stall: The air leaves the wing and lift falls. It is not about the engine.
+*Chord and span: Front to back, and tip to tip.
+Airspeed: Speed through the air, not over the ground.
+Altitude: Height above the sea.
+# need | Parts
+Wing: Makes the lift.
+Fuselage: The body.
+*Aileron: Rolls the plane.
+*Elevator: Pitches the nose up and down.
+*Rudder: Yaws the nose left and right.
+*Flaps: More lift for slow flight.
+Slats: Help the wing at high angles.
+*Roll, pitch and yaw: The three ways to turn.
+Landing gear: Wheels and what holds them.
+Cockpit: Where the pilots work.
+Rotor: The turning wing of a helicopter or drone.
+# need | Space
+*Orbit: Falling around the Earth and always missing it.
+Rocket: Pushes gas back to go forward.
+Satellite: Something in orbit with a job.
+*Low Earth orbit: Up to about 2,000 km. Once around in about 90 minutes.
+*Geostationary orbit: About 35,786 km up. It seems to stand still.
+Launch window: The time when the path works.
+Payload: What the rocket carries for somebody.
+Re-entry: Coming back, very hot.
+Vacuum: Nearly nothing. No air to breathe or to cool you.
+Mission: What must be done, by when.
+Countdown: Checks in a fixed order.
+# tech | Aerodynamics in interviews
+*Bernoulli's principle: Faster flow has lower pressure.
+*Lift equation: Half the density, times speed squared, wing area and lift coefficient.
+*Lift coefficient: How well a shape makes lift.
+*Induced drag: The price of making lift. Largest when slow.
+*Parasitic drag: The price of moving through air. Largest when fast.
+*Lift-to-drag ratio: How far it glides from each metre of height.
+*Aspect ratio: Long thin wings, or short wide ones.
+*Boundary layer: The thin slow air next to the skin.
+*Flow separation: That layer lets go of the surface.
+*Reynolds number: Tells if a small model behaves like the real thing.
+*Wing tip vortex: Air that curls around the tip. Winglets make it smaller.
+*Mach number: Speed divided by the speed of sound.
+*Shock wave: A sudden jump in pressure when faster than sound.
+*Critical Mach number: The speed where some air first reaches the speed of sound.
+*Swept wing: Bent back, to delay those shocks.
+# tech | Engines and rockets
+*Turbofan: Most air goes around the core. Quiet and efficient.
+*Turbojet: All air goes through the core.
+*Bypass ratio: Air around the core, divided by air through it.
+*Brayton cycle: Squeeze, burn, expand. How a jet engine works.
+*Compressor and turbine: One squeezes air, the other drives it.
+*Specific impulse: How well a rocket uses its fuel.
+*Rocket equation: Speed gained depends on exhaust speed and how much of the mass is fuel.
+*Delta-v: The change of speed you can still make.
+*Staging: Dropping empty parts.
+*Nozzle: Turns hot gas into fast gas.
+*Thrust-to-weight ratio: Above one, and it can go straight up.
+*Solid and liquid rocket: Simple and always on, or complex and controllable.
+*Hohmann transfer: The cheap way between two round orbits.
+*Kepler's laws: Oval orbits, faster when near, longer when far.
+*Escape velocity: About 11.2 km a second from the Earth's surface.
+# tech | Stability and structures
+*Static stability: After a push, it wants to come back.
+*Centre of gravity: Where the weight acts.
+*Centre of pressure: Where the air forces act.
+*Neutral point: The furthest back the centre of gravity may be.
+*Dutch roll: Rolling and yawing in turn.
+*Flutter: Air and structure shake each other. It can break a wing.
+*Load factor: Lift divided by weight, in g.
+*V-n diagram: Which speeds and loads are safe.
+*Monocoque: The skin carries the load.
+*Spar, rib and stringer: The bones of a wing.
+*Composite: Fibres in resin. Light and strong.
+*Fatigue: Cracks from many flights.
+*Fail-safe and safe-life: Another path for the load, or replace it in time.
+# build | Design and test
+Requirement: What it must do, written so that it can be checked.
+*Trade study: Comparing options with numbers.
+Mass budget: Every gram has an owner.
+*Wind tunnel: Moving air around a model that stands still.
+*CFD: Working out flow on a computer.
+*Finite element analysis: Working out stress in small pieces.
+Flight test: Slowly opening the safe range.
+*Avionics: The electronics on board.
+*Fly-by-wire: Controls send signals, not cables.
+*Autopilot: Holds height, heading or a path.
+Telemetry: Numbers sent home during flight.
+*Redundancy: Two or three of what must not fail.
+# build | Today's work
+*Airworthiness: Official proof that it is safe to fly.
+DO-178C: Rules for software on aircraft.
+*CubeSat: A small satellite in 10 cm blocks.
+Attitude control: Pointing the right way in space.
+Reaction wheel: Turns a satellite without fuel.
+Star tracker: Finds its direction from the stars.
+Ground station: Talks to satellites.
+Thermal control: Not too hot, not too cold.
+Space debris: Old pieces moving very fast.
+Drone rules: Where, how high and with which licence.
+eVTOL: Electric, and takes off straight up.
+Sustainable aviation fuel: Fuel made from waste or plants.
+Checklist: Memory fails. Paper does not.
