@@ -3,6 +3,7 @@ import Link from "@/components/Go";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import { Keep } from "@/components/Keep";
+import { Pet } from "@/components/Pet";
 import { Menu } from "@/components/Menu";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
@@ -31,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main">{children}</main>
+        <Pet />
         <TurnButtons />
         <SideVideo />
         <footer className="site-footer">

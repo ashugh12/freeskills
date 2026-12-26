@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { CSSProperties } from "react";
-import { Field3D } from "@/components/Icon3D";
+import { FieldIcon } from "@/components/Icon";
 import { SkillPick } from "@/components/SkillPick";
 import { ForYou } from "@/components/ForYou";
 import { DoneMark } from "@/components/Progress";
@@ -30,7 +30,7 @@ export default function Learn() {
     <>
       <Continue maps={[
         ...fields.map((f) => ({ id: f.id as string, name: f.name, color: f.color, steps: fieldSteps(f).map(({ id, title, href }) => ({ id, title, href })) })),
-        ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
+        ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#2a2c40", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
       <ForYou cards={cards} doors={areaDoors} dailies={dailies}>
@@ -55,7 +55,7 @@ export default function Learn() {
           {fields.map((f, i) => (
             <li key={f.id} style={{ "--accent": f.color, "--i": i } as CSSProperties}>
               <Link href={`/fields/${f.id}/`}>
-                <Field3D id={f.id} />
+                <FieldIcon id={f.id} />
                 <strong>{f.name}</strong>
                 <span>{f.examples}</span>
                 <span className="field-count">{count(f.id)} roles</span>

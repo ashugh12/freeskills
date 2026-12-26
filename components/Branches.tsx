@@ -2,7 +2,7 @@
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 import { Burst } from "@/components/Burst";
 import { useDone, toggleDone } from "@/lib/progress";
 import { useTurns } from "@/lib/turn";
@@ -11,7 +11,7 @@ export type Tile = { slug: string; name: string; line: string; ids: string[] };
 export type Area = { id: string; name: string; line: string; tiles: Tile[] };
 type Door = { id: string; name: string; line: string; icons: string[] };
 
-const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <Icon3D key={x} slug={x} />)}</span><strong>{name}</strong><span>{line}</span></>;
+const DoorFace = ({ name, line, icons }: Door) => <><span className="door-icons">{icons.map((x) => <Picture key={x} slug={x} />)}</span><strong>{name}</strong><span>{line}</span></>;
 
 /** First an area, then one skill. Never everything at once. */
 export function Choose({ areas }: { areas: Area[] }) {
@@ -42,7 +42,7 @@ export function Choose({ areas }: { areas: Area[] }) {
             return (
               <li key={t.slug} style={{ "--i": i } as CSSProperties}>
                 <Link href={`/tech/${t.slug}/`}>
-                  <Icon3D slug={t.slug} />
+                  <Picture slug={t.slug} />
                   <span><strong>{t.name}</strong><span>{t.line}</span>{count > 0 && <span className="branch-count">{count} of {t.ids.length} done</span>}</span>
                 </Link>
               </li>

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Link from "@/components/Go";
-import { Icon3D } from "@/components/Icon3D";
+import { Icon as Picture } from "@/components/Icon";
 
 export type Pick = { id: string; name: string; line: string; tiles: { slug: string; name: string }[] };
 const MOST = 4;
@@ -15,10 +15,10 @@ export function SkillPick({ areas }: { areas: Pick[] }) {
         return (
           <li key={a.id} data-open={open} onPointerEnter={(e) => { if (e.pointerType !== "mouse") return; clearTimeout(wait.current); wait.current = setTimeout(() => setAt(a.id), 140); }}>
             <button type="button" aria-expanded={open} aria-controls={`pick-${a.id}`} onClick={() => setAt(a.id)}>
-              <Icon3D slug={a.tiles[0].slug} /><strong>{a.name}</strong><span>{a.line}</span>
+              <Picture slug={a.tiles[0].slug} /><strong>{a.name}</strong><span>{a.line}</span>
             </button>
             <div id={`pick-${a.id}`} inert={!open}>
-              {a.tiles.slice(0, MOST).map((t) => <Link key={t.slug} href={`/tech/${t.slug}/`}><Icon3D slug={t.slug} /><b>{t.name}</b></Link>)}
+              {a.tiles.slice(0, MOST).map((t) => <Link key={t.slug} href={`/tech/${t.slug}/`}><Picture slug={t.slug} /><b>{t.name}</b></Link>)}
               {a.tiles.length > MOST && <Link className="pick-all" href={`/tech/#${a.id}`}>All {a.tiles.length}</Link>}
             </div>
           </li>
