@@ -10,45 +10,70 @@ export type Job = {
   needs?: string;
   /** The listing names India. */
   india?: true;
+  /** Skill pages that show this role. */
+  skills?: string[];
 };
 
 /** When each platform's list was read. Listings change daily, so refresh all of it together. */
 export const jobSources: Record<Job["platform"], { seen: string; how: string }> = {
-  begun: { seen: "2026-11-01", how: "from a review site, because Begun shows roles only after sign-in" },
+  begun: { seen: "2026-12-26", how: "partly from its public role pages and partly from review sites, because most roles show only after sign-in" },
   handshake: { seen: "2026-12-25", how: "from its public list" },
   mercor: { seen: "2026-12-25", how: "from its public list" },
-  micro1: { seen: "2026-12-25", how: "from its public list" },
+  micro1: { seen: "2026-12-25", how: "from its public posts and a job list that copies them" },
   outlier: { seen: "2026-12-25", how: "from its public page of past top rates" },
 };
 
-type Row = [title: string, platform: Job["platform"], pay: string, needs?: string, india?: true];
+type Row = [title: string, platform: Job["platform"], pay: string, needs?: string, india?: true, skills?: string[]];
 const rows: Record<FieldId, Row[]> = {
   tech: [
-    ["Software engineer", "handshake", "up to $150", "Bachelor's or higher"],
-    ["Senior software engineer, AI data", "handshake", "up to $60", "India. Bachelor's or higher", true],
+    ["Software engineer", "handshake", "up to $150", "Bachelor's or higher", undefined, ["backend", "full-stack"]],
+    ["Senior software engineer, AI data", "handshake", "up to $60", "India. Bachelor's or higher", true, ["backend", "full-stack", "agentic-engineer", "frontend"]],
     ["Robotics engineering expert", "handshake", "up to $47", "India. Bachelor's or higher", true],
     ["Mechanical CAD expert", "handshake", "up to $47", "India. Bachelor's or higher", true],
     ["Bioinformatics expert", "handshake", "up to $47", "India. Master's or higher", true],
     ["Mathematics expert", "handshake", "up to $47", "India. PhD", true],
     ["Physics expert", "handshake", "up to $63", "India. Master's or higher", true],
     ["Chemistry expert", "handshake", "up to $42", "India. Master's or higher", true],
-    ["Machine learning expert", "handshake", "up to $75", "PhD"],
-    ["Software engineering, repos and cloud", "mercor", "$40 to $140", "Must own a MacBook"],
-    ["Cybersecurity and reverse engineering", "mercor", "$40 to $140", "Must own a MacBook"],
-    ["Data science expert", "mercor", "$120"],
-    ["Security researcher", "mercor", "$85"],
+    ["Machine learning expert", "handshake", "up to $75", "PhD", undefined, ["rl-engineer", "ai-inference"]],
+    ["Software engineering, repos and cloud", "mercor", "$40 to $140", "Must own a MacBook", undefined, ["harness-engineer", "cloud", "backend"]],
+    ["Cybersecurity and reverse engineering", "mercor", "$40 to $140", "Must own a MacBook", undefined, ["security"]],
+    ["Data science expert", "mercor", "$120", undefined, undefined, ["data-engineer"]],
+    ["Security researcher", "mercor", "$85", undefined, undefined, ["security"]],
     ["Responsible AI and security specialist", "mercor", "$90 to $140"],
-    ["DevOps and infrastructure engineer", "mercor", "$80 to $120"],
+    ["DevOps and infrastructure engineer", "mercor", "$80 to $120", undefined, undefined, ["cloud", "ai-infra"]],
     ["Formal mathematics specialist, Lean or Coq", "mercor", "$80 to $130"],
     ["Open source maintainer", "mercor", "$150"],
-    ["Backend engineer", "micro1", "$65 to $120"],
-    ["Frontend engineer", "micro1", "$65 to $120"],
-    ["Junior machine learning engineer", "micro1", "$60 to $120"],
+    ["Backend engineer", "micro1", "$65 to $120", undefined, undefined, ["backend"]],
+    ["Frontend engineer", "micro1", "$65 to $120", undefined, undefined, ["frontend"]],
+    ["Junior machine learning engineer", "micro1", "$60 to $120", undefined, undefined, ["rl-engineer", "ai-inference"]],
     ["AI trainer, ML engineering", "micro1", "$60 to $120"],
-    ["Cybersecurity expert", "micro1", "$60 to $120"],
+    ["Cybersecurity expert", "micro1", "$60 to $120", undefined, undefined, ["security"]],
     ["Cybersecurity and IT compliance specialist", "begun", "$80 to $90"],
     ["Reliability and incident lead", "begun", "$80 to $90"],
     ["Software engineering", "outlier", "up to $225"],
+    ["Backend engineer talent network", "mercor", "$70 to $150", "Waiting list for projects, not one job", undefined, ["backend"]],
+    ["Backend engineer, uses coding agents", "mercor", "$85", "India, seen on a job board. 2 or more years", true, ["backend", "agentic-engineer"]],
+    ["Backend engineer", "begun", "$150 to $175", "Has designed systems and reviewed design documents", undefined, ["backend"]],
+    ["Rust architect and backend developer", "micro1", "$100 to $250", "Strong Rust", undefined, ["backend"]],
+    ["Full-stack engineer talent network", "mercor", "$70 to $150", "Waiting list for projects, not one job", undefined, ["full-stack"]],
+    ["Full stack developer", "micro1", "$65 to $120", undefined, undefined, ["full-stack"]],
+    ["Frontend engineer talent network", "mercor", "$70 to $150", "Waiting list for projects, not one job", undefined, ["frontend"]],
+    ["Web developing expert", "handshake", "up to $105", "Bachelor's or higher", undefined, ["frontend", "full-stack"]],
+    ["DevOps and platform engineer talent network", "mercor", "$70 to $150", "Waiting list for projects, not one job", undefined, ["cloud", "ai-infra"]],
+    ["Site reliability engineer", "mercor", "$200", "Deep production experience", undefined, ["cloud", "ai-infra"]],
+    ["Platform and infrastructure engineer", "begun", "$150 to $175", undefined, undefined, ["ai-infra", "cloud"]],
+    ["Environment engineer, AI agent evaluation", "mercor", "$200", "Experience with large, old codebases", undefined, ["rl-engineer", "eval-engineer", "harness-engineer"]],
+    ["Applied engineer, evaluations", "mercor", "$100 to $120", undefined, undefined, ["eval-engineer", "harness-engineer"]],
+    ["Machine learning engineer talent network", "mercor", "$70 to $250", "Waiting list for projects, not one job", undefined, ["rl-engineer", "ai-inference", "eval-engineer"]],
+    ["AI-native software engineer panel", "begun", "$200", "Uses AI coding tools every day", undefined, ["agentic-engineer", "harness-engineer"]],
+    ["Workflows and integrations engineer", "micro1", "$60 to $120", undefined, undefined, ["agentic-engineer"]],
+    ["Senior GPU programmer", "micro1", "$60 to $120", undefined, undefined, ["ai-inference", "ai-infra"]],
+    ["Data expert", "handshake", "up to $105", "Bachelor's or higher", undefined, ["data-engineer"]],
+    ["Business intelligence analyst talent network", "mercor", "$70 to $120", "Waiting list for projects, not one job", undefined, ["data-engineer"]],
+    ["Security engineer", "handshake", "up to $80", "Bachelor's or higher", undefined, ["security"]],
+    ["Quant trading and market analytics", "mercor", "$40 to $140", "Must own a MacBook", undefined, ["quant"]],
+    ["Embedded systems and kernel engineer", "mercor", "$100 to $150", "United States", undefined, ["embedded"]],
+    ["Embedded systems and RF engineer", "handshake", "up to $120", "Master's or higher", undefined, ["embedded"]],
   ],
   business: [
     ["Accountant", "handshake", "up to $75", "Bachelor's or higher"],
@@ -137,5 +162,5 @@ const rows: Record<FieldId, Row[]> = {
 };
 
 export const jobs: Job[] = (Object.entries(rows) as [FieldId, Row[]][]).flatMap(([field, list]) =>
-  list.map(([title, platform, pay, needs, india]) => ({ title, platform, field, pay, needs, india })),
+  list.map(([title, platform, pay, needs, india, skills]) => ({ title, platform, field, pay, needs, india, skills })),
 );

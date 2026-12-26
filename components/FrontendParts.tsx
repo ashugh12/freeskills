@@ -3,12 +3,13 @@ import { useState, type CSSProperties, type PointerEvent, type ReactNode } from 
 import { CopyBox, useCopy } from "@/components/CopyBox";
 import { Qube } from "@/components/Qube";
 import { openRead, readId } from "@/components/Reader";
-import type { roles as Roles } from "@/content/frontend/build";
 import type { Card } from "@/content/frontend/types";
 import type { Lib, sizes as Sizes } from "@/content/frontend/tools";
 import { useDone } from "@/lib/progress";
 
 const P: Record<string, string> = {
+  journey: "M4 16h20M18 9l7 7-7 7M4 9v14", api: "M12 6l-9 10 9 10M20 6l9 10-9 10", data: "M5 8v16c0 2 5 4 11 4s11-2 11-4V8M16 4c6 0 11 2 11 4s-5 4-11 4S5 10 5 8s5-4 11-4zM5 16c0 2 5 4 11 4s11-2 11-4", identity: "M8 14V9a8 8 0 0 1 16 0v5M5 14h22v14H5zM16 20v3", speed: "M18 3L7 18h8l-2 11 12-16h-9z", later: "M16 4a12 12 0 1 0 .1 0M16 9v8l5 3", scale: "M4 28h5v-6H4zM13 28h5V15h-5zM22 28h5V5h-5z", fail: "M16 4l13 23H3zM16 13v6M16 23h.1", debug: "M16 11a7 8 0 1 0 .1 0M16 11v16M11 6l3 5M21 6l-3 5M3 14l6 2M29 14l-6 2M3 26l7-3M29 26l-7-3", ship: "M3 20h26l-4 8H7zM7 20v-7h18v7M13 13V5h6v8", "with-ai": "M7 12h18v14H7zM16 6v6M12 18v2M20 18v2M3 17v5M29 17v5",
+  read: "M4 6c5-1 9 0 12 3 3-3 7-4 12-3v19c-5-1-9 0-12 3-3-3-7-4-12-3zM16 9v19", watch: "M4 6h24v18H4zM13 11l7 4-7 4zM10 28h12", talk: "M3 5h17v11H10l-4 4v-4H3zM13 20h5l4 4v-4h7V10h-5", far: "M6 28V6M6 8h12l-3 4 3 4H6M12 28h14", shelf: "M4 5v23M28 5v23M4 15h24M4 27h24M9 7v8M13 7v8M18 8l3 7M9 19v8M15 21h8v6",
   people: "M9 11a4 4 0 1 0 .1 0M3 25c0-5 3-8 6-8s6 3 6 8M22 9a4 4 0 1 0 .1 0M18 17c6-3 11 1 11 8", eye: "M2 16c5-9 23-9 28 0-5 9-23 9-28 0zM16 12a4 4 0 1 0 .1 0", prompt: "M4 6h24v15H14l-6 6v-6H4zM9 11h14M9 16h8", page: "M4 5h24v22H4zM4 11h24M8 8h.1", apps: "M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM23 18v10M18 23h10",
   motion: "M3 24c6-20 9 2 13-8s6-9 13-8M25 4l4 4-4 4", fast: "M4 24a13 13 0 1 1 24 0M16 22l7-9", everyone: "M16 5a2.500 2.500 0 1 0 .1 0M6 12l10 2 10-2M16 14v7M16 21l-5 8M16 21l5 8", search: "M14 5a9 9 0 1 0 .1 0M21 21l8 8", "ai-search": "M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z", ready: "M16 3l11 4v8c0 8-5 12-11 14C10 27 5 23 5 15V7zM11 16l4 4 7-8",
   stack: "M16 4l12 6-12 6-12-6zM4 16l12 6 12-6M4 22l12 6 12-6", weight: "M8 28h16l3-17H5zM16 11a4 4 0 1 0-.1 0", bot: "M6 11h20v15H6zM16 5v6M11 17v2M21 17v2M2 17v4M30 17v4", repo: "M9 6v20M9 20c12 0 14-4 14-9M9 4a2 2 0 1 0 .1 0M9 25a2 2 0 1 0 .1 0M23 8a2 2 0 1 0 .1 0",
@@ -56,8 +57,8 @@ export function Packs({ packs }: { packs: PackCards[] }) {
 }
 
 /** Tap one library: what it stands on and what stands on it light up. */
-export function Stack({ libs }: { libs: Lib[] }) {
-  const [on, setOn] = useState("shadcn");
+export function Stack({ libs, start = "shadcn" }: { libs: Lib[]; start?: string }) {
+  const [on, setOn] = useState(start);
   const by = (id: string) => libs.find((l) => l.id === id)!;
   const below = (id: string): string[] => by(id).on.flatMap((x) => [x, ...below(x)]), above = libs.filter((l) => below(l.id).includes(on)).map((l) => l.id), under = below(on), l = by(on);
   const rows = [...new Set(libs.map((x) => x.row))].sort((a, b) => b - a);
@@ -92,9 +93,9 @@ export function Race({ sizes, note }: { sizes: typeof Sizes; note: string }) {
 
 type Step = { id: string; title: string; why: string; prompt: string; check: string };
 /** Six blanks once, then one finished prompt at a time. Nothing leaves the page. */
-export function PromptLab({ blanks, steps }: { blanks: { id: string; label: string; example: string }[]; steps: Step[] }) {
+export function PromptLab({ blanks, steps, given = {} }: { blanks: { id: string; label: string; example: string }[]; steps: Step[]; given?: Record<string, string> }) {
   const [v, setV] = useState<Record<string, string>>({}), [at, setAt] = useState(0);
-  const s = steps[at], parts = s.prompt.split(/\{(\w+)\}/), word = (id: string) => v[id]?.trim() || blanks.find((b) => b.id === id)!.example;
+  const s = steps[at], parts = s.prompt.split(/\{(\w+)\}/), word = (id: string) => given[id] ?? (v[id]?.trim() || blanks.find((b) => b.id === id)!.example);
   const text = parts.map((p, i) => (i % 2 ? word(p) : p)).join(""), filled = blanks.filter((b) => v[b.id]?.trim()).length;
   return (
     <div className="lab">
@@ -116,8 +117,9 @@ export const Joins = ({ cards }: { cards: (Card & { path: string[] })[] }) => (
   <ul className="joins">{cards.map((c) => <li key={c.slug}><button type="button" onClick={() => openRead(c.slug, cards.map((x) => x.slug))}><Relay path={c.path} /><strong>{c.title}</strong><span>{c.hook}</span></button></li>)}</ul>
 );
 
+type Role = { title: string; years: string; icon: string; line: string; skills: readonly string[]; proof: string; search: string };
 /** Point at a role, or tap it, and it turns over. */
-export function RoleCards({ roles }: { roles: typeof Roles }) {
+export function RoleCards({ roles }: { roles: readonly Role[] }) {
   const [on, setOn] = useState("");
   return (
     <ul className="turn">{roles.map((r) => (
