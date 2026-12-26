@@ -3,7 +3,7 @@ import { Mini } from "@/components/Mini";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MiniCard } from "@/components/LearnCard";
 import Link from "@/components/Go";
-import { Qube } from "@/components/Qube";
+import { Buddies } from "@/components/Buddies";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
@@ -26,7 +26,7 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState(""), [skill, setSkill] = useState("");
-  const [glad, setGlad] = useState(false), finished = useDone();
+  const [cheer, setCheer] = useState(0), finished = useDone();
   const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null);
   const start = useRef(0), latest = useRef<Answers>({});
   const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
@@ -102,13 +102,14 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
       <>
         <section className="you" aria-labelledby="you"><div className="wrap">
           <header className="you-top">
-          <Qube size={104} mood={glad || count === chosen.length ? "happy" : "calm"} />
-          <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
-          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p>
+          <div className="you-stage"><Buddies cheer={cheer} solid="h1" cast={[{ look: "mascot", at: 0.14, size: 58, color: 0xa89de0 }, { look: "mascot", at: 0.86, size: 46, color: 0xd9d2f4 }, { look: "box", at: 0.45, size: 21, color: 0x17171b }, { look: "ball", at: 0.56, size: 19, color: 0xffffff }, { look: "box", at: 0.73, size: 15, color: 0xa89de0 }]} />
+          <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
+          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
+          </div>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<Mini icon="edit" only onClick={again}>Change answers</Mini></p>
           </header>
           {mine}
-          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => { setGlad(true); setTimeout(() => setGlad(false), 1800); }} />
+          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <div className="you-more">
             <p>{chosen.length} chosen from {open.length}. Your ticks stay in this browser.</p>
             <Link href="/explore/">Look for something else</Link>

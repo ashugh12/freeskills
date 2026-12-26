@@ -1010,13 +1010,12 @@ html { background: #fff; } .grid-bg { position: fixed; inset: 0; z-index: -1; wi
 :where(.kit li, .route-card, .bt a, .repo-cards li, .ai-tools li, .shelves li, .joins button, .turn > li > button, .room3, .talk-stage, .case-pick button, .folk a, .more-ways a, .mission, .doors-5 :is(a, button)) { box-shadow: 0 0 0 1px #cfcfd6; }
 
 /* One smooth mascot, beside the words and never on a button */
-.you-top > .qube { display: block; margin: 0 auto 10px; } .you-count { margin-top: 6px; }
 .steps nav:has(.walk) { padding-top: 18px; } .step-say { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; } .step-say em { font: 600 25px/1.15 "Caveat Variable", cursive; color: #5f52a6; }
 .onward { padding: 20px 28px; min-height: 0; } .onward span { padding-bottom: 0; } .onward > .ico { margin: 0 0 0 8px; } .teacher-go { padding: 16px 22px; } .teacher-go span { padding-bottom: 0; }
 .deal-next .ico { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
 /* About */
-.about { padding-block: 56px 100px; text-align: center; } .about > .qube { display: block; margin: 0 auto 14px; } .about h1 { font-size: clamp(42px, 7vw, 84px); letter-spacing: -.045em; line-height: 1; margin: 0 0 34px; }
+.about { padding-block: 56px 100px; text-align: center; } .about h1 { font-size: clamp(42px, 7vw, 84px); letter-spacing: -.045em; line-height: 1; margin: 0 0 34px; }
 .about-say { max-width: 860px; margin: 0 auto; } .about-say p { font-size: clamp(23px, 2.9vw, 34px); line-height: 1.6; letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; }
 .plate { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; padding: 1px 16px 1px 5px; border-radius: 16px; background: #f2f0fa; box-shadow: 0 0 0 1px #d5cef1; font-weight: 600; line-height: 1.45; white-space: nowrap; transition: transform .3s cubic-bezier(.2, 1.7, .4, 1); } .plate:hover { transform: translateY(-3px) rotate(-1.5deg); }
 .plate .vi { width: 1.35em; height: 1.35em; flex: none; } .plate[data-tone="ink"] { background: #17171b; color: #fff; box-shadow: none; }
@@ -1024,3 +1023,4 @@ html { background: #fff; } .grid-bg { position: fixed; inset: 0; z-index: -1; wi
 .about-more { max-width: 720px; margin: 0 auto; text-align: left; } .about-more h2 { text-align: center; font-size: 34px; letter-spacing: -.03em; margin-bottom: 22px; } .about-more details { margin-bottom: 10px; border-radius: 18px; background: #fff; box-shadow: var(--lift); } .about-more summary { padding: 18px 22px; font-weight: 600; font-size: 19px; cursor: pointer; } .about-more details > :not(summary) { padding: 0 22px 18px; margin: 0; } .about-more ul { list-style: disc; } .about-more details > ul { padding-left: 42px; } .about-more details > div p:last-child { margin: 0; }
 @media (max-width: 560px) { .plate { padding-right: 12px; border-radius: 13px; } }
 .plate-in { white-space: nowrap; } .about-more details { display: block; } .about-more summary { display: flex; justify-content: space-between; }
+.about-stage { margin-bottom: 20px; } .about-stage h1 { margin: 0; }
