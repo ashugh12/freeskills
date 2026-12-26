@@ -4,7 +4,6 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/caveat";
 import "./globals.css";
 import { Keep } from "@/components/Keep";
-import { Pet } from "@/components/Pet";
 import { Grid } from "@/components/Grid";
 import { Menu } from "@/components/Menu";
 import { SideVideo } from "@/components/SideVideo";
@@ -35,7 +34,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main">{children}</main>
-        <Pet />
         <TurnButtons />
         <SideVideo />
         <footer className="site-footer">

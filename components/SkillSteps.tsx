@@ -51,14 +51,15 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
     <div className="steps" ref={top}>
       <nav aria-label="Steps"><ol className="walk">{stages.map((x, i) => {
         const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || i === at - 1 ? "next" : "far";
-        return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? ", done" : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button>{i === at && <span className="walk-qube" data-flip={i > 2} aria-hidden="true"><Qube size={58} mood={hop || all ? "happy" : "calm"} /><em key={x.key}>{says[x.key]}</em></span>}</li>;
+        return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? ", done" : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button></li>;
       })}</ol></nav>
       <div className="step-panel" ref={panel}>
+        <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{says[s.key]}</em></p>
         {stages.map((x, i) => <section key={x.id} hidden={i !== at} aria-labelledby={`ask-${x.key}`}><h2 id={`ask-${x.key}`} data-ask tabIndex={-1}>{x.ask}</h2>{x.body}</section>)}
       </div>
       <div className="onward-row">
         <button type="button" className="onward" data-hop={hop} onClick={finish} disabled={is && !next}>
-          {hop && <Burst />}<Qube size={92} mood={is || hop ? "happy" : "calm"} />
+          {hop && <Burst />}
           <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All six steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
           {next && <Sign id={next.key} />}
         </button>
