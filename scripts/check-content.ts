@@ -87,9 +87,10 @@ for (const [slug, d] of Object.entries(deeps)) {
   for (const id of [...s.nodes.flatMap((n) => (n.read ? [n.read] : [])), ...d.cases.map((c) => c.read)]) if (!slugs.has(id)) problems.push(`${slug}: unknown card ${id}`);
   if (s.nodes.filter((n) => n.me).length !== 1 || d.make.blanks.length !== 6 || d.think.length !== 5 || d.roles.length !== 6) problems.push(`${slug}: is incomplete`);
 }
-for (const k of skills) { const n = jobs.filter((j) => j.skills?.includes(k.slug)).length; if (n < 16) problems.push(`${k.slug}: only ${n} roles, the grid needs 16`); }
+for (const k of skills) if (!jobs.some((j) => j.skills?.includes(k.slug))) problems.push(`${k.slug}: no role names this skill`);
+for (const j of jobs) if ((j.skills?.length ?? 0) > 4) problems.push(`role ${j.title}: on ${j.skills!.length} skill pages, so it is not specific to any`);
 for (const x of cases) if (!reads.some((r) => r.slug === x.read)) problems.push(`case ${x.id}: unknown card ${x.read}`);
-for (const j of jobs) for (const k of j.skills ?? []) if (!skills.some((x) => x.slug === k)) problems.push(`role ${j.title}: unknown skill ${k}`);
+for (const j of jobs) for (const k of j.skills ?? []) if (![...skills, ...branches].some((x) => x.slug === k)) problems.push(`role ${j.title}: unknown skill ${k}`);
 // The server on the backend page must be breakable, and must be able to reach a million.
 if (simulate(5000, { servers: 1, shards: 1, index: false, cache: false, queue: false, limit: false }).ok > 0.5) problems.push("server model: a bare server survives too much");
 if (simulate(1e6, { servers: 1024, shards: 16, index: true, cache: true, queue: true, limit: false }).ok < 0.999) problems.push("server model: a million is out of reach");

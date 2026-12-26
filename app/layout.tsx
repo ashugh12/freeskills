@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="site-footer">
           <div className="wrap">
             <p>FreeSkills is free and open source. Your progress stays in this browser.</p>
-            <p><Link href="/jobs/">Role board</Link><Link href="/repos/">Repos</Link><Link href="/platforms/">Platforms</Link><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>Report a problem</a></p>
+            <p><Link href="/jobs/">All jobs</Link><Link href="/repos/">Repos</Link><Link href="/platforms/">Platforms</Link><Link href="/about/">About</Link><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>Report a problem</a></p>
           </div>
         </footer>
       </body>
