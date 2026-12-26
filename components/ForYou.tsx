@@ -1,8 +1,9 @@
 "use client";
 import { Mini } from "@/components/Mini";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MiniCard } from "@/components/LearnCard";
-import { Buddies } from "@/components/Buddies";
+import Link from "@/components/Go";
+import { Qube } from "@/components/Qube";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
@@ -21,11 +22,11 @@ const words: Record<string, string> = { tech: "Tech and science", business: "Bus
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doors: Pick[]; dailies: Record<string, readonly string[]>; children: ReactNode }) {
+export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]; dailies: Record<string, readonly string[]> }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
   const [now, setNow] = useState(""), [skill, setSkill] = useState("");
-  const [all, setAll] = useState(false), [cheer, setCheer] = useState(0), finished = useDone();
+  const [glad, setGlad] = useState(false), finished = useDone();
   const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null);
   const start = useRef(0), latest = useRef<Answers>({});
   const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
@@ -81,7 +82,7 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
     };
     if (calm()) deal(); else setTimeout(deal, 520); // let the last cards fall first
   };
-  const again = () => { moved.current = true; setAll(false); enter("q1"); setAt(0); scrollTo({ top: 0 }); };
+  const again = () => { moved.current = true; enter("q1"); setAt(0); scrollTo({ top: 0 }); };
   const asked = ready ? undefined : questions[at], given = asked && answers[asked.id], first = chosen.find((c) => !finished.includes(planId(c.id)) && c.href.startsWith("/"));
   useTurns("screen", ready ? { next: first && { label: first.title, href: first.href }, back: { label: "the questions", go: again } } : { next: given === undefined ? undefined : { label: at < questions.length - 1 ? `Question ${at + 2}` : "Your plan", go: () => choose(asked!, given) }, back: at > 0 ? { label: "the question before", go: () => setAt(at - 1) } : undefined }, `${at} ${given} ${first?.id}`);
 
@@ -101,20 +102,18 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
       <>
         <section className="you" aria-labelledby="you"><div className="wrap">
           <header className="you-top">
-          <div className="you-stage"><Buddies cheer={cheer} solid="h1" cast={[{ look: "mascot", at: 0.14, size: 58, color: 0xa89de0 }, { look: "mascot", at: 0.86, size: 46, color: 0xd9d2f4 }, { look: "box", at: 0.45, size: 21, color: 0x17171b }, { look: "ball", at: 0.56, size: 19, color: 0xffffff }, { look: "box", at: 0.73, size: 15, color: 0xa89de0 }]} />
-          <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
-          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
-          </div>
+          <Qube size={104} mood={glad || count === chosen.length ? "happy" : "calm"} />
+          <h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
+          <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<Mini icon="edit" only onClick={again}>Change answers</Mini></p>
           </header>
           {mine}
-          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
+          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => { setGlad(true); setTimeout(() => setGlad(false), 1800); }} />
           <div className="you-more">
             <p>{chosen.length} chosen from {open.length}. Your ticks stay in this browser.</p>
-            <button type="button" className="button quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Hide everything else" : "Browse everything"}</button>
+            <Link href="/explore/">Look for something else</Link>
           </div>
         </div></section>
-        <div hidden={!all}>{children}</div>
       </>
     );
   }
@@ -138,10 +137,9 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
               <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
             ))}
           </div>
-          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><Mini icon="all" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>See everything</Mini></p>
+          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><Link href="/explore/">I know what I want</Link></p>
         </div>
       </section>
-      <div id="everything" hidden={!all}>{children}</div>
     </>
   );
 }

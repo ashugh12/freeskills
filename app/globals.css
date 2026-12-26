@@ -620,7 +620,13 @@ article a { overflow-wrap: anywhere; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   body:has(.film) .site-header { border-color: transparent; transition: border-color .8s; }
   html[data-shown~="logo"] body:has(.film) .site-header { border-color: var(--line); }
-  body:has(.film) :is(.brand, .film-key) { opacity: 0; }
+  body:has(.film) :is(.brand, .film-key, .film-actions, .site-footer) { opacity: 0; }
+  body:has(.film) :is(.film-actions, .site-footer) { transition: opacity .5s; }
+  html[data-shown~="logo"] .film-actions, html[data-shown~="key"] .site-footer { opacity: 1 !important; }
+  html:not([data-shown]) .film :is(h1, .lead) { opacity: 0; }
+  html:not([data-shown~="words"]) .film .lead span:not(.on) { opacity: 0; }
+  /* If the scripts never arrive, the page shows itself. */
+  html:not([data-shown]) body:has(.film) :is(.brand, .film h1, .film .lead, .film .lead span, .film-actions, .site-footer) { animation: appear .4s 6s forwards; }
   html[data-shown~="logo"] .brand, html[data-shown~="key"] .film-key { opacity: 1 !important; }
   html:not([data-shown~="words"]) .film .lead span { animation: none; transition: color .3s; }
   html:not([data-shown~="words"]) .film .lead span.on { animation: word .4s cubic-bezier(.2, 1.4, .4, 1) both; color: var(--ink); }
@@ -628,6 +634,7 @@ article a { overflow-wrap: anywhere; }
   html[data-shown~="logo"] body:has(.film) .brand { animation: fall .7s cubic-bezier(.3, 1.6, .5, 1); }
   html[data-shown~="key"] .film-key { animation: up .5s cubic-bezier(.2, 1.5, .4, 1); }
 }
+@keyframes appear { to { opacity: 1; } }
 @keyframes thud { 0% { transform: scale(.7, .4); } 30% { transform: scale(1.12, .8); } }
 @keyframes fall { from { transform: translateY(-60px) rotate(-14deg); } 45% { transform: translateY(6px) rotate(7deg); } }
 @keyframes up { from { transform: translateY(50px); } }
@@ -1001,3 +1008,19 @@ html { background: #fff; } .grid-bg { position: fixed; inset: 0; z-index: -1; wi
 /* Every card has a thin, clear edge */
 .jobs16 li { background: #fff; box-shadow: 0 0 0 1px #cfcfd6; } .jobs16 li:hover, .board .jobs16 li:hover { box-shadow: var(--lift-up); }
 :where(.kit li, .route-card, .bt a, .repo-cards li, .ai-tools li, .shelves li, .joins button, .turn > li > button, .room3, .talk-stage, .case-pick button, .folk a, .more-ways a, .mission, .doors-5 :is(a, button)) { box-shadow: 0 0 0 1px #cfcfd6; }
+
+/* One smooth mascot, beside the words and never on a button */
+.you-top > .qube { display: block; margin: 0 auto 10px; } .you-count { margin-top: 6px; }
+.steps nav:has(.walk) { padding-top: 18px; } .step-say { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; } .step-say em { font: 600 25px/1.15 "Caveat Variable", cursive; color: #5f52a6; }
+.onward { padding: 20px 28px; min-height: 0; } .onward span { padding-bottom: 0; } .onward > .ico { margin: 0 0 0 8px; } .teacher-go { padding: 16px 22px; } .teacher-go span { padding-bottom: 0; }
+.deal-next .ico { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+
+/* About */
+.about { padding-block: 56px 100px; text-align: center; } .about > .qube { display: block; margin: 0 auto 14px; } .about h1 { font-size: clamp(42px, 7vw, 84px); letter-spacing: -.045em; line-height: 1; margin: 0 0 34px; }
+.about-say { max-width: 860px; margin: 0 auto; } .about-say p { font-size: clamp(23px, 2.9vw, 34px); line-height: 1.6; letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; }
+.plate { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; padding: 1px 16px 1px 5px; border-radius: 16px; background: #f2f0fa; box-shadow: 0 0 0 1px #d5cef1; font-weight: 600; line-height: 1.45; white-space: nowrap; transition: transform .3s cubic-bezier(.2, 1.7, .4, 1); } .plate:hover { transform: translateY(-3px) rotate(-1.5deg); }
+.plate .vi { width: 1.35em; height: 1.35em; flex: none; } .plate[data-tone="ink"] { background: #17171b; color: #fff; box-shadow: none; }
+.about-by { color: var(--soft); margin: 30px 0 0; } .about .about-mark { margin: 64px auto; text-align: left; }
+.about-more { max-width: 720px; margin: 0 auto; text-align: left; } .about-more h2 { text-align: center; font-size: 34px; letter-spacing: -.03em; margin-bottom: 22px; } .about-more details { margin-bottom: 10px; border-radius: 18px; background: #fff; box-shadow: var(--lift); } .about-more summary { padding: 18px 22px; font-weight: 600; font-size: 19px; cursor: pointer; } .about-more details > :not(summary) { padding: 0 22px 18px; margin: 0; } .about-more ul { list-style: disc; } .about-more details > ul { padding-left: 42px; } .about-more details > div p:last-child { margin: 0; }
+@media (max-width: 560px) { .plate { padding-right: 12px; border-radius: 13px; } }
+.plate-in { white-space: nowrap; } .about-more details { display: block; } .about-more summary { display: flex; justify-content: space-between; }

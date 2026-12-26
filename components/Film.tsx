@@ -9,6 +9,8 @@ import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
 const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["key", 8]];
+/** The opening plays on every visit and every refresh, but not when somebody comes back from another page. */
+let opened = false;
 const rest = "Free skills for people who want to make things. No login, no sign-up.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -17,7 +19,7 @@ const chapters = [
   { line: "Earn from it.", text: "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee." },
 ];
 /** The opening plays a little faster than the rest. */
-const QUICK = 1.4;
+const QUICK = 1.9;
 const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(([name]) => name).join(" "); if (document.documentElement.dataset.shown !== now) document.documentElement.dataset.shown = now; };
 
@@ -60,11 +62,9 @@ export function Film() {
 
     (async () => {
       try {
-        // The words come first. The 3D part loads when the browser has a free moment, and not at all on a weak or data-saving device.
+        // The cube builds the page, so it is the first thing to load. Weak and data-saving devices get the finished page at once.
         const me = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
         if (me.connection?.saveData || (me.deviceMemory ?? 8) <= 2) throw new Error("light version");
-        await new Promise<void>((go) => ("requestIdleCallback" in window ? requestIdleCallback(() => go(), { timeout: 900 }) : setTimeout(go, 200)));
-        if (gone) return;
         const [{ createStage }] = await Promise.all([import("@/lib/stage"), document.fonts.load('600 40px "Instrument Sans Variable"')]);
         if (gone) return;
         const type = (letters.current = createLetters(root));
@@ -100,9 +100,7 @@ export function Film() {
         on("blur", () => setDown(false));
 
         if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else {
-          // The whole opening once per visit. After that, start from the leap.
-          let again = false;
-          try { again = !!sessionStorage.getItem("freeskills-opening"); sessionStorage.setItem("freeskills-opening", "seen"); } catch {}
+          const again = opened; opened = true;
           if (again) { c.t = LEAP - 0.1; type.settle(); } else type.hide();
         }
         show(c.t);

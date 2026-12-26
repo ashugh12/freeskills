@@ -2,7 +2,6 @@
 import { Away } from "@/components/Away";
 import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { CopyBox, useCopy } from "@/components/CopyBox";
-import { Qube } from "@/components/Qube";
 import { openRead, readId } from "@/components/Reader";
 import type { Card } from "@/content/frontend/types";
 import type { Lib, sizes as Sizes } from "@/content/frontend/tools";
@@ -50,7 +49,7 @@ export function Packs({ packs }: { packs: PackCards[] }) {
           <button type="button" className="deal-card" data-tone={["white", "yellow", "blue", "ink"][(i + at) % 4]} data-read={done.includes(readId(c.slug))} onPointerMove={lean} onPointerLeave={flat} onClick={() => openRead(c.slug, p.cards.map((x) => x.slug))}><Icon id={p.id} /><strong>{c.title}</strong><span>{c.hook}</span>{done.includes(readId(c.slug)) && <i>Read</i>}</button>
         </li>
       ))}
-        {next && <li style={{ "--i": p.cards.length } as CSSProperties}><button type="button" className="deal-next" onClick={() => setPick(at + 1)}><Qube mood={full(p) ? "happy" : "calm"} size={66} /><span>Next pack<strong>{next.name}</strong></span></button></li>}
+        {next && <li style={{ "--i": p.cards.length } as CSSProperties}><button type="button" className="deal-next" onClick={() => setPick(at + 1)}><Icon id={next.id} /><span>Next pack<strong>{next.name}</strong></span></button></li>}
       </ul>
       <p className="packs-count" role="status">{read ? `${read} of ${total} read. Three a day is a good pace.` : `${total} short reads in ${packs.length} packs. Three a day is a good pace.`}</p>
     </div>
