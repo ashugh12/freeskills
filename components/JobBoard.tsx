@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Job } from "@/content/jobs";
 
 type Named = { id: string; name: string };
+type Topic = Named & { field: string };
 type Place = Named & { seen: string };
 /** Ordinary jobs, not only AI work. Each one opens a live search for the same words. */
 export const liveSearch = (words: string): [string, string][] => [
@@ -13,7 +14,7 @@ export const liveSearch = (words: string): [string, string][] => [
   ["Naukri, India", `https://www.naukri.com/${encodeURIComponent(words.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-jobs`],
 ];
 
-export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fields: Named[]; skills: Named[]; platforms: Place[] }) {
+export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fields: Named[]; skills: Topic[]; platforms: Place[] }) {
   const [field, setField] = useState("all");
   const [skill, setSkill] = useState("all");
   const [platform, setPlatform] = useState("all");
@@ -27,24 +28,25 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
   }, [fields]);
 
   const q = term.trim().toLowerCase(), byName = (list: Named[], id: string) => list.find((x) => x.id === id)?.name;
+  const topics = skills.filter((s) => s.field === field);
   const shown = jobs.filter((j) =>
-    (field === "all" || j.field === field) && (field !== "tech" || skill === "all" || j.skills?.includes(skill)) && (platform === "all" || j.platform === platform) && (!india || j.india) &&
+    (field === "all" || j.field === field) && (!topics.length || skill === "all" || j.skills?.includes(skill)) && (platform === "all" || j.platform === platform) && (!india || j.india) &&
     (!q || `${j.title} ${j.needs ?? ""}`.toLowerCase().includes(q)));
-  const words = term.trim() || (field === "tech" && skill !== "all" && byName(skills, skill)) || (field !== "all" && byName(fields, field)) || "";
+  const words = term.trim() || (topics.length > 0 && skill !== "all" && byName(topics, skill)) || (field !== "all" && byName(fields, field)) || "";
 
   return (
     <div className="board">
       <label className="pool-search"><span className="sr-only">Search jobs</span><input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Teacher, nurse, frontend" /></label>
       <div className="chips" role="group" aria-label="Kind of work">
         {[{ id: "all", name: "All jobs" }, ...fields].map((f) => (
-          <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => setField(f.id)}>{f.name}</button>
+          <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => { setField(f.id); setSkill("all"); }}>{f.name}</button>
         ))}
       </div>
       <div className="board-tools">
-        {field === "tech" && <label><span>Skill</span>
+        {topics.length > 0 && <label><span>{field === "tech" ? "Skill" : "Subject"}</span>
           <select value={skill} onChange={(e) => setSkill(e.target.value)}>
-            <option value="all">Every skill</option>
-            {skills.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            <option value="all">{field === "tech" ? "Every skill" : "Every subject"}</option>
+            {topics.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </label>}
         <label><span>Platform</span>
@@ -63,7 +65,7 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
         <p>The jobs above are contract work that trains AI. For {words ? <>every other <b>{words.toLowerCase() === "ai" ? "AI" : words}</b> job</> : "every other kind of job"}, search the big job sites, live.</p>
         <ul className="titles">{liveSearch(words || "jobs").map(([name, url]) => <li key={name}><a href={words ? url : new URL(url).origin} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
       </section>
-      <p className="fine">{platforms.map((p) => `${p.name}: ${p.seen}`).join(" ")} Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. <LogoNote /></p>
+      <p className="fine">{platforms.map((p) => `${p.name}: ${p.seen}`).join(" ")} Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. <LogoNote /></p>
     </div>
   );
 }

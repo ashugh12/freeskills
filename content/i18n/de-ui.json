@@ -2,7 +2,6 @@
  "Get paid to teach AI this skill": "Werde bezahlt, um KI diesen Skill beizubringen",
  "Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.": "KI-Labore bezahlen Leute, die sich mit der Arbeit auskennen, für Aufgaben und geprüfte Antworten. Die meisten verlangen echte Erfahrung, also bau zuerst etwas.",
  "See every job, {n} in all": "Alle Jobs ansehen, insgesamt {n}",
- "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work.": "Hier stehen nur Stellen, die diese Arbeit nennen. Die Bezahlung ist in US-Dollar, wie ausgeschrieben, zuletzt gesehen am {day}. Jede Karte öffnet die Plattform, suche dort nach dem Titel. Bei einem Empfehlungslink bekomme ich vielleicht Geld, wenn du beitrittst. Stellen schließen schnell, und niemand verspricht Arbeit.",
  "What to know about each platform": "Was du über jede Plattform wissen solltest",
  "Pick one skill": "Wähle einen Skill",
  "What do you want to work on?": "Woran möchtest du arbeiten?",
@@ -286,5 +285,17 @@
  "Anthropology and religion": "Ethnologie und Religion",
  "Customs, beliefs, things people leave behind": "Bräuche, Glaube, was Menschen hinterlassen",
  "Media and journalism": "Medien und Journalismus",
- "Reporting, checking, telling": "Recherchieren, prüfen, erzählen"
+ "Reporting, checking, telling": "Recherchieren, prüfen, erzählen",
+ "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. Roles close quickly and nobody is promised work.": "Hier stehen nur Rollen, die diese Arbeit nennen. Bezahlung in US-Dollar, wie ausgeschrieben, zuletzt gesehen am {day}. Manche Karten öffnen genau diese Rolle. Bei den anderen suchst du den Titel auf der Plattform. Über einen Empfehlungslink kann ich Geld verdienen, wenn du eingestellt wirst. Rollen schließen schnell, und niemandem wird Arbeit versprochen.",
+ "Create your account first": "Erstelle zuerst dein Konto",
+ "One profile on each platform is enough. Then you can apply to every role there.": "Ein Profil pro Plattform reicht. Danach kannst du dich dort auf jede Rolle bewerben.",
+ "For people with a few years of work behind them.": "Für Leute mit ein paar Jahren Berufserfahrung.",
+ "Lists for each field that stay open all year.": "Listen für jedes Fach, die das ganze Jahr offen sind.",
+ "Many open roles, and most show the pay.": "Viele offene Rollen, die meisten mit Bezahlung.",
+ "Know first.": "Vorher wissen.",
+ "It was called Ethos until 24 November 2026. Old Ethos links still lead to it for now.": "Bis zum 24. November 2026 hieß es Ethos. Alte Ethos-Links führen vorerst noch dorthin.",
+ "It had a data breach in March 2026 that exposed contractors' information, and lawsuits followed.": "Im März 2026 gab es ein Datenleck mit Daten von Auftragnehmern, danach folgten Klagen.",
+ "Being certified does not guarantee that you will get a project.": "Eine Zertifizierung garantiert kein Projekt.",
+ "Join {name}": "Bei {name} anmelden",
+ "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "Das sind meine Empfehlungslinks. Wenn du eingestellt wirst, kann ich etwas Geld verdienen. Du zahlst nichts, und niemand kann dir Arbeit versprechen."
 }

@@ -2,7 +2,6 @@
  "Get paid to teach AI this skill": "इस skill से AI को सिखाकर पैसे कमाएँ",
  "Labs pay people who know the work to write tasks and check answers. Most ask for real experience, so build something first.": "AI labs उन लोगों को पैसे देते हैं जो काम जानते हैं: tasks लिखने और जवाब जाँचने के लिए। ज़्यादातर को असली अनुभव चाहिए, इसलिए पहले कुछ बनाएँ।",
  "See every job, {n} in all": "सारी jobs देखें, कुल {n}",
- "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Each card opens the platform, so search for the title there. With a referral link, I may be paid if you join. Roles close quickly and nobody is promised work.": "यहाँ सिर्फ़ वही roles हैं जिनमें इस काम का नाम है। Pay US dollars में है, जैसा विज्ञापन में लिखा था, आख़िरी बार {day} को देखा गया। हर card platform खोलता है, वहाँ उसी नाम से खोजें। Referral link से जुड़ने पर मुझे पैसे मिल सकते हैं। Roles जल्दी बंद होते हैं और काम मिलने का वादा कोई नहीं करता।",
  "What to know about each platform": "हर platform के बारे में क्या जानना चाहिए",
  "Pick one skill": "एक skill चुनें",
  "What do you want to work on?": "आप किस पर काम करना चाहते हैं?",
@@ -286,5 +285,17 @@
  "Anthropology and religion": "मानवशास्त्र और धर्म",
  "Customs, beliefs, things people leave behind": "रिवाज, विश्वास, पीछे छूटी चीज़ें",
  "Media and journalism": "मीडिया और पत्रकारिता",
- "Reporting, checking, telling": "ख़बर लाना, जाँचना, सुनाना"
+ "Reporting, checking, telling": "ख़बर लाना, जाँचना, सुनाना",
+ "Only roles that name this work are here. Pay is in US dollars, as advertised, last seen {day}. Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. Roles close quickly and nobody is promised work.": "यहाँ सिर्फ़ वही roles हैं जिनमें इस काम का नाम है। Pay US dollars में, जैसा विज्ञापन में था, आख़िरी बार {day} को देखा। कुछ cards सीधे उसी role पर ले जाते हैं। बाक़ी के लिए platform पर title खोजें। Referral link से अगर आपको काम मिलता है, तो मुझे कुछ पैसे मिल सकते हैं। Roles जल्दी बंद होते हैं और काम का वादा कोई नहीं करता।",
+ "Create your account first": "पहले अपना account बनाएँ",
+ "One profile on each platform is enough. Then you can apply to every role there.": "हर platform पर एक profile काफ़ी है। फिर आप वहाँ हर role के लिए apply कर सकते हैं।",
+ "For people with a few years of work behind them.": "उनके लिए जिनके पास कुछ साल का काम का अनुभव है।",
+ "Lists for each field that stay open all year.": "हर field की lists, जो साल भर खुली रहती हैं।",
+ "Many open roles, and most show the pay.": "बहुत से खुले roles, और ज़्यादातर में pay लिखा है।",
+ "Know first.": "पहले जान लें।",
+ "It was called Ethos until 24 November 2026. Old Ethos links still lead to it for now.": "24 नवंबर 2026 तक इसका नाम Ethos था। पुराने Ethos links अभी भी यहीं लाते हैं।",
+ "It had a data breach in March 2026 that exposed contractors' information, and lawsuits followed.": "मार्च 2026 में इसका data breach हुआ, जिसमें contractors की जानकारी बाहर आई, और मुक़दमे हुए।",
+ "Being certified does not guarantee that you will get a project.": "Certified होने से project मिलना पक्का नहीं होता।",
+ "Join {name}": "{name} से जुड़ें",
+ "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "ये मेरे referral links हैं। अगर आपको काम मिलता है, तो मुझे कुछ पैसे मिल सकते हैं। आपको कुछ नहीं देना, और काम का वादा कोई नहीं कर सकता।"
 }

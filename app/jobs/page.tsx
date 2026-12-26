@@ -5,6 +5,7 @@ import { JobBoard } from "@/components/JobBoard";
 import { formatDate } from "@/components/Lesson";
 import { fields } from "@/content/fields";
 import { jobs, jobSources, type Job } from "@/content/jobs";
+import { subjects } from "@/content/people/subjects";
 import { platforms } from "@/content/platforms";
 import { areas } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
@@ -33,7 +34,7 @@ export default function Jobs() {
       <JobBoard
         jobs={mixed}
         fields={fields.map(({ id, name }) => ({ id, name }))}
-        skills={areas.flatMap((a) => a.items).filter((x) => tagged.has(x)).map((id) => ({ id, name: tile(id).name }))}
+        skills={[...areas.flatMap((a) => a.items).filter((x) => tagged.has(x)).map((id) => ({ id, name: tile(id).name, field: "tech" })), ...subjects.map((s) => ({ id: s.id, name: s.name, field: "humanities" }))]}
         platforms={used.map((p) => { const s = jobSources[p.id as keyof typeof jobSources]; return { id: p.id, name: p.name, seen: `seen ${formatDate(s.seen)}, ${s.how}.` }; })}
       />
       <p className="muted board-end">These are examples, not the full lists. Before you apply, <Link href="/platforms/">compare the platforms</Link> and read what to know first.</p>

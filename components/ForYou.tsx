@@ -107,7 +107,7 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
       <section className="your-branch" aria-labelledby="your-branch">
         <h2 id="your-branch">{say("What do you study?")}</h2>
         <p>{say("Pick a subject. Each has four short lessons, with prompts to copy and free sources.")}</p>
-        <ul className="subjects">{subjects.map((s, i) => <li key={s.id}><Link href={`/fields/humanities/#${s.id}`}><Picture slug={s.id} /><strong>{say(s.name)}</strong><span>{say(s.line)}</span>{!i && <Toy id="talk" />}</Link></li>)}</ul>
+        <ul className="subjects">{subjects.map((s, i) => <li key={s.id}><Link href={i ? `/fields/humanities/${s.id}/` : "/fields/humanities/#fluent"}><Picture slug={s.id} /><strong>{say(s.name)}</strong><span>{say(s.line)}</span>{!i && <Toy id="talk" />}</Link></li>)}</ul>
       </section>
     );
     return (

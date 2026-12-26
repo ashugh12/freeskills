@@ -11,7 +11,7 @@ import type { Card } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
 import { enter, useTurns } from "@/lib/turn";
 
-type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode };
+type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode; /** What the cube says, when it differs. */ line?: string };
 const signs: Record<string, string> = {
   words: "M5 26L12 7l7 19M7.500 19.500h9M21 7h7l-7 9h7M21 26h7",
   foundations: "M3 20h12v8H3zM17 20h12v8H17zM10 10h12v8H10z", ideas: "M11 24h10M12 28h8M10 19a9 9 0 1 1 12 0c-1 1-1 2-1 5H11c0-3 0-4-1-5z", tools: "M20 4a7 7 0 0 0-6 10L4 24l4 4 10-10a7 7 0 0 0 10-6l-4 3-4-1-1-4z",
@@ -21,7 +21,7 @@ const says: Record<string, string> = { words: "Know the words first.", foundatio
 const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={signs[id]} /></svg>;
 
 /** A path with our cube on it. What is done stays small, the next stop is visible, the rest are only dots. */
-export function SkillSteps({ stages }: { stages: Stage[] }) {
+export function SkillSteps({ stages, away }: { stages: Stage[]; away?: { label: string; href: string } }) {
   const say = useSay();
   const done = useDone();
   const [at, setAt] = useState(0), [hop, setHop] = useState(false);
@@ -44,7 +44,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
     setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (show || top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
   };
   const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
-  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : { label: say("Another skill"), href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
+  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : away ?? { label: say("Another skill"), href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
   const finish = () => {
     if (hop) return;
     if (!is) toggleDone(s.id);
@@ -58,7 +58,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
         return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? say(", done") : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button></li>;
       })}</ol></nav>
       <div className="step-panel" ref={panel}>
-        <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{say(says[s.key])}</em></p>
+        <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{say(s.line ?? says[s.key])}</em></p>
         {stages.map((x, i) => <section key={x.id} hidden={i !== at} aria-labelledby={`ask-${x.key}`}><h2 id={`ask-${x.key}`} data-ask tabIndex={-1}>{x.ask}</h2>{x.body}</section>)}
       </div>
       <div className="onward-row">

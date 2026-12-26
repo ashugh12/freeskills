@@ -1,0 +1,57 @@
+# need | The basics
+*State: An organization that makes and enforces rules in a territory.
+*Government: The people who run the state for now.
+*Democracy: People choose who rules, and can remove them.
+*Constitution: The rules for making rules.
+*Rights: What the state must not take, or must give.
+*Rule of law: The law also binds the powerful.
+*Policy: What a government decides to do.
+*Scarcity: There is never enough of everything.
+*Opportunity cost: What you give up by choosing.
+*Supply and demand: How much is offered, how much is wanted, at each price.
+*Inflation: Prices rise, and money buys less.
+*GDP: The value of all that is produced in a year. Not the same as well-being.
+*Tax: Money everybody gives for things everybody uses.
+# tech | How it works
+*Separation of powers: One makes laws, one carries them out, one judges.
+*Federalism: Power is shared between centre and states.
+*Electoral system: How votes become seats.
+*First past the post: Most votes in one area wins it, even below half.
+*Coalition: Parties rule together.
+*Civil society: Groups between family and state.
+*Lobbying: Trying to move those who decide.
+*Populism: The pure people against a bad elite.
+*Ideology: A set of ideas about how things should be.
+*Sovereignty: Nobody above you.
+*Fiscal policy: What the state takes and spends.
+*Monetary policy: What the central bank does with interest and money.
+*Externality: A cost or gain for somebody who was not asked.
+*Public good: Everybody can use it, and nobody can be shut out.
+*Market failure: The market alone gives a bad result.
+*Monopoly: One seller, no choice.
+*Elasticity: How much people react to a price.
+*Comparative advantage: Do what you give up least for. Trade the rest.
+*Unemployment rate: Those who look for work and find none. The others are not counted.
+*Informal work: Work without a contract or protection.
+*Gini coefficient: One number for how unequal incomes are.
+*Purchasing power parity: Comparing money by what it buys.
+Moral hazard: You take risks because others pay.
+Subsidy: Public money that makes something cheaper.
+# build | Working with policy
+*Stakeholder: Anybody who gains, loses or decides.
+*Policy brief: Two pages for somebody busy.
+*Cost-benefit analysis: Adding up both sides, with doubts.
+*Primary legislation: The law itself, not the news about it.
+*Budget line: Where the money is written down.
+*Counterfactual: What would have happened without it?
+*Randomized trial: Chance decides who gets the programme.
+*Natural experiment: Life made two similar groups.
+*Per capita: Divided by the number of people.
+*Real and nominal: With and without inflation removed.
+*Median: The one in the middle. Better than the average for income.
+*Right to information: In India, a law that lets you ask offices for papers.
+Implementation: What happens after the announcement.
+Unintended consequence: What nobody planned.
+Evaluation: Did it work, for whom, at what price?
+Op-ed: An opinion piece with a name.
+Think tank: Researchers who want to change policy. Ask who pays.

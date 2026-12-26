@@ -1,0 +1,55 @@
+# need | The basics
+*Argument: Reasons that lead to a conclusion.
+*Premise: A reason in an argument.
+*Conclusion: What the reasons are meant to show.
+*Valid: If the reasons were true, the conclusion would have to be.
+*Sound: Valid, and the reasons are true.
+*Assumption: Something taken for true without saying so.
+*Ethics: What we should do, and why.
+*Epistemology: What we can know, and how.
+*Metaphysics: What there is.
+*Logic: Rules for what follows from what.
+Aesthetics: What beauty and art are.
+*Counterexample: One case that breaks a general claim.
+*Thought experiment: A made-up case that tests an idea.
+# tech | Ways of thinking
+*Deduction: From a rule to a case. It must follow.
+*Induction: From many cases to a rule. It only makes it likely.
+*Utilitarianism: Judge an act by its results for everybody.
+*Deontology: Some acts are right or wrong, whatever follows.
+*Virtue ethics: Ask what a good person would do.
+*Categorical imperative: Act only by rules that everybody could follow.
+*Rationalism: Reason is the main road to knowledge.
+*Empiricism: Knowledge begins with the senses.
+*Scepticism: Doubt until there is a good reason.
+*Dualism: Mind and body are two different things.
+*Physicalism: Everything is physical, the mind too.
+*Free will: Could you have done otherwise?
+*Determinism: Everything has causes that fix it.
+*Consciousness: That it feels like something to be you.
+*Existentialism: You are not given a meaning. You make one by choosing.
+*Social contract: We give up some freedom to live together safely.
+*Relativism: What is right depends on the group. Hard to say without a problem.
+*Dharma: Duty, order, the right way to live. No single English word fits.
+*Pramana: In Indian thought, a source of knowledge, such as seeing or reasoning.
+*Shunyata: In Buddhist thought, nothing exists by itself alone.
+Stoicism: Care about what you control. Accept the rest.
+Pragmatism: Ask what difference an idea makes.
+Phenomenology: Describing how things appear to us.
+# build | Working well
+*Fallacy: An argument that looks good and is not.
+*Straw man: Attacking a weaker version of what was said.
+*Steel man: Answering the strongest version.
+*Ad hominem: Attacking the person, not the reason.
+*False dilemma: Offering two choices when there are more.
+*Slippery slope: Saying one step must lead to the worst.
+*Begging the question: Using the conclusion as a reason.
+*Equivocation: A word changes its meaning halfway.
+*Burden of proof: Who has to show it.
+*Principle of charity: Read others in the best sensible way.
+*Reconstruction: Writing an argument as numbered steps.
+Objection and reply: The best attack, then your honest answer.
+Primary text: The philosopher's own words, not a summary.
+*Moral dilemma: Whatever you do, something is wrong.
+Applied ethics: Philosophy on real cases, such as medicine or AI.
+Informed judgment: A decision with its reasons and its doubts.
