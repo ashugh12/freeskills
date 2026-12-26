@@ -5,6 +5,7 @@ import { Mascot } from "@/components/Mascot";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
+import { enter, useTurns } from "@/lib/turn";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
 const KEY = "freeskills-you";
@@ -25,20 +26,30 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
   const [now, setNow] = useState(""), [skill, setSkill] = useState("");
   const [all, setAll] = useState(false), [cheer, setCheer] = useState(0), finished = useDone();
   const wall = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null);
+  const start = useRef(0), latest = useRef<Answers>({});
   const from = useRef<Map<string, DOMRect> | null>(null), moved = useRef(false);
   const open = useMemo(() => cards.filter((x) => !x.until || !now || x.until >= now), [cards, now]);
   const ready = at >= questions.length;
   const chosen = useMemo(() => (ready ? plan(open, answers) : []), [ready, open, answers]);
-  const left = open.filter((x) => fits(x, answers)).length;
+  // Later answers are kept when somebody goes back, but they do not count until that question is reached again.
+  const so = useMemo(() => Object.fromEntries(questions.slice(0, at).map((x) => [x.id, answers[x.id]])) as Answers, [answers, at]);
+  const left = open.filter((x) => fits(x, so)).length;
 
   useEffect(() => {
     const t = setTimeout(() => {
       setNow(today());
       // The skill they worked on last decides the small task of the day.
       try { const done: string[] = JSON.parse(localStorage.getItem("freeskills-path-v1") ?? "[]"); setSkill(done.filter((x) => x.startsWith("skill/")).at(-1)?.split("/")[1] ?? ""); } catch {}
-      try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); setAt(questions.length); } } catch {}
+      try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); latest.current = a; start.current = questions.length; setAt(questions.length); } } catch {}
     }, 0);
-    return () => clearTimeout(t);
+    const back = () => {
+      const h = location.hash, want = h === "#plan" ? questions.length : /^#q[1-4]$/.test(h) ? Number(h[2]) - 1 : h ? -1 : start.current;
+      if (want < 0) return;
+      const open = questions.findIndex((q) => latest.current[q.id] === undefined);
+      moved.current = true; setAt(open < 0 ? want : Math.min(want, open));
+    };
+    addEventListener("popstate", back);
+    return () => { clearTimeout(t); removeEventListener("popstate", back); };
   }, []);
   useEffect(() => { if (moved.current) head.current?.focus({ preventScroll: true }); }, [at]);
 
@@ -59,8 +70,9 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
 
   const choose = (q: Q, value: string | number) => {
     const next = { ...answers, [q.id]: value } as Answers;
-    moved.current = true; setAnswers(next);
-    if (at < questions.length - 1) { setAt(at + 1); return; }
+    moved.current = true; setAnswers(next); latest.current = next;
+    if (at < questions.length - 1) { enter(`q${at + 2}`); setAt(at + 1); return; }
+    enter("plan");
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     const deal = () => {
       if (!calm()) from.current = new Map([...wall.current!.querySelectorAll<HTMLElement>("[data-mini]")].map((el) => [el.dataset.mini!, el.getBoundingClientRect()]));
@@ -68,8 +80,9 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
     };
     if (calm()) deal(); else setTimeout(deal, 520); // let the last cards fall first
   };
-  const back = () => { moved.current = true; const keep = { ...answers }; for (const q of questions.slice(at - 1)) delete keep[q.id]; setAnswers(keep); setAt(at - 1); };
-  const again = () => { moved.current = true; setAnswers({}); setAt(0); setAll(false); try { localStorage.removeItem(KEY); } catch {} };
+  const again = () => { moved.current = true; setAll(false); enter("q1"); setAt(0); scrollTo({ top: 0 }); };
+  const asked = ready ? undefined : questions[at], given = asked && answers[asked.id], first = chosen.find((c) => !finished.includes(planId(c.id)) && c.href.startsWith("/"));
+  useTurns("screen", ready ? { next: first && { label: first.title, href: first.href }, back: { label: "the questions", go: again } } : { next: given === undefined ? undefined : { label: at < questions.length - 1 ? `Question ${at + 2}` : "Your plan", go: () => choose(asked!, given) }, back: at > 0 ? { label: "the question before", go: () => setAt(at - 1) } : undefined }, `${at} ${given} ${first?.id}`);
 
   if (ready) {
     // Without a skill in progress, everybody gets a small task that needs no setup.
@@ -110,7 +123,7 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
       <section className="ask" aria-labelledby="ask">
         <div className="wall" aria-hidden="true">
           <div ref={wall}>{open.map((x, i) => (
-            <div key={x.id} data-mini={x.id} data-kind={x.kind} data-out={!fits(x, answers)} style={{ "--d": `${(i * 37) % 260}ms`, "--r": `${((i * 53) % 9) - 4}deg` } as CSSProperties}><MiniCard card={x} /></div>
+            <div key={x.id} data-mini={x.id} data-kind={x.kind} data-out={!fits(x, so)} style={{ "--d": `${(i * 37) % 260}ms`, "--r": `${((i * 53) % 9) - 4}deg` } as CSSProperties}><MiniCard card={x} /></div>
           ))}</div>
         </div>
         <div className="ask-card">
@@ -121,10 +134,10 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
           <h2 ref={head} tabIndex={-1} key={q.id}>{q.ask}</h2>
           <div className="ask-options" key={`${q.id}-options`} data-many={q.options.length > 3}>
             {q.options.map(([value, label, more], i) => (
-              <button key={value} type="button" style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
+              <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
             ))}
           </div>
-          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span>{at > 0 && <button type="button" className="text-button" onClick={back}>Back</button>}<button type="button" className="text-button" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>Skip, show me everything</button></p>
+          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><button type="button" className="text-button" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>Skip, show me everything</button></p>
         </div>
       </section>
       <div id="everything" hidden={!all}>{children}</div>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { Keep } from "@/components/Keep";
 import { Menu } from "@/components/Menu";
 import { SideVideo } from "@/components/SideVideo";
+import { TurnButtons } from "@/components/Turn";
 import { Mark } from "@/components/Mark";
 import { site } from "@/lib/site";
 
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main">{children}</main>
+        <TurnButtons />
         <SideVideo />
         <footer className="site-footer">
           <div className="wrap">

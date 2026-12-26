@@ -1,3 +1,4 @@
+import { TurnTo } from "@/components/Turn";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
@@ -41,6 +42,7 @@ export default async function RepoGuidePage({ params }: Props) {
   ));
   return (
     <div className="lesson wrap">
+      <TurnTo next={next ? { href: `/repos/${next.guide.slug}/`, label: next.guide.name } : { href: "/repos/", label: "All repos" }} />
       <aside aria-label="All repo guides">{list}</aside>
       <details className="mobile-list"><summary>All repo guides</summary>{list}</details>
       <article>
