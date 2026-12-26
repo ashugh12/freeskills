@@ -31,6 +31,10 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_ORIGIN: ${{ steps.pages.outputs.origin }}
       - run: npm run check
+      # Every page in the sitemap, and every link inside the site, must have been built.
+      - run: npm run check:site
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       # GitHub can serve a new page a moment before the new files it needs, and then remembers "not found".
       # So the new files go out first, beside the old pages. The new pages follow.
       - name: Get the last published site
@@ -67,6 +71,11 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      # Then open every page on the live site, as a visitor would.
+      - name: Open every page on the live site
+        run: sleep 20 && npm run check:site -- live "${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - run: rm -rf last && mv keep last
       - name: Remember this site for next time
         uses: actions/cache/save@v4
