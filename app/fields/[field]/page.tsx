@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { FieldIcon } from "@/components/Icon";
 import { checkedLabel } from "@/components/Lesson";
 import { Mission } from "@/components/Mission";
+import { People } from "@/components/People";
 import { QuestMap } from "@/components/QuestMap";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
@@ -38,9 +39,11 @@ export default async function FieldPage({ params }: Props) {
         <p className="lead">{f.line}</p>
       </header>
 
+      {f.id === "humanities" && <People />}
+
       <section id="map" aria-labelledby="map-title">
-        <h2 id="map-title">Your map</h2>
-        <p className="muted">Tap a step to look inside.</p>
+        <h2 id="map-title">{f.id === "humanities" ? "Then get paid to test AI" : "Your map"}</h2>
+        <p className="muted">{f.id === "humanities" ? "AI companies need people who know language, history and people. " : ""}Tap a step to look inside.</p>
         <QuestMap mapId={f.id} steps={fieldSteps(f)} color={f.color} />
       </section>
 

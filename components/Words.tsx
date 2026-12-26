@@ -2,6 +2,7 @@
 import { useSay } from "@/lib/say";
 import Link from "@/components/Go";
 import { useMemo, useState } from "react";
+import { homeOf } from "@/lib/home-of";
 import type { Word } from "@/lib/words";
 import { toggleDone, useDone } from "@/lib/progress";
 
@@ -44,7 +45,7 @@ export function Words({ slug, words }: { slug: string; words: Word[] }) {
           <button type="button" className="words-test" aria-pressed={test} onClick={() => { setTest(!test); setOpen(false); }}>{test ? say("Show meanings") : say("Test me")}</button>
         </aside>
       </div> : <p>{say("No word matches. Try a shorter one.")}</p>}
-      <p className="fine"><Link href={`/tech/${slug}/words/`}>{say("All {n} words with meanings, on one page", { n: words.length })}</Link></p>
+      <p className="fine"><Link href={`${homeOf(slug)}words/`}>{say("All {n} words with meanings, on one page", { n: words.length })}</Link></p>
     </div>
   );
 }

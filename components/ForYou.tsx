@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { MiniCard } from "@/components/LearnCard";
 import Link from "@/components/Go";
 import { Buddies } from "@/components/Buddies";
+import { Icon as Picture } from "@/components/Icon";
+import { Toy } from "@/components/Toy";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
@@ -14,16 +16,17 @@ import { fits, plan, type Answers, type Card } from "@/content/cards";
 const KEY = "freeskills-you";
 type Q = { id: keyof Answers; ask: string; options: [value: string | number, label: string, more?: string][] };
 const questions: Q[] = [
-  { id: "field", ask: "What do you know best?", options: [["tech", "Tech and science", "Code, data, civil, mechanical, electrical"], ["business", "Business", "Finance, sales, marketing, HR"], ["humanities", "Humanities", "Teaching, writing, languages"], ["law", "Law", "Contracts, compliance, policy"], ["medicine", "Medicine", "Doctors, nurses, pharmacy"]] },
+  { id: "field", ask: "What do you know best?", options: [["tech", "Tech and science", "Code, data, civil, mechanical, electrical"], ["business", "Business", "Finance, sales, marketing, HR"], ["humanities", "Humanities", "Psychology, history, languages, teaching, arts"], ["law", "Law", "Contracts, compliance, policy"], ["medicine", "Medicine", "Doctors, nurses, pharmacy"]] },
   { id: "code", ask: "Do you code?", options: [["yes", "Yes", "Even a little Python counts"], ["no", "No", "You do not need it here"]] },
   { id: "goal", ask: "What do you want first?", options: [["work", "Do my work better"], ["build", "Build something"], ["proof", "Prove my skill", "Certificates and public work"], ["earn", "Get paid"]] },
   { id: "hours", ask: "How much time do you have?", options: [[1, "An hour a week"], [3, "Three hours a week"], [6, "Six hours or more"]] },
 ];
 const words: Record<string, string> = { tech: "Tech and science", business: "Business", humanities: "Humanities", law: "Law", medicine: "Medicine", yes: "I code", no: "I do not code", work: "Do my work better", build: "Build something", proof: "Prove my skill", earn: "Get paid", 1: "1 hour a week", 3: "3 hours a week", 6: "6 hours or more" };
+const faces: Record<string, string> = { tech: "software", business: "business", humanities: "humanities", law: "law", medicine: "medicine", yes: "software", no: "fluent", work: "trust", build: "path", proof: "certificate", earn: "role", 1: "today", 3: "today", 6: "today" };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]; dailies: Record<string, readonly string[]> }) {
+export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doors: Pick[]; subjects: { id: string; name: string; line: string }[]; dailies: Record<string, readonly string[]> }) {
   const say = useSay();
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
@@ -91,13 +94,20 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
   if (ready) {
     // Without a skill in progress, everybody gets a small task that needs no setup.
     const count = chosen.filter((c) => finished.includes(planId(c.id))).length;
-    const slug = skill in dailies ? skill : "everyone";
+    const slug = skill in dailies ? skill : answers.field && answers.field in dailies ? answers.field : "everyone";
     // The skills come first. The plan below them is smaller.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
         <h2 id="your-branch">{say("Pick one skill to get good at")}</h2>
         <p>{say("Start with the area. Then choose one skill and take it step by step.")}</p>
         <SkillPick areas={doors} />
+      </section>
+    );
+    const study = answers.field === "humanities" && (
+      <section className="your-branch" aria-labelledby="your-branch">
+        <h2 id="your-branch">{say("What do you study?")}</h2>
+        <p>{say("Pick a subject. Each has four short lessons, with prompts to copy and free sources.")}</p>
+        <ul className="subjects">{subjects.map((s, i) => <li key={s.id}><Link href={`/fields/humanities/#${s.id}`}><Picture slug={s.id} /><strong>{say(s.name)}</strong><span>{say(s.line)}</span>{!i && <Toy id="talk" />}</Link></li>)}</ul>
       </section>
     );
     return (
@@ -110,11 +120,11 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
           </div>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{say(words[String(answers[q.id])])}</span>)}<Mini icon="edit" only onClick={again}>{say("Change answers")}</Mini></p>
           </header>
-          {mine}
+          {mine}{study}
           <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <div className="you-more">
             <p>{say("{n} chosen from {all}. Your ticks stay in this browser.", { n: chosen.length, all: open.length })}</p>
-            <Link href="/explore/">{say("Look for something else")}</Link>
+            <Link className="button" href="/explore/">{say("Look for something else")}</Link>
           </div>
         </div></section>
       </>
@@ -137,7 +147,7 @@ export function ForYou({ cards, doors, dailies }: { cards: Card[]; doors: Pick[]
           <h2 ref={head} tabIndex={-1} key={q.id}>{say(q.ask)}</h2>
           <div className="ask-options" key={`${q.id}-options`} data-many={q.options.length > 3}>
             {q.options.map(([value, label, more], i) => (
-              <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{say(label)}</strong>{more && <span>{say(more)}</span>}</button>
+              <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><Picture slug={faces[String(value)]} /><strong>{say(label)}</strong>{more && <span>{say(more)}</span>}</button>
             ))}
           </div>
           <p className="ask-foot"><span role="status">{say(at ? "{n} still fit you" : "{n} things to explore", { n: left })}</span><Link href="/explore/">{say("I know what I want")}</Link></p>

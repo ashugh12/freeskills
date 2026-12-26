@@ -2,7 +2,7 @@ import { fields } from "./fields";
 import { jobs, type FieldId } from "./jobs";
 
 /** Everything that can appear in someone's plan. Each card says who it is for, so the page can leave the rest out. */
-export type Kind = "map" | "certificate" | "hackathon" | "repo" | "role" | "read" | "advice";
+export type Kind = "map" | "certificate" | "hackathon" | "join" | "repo" | "role" | "read" | "advice";
 export type Goal = "work" | "build" | "proof" | "earn";
 export type Card = {
   id: string;
@@ -40,7 +40,8 @@ export const cards: Card[] = [
   // Our own maps
   { id: "everyday", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Six short lessons. Each one finishes a real task from your week.", href: "/roles/everyday-ai/", goals: ["work", "proof", "build", "earn"], code: "no", hours: 1 },
   { id: "everyday-code", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Planning, documents, spreadsheets and research, with less effort.", href: "/roles/everyday-ai/", goals: ["work"], code: "yes", hours: 1 },
-  ...fields.map((f): Card => ({ id: `field-${f.id}`, kind: "map", title: `Test AI in ${f.name.toLowerCase()}`, by: "FreeSkills", big: "5", line: f.line, href: `/fields/${f.id}/`, fields: [f.id], goals: ["earn", "work", "proof"], hours: 3 })),
+  { id: "subjects", kind: "map", title: "Study people and ideas with AI", by: "FreeSkills", big: "50", line: "Psychology, history, philosophy, languages, arts and more. Learn to think with AI, and to catch it when it is wrong.", href: "/fields/humanities/", fields: ["humanities"], goals: ["work", "build", "proof", "earn"], hours: 1 },
+  ...fields.map((f): Card => ({ id: `field-${f.id}`, kind: "map", title: `Test AI in ${f.name.toLowerCase()}`, by: "FreeSkills", big: "5", line: f.line, href: `/fields/${f.id}/${f.id === "humanities" ? "#map" : ""}`, fields: [f.id], goals: ["earn", "work", "proof"], hours: 3 })),
   { id: "open-source", kind: "map", title: "Get your first pull request merged", by: "FreeSkills", big: "4", line: "Read a big codebase, choose real work and write messages people answer.", href: "/roles/open-source/", code: "yes", goals: ["proof", "build"], hours: 3 },
   { id: "harness", kind: "map", title: "Build an AI agent", by: "FreeSkills", big: "4", line: "The loop, the tools, permissions and long tasks, with code that runs.", href: "/roles/agent-harness-engineer/", code: "yes", goals: ["build", "earn"], hours: 3 },
   { id: "evals", kind: "map", title: "Become an eval engineer", by: "FreeSkills", big: "4", line: "Measure whether an AI product works, and find out why it fails.", href: "/roles/eval-engineer/", code: "yes", fields: ["tech", "business"], goals: ["earn", "proof"], hours: 3 },
@@ -56,6 +57,7 @@ export const cards: Card[] = [
   { id: "who", kind: "certificate", title: "Ethics and governance of AI for health", by: "World Health Organization", line: "Six principles, liability and rules. Listed at about 3.5 hours.", href: "https://www.who.int/teams/digital-health-and-innovation/harnessing-artificial-intelligence-for-health", fields: ["medicine"], goals: ["proof", "work"], hours: 1, note: "Look under Online courses on this WHO page. Check the certificate terms there." },
   { id: "wipo", kind: "certificate", title: "General course on intellectual property", by: "WIPO, a United Nations agency", line: "Copyright, patents and trademarks, with a final exam. About 55 hours.", href: "https://www.wipo.int/en/web/wipo-academy/programs/ip-elearning/index", fields: ["law"], goals: ["proof"], hours: 6, note: "Runs in sessions. The 2026 session is closed, so look for the 2027 dates of DL-101.", checked: c },
   { id: "helsinki-ethics", kind: "certificate", title: "The Ethics of AI", by: "University of Helsinki", line: "Who is responsible, what is fair and who decides. At your own pace.", href: "https://ethics-of-ai.mooc.fi/", fields: ["humanities", "law"], goals: ["proof", "work"], hours: 3, note: "Check the certificate terms on the course page.", checked: "2026-12-25" },
+  { id: "rws", kind: "certificate", title: "Linguistic AI Certification", by: "RWS, a translation company", line: "How to correct machine translation, and what AI changes in language work.", href: "https://www.rws.com/insight/latest-linguistic-ai-certification-training-is-live/", fields: ["humanities"], goals: ["proof", "earn", "work"], hours: 3, note: "Free. Made for translators and language students.", checked: "2026-12-27" },
   { id: "hf-agents", kind: "certificate", title: "AI Agents Course", by: "Hugging Face", line: "Build agents with three frameworks and finish with a test your agent must pass.", href: "https://huggingface.co/learn/agents-course/unit0/introduction", code: "yes", goals: ["proof", "build"], hours: 3 },
   { id: "kaggle", kind: "certificate", title: "Kaggle Learn", by: "Kaggle, by Google", line: "Short courses in Python, Pandas and machine learning, done in the browser.", href: "https://www.kaggle.com/learn", code: "yes", goals: ["proof", "work"], hours: 1, checked: c },
   { id: "cs50ai", kind: "certificate", title: "CS50: Introduction to AI with Python", by: "Harvard", line: "Seven weeks of projects, from search to language.", href: "https://cs50.harvard.edu/ai/", code: "yes", fields: ["tech"], goals: ["proof", "build"], hours: 6 },
@@ -68,6 +70,12 @@ export const cards: Card[] = [
   { id: "open-agentic-web", kind: "hackathon", title: "Open Agentic Web Challenge", by: "Cognizant, on Devpost", big: "11 Jan", line: "Build websites that people and AI agents can both use.", href: "https://cognizant-agenticweb.devpost.com/", code: "yes", goals: ["build", "earn"], hours: 3, note: "Adults only. Closes on 11 January 2027.", until: "2027-01-11", checked: c },
   { id: "twilio-voice", kind: "hackathon", title: "Twilio Voice AI Hackathon", by: "Twilio, on Devpost", big: "25 Jan", line: "Build something that people talk to.", href: "https://twilio.devpost.com/", code: "yes", goals: ["build", "earn"], hours: 3, note: "Adults only. Closes on 25 January 2027.", until: "2027-01-25", checked: c },
   { id: "speed-demon", kind: "hackathon", title: "Speed Demon II", by: "Hackathon Raptors", big: "29 Jan", line: "Bring your AI coding agent and race for 48 hours, online.", href: "https://speeddemon.dev/2027/", code: "yes", goals: ["build", "proof"], hours: 6, note: "Free, for ages 18 and over. Alone or up to four people. Ends on 1 February 2027.", until: "2027-02-01", checked: c },
+
+  // Open work where people outside tech are needed. No last day.
+  { id: "by-the-people", kind: "join", title: "Type up old letters for the Library of Congress", by: "By the People", line: "Read handwritten pages and turn them into text that everybody can search.", href: "https://crowd.loc.gov/", fields: ["humanities"], goals: ["proof", "build", "work"], hours: 1, note: "Anybody can join, from anywhere." },
+  { id: "zooniverse", kind: "join", title: "Help real researchers", by: "Zooniverse", line: "Sort, read and describe material for history, art and science projects.", href: "https://www.zooniverse.org/projects", fields: ["humanities", "medicine"], goals: ["build", "proof"], hours: 1, note: "Ten minutes are enough to begin." },
+  { id: "common-voice", kind: "join", title: "Give your language a voice", by: "Mozilla Common Voice", line: "Read sentences aloud, so that computers learn to understand your language.", href: "https://commonvoice.mozilla.org/", fields: ["humanities"], goals: ["build", "earn", "work"], hours: 1, note: "Recordings become public, so read the terms first." },
+  { id: "wikipedia", kind: "join", title: "Improve one article in your language", by: "Wikipedia", line: "Add one missing source. It is the best training in checking facts.", href: "https://en.wikipedia.org/wiki/Help:Introduction", fields: ["humanities", "law"], goals: ["proof", "build"], hours: 1, note: "Start with a source, not with a new article." },
 
   // Real code, explained
   { id: "repo-mini", kind: "repo", title: "A coding agent in about 200 lines", by: "mini-swe-agent, explained", line: "Read the loop that lets AI fix real bugs.", href: "/repos/mini-swe-agent/", code: "yes", goals: ["build"], hours: 1 },
@@ -85,6 +93,9 @@ export const cards: Card[] = [
   { id: "healthbench", kind: "read", title: "Physicians wrote the marking rules", by: "OpenAI, HealthBench", big: "262", line: "How doctors decide if an AI answer about health is good.", href: "https://arxiv.org/html/2505.08775v1", fields: ["medicine"], goals: ["earn", "work"], hours: 1, checked: "2026-12-25" },
   { id: "epfl", kind: "read", title: "Languages in one test", by: "EPFL, making AI multicultural", big: "44", line: "Why translating a test is not enough.", href: "https://actu.epfl.ch/news/beyond-translation-making-ai-multicultural/", fields: ["humanities"], goals: ["earn", "work"], hours: 1, checked: "2026-12-25" },
 
+  { id: "guardrails", kind: "read", title: "When AI makes you learn less", by: "A school study, PNAS", line: "Practice went better with a chatbot. The exam went worse, unless the tutor only gave hints.", href: "https://www.pnas.org/doi/10.1073/pnas.2422633122", fields: ["humanities"], goals: ["work", "proof"], hours: 1 },
+  { id: "same-stories", kind: "read", title: "Better stories, but more alike", by: "Science Advances", line: "What happens when many writers ask the same machine for ideas.", href: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11244532/", fields: ["humanities"], goals: ["build", "work"], hours: 1, checked: "2026-12-27" },
+
   // From people who did it, in our words, with a link to theirs
   { id: "first-hackathon", kind: "advice", title: "Apply before you feel ready", by: "Zakaria Haruna, on DEV", line: "He nearly skipped his first hackathon out of self-doubt. A real project taught him more than tutorials.", href: "https://dev.to/zakaria_haruna_b4d3cfd189/my-first-hackathon-experience-what-i-learned-as-a-beginner-developer-2n50", goals: ["build", "proof"], code: "yes", hours: 1, checked: c },
   { id: "one-thing", kind: "advice", title: "Learn in order, and build early", by: "Willy Wijaya, on Medium", line: "Jumping between topics and joining too many contests at once burned him out.", href: "https://medium.com/@willywijaya577/how-i-started-learning-machine-learning-from-scratch-and-what-id-do-differently-b0329a4b8db8", goals: ["build", "proof", "earn"], code: "yes", hours: 1, checked: c },
@@ -101,7 +112,7 @@ export const fits = (x: Card, a: Answers) =>
 /** A short plan: best matches first, never more than two of a kind, and one map to start with. */
 export function plan(all: Card[], a: Answers): Card[] {
   const size = a.hours === 1 ? 5 : a.hours === 3 ? 7 : 9;
-  const score = (x: Card) => (a.goal ? 6 - x.goals.indexOf(a.goal) * 2 : 0) + (x.fields ? 1.5 : 0) + (x.hours === a.hours ? 1 : 0) + (x.id === "everyday" && a.goal === "work" ? 3 : 0);
+  const score = (x: Card) => (a.goal ? 6 - x.goals.indexOf(a.goal) * 2 : 0) + (x.fields ? 1.5 : 0) + (x.hours === a.hours ? 1 : 0) + (x.id === "everyday" && a.goal === "work" ? 3 : 0) + (x.id === "subjects" ? 4 : 0);
   const best = (list: Card[]) => list.sort((x, y) => score(y) - score(x));
   const anyTime = best(all.filter((x) => fits(x, { ...a, hours: undefined })));
   // Maps have no deadline, so little time never rules one out. Longer courses only fill a plan that is too short.

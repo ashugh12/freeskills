@@ -4,6 +4,7 @@ import { Mini } from "@/components/Mini";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
+import { homeOf } from "@/lib/home-of";
 import type { Deep } from "@/content/deep/types";
 import type { Read } from "@/content/frontend/types";
 import { toggleDone, useDone } from "@/lib/progress";
@@ -30,6 +31,7 @@ const texts: Record<string, () => Promise<{ reads: Read[] }>> = {
   "security": () => import("@/content/deep/security").then(from),
   "quant": () => import("@/content/deep/quant").then(from),
   "embedded": () => import("@/content/deep/embedded").then(from),
+  humanities: () => import("@/content/people/humanities"),
 };
 
 export function Reader({ skill }: { skill: string }) {
@@ -53,7 +55,7 @@ export function Reader({ skill }: { skill: string }) {
   return (
     <dialog className="reader" ref={box} aria-labelledby="reader-title" onClick={(e) => { if (e.target === e.currentTarget) close(); }} onClose={() => setAsk(null)}>
       <div className="reader-in">
-        <header><span>{ask && ask.list.length > 1 ? say("{n} of {all}", { n: at + 1, all: ask.list.length }) : ""}</span>{ask && <Link href={`/tech/${skill}/${ask.slug}/`}>{say("Open as a page")}</Link>}<button type="button" onClick={close} aria-label={say("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
+        <header><span>{ask && ask.list.length > 1 ? say("{n} of {all}", { n: at + 1, all: ask.list.length }) : ""}</span>{ask && <Link href={`${homeOf(skill)}${ask.slug}/`}>{say("Open as a page")}</Link>}<button type="button" onClick={close} aria-label={say("Close")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
         <div className="reader-body" ref={body}>
           {r ? <article key={r.slug}><h2 id="reader-title">{r.title}</h2><p className="read-hook">{r.hook}</p>{lang !== "en" && <p className="read-soon">{say("The full text of this card is still in English.")}</p>}<ReadBody r={r} /></article> : <p id="reader-title" className="muted">{say("Opening…")}</p>}
         </div>

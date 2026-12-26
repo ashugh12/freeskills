@@ -1,0 +1,125 @@
+# need | With AI
+*AI fluency: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+*Prompt: What you give the model.
+*Context: What the model can see when it answers. Give it your real text.
+*Hallucination: A confident answer that is not true.
+*Fabricated reference: A source that looks real and does not exist.
+*Sycophancy: The model agrees with you because you seem to want it.
+*Bias: A lean in one direction, from the data, the question or the person.
+Training data: What the model learned from. Much English, much internet, few villages.
+Rubric: Points that say what a good answer is.
+Human in the loop: A person decides what matters.
+Disclosure: Saying openly how you used AI.
+Anonymize: Removing what could show who somebody is.
+# need | Thinking clearly
+*Claim: What somebody says is true.
+*Evidence: What makes a claim more likely.
+*Argument: Reasons that lead to a conclusion.
+*Assumption: Something taken for true without saying so.
+*Primary source: Made at the time, by somebody who was there.
+*Secondary source: Written later, about it.
+*Counterargument: The best reason against you.
+Thesis: The one thing your text will show.
+*Correlation and causation: Two things move together, or one makes the other move.
+Fact and value: What is, and what should be.
+Citation: Showing exactly where you found it.
+*Plagiarism: Using the words or ideas of others as if they were yours.
+# tech | Mind and people
+*Cognition: Thinking, remembering, deciding.
+*Working memory: What you can hold in mind right now. It is little.
+*Cognitive dissonance: The bad feeling when what you do and what you believe do not fit.
+*Placebo effect: It helps because you expect help.
+*Reliability and validity: The same result each time, and really measuring what you say.
+*Nature and nurture: What we are born with, and what life adds.
+*Hypothesis: A prediction that could turn out false.
+*Control group: The people for whom nothing was changed.
+*Independent and dependent variable: What you change, and what you measure.
+*Effect size: How big the difference is, not only if there is one.
+*Replication: Somebody else repeats the study. Does it hold?
+*WEIRD sample: People from Western, educated, industrialized, rich and democratic countries.
+*Confirmation bias: Seeing mostly what fits what you already think.
+*Classical and operant conditioning: Learning that two things belong together, or learning from what follows.
+*Attachment: The early bond between a child and those who care for it.
+*Informed consent: People know what will happen, and agree first.
+# tech | Society
+*Caste: A rank that people are born into, still shaping lives.
+*Patriarchy: Power arranged so that men have more of it.
+*Culture: What a group shares: habits, stories, food, rules.
+*Ethnocentrism: Judging others by the habits of your own group.
+*Cultural relativism: Understanding a custom by its own meaning first.
+*Participant observation: Joining in while you watch.
+*Ritual: Something done in a fixed way because it means more than it does.
+*Urbanization: People move to cities, and cities change them.
+*Survey: The same questions for many people.
+*Focus group: A few people talk about one topic, and you listen.
+*Socialization: Learning how to live in your group.
+*Norm: What people around you expect.
+*Social class: A place in society, from money, work and education.
+*Social capital: What you can do because of whom you know.
+*Institution: A lasting way to do things, such as family, school or law.
+*Qualitative and quantitative: Words and meaning, or numbers.
+*Ethnography: Living with people to understand them.
+*Sampling: Choosing whom you ask.
+*Coding: Giving labels to what people said, to find patterns.
+*Intersectionality: Caste, class, gender and more act together.
+*Stereotype: A fixed picture of a whole group.
+# tech | Ideas and texts
+*Logic: Rules for what follows from what.
+*Virtue ethics: Ask what a good person would do.
+*Free will: Could you have done otherwise?
+*Social contract: We give up some freedom to live together safely.
+*Irony: Saying one thing and meaning another.
+*Symbol: A thing that stands for more than itself.
+*Point of view: Through whose eyes we see it.
+*Intertextuality: Texts talk to other texts.
+*Ethics: What we should do, and why.
+*Epistemology: What we can know, and how.
+*Metaphysics: What there is.
+*Utilitarianism: Judge an act by its results for everybody.
+*Deontology: Some acts are right or wrong, whatever follows.
+*Fallacy: An argument that looks good and is not.
+*Hermeneutics: The art of interpreting texts.
+*Close reading: Looking at how a short passage is made.
+*Metaphor: Speaking of one thing as if it were another.
+*Narrator: The voice that tells the story. It is not the author.
+*Genre: A kind of text with its own rules.
+Canon: The works a culture calls important. Who chose them?
+# tech | Language and past
+*Dialect: A way of speaking in one place or group. It has full rules.
+*Code-switching: Moving between languages in one talk.
+*Loanword: A word taken from another language.
+*Manuscript: A text written by hand.
+*Colonialism: One country rules another and takes from it.
+*Periodization: Cutting time into ages. Somebody chose where.
+*Archive: Where old records are kept, and what was thought worth keeping.
+*Philology: Studying a language through its old texts.
+*Etymology: Where a word comes from.
+*Phoneme: The smallest sound that changes a meaning.
+*Morpheme: The smallest part that has a meaning.
+*Syntax: How words are put in order.
+*Semantics and pragmatics: What words mean, and what people mean by them.
+*Register: Speaking differently to a friend and to a judge.
+*Untranslatable: Something the other language has no simple way to say.
+*Historiography: How history has been written, and by whom.
+*Anachronism: Putting something into a time where it does not belong.
+*Provenance: Where an object or text has been since it was made.
+Oral history: The past, told by those who lived it.
+# build | Turn it into work
+*Fact check: Going through each fact and its source.
+*Byline: The name of the person who wrote it.
+*Copyright: Who may copy a work, and for how long.
+*Public domain: Free for everybody to use.
+Content design: Writing and shaping what people need inside a service.
+Lesson plan: What learners can do at the end, and how they get there.
+*Formative assessment: Checking while they learn, to change what you do next.
+Pitch: Your story in three sentences, for an editor.
+Literature review: What others already found, in order.
+Interview guide: Open questions, ready before you go.
+*Peer review: Others in the field check it first.
+Portfolio: Three finished pieces, each with why and how.
+Style guide: Rules that keep many writers sounding like one.
+Transcript: Speech written down.
+Metadata: Facts about an item: who, when, where, what.
+*Accessibility: Everybody can read it, also with a screen reader.
+Localization: Making something feel at home in another place.
+Brief: One page that says what is needed, for whom and by when.

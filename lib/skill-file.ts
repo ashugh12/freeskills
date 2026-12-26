@@ -6,6 +6,7 @@ import { notes } from "@/content/foundation-notes";
 import { docs, give } from "@/content/guide";
 import { branches, stepNames } from "@/content/branches";
 import { branchVideos } from "@/content/branch-videos";
+import { packs as humanities } from "@/content/people/humanities";
 import { skill } from "@/content/skills";
 import { fill, type Blank, type Step } from "@/lib/full-prompt";
 import { site } from "@/lib/site";
@@ -59,8 +60,32 @@ ${wordList(slug)}
 `;
 }
 
+/** Eleven subjects: what to learn in each, the prompts and the sources. */
+const peopleFile = () => `---
+name: humanities
+description: Helps somebody study psychology, sociology, philosophy, history, languages, literature, politics, anthropology, media, art or teaching with AI, and stay the one who thinks. Use it for a text, a source, an argument, an interview, a translation or a lesson.
+---
+
+# Humanities with AI
+
+From FreeSkills, free and open source: ${site.url}/fields/humanities/
+
+## How to help
+
+${help}
+8. Do not write the essay. Ask, give hints, and be a strict editor.
+9. Quote the person's own material. Never make up a quote, a reference, an interview or a person's opinion.
+
+${humanities.map((p) => `## ${p.name}\n\n${p.reads.map((r) => `### ${r.title}\n${r.what}\n${r.points.map((x) => `- ${x}`).join("\n")}${r.copy ? `\n\nPrompt, with the parts in braces to fill in:\n\n${r.copy.text.split("\n").map((l) => `> ${l}`).join("\n")}` : ""}${r.links ? `\n\nSources: ${r.links.map(([t, u]) => `${t} (${u})`).join("; ")}` : ""}`).join("\n\n")}`).join("\n\n")}
+
+## Keywords
+
+${wordList("humanities")}
+`;
+
 /** One skill as a single text, for any AI chat. It also works as a SKILL.md file. */
 export function skillFile(slug: string): string {
+  if (slug === "humanities") return peopleFile();
   if (!skill(slug)) return branchFile(slug);
   const k = skill(slug)!, words = wordsOf(slug), take = notes[slug], m = making(slug);
   const word = (id: string) => (id === "stack" ? m.stack ?? "the tools we agreed on" : `[${m.blanks.find((b) => b.id === id)?.label.replace(/\?$/, "").toLowerCase() ?? id}]`);
