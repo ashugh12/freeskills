@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 
 export type Mood = "calm" | "happy" | "point" | "busy" | "down";
-/** Our cube. It looks at the pointer, blinks, and reacts when something is finished. */
+/** The small drawing of our cube, for places where a 3D scene would be too much. Same face, same violet, same light from the upper left. */
 export function Qube({ mood = "calm", size = 84 }: { mood?: Mood; size?: number }) {
-  const eyes = useRef<SVGGElement>(null), box = useRef<SVGSVGElement>(null);
+  const eyes = useRef<SVGGElement>(null), box = useRef<SVGSVGElement>(null), id = useId();
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let wait = 0;
@@ -20,17 +20,22 @@ export function Qube({ mood = "calm", size = 84 }: { mood?: Mood; size?: number 
     addEventListener("pointermove", look, { passive: true });
     return () => { removeEventListener("pointermove", look); cancelAnimationFrame(wait); };
   }, []);
+  const eye = (x: number) => <><ellipse className="qube-eye" cx={x} cy="55" rx="6.200" ry="8.800" /><circle className="qube-glint" cx={x + 2} cy="51.200" r="2" /></>;
   return (
     <svg ref={box} className="qube" data-mood={mood} viewBox="0 0 100 112" width={size} height={size * 1.12} aria-hidden="true">
-      <g className="qube-legs"><path d="M36 88v14M64 88v14" /></g>
+      <defs>
+        <linearGradient id={`${id}f`} x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#b6abeb" /><stop offset="1" stopColor="#9385d6" /></linearGradient>
+        <linearGradient id={`${id}t`} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#e2dcf8" /><stop offset="1" stopColor="#cbc3f0" /></linearGradient>
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8577c8" /><stop offset="1" stopColor="#6c5fae" /></linearGradient>
+      </defs>
       <g className="qube-body">
-        <path className="qube-arm" d="M10 54C2 58 2 68 6 72" /><path className="qube-arm right" d="M90 54c8 4 8 14 4 18" />
-        <rect x="10" y="12" width="80" height="80" rx="21" />
-        {mood === "down" ? <path className="qube-out" d="M30 40l12 12M42 40L30 52M58 40l12 12M70 40L58 52" /> : <g className="qube-eyes"><rect x="28" y="36" width="17" height="21" rx="8.500" /><rect x="55" y="36" width="17" height="21" rx="8.500" />
-          <g ref={eyes}><circle cx="36.500" cy="47" r="5" /><circle cx="63.500" cy="47" r="5" /></g></g>}
-        {mood === "busy" && <path className="qube-sweat" d="M82 22c-5 7-6 9-6 12a6 6 0 0 0 12 0c0-3-1-5-6-12z" />}
-        <g className="qube-cheeks"><ellipse cx="23" cy="64" rx="6" ry="4" /><ellipse cx="77" cy="64" rx="6" ry="4" /></g>
-        <path className="qube-mouth" d={mood === "happy" ? "M37 66c4 11 22 11 26 0z" : mood === "busy" ? "M40 70c3-4 6 4 10 0s7 4 10 0" : mood === "down" ? "M42 72c4-5 12-5 16 0" : "M42 68c4 4 12 4 16 0"} />
+        <path fill={`url(#${id}t)`} d="M24 14h50c10 0 17 5 17 13l-9 12H8l5-15c2-7 6-10 11-10z" />
+        <path fill={`url(#${id}s)`} d="M91 26c2 3 3 6 3 10v43c0 6-3 10-8 14l-10 8-4-60z" />
+        <rect fill={`url(#${id}f)`} x="7" y="25" width="76" height="77" rx="17" />
+        <path className="qube-shine" d="M17 47V42c0-5 3-8 8-8h8" />
+        {mood === "down" ? <path className="qube-out" d="M25 49l11 11M36 49L25 60M54 49l11 11M65 49L54 60" /> : <g ref={eyes} className="qube-look"><g className="qube-eyes">{eye(31)}{eye(59)}</g></g>}
+        {mood === "busy" && <path className="qube-sweat" d="M78 30c-5 7-6 9-6 12a6 6 0 0 0 12 0c0-3-1-5-6-12z" />}
+        <path className="qube-mouth" d={mood === "happy" ? "M36 71c3 8 15 8 18 0" : mood === "busy" ? "M36 76c3-4 6 4 9 0s6 4 9 0" : mood === "down" ? "M37 78c4-5 12-5 16 0" : "M39 73c3 4 9 4 12 0"} />
       </g>
     </svg>
   );

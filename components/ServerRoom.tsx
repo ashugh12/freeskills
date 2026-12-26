@@ -50,7 +50,7 @@ export function ServerRoom() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = stage.current!, c = canvas.current!, g = c.getContext("2d")!, at = {} as Record<Node, { x: number; y: number; r: number; top: number }>;
     let W = 0, H = 0, raf = 0, last = 0, due = 0, jobs = 0, seen = false, tall = false;
-    const dots: Dot[] = [], css = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a2c40";
+    const dots: Dot[] = [], css = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#17171b";
     const measure = () => {
       const b = box.getBoundingClientRect(), k = Math.min(2, devicePixelRatio); if (!b.width) return;
       W = b.width; H = b.height; c.width = W * k; c.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); tall = W < 700;
@@ -103,7 +103,7 @@ export function ServerRoom() {
       for (const d of dots) {
         const home = d.end === "ok" && !d.job && d.at > 2, r = 4.6;
         g.save(); g.translate(d.x, d.y); if (d.ink) g.rotate(d.spin);
-        g.fillStyle = d.ink ? css : d.end === "no" && d.at > 0 ? "#8b8c96" : home ? "#ffd481" : "#8ba3ef";
+        g.fillStyle = d.ink ? css : d.end === "no" && d.at > 0 ? "#8b8c96" : home ? "#6f62b5" : "#c8c0ec";
         g.beginPath(); g.roundRect(-r, -r, r * 2, r * 2, 2.6); g.fill(); g.restore();
       }
     };

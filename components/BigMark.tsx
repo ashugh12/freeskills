@@ -3,7 +3,7 @@ import Link from "@/components/Go";
 import { useState, type ReactNode } from "react";
 
 const ink = { fill: "none", stroke: "#17171b", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-const mark = "#ffd84d";
+const mark = "#d5cef1";
 
 /* Four drawings, one pen: 3px ink line and a single yellow shape in each. */
 const Path = () => (

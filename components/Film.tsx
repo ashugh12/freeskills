@@ -70,7 +70,7 @@ export function Film() {
         const type = (letters.current = createLetters(root));
         const s = (stage.current = createStage(el, innerWidth < 700, matchMedia("(pointer: coarse)").matches, (name, power = 1, n = 0, x, y) => {
           play(name, power, n);
-          if (x !== undefined && !quiet()) { const o = el.getBoundingClientRect(), f = root.getBoundingClientRect(); type.shock(x + o.left - f.left, y! + o.top - f.top, power * (c.t < INTRO ? 0.3 : 0.7)); }
+          if (x !== undefined && !quiet()) { const o = el.getBoundingClientRect(), f = root.getBoundingClientRect(); dispatchEvent(new CustomEvent("ripple", { detail: { x: x + o.left, y: y! + o.top, power: power * 0.7 } })); type.shock(x + o.left - f.left, y! + o.top - f.top, power * (c.t < INTRO ? 0.3 : 0.7)); }
         }, (row, x, right) => trace(row, x + el.getBoundingClientRect().left, right)));
         /** Everything the cube has passed exists. */
         const trace = (row: number, x: number, right: boolean) => {

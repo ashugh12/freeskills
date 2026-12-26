@@ -3,14 +3,15 @@ import { ARRIVE, CHAPTER, END, INTRO, LEAP, ROLLS } from "@/lib/film-times";
 import type { Sound } from "@/lib/sound";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { createMascot, INK, LIGHT, VIOLET, WHITE } from "@/lib/mascot3d";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 /*
  * The front page scene. Everything is a function of one clock, so any moment can be shown again.
  * 0 to INTRO: the logo is built. Then four chapters of CHAPTER seconds. Then the whole logo.
  */
-// Four colours only: black, white, yellow and one calm blue in a few tints
-const INK = 0x14151a, YELLOW = 0xffc61a, WHITE = 0xffffff, PALE = 0xdce8f8, BLUE = 0x4f86e8;
+// Black, white and one violet in a few tints, nothing else
+const PALE = 0xefecf9;
 const TILE = 2.3; // distance of a tile's centre from the middle
 const MOVE = 1.25; // seconds the camera and the cube need to reach the next tile
 
@@ -33,7 +34,7 @@ export type Stage = { jump(): void; holding(): boolean; reset(): void; resize(pl
 
 export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: boolean, hear: (name: Sound, power?: number, n?: number, x?: number, y?: number) => void, trace: (row: number, x: number, right: boolean) => void): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -55,7 +56,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 120);
 
   const paint = (color: number, gloss = 0.4) => new THREE.MeshPhysicalMaterial({ color, roughness: 1 - gloss, clearcoat: gloss, clearcoatRoughness: 0.3 });
-  const ink = paint(INK, 0.6), yellow = paint(YELLOW, 0.62), white = paint(WHITE, 0.25), blue = paint(BLUE, 0.4);
+  const ink = paint(INK, 0.6), violet = paint(VIOLET, 0.62), white = paint(WHITE, 0.25), light = paint(LIGHT, 0.4);
 
   const box = (w: number, h: number, d: number, m: THREE.Material, r = 0.035) => {
     const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m);
@@ -109,14 +110,14 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.16 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -1.5; floor.receiveShadow = true;
   scene.add(floor);
-  const you = new THREE.Group(), body = box(0.62, 0.62, 0.62, yellow, 0.045);
+  const you = new THREE.Group(), cube = createMascot(0.62), body = cube.group, skin = body.children[0];
   you.add(body);
   world.add(you);
 
   // Bits that fly up when the cube lands
   const BITS = 60, dust = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5 }), BITS);
   dust.castShadow = true; dust.frustumCulled = false;
-  const specks = Array.from({ length: BITS }, (_, i) => { dust.setColorAt(i, new THREE.Color([YELLOW, INK, WHITE][i % 3])); return { p: new THREE.Vector3(), v: new THREE.Vector3(), life: 0, size: 0, ground: 0 }; });
+  const specks = Array.from({ length: BITS }, (_, i) => { dust.setColorAt(i, new THREE.Color([VIOLET, INK, WHITE][i % 3])); return { p: new THREE.Vector3(), v: new THREE.Vector3(), life: 0, size: 0, ground: 0 }; });
   let nextSpeck = 0;
   const burst = (at: THREE.Vector3, power: number, ground: number, scale = 1) => {
     for (let k = 0; k < 9; k++) {
@@ -148,7 +149,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
     return m;
   };
   const bodyShape = new THREE.CapsuleGeometry(0.085, 0.15, 4, 10).translate(0, 0.16, 0), headShape = new THREE.SphereGeometry(0.076, 14, 12).translate(0, 0.395, 0);
-  const tone = (_: Person, i: number) => (i % 9 === 4 ? INK : i % 13 === 6 ? BLUE : WHITE);
+  const tone = (_: Person, i: number) => (i % 9 === 4 ? INK : i % 13 === 6 ? LIGHT : WHITE);
   const people = [
     crowd(bodyShape, tone), crowd(headShape, tone),
     crowd(new THREE.BoxGeometry(0.21, 0.022, 0.21).rotateY(0.5).translate(0, 0.487, 0), () => INK),
@@ -181,7 +182,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
     return g;
   };
   const pile = (c: number, rows: [string, string][]) => rows.map(([title, small], i) => {
-    const last = i === rows.length - 1, dark = !last && i % 2 === 1, g = print(title, small, last ? yellow : dark ? ink : white, last || !dark ? "#14151a" : "#ffffff");
+    const last = i === rows.length - 1, dark = !last && i % 2 === 1, g = print(title, small, last ? violet : dark ? ink : white, dark ? "#ffffff" : "#14151a");
     sets[c].add(g);
     return { g, turn: [0.09, -0.07, 0.05, -0.1, 0.02][i] };
   });
@@ -207,7 +208,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const track = box(3.7, 0.1, 1.1, white, 0.05);
   track.position.set(0, 0.05, 0.55);
   sets[1].add(says, track);
-  const hurdles = Array.from({ length: 4 }, (_, i) => { const h = box(0.2, 0.46, 0.8, blue); sets[1].add(h); return h; });
+  const hurdles = Array.from({ length: 4 }, (_, i) => { const h = box(0.2, 0.46, 0.8, light); sets[1].add(h); return h; });
   // The finish line
   const gate = new THREE.Group();
   [-0.62, 0.62].forEach((z) => { const p = box(0.12, 1.7, 0.12, ink, 0.04); p.position.set(0, 0.85, z); gate.add(p); });
@@ -221,7 +222,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   const branch = new THREE.Group();
   const rod = (points: V3[]) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), 40, 0.05, 12), ink); m.castShadow = true; branch.add(m); };
   rod([[-0.22, 0.12, 0], [-0.22, 0.5, 0], [-0.22, 0.95, 0]]); rod([[-0.22, 0.3, 0], [0.02, 0.4, 0], [0.24, 0.52, 0], [0.24, 0.66, 0]]);
-  ([[-0.22, 0.12, blue], [-0.22, 0.98, blue], [0.24, 0.7, yellow]] as [number, number, THREE.Material][]).forEach(([x, y, m]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.125, 28, 20), m); b.position.set(x, y, 0); b.castShadow = true; branch.add(b); });
+  ([[-0.22, 0.12, light], [-0.22, 0.98, light], [0.24, 0.7, violet]] as [number, number, THREE.Material][]).forEach(([x, y, m]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.125, 28, 20), m); b.position.set(x, y, 0); b.castShadow = true; branch.add(b); });
   branch.position.set(-1.25, 0.02, -1.0); branch.scale.setScalar(1.15);
   sets[2].add(summer, branch);
 
@@ -233,19 +234,19 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
   // Open offices. Each company has one more floor than the last, and the tallest is your own.
   const steps = names.map((name, i) => {
     const floors = i + 1, h = floors * FLOOR + BAND, g = new THREE.Group(), last = i === LASTBAR;
-    const color = new THREE.Color(0xffffff).lerp(new THREE.Color(BLUE), (i + 2) / 6), wall = last ? yellow : paint(color.getHex(), 0.3), w = WIDE - 0.06, d = 0.62;
+    const color = new THREE.Color(0xffffff).lerp(new THREE.Color(LIGHT), (i + 2) / 6), wall = last ? violet : paint(color.getHex(), 0.3), w = WIDE - 0.06, d = 0.62;
     plain(w, h, 0.04, wall, 0, h / 2, -d / 2, g);
     plain(0.03, h, d, wall, w / 2 - 0.015, h / 2, 0, g);
     plain(0.03, h, d, wall, -w / 2 + 0.015, h / 2, 0, g);
     for (let f = 0; f < floors; f++) plain(w, 0.03, d - 0.01, white, 0, f * FLOOR + 0.015, 0, g);
-    plain(w + 0.02, BAND, d + 0.03, last ? yellow : i % 2 ? paint(BLUE, 0.3) : ink, 0, h - BAND / 2, 0, g);
+    plain(w + 0.02, BAND, d + 0.03, last ? violet : i % 2 ? paint(LIGHT, 0.3) : ink, 0, h - BAND / 2, 0, g);
     for (let f = 0; f < floors; f++) {
       const job = (i + f * 3) % 4, y = f * FLOOR + 0.03;
       staff.push({ b: i, job, x: 0, y, z: 0.1, tall: 0.76, at: i * 1.7 + f * 2.3 });
       if (job === 0) { plain(0.16, 0.018, 0.26, ink, 0.18, y + 0.145, 0.1, g); plain(0.018, 0.135, 0.018, ink, 0.2, y + 0.07, 0.1, g); plain(0.014, 0.1, 0.14, white, 0.225, y + 0.205, 0.1, g); }
       if (job === 3) plain(0.3, 0.2, 0.015, white, 0.1, y + 0.24, -0.27, g);
     }
-    const l = label(name, w, BAND, last ? "#14151a" : "#ffffff", 0.66);
+    const l = label(name, w, BAND, i === LASTBAR || i % 2 ? "#14151a" : "#ffffff", 0.66);
     l.position.set(0, h - BAND / 2, d / 2 + 0.022);
     g.add(l); g.position.set((i - LASTBAR / 2) * WIDE, 0, -0.1);
     sets[3].add(g);
@@ -259,8 +260,8 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
     m.castShadow = !small; m.frustumCulled = false; sets[3].add(m);
     return m;
   };
-  const suit = (i: number) => (i % 4 === 1 ? INK : i % 7 === 3 ? BLUE : WHITE);
-  const crew = [team(bodyShape, suit), team(headShape, suit), team(new THREE.BoxGeometry(0.17, 0.13, 0.15), () => YELLOW)];
+  const suit = (i: number) => (i % 4 === 1 ? INK : i % 7 === 3 ? LIGHT : WHITE);
+  const crew = [team(bodyShape, suit), team(headShape, suit), team(new THREE.BoxGeometry(0.17, 0.13, 0.15), () => VIOLET)];
   const arms = team(new THREE.CapsuleGeometry(0.026, 0.13, 3, 8).translate(0, -0.075, 0), (k) => suit(k >> 1), staff.length * 2);
   const whole3 = new THREE.Matrix4(), part = new THREE.Matrix4(), turnE = new THREE.Euler();
   /** Everyone in the offices is busy: 0 types, 1 walks, 2 carries a box, 3 presents. */
@@ -301,7 +302,7 @@ export function createStage(canvas: HTMLCanvasElement, small: boolean, touch: bo
     if (c === 0 || c === 2) {
       const k = (u - 1.3) / STAMP, n = clamp(Math.floor(k), 0, 4), f = k < 0 ? 0 : clamp((k - n - 0.25) / 0.6);
       const from = 0.31 + CARD * n, to = from + CARD;
-      return { p: local(c, [0.98, f <= 0 ? from : f >= 1 ? to : mix(from, to, f) + toss(f) * 1.15, -0.42]), r: [0, 0, f > 0 && f < 1 ? -f * Math.PI : 0] };
+      return { p: local(c, [0.98, f <= 0 ? from : f >= 1 ? to : mix(from, to, f) + toss(f) * 1.15, -0.42]), r: [0, 0, f > 0 && f < 1 ? -f * Math.PI * 2 : 0] };
     }
     if (c === 1) {
       const n = u < 1.9 ? 0 : ((u + game.clock - 1.9) / JUMPS) % 1, up = clamp((n - 0.12) / 0.76);
@@ -458,7 +459,7 @@ const along = (n + 1) * step - arm * Math.cos(Math.PI / 4 + a);
     [0, 1, 2, 3].forEach((i) => { if (passed(t, ARRIVE + 1.62 + i * 0.14)) { hear("step", 0.6, i); shake = 0.05; } });
     if (passed(t, ARRIVE + 1.8)) hits.push([1, 0]);
     if (passed(t, INTRO - 0.55)) centres.forEach((_, i) => cheer(i, null, 1.2));
-    body.castShadow = t > ARRIVE - 0.35; // there is no floor under the headline
+    skin.castShadow = t > ARRIVE - 0.35; // there is no floor under the headline
     hits.forEach(([power, n]) => hit(power, n));
   };
   const hit = (power: number, n: number, sound: Sound = "land") => {
@@ -519,7 +520,7 @@ const along = (n + 1) * step - arm * Math.cos(Math.PI / 4 + a);
     camera.position.copy(eye); camera.lookAt(look);
     camera.position.y += Math.sin(time * 70) * shake * 0.6; camera.updateMatrixWorld();
 
-    if (t < INTRO) open(t); else body.castShadow = true;
+    if (t < INTRO) open(t); else skin.castShadow = true;
     poked += dt;
     if (poked < 0.62) { you.position.y += Math.sin((Math.PI * poked) / 0.62) * 1.35 * you.scale.x; you.rotateY(ease(poked / 0.62) * Math.PI * 2); }
     // Every landing after the opening is felt: squash, bits, sound, letters.
@@ -545,6 +546,8 @@ const along = (n + 1) * step - arm * Math.cos(Math.PI / 4 + a);
       dust.setMatrixAt(i, matrix.compose(k.p, turnQ.setFromAxisAngle(facing.set(0.6, 0.8, 0), k.life * 9), sizeV.setScalar(z || 0.0001)));
     });
     dust.instanceMatrix.needsUpdate = true;
+    // It looks where the pointer is, blinks, and is glad when it is in the air.
+    cube.look(clamp(px, -1, 1), clamp(-py, -1, 1)); cube.blink(time % 4.1 < 0.12 ? 1 : 0); cube.mood(game.bump > 0.4 ? "wow" : poked < 0.7 || speed > 1.5 || t >= END ? "happy" : "calm");
     before = t;
     renderer.render(scene, camera);
   };

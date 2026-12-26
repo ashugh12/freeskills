@@ -30,7 +30,7 @@ export default function Learn() {
     <>
       <Continue maps={[
         ...fields.map((f) => ({ id: f.id as string, name: f.name, color: f.color, steps: fieldSteps(f).map(({ id, title, href }) => ({ id, title, href })) })),
-        ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#2a2c40", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
+        ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
 
       <ForYou cards={cards} doors={areaDoors} dailies={dailies}>
