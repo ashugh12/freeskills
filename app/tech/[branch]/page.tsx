@@ -1,3 +1,4 @@
+import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { Icon3D } from "@/components/Icon3D";
@@ -23,6 +24,7 @@ export default async function BranchPage({ params }: Props) {
   if (k) return <SkillPage k={k} />;
   return (
     <div className="branch wrap">
+      <TurnTo next={{ href: `/tech/${b.mix[0][0]}/`, label: tile(b.mix[0][0]).name }} />
       <header>
         <p><Link href="/tech/">All skills</Link></p>
         <Icon3D slug={b.slug} big />

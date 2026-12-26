@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon3D } from "@/components/Icon3D";
 import { Burst } from "@/components/Burst";
 import { useDone, toggleDone } from "@/lib/progress";
+import { useTurns } from "@/lib/turn";
 
 export type Tile = { slug: string; name: string; line: string; ids: string[] };
 export type Area = { id: string; name: string; line: string; tiles: Tile[] };
@@ -20,15 +21,17 @@ export function Choose({ areas }: { areas: Area[] }) {
   useEffect(() => {
     const read = () => setAt(areas.some((a) => a.id === location.hash.slice(1)) ? location.hash.slice(1) : "");
     const t = setTimeout(read, 0);
-    addEventListener("hashchange", read);
-    return () => { clearTimeout(t); removeEventListener("hashchange", read); };
+    addEventListener("hashchange", read); addEventListener("popstate", read);
+    return () => { clearTimeout(t); removeEventListener("hashchange", read); removeEventListener("popstate", read); };
   }, [areas]);
   const go = (id: string) => { location.hash = id; setAt(id); scrollTo({ top: 0 }); setTimeout(() => head.current?.focus({ preventScroll: true }), 0); };
-  const area = areas.find((a) => a.id === at);
+  const area = areas.find((a) => a.id === at), then = area?.tiles.find((t) => t.ids.some((id) => !done.includes(id)));
+  const leave = () => { history.pushState(null, "", location.pathname); setAt(""); };
+  useTurns("screen", area ? { next: then && { label: then.name, href: `/tech/${then.slug}/` }, back: { label: "all areas", go: leave } } : { next: { label: areas[0].name, go: () => go(areas[0].id) } }, `${at} ${then?.slug}`);
   return (
     <div className="choose wrap">
       <h1 ref={head} tabIndex={-1}>{area ? "Pick one skill" : "What do you want to work on?"}</h1>
-      {area ? <p className="lead">{area.name}. <button type="button" className="text-button" onClick={() => { history.replaceState(null, "", location.pathname); setAt(""); }}>Choose another area</button></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
+      {area ? <p className="lead">{area.name}. <button type="button" className="text-button" onClick={leave}>Choose another area</button></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
       <ul className="doors-5" hidden={!!area}>
         {areas.map((a, i) => <li key={a.id} style={{ "--i": i } as CSSProperties}><button type="button" onClick={() => go(a.id)}><DoorFace id={a.id} name={a.name} line={a.line} icons={a.tiles.slice(0, 4).map((t) => t.slug)} /></button></li>)}
       </ul>

@@ -6,6 +6,7 @@ import { Qube } from "@/components/Qube";
 import { LearnCard } from "@/components/LearnCard";
 import type { Card } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
+import { enter, useTurns } from "@/lib/turn";
 
 type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode };
 const signs: Record<string, string> = {
@@ -19,22 +20,26 @@ const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32
 export function SkillSteps({ stages }: { stages: Stage[] }) {
   const done = useDone();
   const [at, setAt] = useState(0), [hop, setHop] = useState(false);
-  const top = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null), start = useRef(0);
   useEffect(() => {
     const t = setTimeout(() => {
       const wanted = stages.findIndex((s) => s.key === location.hash.slice(1));
       let saved: string[] = [];
       try { saved = JSON.parse(localStorage.getItem("freeskills-path-v1") ?? "[]"); } catch {}
       const open = stages.findIndex((s) => !saved.includes(s.id));
-      setAt(wanted >= 0 ? wanted : Math.max(0, open));
+      start.current = wanted >= 0 ? wanted : Math.max(0, open); setAt(start.current);
     }, 0);
-    return () => clearTimeout(t);
+    const back = () => { const h = location.hash.slice(1), i = stages.findIndex((s) => s.key === h); if (i >= 0 || !h) setAt(i >= 0 ? i : start.current); };
+    addEventListener("popstate", back);
+    return () => { clearTimeout(t); removeEventListener("popstate", back); };
   }, [stages]);
-  const go = (i: number) => {
-    setAt(i); history.replaceState(null, "", `#${stages[i].key}`);
-    setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
+  const go = (i: number, show = false) => {
+    if (i === at) return;
+    setAt(i); enter(stages[i].key);
+    setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (show || top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
   };
   const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
+  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : { label: "Another skill", href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
   const finish = () => {
     if (hop) return;
     if (!is) toggleDone(s.id);

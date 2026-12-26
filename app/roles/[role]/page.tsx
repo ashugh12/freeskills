@@ -1,3 +1,4 @@
+import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { Keys } from "@/components/Keys";
@@ -32,6 +33,7 @@ export default async function RolePage({ params }: Props) {
   const others = tracks.filter((x) => x !== t);
   return (
     <div className="role wrap">
+      <TurnTo next={{ href: `/roles/${t.lessons[0].id}/`, label: t.lessons[0].title }} />
       <header>
         <h1>{t.title}</h1>
         <p className="lead">{t.job}</p>
