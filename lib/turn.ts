@@ -1,25 +1,42 @@
 "use client";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
+import { site } from "@/lib/site";
 
-/** Where the Next button leads. A page can say it, and a screen inside a page can say it more exactly. */
-export type Turn = { label: string; href?: string; go?: () => void };
-export type Turns = { next?: Turn; back?: Turn };
-type Level = "page" | "screen";
-let said: Record<Level, Turns | null> = { page: null, screen: null };
-const listeners = new Set<() => void>(), none = said;
-const tell = () => listeners.forEach((f) => f());
-const say = (level: Level, t: Turns | null) => { said = { ...said, [level]: t }; tell(); };
+/** The screens this person really visited on this site, in this tab. The arrows walk along it and never anywhere else. */
+type Trail = { list: string[]; at: number };
+const KEY = "freeskills-trail", listeners = new Set<() => void>();
+let trail: Trail = { list: [], at: -1 };
+const here = () => location.pathname + location.search + location.hash;
+const ours = (url: string | null) => { if (!url) return false; const u = new URL(url); return u.origin === location.origin && u.pathname.startsWith(`${site.basePath}/`); };
 
-export function useTurns(level: Level, t: Turns | null, key: string) {
-  useEffect(() => { say(level, t); return () => say(level, null); }, [key]); // the key says what changed
+type Entry = { url: string | null; index: number };
+type Nav = EventTarget & { entries(): Entry[]; currentEntry: Entry | null };
+/** Most browsers can say exactly what lies before and after this screen. */
+const nav = () => (window as unknown as { navigation?: Nav }).navigation;
+
+const load = () => { if (trail.at < 0) try { const t = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Trail | null; if (Array.isArray(t?.list) && t.list[t.at]) trail = t; } catch {} };
+/** Writes down the screen we are on. After the browser's own back or forward, it looks for the nearest visit instead of adding one. */
+export function note(moved = false) {
+  load();
+  const url = here();
+  if (trail.list[trail.at] !== url) {
+    const near = moved ? trail.list.map((u, i) => (u === url ? i : -1)).filter((i) => i >= 0).sort((a, b) => Math.abs(a - trail.at) - Math.abs(b - trail.at))[0] : undefined;
+    trail = near !== undefined ? { ...trail, at: near } : { list: [...trail.list.slice(0, trail.at + 1), url].slice(-60), at: Math.min(trail.at + 1, 59) };
+    try { sessionStorage.setItem(KEY, JSON.stringify(trail)); } catch {}
+  }
+  listeners.forEach((f) => f());
 }
-export const useSaid = () => useSyncExternalStore((f) => { listeners.add(f); return () => listeners.delete(f); }, () => said, () => none);
+const can = (step: -1 | 1) => { const n = nav(), i = n?.currentEntry?.index; return n && i !== undefined && i >= 0 ? ours(n.entries()[i + step]?.url ?? null) : !!trail.list[trail.at + step]; };
+const watch = (f: () => void) => {
+  const moved = () => note(true), n = nav();
+  listeners.add(f); addEventListener("popstate", moved); n?.addEventListener("currententrychange", f);
+  return () => { listeners.delete(f); removeEventListener("popstate", moved); n?.removeEventListener("currententrychange", f); };
+};
+export const useCanBack = () => useSyncExternalStore(watch, () => can(-1), () => false);
+export const useCanForward = () => useSyncExternalStore(watch, () => can(1), () => false);
 
-type Nav = EventTarget & { canGoBack: boolean; canGoForward: boolean };
-const nav = () => (typeof window === "undefined" ? undefined : (window as unknown as { navigation?: Nav }).navigation);
-const watch = (f: () => void) => { const n = nav(); n?.addEventListener("currententrychange", f); addEventListener("popstate", f); return () => { n?.removeEventListener("currententrychange", f); removeEventListener("popstate", f); }; };
-/** Only screens of this site count, so Back never throws anybody out. */
-export const useCanBack = () => useSyncExternalStore(watch, () => nav()?.canGoBack ?? false, () => false);
-export const useCanForward = () => useSyncExternalStore(watch, () => nav()?.canGoForward ?? false, () => false);
-/** A new screen on the same page, so that Back returns to the one before. */
-export const enter = (hash: string) => history.pushState(null, "", `#${hash}`);
+/** A new screen on the same page, so that Back returns to the one before. `from` names the screen we leave, if its address does not yet. */
+export const enter = (hash: string, from?: string) => {
+  if (from && !location.hash) { history.replaceState(history.state, "", `#${from}`); load(); if (trail.at >= 0) trail.list[trail.at] = here(); }
+  history.pushState(null, "", hash ? `#${hash}` : location.pathname); note();
+};

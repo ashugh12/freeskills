@@ -1,4 +1,3 @@
-import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import { AiWork } from "@/components/AiWork";
 import { Rooms } from "@/components/FrontendParts";
@@ -35,7 +34,6 @@ export default async function BranchPage({ params }: Props) {
   const words = wordsOf(b.slug), paid = jobs.some((j) => j.skills?.includes(b.slug));
   return (
     <div className="branch wrap">
-      <TurnTo next={{ href: `/tech/${b.mix[0][0]}/`, label: tile(b.mix[0][0]).name }} />
       <header>
         <Picture slug={b.slug} big />
         <div><p><Link href="/tech/">All skills</Link></p><h1>{b.name}</h1><p className="lead">{b.line}</p></div>

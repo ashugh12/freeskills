@@ -1200,3 +1200,5 @@ main :is(h2, h3, h4) a { text-decoration: none !important; color: inherit; trans
 @media (max-width: 860px) { .accounts ul { grid-template-columns: 1fr; } }
 .make-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: m; display: grid; gap: 10px; } .make-steps li { counter-increment: m; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fff; font-size: 17px; line-height: 1.35; } .make-steps li::before { content: counter(m); display: grid; place-items: center; height: 34px; border-radius: 10px; background: #dfdaf4; font-weight: 600; }
 .field-page #fluent { scroll-margin-top: 80px; }
+/* An arrow with nowhere to go */
+.turn button:disabled { visibility: hidden; }

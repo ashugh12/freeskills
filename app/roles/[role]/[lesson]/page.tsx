@@ -1,4 +1,3 @@
-import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { Lesson } from "@/components/Lesson";
@@ -39,7 +38,6 @@ export default async function RoleLesson({ params }: Props) {
   );
   return (
     <div className="lesson wrap">
-      <TurnTo next={next ? { href: `/roles/${next.id}/`, label: next.title } : { href: `${home}#project`, label: "The project" }} />
       <aside aria-label="This role">{list}</aside>
       <details className="mobile-list"><summary>{track.title} roadmap</summary>{list}</details>
       <article>

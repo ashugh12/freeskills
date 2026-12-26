@@ -10,7 +10,7 @@ import { Toy } from "@/components/Toy";
 import { PlanBoard, planId } from "@/components/PlanBoard";
 import { SkillPick, type Pick } from "@/components/SkillPick";
 import { useDone } from "@/lib/progress";
-import { enter, useTurns } from "@/lib/turn";
+import { enter } from "@/lib/turn";
 import { fits, plan, type Answers, type Card } from "@/content/cards";
 
 const KEY = "freeskills-you";
@@ -47,7 +47,9 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
       setNow(today());
       // The skill they worked on last decides the small task of the day.
       try { const done: string[] = JSON.parse(localStorage.getItem("freeskills-path-v1") ?? "[]"); setSkill(done.filter((x) => x.startsWith("skill/")).at(-1)?.split("/")[1] ?? ""); } catch {}
-      try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); latest.current = a; start.current = questions.length; setAt(questions.length); } } catch {}
+      try { const a = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (a && questions.every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); latest.current = a; start.current = questions.length; setAt(/^#q[1-4]$/.test(location.hash) ? Number(location.hash[2]) - 1 : questions.length); } } catch {}
+      // Back in the middle of the questions: the answers so far are still here.
+      try { const a = JSON.parse(sessionStorage.getItem(KEY) ?? "null"), n = Number(/^#q([2-4])$/.exec(location.hash)?.[1] ?? 0) - 1; if (a && n > 0 && questions.slice(0, n).every((q) => q.options.some(([v]) => v === a[q.id]))) { setAnswers(a); latest.current = a; setAt(n); } } catch {}
     }, 0);
     const back = () => {
       const h = location.hash, want = h === "#plan" ? questions.length : /^#q[1-4]$/.test(h) ? Number(h[2]) - 1 : h ? -1 : start.current;
@@ -78,8 +80,9 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
   const choose = (q: Q, value: string | number) => {
     const next = { ...answers, [q.id]: value } as Answers;
     moved.current = true; setAnswers(next); latest.current = next;
-    if (at < questions.length - 1) { enter(`q${at + 2}`); setAt(at + 1); return; }
-    enter("plan");
+    try { sessionStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+    if (at < questions.length - 1) { enter(`q${at + 2}`, `q${at + 1}`); setAt(at + 1); return; }
+    enter("plan", `q${at + 1}`);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     const deal = () => {
       if (!calm()) from.current = new Map([...wall.current!.querySelectorAll<HTMLElement>("[data-mini]")].map((el) => [el.dataset.mini!, el.getBoundingClientRect()]));
@@ -87,9 +90,8 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
     };
     if (calm()) deal(); else setTimeout(deal, 520); // let the last cards fall first
   };
-  const again = () => { moved.current = true; enter("q1"); setAt(0); scrollTo({ top: 0 }); };
+  const again = () => { moved.current = true; enter("q1", "plan"); setAt(0); scrollTo({ top: 0 }); };
   const asked = ready ? undefined : questions[at], given = asked && answers[asked.id], first = chosen.find((c) => !finished.includes(planId(c.id)) && c.href.startsWith("/"));
-  useTurns("screen", ready ? { next: first && { label: first.title, href: first.href }, back: { label: say("the questions"), go: again } } : { next: given === undefined ? undefined : { label: at < questions.length - 1 ? say("Question {n}", { n: at + 2 }) : say("Your plan"), go: () => choose(asked!, given) }, back: at > 0 ? { label: say("the question before"), go: () => setAt(at - 1) } : undefined }, `${at} ${given} ${first?.id}`);
 
   if (ready) {
     // Without a skill in progress, everybody gets a small task that needs no setup.
