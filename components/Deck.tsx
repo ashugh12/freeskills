@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useEffect, useRef, useState } from "react";
 import { Rich } from "@/components/Rich";
 import type { Piece } from "@/content/types";
@@ -36,14 +37,14 @@ export function Deck({ id, pieces }: { id: string; pieces: Piece[] }) {
               {!over && (
                 <div>
                   <button type="button" className="button" onClick={() => got(i)}>{i === pieces.length - 1 ? "Got it, show all" : "Got it, next"}</button>
-                  {i > 0 && <button type="button" className="text-button" onClick={() => go(i - 1)}>Back</button>}
+                  {i > 0 && <Mini icon="back" onClick={() => go(i - 1)}>Back</Mini>}
                 </div>
               )}
             </li>
           );
         })}
       </ol>
-      {over && <button type="button" className="text-button" onClick={() => go(0)}>Pile them up again</button>}
+      {over && <Mini icon="again" onClick={() => go(0)}>Pile them up again</Mini>}
     </div>
   );
 }

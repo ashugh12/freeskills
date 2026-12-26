@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/FrontendParts";
 import { Qube, type Mood } from "@/components/Qube";
@@ -104,7 +105,7 @@ export function Machine({ scene: s }: { scene: Scene }) {
         {(next || catchIt) && <button type="button" className="button small" onClick={() => flip(next ? next.id : s.bad.fix)}>{next ? next.name : s.bad.button}</button>}
         <span className="room3-break"><button type="button" disabled={rush} onClick={() => forAWhile(setRush)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l6-7 4 3 6-9M20 5v5M20 5h-5" /></svg>{s.rush}</button><button type="button" disabled={trouble} onClick={() => forAWhile(setTrouble)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5M12 17.500h.1" /></svg>{s.trouble.name}</button><button type="button" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Fewer controls" : "All controls"}</button></span>
       </div>
-      {all && <div className="room3-all">{[...s.boosts.map((b) => [b.id, b.name]), [s.bad.fix, s.bad.button]].map(([id, name]) => <button key={id} type="button" className="pill" aria-pressed={on.includes(id)} onClick={() => flip(id)}>{name}</button>)}<button type="button" className="text-button" onClick={() => { setOn([]); setV(s.start); }}>Start again</button></div>}
+      {all && <div className="room3-all">{[...s.boosts.map((b) => [b.id, b.name]), [s.bad.fix, s.bad.button]].map(([id, name]) => <button key={id} type="button" className="pill" aria-pressed={on.includes(id)} onClick={() => flip(id)}>{name}</button>)}<Mini icon="again" onClick={() => { setOn([]); setV(s.start); }}>Start again</Mini></div>}
       <p className="fine">A simple model with round numbers, not a measurement. {s.note} Tap a part to read about it.</p>
     </section>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { Away } from "@/components/Away";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useCopy } from "@/components/CopyBox";
@@ -33,7 +34,7 @@ export function Teacher() {
         <label><span>Hours a day</span><select value={time} onChange={(e) => setTime(+e.target.value)}>{hours.map((h) => <option key={h} value={h}>{h}</option>)}</select></label>
       </div>
       <button type="button" className="teacher-go" onClick={() => copy(text)} aria-live="polite"><Qube size={56} mood={word === "Copied" ? "happy" : "calm"} /><span>{word === "Copied" ? "Copied. Now paste it" : word === "Copy" ? "Copy the teacher" : word}<small>Into Claude, ChatGPT or Gemini</small></span></button>
-      <p className="teacher-what">16 stages, from one request to a million a second. It breaks your project on purpose, and you repair it. <button type="button" className="text-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide the prompt" : "Read the prompt"}</button></p>
+      <p className="teacher-what">16 stages, from one request to a million a second. It breaks your project on purpose, and you repair it. <Mini icon="eye" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide the prompt" : "Read the prompt"}</Mini></p>
       {open && <pre tabIndex={0}>{text}</pre>}
     </section>
   );

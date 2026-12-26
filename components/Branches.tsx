@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -31,7 +32,7 @@ export function Choose({ areas }: { areas: Area[] }) {
   return (
     <div className="choose wrap">
       <h1 ref={head} tabIndex={-1}>{area ? "Pick one skill" : "What do you want to work on?"}</h1>
-      {area ? <p className="lead">{area.name}. <button type="button" className="text-button" onClick={leave}>Choose another area</button></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
+      {area ? <p className="lead">{area.name}. <Mini icon="edit" only onClick={leave}>Choose another area</Mini></p> : <p className="lead">Choose an area. Then you pick one skill, and we show one step at a time.</p>}
       <ul className="doors-5" hidden={!!area}>
         {areas.map((a, i) => <li key={a.id} style={{ "--i": i } as CSSProperties}><button type="button" onClick={() => go(a.id)}><DoorFace id={a.id} name={a.name} line={a.line} icons={a.tiles.slice(0, 4).map((t) => t.slug)} /></button></li>)}
       </ul>

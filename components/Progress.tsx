@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import Link from "@/components/Go";
 import { useState } from "react";
 import { Burst } from "@/components/Burst";
@@ -78,7 +79,7 @@ export function Finish({ id, siblings, next, kind = "build" }: { id: string; kin
       <div className="finish-actions">
         {isDone ? <Link className="button invert" href={next.href}>Continue</Link>
                 : <button className="button" type="button" onClick={() => { toggleDone(id); setJustDone(true); }}>Mark as finished</button>}
-        {isDone ? <button className="text-button" type="button" onClick={() => { toggleDone(id); setJustDone(false); }}>Undo</button>
+        {isDone ? <Mini icon="undo" onClick={() => { toggleDone(id); setJustDone(false); }}>Undo</Mini>
                 : <Link href={next.href}>Skip to {next.label}</Link>}
       </div>
     </div>

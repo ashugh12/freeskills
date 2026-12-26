@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import Link from "@/components/Go";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mark } from "@/components/Mark";
@@ -112,7 +113,7 @@ function Sheet({ sheet, step, number, total, done, celebrate, onToggle, onNext }
           {step.id !== "applied" && <button type="button" className="button quiet" aria-pressed={done} onClick={onToggle}>{done ? "Done. Undo" : step.href ? "I know this already" : step.action}</button>}
           {celebrate && done && <Burst />}
         </div>
-        {onNext && <button type="button" className="text-button" onClick={onNext}>Look at the next step</button>}
+        {onNext && <Mini icon="next" onClick={onNext}>Look at the next step</Mini>}
       </div>
     </dialog>
   );

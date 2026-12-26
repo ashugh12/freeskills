@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "@/components/Go";
 import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/caveat";
 import "./globals.css";
 import { Keep } from "@/components/Keep";
 import { Pet } from "@/components/Pet";

@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { Icon as Picture } from "@/components/Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Burst } from "@/components/Burst";
@@ -61,7 +62,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
           <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All six steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
           {next && <Sign id={next.key} />}
         </button>
-        {is && <button type="button" className="text-button" onClick={() => toggleDone(s.id)}>Not done yet</button>}
+        {is && <Mini icon="undo" onClick={() => toggleDone(s.id)}>Not done yet</Mini>}
       </div>
     </div>
   );

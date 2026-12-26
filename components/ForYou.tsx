@@ -1,4 +1,5 @@
 "use client";
+import { Mini } from "@/components/Mini";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniCard } from "@/components/LearnCard";
 import { Buddies } from "@/components/Buddies";
@@ -104,7 +105,7 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
           <div><h1 id="you" ref={head} tabIndex={-1}>Your plan</h1>
           <p className="you-count" role="status"><span aria-hidden="true">{chosen.map((c, i) => <i key={c.id} className={i < count ? "on" : ""} />)}</span>{count ? `${count} of ${chosen.length} done` : "Finish one thing first"}</p></div>
           </div>
-          <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<button type="button" className="text-button" onClick={again}>Change answers</button></p>
+          <p className="you-tags">{questions.map((q) => <span key={q.id}>{words[String(answers[q.id])]}</span>)}<Mini icon="edit" only onClick={again}>Change answers</Mini></p>
           </header>
           {mine}
           <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
@@ -137,7 +138,7 @@ export function ForYou({ cards, doors, dailies, children }: { cards: Card[]; doo
               <button key={value} type="button" aria-pressed={answers[q.id] === value} style={{ "--i": i } as CSSProperties} onClick={() => choose(q, value)}><strong>{label}</strong>{more && <span>{more}</span>}</button>
             ))}
           </div>
-          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><button type="button" className="text-button" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>Skip, show me everything</button></p>
+          <p className="ask-foot"><span role="status">{left} {at ? "still fit you" : "things to explore"}</span><Mini icon="all" onClick={() => { setAll(true); setTimeout(() => document.getElementById("everything")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }), 60); }}>See everything</Mini></p>
         </div>
       </section>
       <div id="everything" hidden={!all}>{children}</div>
