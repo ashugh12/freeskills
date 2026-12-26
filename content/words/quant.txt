@@ -1,0 +1,115 @@
+# need | Markets
+Market: Where buyers and sellers meet.
+Stock: A small part of a company.
+Bond: A loan that pays interest.
+*Return: The gain or loss as a share of what you put in.
+*Volatility: How much a price moves up and down.
+*Risk: How uncertain the result is.
+Portfolio: Everything you hold.
+Index: A basket that stands for a market.
+*Liquidity: How easily you can trade without moving the price.
+*Bid and ask: The best buying price and the best selling price.
+*Spread: The gap between them.
+*Long and short: Gain when it rises, or gain when it falls.
+# need | Probability
+*Probability: How likely something is, from 0 to 1.
+Random variable: A number decided by chance.
+*Expected value: The average over very many tries.
+*Variance: How far results spread from the average.
+*Standard deviation: The square root of variance, in normal units.
+*Conditional probability: The chance of A when you know B.
+*Bayes' theorem: Updating a belief with new evidence.
+*Independence: One result tells you nothing about the other.
+*Normal distribution: The bell curve.
+*Law of large numbers: Averages settle when you repeat often.
+*Combinations and permutations: Choosing without order, and with order.
+# need | Tools
+Python: The first language for research.
+pandas: Tables and time series in Python.
+NumPy: Fast sums on many numbers.
+C++: Used where every microsecond counts.
+SQL: Asking a database.
+Notebook: Code, notes and charts in one page.
+*Time series: Values in order of time.
+Data cleaning: Repairing gaps, errors and splits. Most of the work.
+Backtest: Playing a rule on past data.
+Chart: Look at the data before you model it.
+Git: Keeps every version of your research.
+# tech | Statistics in interviews
+*Correlation: How much two things move together. It is not cause.
+*Covariance: The same idea, in the units of the data.
+*Linear regression: The straight line that fits best.
+*R-squared: How much of the movement the line explains.
+*Hypothesis test: Could this be only luck?
+*P-value: How often luck alone would give a result at least this strong.
+*Confidence interval: The range where the true value probably is.
+*Central limit theorem: Averages of many samples look like a bell curve.
+*Maximum likelihood: The settings that make the data most likely.
+*Overfitting: Learning the noise, not the pattern.
+*Bias and variance: Too simple, or too nervous.
+*Multicollinearity: Inputs that say nearly the same thing.
+*Heteroskedasticity: The size of the errors changes over time.
+*Fat tails: Extreme days come more often than the bell curve says.
+*Skewness and kurtosis: Leaning to one side, and heavy ends.
+# tech | Time and chance
+*Stationarity: The rules of the series do not change with time.
+*Autocorrelation: Today's value depends on yesterday's.
+*Random walk: Each step is chance. Yesterday does not help.
+*Martingale: Your best guess for tomorrow is today.
+*Brownian motion: A random walk in continuous time.
+*Mean reversion: Going back to an average.
+*Momentum: What rose keeps rising for a while.
+*Cointegration: Two prices wander, and their distance does not.
+*ARIMA: A model of a series from its own past.
+*GARCH: A model of volatility that comes in groups.
+*Markov chain: The next state depends only on this one.
+*Ito's lemma: The chain rule for random movement.
+*Monte Carlo: Many random runs instead of one formula.
+# tech | Prices and options
+*Option: The right, but not the duty, to buy or sell at a fixed price.
+*Call and put: The right to buy, and the right to sell.
+*Strike and expiry: The fixed price and the last day.
+*Black-Scholes: A formula for the price of an option, under simple rules.
+*Implied volatility: The volatility hidden in an option's price.
+*Greeks: How an option's price reacts to each input.
+*Delta and gamma: The reaction to price, and how that reaction changes.
+*Theta and vega: The reaction to time, and to volatility.
+*Put-call parity: The link between call, put and stock price.
+*Arbitrage: A gain without risk. Rare, and gone quickly.
+*Risk-neutral pricing: Pricing as if everybody is calm about risk.
+*Futures: An agreement to trade later at a price fixed now.
+*Hedging: A second position that lowers the risk of the first.
+*Duration: How a bond's price reacts to interest rates.
+# build | Research that is honest
+*Look-ahead bias: Using data you could not have had that day.
+*Survivorship bias: Testing only on companies that still exist.
+*Out of sample: Data you kept away from the model.
+*Walk-forward test: Train on the past, test on the next period, repeat.
+Data snooping: Trying many ideas until one looks good by luck.
+*Transaction costs: Fees, spread and movement you cause. They kill many ideas.
+*Slippage: The gap between the price you expected and the price you got.
+Benchmark: What you must beat to be useful.
+*Alpha and beta: Return from skill, and return from the market.
+Signal: A number that says something about the future.
+Signal decay: How quickly it stops working.
+Regime change: The market begins to follow other rules.
+Reproducible research: Somebody else gets your result from your code.
+# build | Risk first
+*Sharpe ratio: Return above the safe rate, divided by volatility.
+*Drawdown: The fall from the highest point.
+*Value at risk: A loss you should not pass on most days.
+*Expected shortfall: The average loss on the days that are worse.
+Position sizing: How much to put into one idea.
+*Kelly criterion: A size from your edge and odds. Many use much less.
+*Diversification: Risks that do not move together.
+Leverage: Borrowed size. It grows gains and losses.
+Stress test: What happens on a terrible day?
+*Factor model: Returns explained by a few shared causes.
+Stop condition: When you switch it off, decided before.
+Execution: Turning a decision into trades with little cost.
+Market impact: Your own trade moves the price.
+*Order book: All waiting orders, by price.
+*Market making: Offering both prices and living from the spread.
+Latency: The delay between seeing and acting.
+Paper trading: Practice with no real money.
+*Mental maths: Quick sums with fractions. Still asked in interviews.

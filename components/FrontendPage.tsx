@@ -2,11 +2,13 @@ import { Away } from "@/components/Away";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { Joins, Packs, PromptLab, Race, RoleCards, Rooms, Stack } from "@/components/FrontendParts";
+import { docsRoom, giveRoom } from "@/components/Guide";
+import { Videos } from "@/components/BackendParts";
 import { Playground } from "@/components/Playground";
 import { blanks, joins, roles, steps, think } from "@/content/frontend/build";
 import { packs } from "@/content/frontend/ideas";
 import { kit } from "@/content/frontend/kit";
-import { aiNote, aiTools, libs, repos, sizes, sizesNote } from "@/content/frontend/tools";
+import { aiNote, aiTools, libs, repos, sizes, sizesNote, videos } from "@/content/frontend/tools";
 import type { Skill } from "@/content/skills";
 
 const brief = ({ slug, title, hook }: { slug: string; title: string; hook: string }) => ({ slug, title, hook });
@@ -28,12 +30,16 @@ export const FrontendHero = ({ area }: { area: ReactNode }) => (
 );
 
 export const deepBody = ({ k, compete, certificates }: { k: Skill; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => ({
-  ideas: ["Know enough to judge", <Packs key="i" packs={packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(brief) }))} />],
+  ideas: ["Know enough to judge", <Rooms key="i" rooms={[
+    { id: "read", name: "Read", body: <Packs packs={packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(brief) }))} /> },
+    { id: "watch", name: "Watch", body: <Videos videos={videos} /> },
+  ]} />],
   tools: ["Pick tools on purpose", <Rooms key="t" rooms={[
     { id: "stack", name: "What stands on what", body: <><p className="lead">Tap a library. What it needs lights up below it.</p><Stack libs={libs} /></> },
+    docsRoom("frontend"),
     { id: "weight", name: "How heavy", body: <><p className="lead">Your visitor pays for every library you add.</p><Race sizes={sizes} note={sizesNote} /></> },
     { id: "bot", name: "AI tools", body: <><p className="lead">Three jobs, three kinds of tool. You need one from each at most.</p><AiTools groups={aiTools} /><p className="fine">{aiNote}</p></> },
-    { id: "repo", name: "Useful repos", body: <><p className="lead">Do not collect them. Open one, and read what it does well.</p><RepoCards repos={repos} /></> },
+    giveRoom("frontend", <RepoCards repos={repos} />),
   ]} />],
   build: ["Make something only you would make", <Rooms key="b" rooms={[
     { id: "think", name: "Think first", body: <><p className="lead">Five questions before any prompt.</p><ol className="think">{think.map(([q, h]) => <li key={q}><strong>{q}</strong><span>{h}</span></li>)}</ol></> },

@@ -1,0 +1,122 @@
+# need | The whole picture
+Frontend: The part people see and touch.
+Backend: The part that keeps data and rules.
+Full stack: One person who can finish both sides.
+*Client and server: One asks, the other answers.
+*Request and response: The question and the answer in HTTP.
+API: The agreed way for two programs to talk.
+Database: Where data stays when the server restarts.
+Hosting: A computer on the internet that runs your site.
+Domain: The name people type.
+Deploy: Putting a new version online.
+Repository: The folder and history of your code.
+# need | The screen
+HTML: The structure of a page.
+CSS: The look of a page.
+*DOM: The live tree of the page that JavaScript changes.
+*Component: A piece of the screen that you use again.
+*Props: Values a parent hands to a component.
+*State: What the screen remembers right now.
+*Responsive design: One page that fits every screen.
+*Event: Something that happened, such as a click.
+Form: Where people give you information.
+Accessibility: It works for everybody, also without a mouse.
+Router: Decides which screen belongs to which address.
+# need | The data
+Table: Rows and columns about one kind of thing.
+*Primary key: The value that identifies one row.
+*Foreign key: A value that points to a row in another table.
+*Join: Combining rows from two tables that belong together.
+Schema: The planned shape of your data.
+*CRUD: Create, read, update, delete. Most apps are these four.
+JSON: Text for sending data between programs.
+*SQL: The language for asking a database.
+ORM: Code that turns rows into objects and back.
+Seed data: Example rows for working and testing.
+Migration: A recorded change to the shape of the database.
+# tech | JavaScript in interviews
+*Closure: A function that remembers the variables around it.
+*Event loop: Runs one task at a time, then takes the next from the queue.
+*Promise: A value that will arrive later, or fail.
+*Async and await: Promises that read from top to bottom.
+*Hoisting: Declarations are read before the code runs.
+*This: The object a function was called on.
+*Event delegation: One listener on the parent handles all its children.
+*Debounce: Wait until somebody stops, then run once.
+TypeScript: JavaScript with checked types.
+*Interface: The agreed shape of an object.
+*Module: A file that shares some names and hides the rest.
+*Node.js: JavaScript outside the browser, good at waiting for many things.
+# tech | Between screen and server
+*REST: Each thing has an address, and the method says what to do.
+*GraphQL: The client asks for exactly the fields it needs.
+*Status code: A number for the result. 2xx worked, 4xx client, 5xx server.
+*CORS: The rule that stops a page reading another site's data without permission.
+*Cookie: A small value the browser sends back with each request.
+*Session: The server remembers who you are.
+*JWT: A signed token that carries who you are.
+*Authentication and authorization: Who you are, and what you may do.
+*WebSocket: An open line where both sides can speak.
+*Server and client rendering: HTML made on the server, or in the browser.
+*Hydration: Adding behaviour to HTML from the server.
+Server action: A function that runs on the server and is called from a form.
+# tech | Keep it safe and correct
+*Hashing: One-way scrambling, used for passwords.
+*SQL injection: Input that becomes part of your query.
+*XSS: Somebody else's script runs on your page.
+*CSRF: Another site makes your browser send a request.
+*Transaction: Several changes that all happen, or none.
+*Index: A helper that finds rows quickly.
+*N+1 query: One query for a list, then one for each item.
+Validation: Checking input on the server, even if the form checked it.
+*Row level security: The database itself decides which rows each user can see.
+Environment variable: A setting or key kept outside the code.
+*Race condition: The result depends on who arrives first.
+# build | Ship it
+Vertical slice: One small feature that works from screen to database.
+*MVP: The smallest version that really helps somebody.
+*CI and CD: Checks run on each change, then the new version goes out.
+*Unit, integration and end-to-end test: One piece, several pieces together, or the whole path like a user.
+Pull request: A change that you ask others to review.
+Preview deploy: A private copy of the site for one change.
+Feature flag: A switch that shows something to some people only.
+Rollback: Going back to the last good version.
+Monorepo: Many projects in one repository.
+Edge function: Small server code that runs near the visitor.
+Error tracking: A tool that tells you when a user meets a fault.
+# build | Make it a product
+*Caching: Keeping a ready answer close by.
+*CDN: Copies of your files near the visitor.
+*Pagination: Sending a long list in pages.
+Optimistic update: Show the result at once, and undo it if the server says no.
+*Lazy loading: Loading something only when it is needed.
+*Core Web Vitals: How fast the page loads, answers and stays still.
+SEO: Being found by search.
+Webhook: Another service calls yours, for example after a payment.
+Multi-tenant: Many customers in one app, each seeing only their own data.
+Onboarding: The first minutes, until a new user gets something useful.
+Funnel: The steps people take, and where they leave.
+*Idempotency: Doing it twice has the same result as once. Vital for payments.
+# tech | More for interviews
+*ACID: Four promises of a transaction: all or nothing, valid, separate, and saved.
+*Arrow function: A short function that keeps the this of the place where it was written.
+*Box model: Content, padding, border and margin.
+*Context: Passing a value deep into the component tree.
+*Dependency injection: Handing a part what it needs, so it can be swapped.
+*Error boundary: Shows something else when a part of the screen fails.
+*Flexbox and grid: Layout in one direction, or in two.
+*Git merge and rebase: Join two histories, or replay your commits on top.
+*Hook: A React function that adds memory or effects.
+*Middleware: Code that runs before or after each request.
+*MVC: Splitting data, screen and control.
+*Load balancer: Spreads requests over several servers.
+*Message queue: A line of jobs that workers take when ready.
+*Memoization: Remembering a result.
+*Null and undefined: Empty on purpose, and never given a value.
+*OAuth: Signing in through another service without sharing the password.
+*Rate limiting: A cap on requests in a period.
+*SQL and NoSQL: Tables with fixed rules, or flexible documents.
+*Stateless: The server keeps nothing between requests.
+*Virtual DOM: React's copy of the screen, used to find the smallest change.
+Design token: One named value, such as a colour, used everywhere.
+Docker: Runs your app the same way on every machine.

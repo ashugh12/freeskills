@@ -112,7 +112,7 @@ export function Shelves({ shelves }: { shelves: typeof ShelvesData }) {
   const [at, setAt] = useState(0), s = shelves[at];
   return (
     <div className="shelves">
-      <div role="group" aria-label="Kinds of tool">{shelves.map((x, i) => <button key={x.id} type="button" className="pill" aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}</div>
+      <ol className="chain" aria-label="How the tools follow each other">{shelves.map((x, i) => <li key={x.id} data-on={i <= at}><button type="button" aria-pressed={i === at} onClick={() => setAt(i)}><i aria-hidden="true">{i + 1}</i><strong>{x.name}</strong><span>{x.first}</span></button></li>)}</ol>
       <p className="lead">{s.line} Start with <b>{s.first}</b>.</p>
       <ul key={s.id}>{s.tools.map(([name, when, url], i) => <li key={name} data-first={name === s.first} style={{ "--i": i } as CSSProperties}><Out url={url}>{name}</Out><span>{when}</span></li>)}</ul>
     </div>
@@ -125,7 +125,7 @@ export function Videos({ videos }: { videos: typeof VideosData }) {
     <div className="videos">
       <div role="group" aria-label="Kinds of video">{videos.map((x, i) => <button key={x.id} type="button" className="pill" aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}</div>
       <p className="lead">{g.line}.</p>
-      <ul key={g.id}>{g.list.map((v, i) => <li key={v.url} style={{ "--i": i } as CSSProperties}><span className="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg></span><h3><Out url={v.url}>{v.title}</Out></h3><p>{v.why}</p><p className="video-by">{v.by}, {v.long}</p></li>)}</ul>
+      <ul key={g.id}>{g.list.map((v, i) => <li key={v.url} style={{ "--i": i } as CSSProperties}><span className="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg></span><h3><Out url={v.url}>{v.title}</Out></h3><p>{v.why}</p><p className="video-by">{v.by}{v.long && `, ${v.long}`}</p></li>)}</ul>
     </div>
   );
 }

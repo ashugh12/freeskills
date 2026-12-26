@@ -11,6 +11,10 @@ import { bodyOf, DeepHero } from "@/components/DeepPage";
 import { Icon as Picture } from "@/components/Icon";
 import { deeps } from "@/content/deep";
 import { deepBody, FrontendHero } from "@/components/FrontendPage";
+import { TakeSkill } from "@/components/TakeSkill";
+import { Words } from "@/components/Words";
+import { site } from "@/lib/site";
+import { wordsOf } from "@/lib/words";
 import { Reader } from "@/components/Reader";
 
 const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
@@ -22,8 +26,9 @@ const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; ta
 export function SkillPage({ k }: { k: Skill }) {
   const area = areas.find((a) => a.items.includes(k.slug))!;
   const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
-  const take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), back = k.slug === "backend", more = deeps[k.slug], deep = k.slug === "frontend" || back || !!more;
+  const words = wordsOf(k.slug), take = notes[k.slug], days = take.reduce((n, t) => n + t.days, 0), back = k.slug === "backend", more = deeps[k.slug], deep = k.slug === "frontend" || back || !!more;
   const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
+    words: ["Learn the words. Then everything is easier", <Words key="w" slug={k.slug} words={words} />],
     foundations: [`Done in ${days} days, not months`, <div key="f"><p className="lead days">Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</p><Sources list={k.foundations} numbered take={take} />{back && <OtherLang />}<p className="fine">The days are our estimate for a beginner. Yours may differ.{deep && " AI can write the code for you, but you need this much to know when it is wrong."}</p></div>],
     ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
     tools: ["The tools, and how they work", <ul key="t" className="kit">{k.tools.map((t) => <li key={t.name}><h3><Out url={t.url}>{t.name}</Out></h3><p>{t.use}</p><p className="kit-how"><b>How it works.</b> {t.how}</p></li>)}</ul>],
@@ -67,6 +72,7 @@ export function SkillPage({ k }: { k: Skill }) {
           <p className="day"><b>A normal day.</b> {k.day}</p>
         </div>
       </header>}
+      <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
       <SkillSteps stages={stages.map(([key, title]) => ({ key, title, id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
     </div>
   );

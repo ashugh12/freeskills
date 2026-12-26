@@ -11,10 +11,11 @@ import { enter, useTurns } from "@/lib/turn";
 
 type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode };
 const signs: Record<string, string> = {
+  words: "M5 26L12 7l7 19M7.500 19.500h9M21 7h7l-7 9h7M21 26h7",
   foundations: "M3 20h12v8H3zM17 20h12v8H17zM10 10h12v8H10z", ideas: "M11 24h10M12 28h8M10 19a9 9 0 1 1 12 0c-1 1-1 2-1 5H11c0-3 0-4-1-5z", tools: "M20 4a7 7 0 0 0-6 10L4 24l4 4 10-10a7 7 0 0 0 10-6l-4 3-4-1-1-4z",
   build: "M4 28h24M7 28V12h8v16M15 28V4h10v24M19 9h2M19 14h2M19 19h2", hired: "M4 11h24v16H4zM11 11V6h10v5M4 18h24", grow: "M16 29V13M16 19c-8 0-11-5-11-11 8 0 11 5 11 11zM16 14c0-6 4-9 11-9 0 7-4 9-11 9",
 };
-const says: Record<string, string> = { foundations: "Days, not months.", ideas: "Read three. Then rest.", tools: "Pick one. Skip the rest.", build: "Make it yours.", hired: "Turn the cards.", grow: "Fifteen minutes. That is all." };
+const says: Record<string, string> = { words: "Know the words first.", foundations: "Days, not months.", ideas: "Read three. Then rest.", tools: "Pick one. Skip the rest.", build: "Make it yours.", hired: "Turn the cards.", grow: "Fifteen minutes. That is all." };
 const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={signs[id]} /></svg>;
 
 /** A path with our cube on it. What is done stays small, the next stop is visible, the rest are only dots. */
@@ -60,7 +61,7 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
       <div className="onward-row">
         <button type="button" className="onward" data-hop={hop} onClick={finish} disabled={is && !next}>
           {hop && <Burst />}
-          <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All six steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
+          <span>{next ? <>{is ? "Carry on to" : "I am done here. Next:"}<strong>{next.title}</strong></> : <>{is ? "All steps done" : "Last one"}<strong>{is ? "Come back for today's 15 minutes" : "Finish the path"}</strong></>}</span>
           {next && <Sign id={next.key} />}
         </button>
         {is && <Mini icon="undo" onClick={() => toggleDone(s.id)}>Not done yet</Mini>}

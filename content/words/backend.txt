@@ -1,0 +1,123 @@
+# need | A request and its answer
+Server: A program that waits for requests and answers them.
+Client: The program that asks, such as a browser or an app.
+*HTTP: The rules for asking a server and getting an answer.
+*HTTP methods: GET reads, POST creates, PUT replaces, PATCH changes a part, DELETE removes.
+*Status code: A number for the result. 2xx worked, 4xx your mistake, 5xx our mistake.
+Header: Extra information sent with a request, such as the language or a token.
+Endpoint: One address on a server that does one job.
+*REST: A style where each thing has an address and the HTTP method says what to do.
+JSON: Text for sending data between programs.
+Port: The numbered door where a program listens.
+*DNS: Turns a name such as example.com into the address of a machine.
+# need | Data that stays
+Database: A program that keeps data safe and finds it quickly.
+Table: Rows and columns about one kind of thing.
+*Primary key: The value that identifies one row.
+*Foreign key: A value that points to a row in another table.
+*Join: Combining rows from two tables that belong together.
+*Index: A sorted helper that finds rows quickly. It makes writing a little slower.
+Query: A question to the database.
+Migration: A recorded change to the shape of the database.
+*SQL and NoSQL: Tables with fixed rules, or flexible documents and key-value stores.
+*Normalization: Storing each fact once, so it cannot disagree with itself.
+Null: No value. It is not zero and not empty text.
+# need | Everyday tools
+Framework: Ready parts for the usual work, such as FastAPI or Express.
+Route: The rule that sends an address to a function.
+*Middleware: Code that runs before or after every request, such as login checks.
+Environment variable: A setting kept outside the code.
+Secret: A key or password. It never goes into the code.
+Log: Lines a program writes about what it is doing.
+Dependency: Code from others that yours needs.
+Validation: Checking input before you trust it.
+Git: Keeps every version of your code.
+Unit test: A small check of one piece of code.
+Localhost: Your own computer, seen as a server.
+# tech | Databases, the interview part
+*Transaction: Several changes that all happen, or none of them.
+*ACID: Four promises of a transaction: all or nothing, valid, separate, and saved.
+*Isolation level: How much running transactions can see of each other.
+*Deadlock: Two sides each wait for what the other holds. Nobody moves.
+*N+1 query: One query for a list, then one more for each item. Use a join instead.
+*Query plan: The steps the database will take. EXPLAIN shows them.
+*Connection pool: A few open connections shared by many requests.
+*Replication: Copies of the database on other machines.
+*Sharding: Splitting one large table over several machines.
+*Optimistic and pessimistic locking: Check for a conflict at the end, or lock at the start.
+*Stored procedure: Code that lives and runs inside the database.
+# tech | Login and safety
+*Authentication: Who are you?
+*Authorization: What are you allowed to do?
+*Session: The server remembers who you are and gives the browser an id.
+*JWT: A signed token that carries who you are. Signed does not mean secret.
+*OAuth: Letting an app act for you without giving it your password.
+*Hashing: One-way scrambling, used for passwords.
+Salt: Random text added before hashing, so equal passwords look different.
+*Encryption: Two-way scrambling with a key.
+*SQL injection: Input that becomes part of your query. Parameters stop it.
+*CSRF: Another site makes your browser send a request you did not want.
+*Rate limiting: A cap on requests from one user in a period.
+*HTTPS: HTTP inside an encrypted connection.
+# tech | Many things at once
+*Concurrency: Handling many jobs in the same period.
+*Parallelism: Doing many jobs in the same instant.
+*Process and thread: A running program with its own memory, and a worker inside it that shares that memory.
+*Race condition: The result depends on who arrives first.
+*Mutex: A lock that lets one worker in at a time.
+*Async: Doing other work while you wait for something slow.
+*Message queue: A line of jobs that workers take when they are ready.
+*Publish and subscribe: One message goes to everybody who asked for that topic.
+*Webhook: Another server calls yours when something happens.
+*WebSocket: An open line where both sides can speak at any time.
+*gRPC: Calling a function on another machine, with small binary messages.
+*GraphQL: The client asks for exactly the fields it needs, in one request.
+# build | Build something that survives
+*Idempotency: Doing it twice has the same result as doing it once.
+*Caching: Keeping a ready answer close by.
+*Cache invalidation: Removing the kept answer when the truth changes.
+*TTL: How long a kept answer may live.
+Timeout: How long you wait before you give up.
+*Retry with backoff: Try again, and wait longer each time.
+*Circuit breaker: Stop calling a broken service for a while, so it can recover.
+*Dead letter queue: Where jobs go after they fail too often.
+*Pagination: Sending a long list in pages. A cursor stays correct when rows are added.
+Health check: An address that says if the service can work.
+Graceful shutdown: Finish the current requests before stopping.
+# build | Design for many people
+*Load balancer: Spreads requests over several servers.
+*Horizontal and vertical scaling: More machines, or a bigger machine.
+*Stateless: The server keeps nothing between requests, so any copy can answer.
+*Monolith and microservices: One program, or many small ones that talk to each other.
+*CAP theorem: When the network splits, you choose between correct answers and always answering.
+*Eventual consistency: Copies may differ for a moment, then agree.
+*Consistent hashing: Spreading data so that adding a machine moves only a little.
+*Latency and throughput: How long one request takes, and how many you finish each second.
+p99: The time that 99 of 100 requests stay under.
+*Single point of failure: One part whose failure stops everything.
+Observability: Logs, metrics and traces that let you ask why.
+*API gateway: One front door for many services.
+# tech | More for interviews
+*API versioning: Keeping old clients alive while the interface changes.
+*B-tree: The sorted tree behind most database indexes.
+*Blue-green deployment: Two copies of the system. Move people over, and move back if it fails.
+*Containers: A program with everything it needs, in its own box.
+*Cron job: Work that starts at a fixed time.
+*Dependency injection: Handing a part what it needs, so it can be swapped in tests.
+*Event-driven architecture: Parts react to things that happened, instead of calling each other.
+*Garbage collection: The language frees memory that nobody uses.
+*Heartbeat: A regular signal that says: I am alive.
+*Leader election: Copies agree on which one is in charge.
+*Materialized view: A saved query result that is refreshed.
+*Saga: A long change over several services, with an undo for each step.
+*Two-phase commit: Ask everybody if they can, then tell everybody to do it.
+*Write-ahead log: The change is written to a log first, so a crash loses nothing.
+*Stack and heap: Quick memory for function calls, and larger memory for things that live longer.
+*TCP and UDP: Every piece arrives in order, or fast with no promise.
+*TLS handshake: How two sides agree on a key before talking in private.
+*Reverse proxy: A server in front of yours that passes requests on.
+*Bloom filter: A small helper that says "surely not" or "maybe".
+*SOLID: Five rules for code that is easy to change.
+Backpressure: Telling the sender to slow down.
+Outbox pattern: Save the message with the data, then send it, so neither is lost.
+Audit log: Who changed what, and when.
