@@ -4,7 +4,7 @@ import { modules } from "@/content";
 import { tracks } from "@/content/tracks";
 import { BigMark } from "@/components/BigMark";
 import { Plate } from "@/components/Plate";
-import { Qube } from "@/components/Qube";
+import { Buddies } from "@/components/Buddies";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,8 +26,7 @@ export default function About() {
   ];
   return (
     <div className="about wrap">
-      <Qube size={96} mood="happy" />
-      <h1>Skills should be free</h1>
+      <div className="you-stage about-stage"><Buddies solid="h1" cast={[{ look: "mascot", at: 0.12, size: 54, color: 0xa89de0 }, { look: "mascot", at: 0.88, size: 44, color: 0xd9d2f4 }, { look: "box", at: 0.4, size: 20, color: 0x17171b }, { look: "ball", at: 0.6, size: 18, color: 0xffffff }]} /><div><h1>Skills should be free</h1></div></div>
       <div className="about-say">
         <p>Good lessons are already out there. The hard part is knowing <Plate icon="path" end=".">what comes next</Plate></p>
         <p>So we pick <Plate icon="frontend" end=",">one skill</Plate> teach its <Plate icon="advice" end=",">keywords</Plate> and put the best <Plate icon="certificate">free lessons</Plate> in order.</p>
