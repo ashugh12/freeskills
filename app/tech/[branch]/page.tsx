@@ -1,5 +1,6 @@
 import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
+import { AiWork } from "@/components/AiWork";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
 import { Route } from "@/components/Branches";
@@ -33,6 +34,7 @@ export default async function BranchPage({ params }: Props) {
       </header>
       <div>
         <Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} />
+        <AiWork slug={b.slug} most={8} />
         <section className="mix" aria-labelledby="mix">
           <h2 id="mix">Mix it with</h2>
           <p>Two skills together are harder to replace than one.</p>

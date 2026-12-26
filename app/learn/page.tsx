@@ -87,7 +87,7 @@ export default function Learn() {
       <section className="more-ways wrap" aria-label="More to explore">
         <Link href="/roles/open-source/"><strong>Open source</strong><span>Read big codebases and get pull requests merged</span></Link>
         <Link href="/earn/"><strong>Earn</strong><span>Build something people pay for</span></Link>
-        <Link href="/jobs/"><strong>Role board</strong><span>{jobs.length} roles, by field and platform</span></Link>
+        <Link href="/jobs/"><strong>All jobs</strong><span>{jobs.length} paid roles, every kind</span></Link>
         <Link href="/repos/"><strong>Repos, explained</strong><span>{repos} open projects, in plain words</span></Link>
         <Link href="/foundations/"><strong>Foundations</strong><span>21 modules, from a first neuron to agents</span></Link>
         <Link href="/platforms/"><strong>Platforms</strong><span>What to know before you sign up</span></Link>

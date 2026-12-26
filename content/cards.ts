@@ -75,7 +75,7 @@ export const cards: Card[] = [
   { id: "repo-us", kind: "repo", title: "The code behind this website", by: "FreeSkills, explained", line: "Small enough to finish. A good place for a first pull request.", href: "/repos/freeskills/", code: "yes", goals: ["proof", "build"], hours: 1 },
 
   // Paid work
-  ...fields.map((f): Card => ({ id: `role-${f.id}`, kind: "role", title: `Paid AI work in ${f.name.toLowerCase()}`, by: "Role board", big: String(count(f.id)), line: three[f.id], href: `/jobs/?field=${f.id}`, fields: [f.id], goals: ["earn"], hours: 1, note: "Examples with advertised pay. They change daily and nothing is guaranteed." })),
+  ...fields.map((f): Card => ({ id: `role-${f.id}`, kind: "role", title: `Paid AI work in ${f.name.toLowerCase()}`, by: "All jobs", big: String(count(f.id)), line: three[f.id], href: `/jobs/?field=${f.id}`, fields: [f.id], goals: ["earn"], hours: 1, note: "Examples with advertised pay. They change daily and nothing is guaranteed." })),
   { id: "platforms", kind: "role", title: "Which platform should you trust?", by: "Platform guide", big: "8", line: "What to know about each one before you sign up.", href: "/platforms/", goals: ["earn"], hours: 1, note: "For adults. Some links are referral links, and each one says so." },
 
   // One good read
