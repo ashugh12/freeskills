@@ -4,9 +4,11 @@ import type { ReactNode } from "react";
 import { Code } from "@/components/Code";
 import { Figure } from "@/components/Figures";
 import { Finish } from "@/components/Progress";
+import { PromptBuilder } from "@/components/PromptBuilder";
 import { Quiz } from "@/components/Quiz";
+import { Deck } from "@/components/Deck";
 import { Pieces } from "@/components/Pieces";
-import type { Link as Source, Piece, Question, Source as Resource } from "@/content/types";
+import type { Link as Source, Piece, Prompt, Question, Source as Resource } from "@/content/types";
 import { site } from "@/lib/site";
 
 export const formatDate = (iso: string) =>
@@ -27,14 +29,14 @@ function ResourceRow({ item, kind }: { item: Resource; kind: string }) {
   );
 }
 
-type Body = { lesson: Piece[]; mistake: string; watch?: Resource; read: Resource[]; terminal?: string; template?: string; example?: string; build: { task: string; done: string[] }; quiz: Question[] };
+type Body = { lesson: Piece[]; mistake: string; watch?: Resource; read: Resource[]; terminal?: string; template?: string; prompt?: Prompt; example?: string; build: { task: string; done: string[] }; quiz: Question[] };
 
 /** Shared by foundation modules and role lessons. */
 export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
   id: string; codeFile: string; body: Body; first: ReactNode; siblings: string[];
   next: { href: string; label: string }; figure: string;
 }) {
-  const code = readFileSync(path.join(process.cwd(), "content/code", codeFile), "utf8").trim();
+  const code = body.prompt ? "" : readFileSync(path.join(process.cwd(), "content/code", codeFile), "utf8").trim();
   return (
     <>
       <section aria-labelledby="first" className="first">
@@ -43,12 +45,18 @@ export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
       </section>
 
       <section aria-labelledby="deeper">
-        <Pieces id={id} pieces={body.lesson} />
+        {body.prompt ? <Deck id={id} pieces={body.lesson} /> : <Pieces id={id} pieces={body.lesson} />}
         <Figure slug={figure} />
         <p className="mistake"><b>Common mistake.</b> {body.mistake}</p>
       </section>
 
-      <section aria-labelledby="run">
+      {body.prompt && (
+        <section aria-labelledby="run">
+          <h2 id="run">Do it now</h2>
+          <PromptBuilder key={id} prompt={body.prompt} />
+        </section>
+      )}
+      {!body.prompt && <section aria-labelledby="run">
         <h2 id="run">Run</h2>
         {body.template && (
           <>
@@ -60,7 +68,7 @@ export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
         {body.example && <p>See a finished one: <a href={`${site.repo}/tree/main/${body.example}`}>a complete example task</a>. The sample below shows the idea without Docker.</p>}
         <Code code={code} />
         <p className="fine">All samples share one <a href={`${site.repo}/blob/main/requirements.txt`}>list of packages to install</a>.</p>
-      </section>
+      </section>}
 
       <section aria-labelledby="study">
         <h2 id="study">Study</h2>
@@ -71,7 +79,7 @@ export function Lesson({ id, codeFile, body, first, siblings, next, figure }: {
       </section>
 
       <section aria-labelledby="build">
-        <h2 id="build">Build</h2>
+        <h2 id="build">{body.prompt ? "Use it for real" : "Build"}</h2>
         <p>{body.build.task}</p>
         <p>You are finished when:</p>
         <ul className="criteria">{body.build.done.map((d) => <li key={d}>{d}</li>)}</ul>

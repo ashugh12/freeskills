@@ -28,12 +28,15 @@ for (const t of tracks) {
   if (t.keys.length !== 12) problems.push(`${t.slug}: needs 12 keywords`);
   for (const b of t.basics) if (!slugs.has(b)) problems.push(`${t.slug}: unknown module ${b}`);
   for (const l of t.lessons) {
-    if (!existsSync(`content/code/tracks/${t.slug}-${l.slug}.py`)) problems.push(`${l.id}: code sample is missing`);
+    if (l.prompt) {
+      const used = [...l.prompt.template.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(), given = l.prompt.fields.map((f) => f.id).sort().join();
+      if (used !== given) problems.push(`${l.id}: prompt uses "${used}" but fields are "${given}"`);
+    } else if (!existsSync(`content/code/tracks/${t.slug}-${l.slug}.py`)) problems.push(`${l.id}: code sample is missing`);
     if (l.build.done.length < 3 || l.quiz.length !== 2 || !l.read.length) problems.push(`${l.id}: is incomplete`);
     for (const q of l.quiz) if (!q.options[q.answer]) problems.push(`${l.id}: bad answer index`);
   }
 }
-for (const t of tracks) if (!repoGroups.some((g) => g.id === t.slug && g.repos.length)) problems.push(`${t.slug}: needs at least one repo`);
+for (const t of tracks) if (t.lessons.some((l) => !l.prompt) && !repoGroups.some((g) => g.id === t.slug && g.repos.length)) problems.push(`${t.slug}: needs at least one repo`);
 for (const r of repoGroups.flatMap((g) => g.repos)) {
   const guide = repoGuides[r.repo];
   if (!guide) { problems.push(`${r.repo}: guide is missing`); continue; }

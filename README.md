@@ -8,6 +8,7 @@ Each role is a short roadmap: 12 keywords, short lessons with runnable code, one
 
 The first roles are in AI:
 
+- Use AI every day, a beginner course with no coding
 - AI trainer, open to experts in any profession
 - RL environment engineer
 - Eval engineer

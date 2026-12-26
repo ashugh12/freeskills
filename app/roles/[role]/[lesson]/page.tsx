@@ -30,9 +30,9 @@ export default async function RoleLesson({ params }: Props) {
         {track.lessons.map((x) => (
           <li key={x.id}><Link href={`/roles/${x.id}/`} aria-current={x === l ? "page" : undefined}><DoneMark slug={x.id} />{x.title}</Link></li>
         ))}
-        <li><Link href={`${home}#code`}>Real code</Link></li>
+        {!l.prompt && <li><Link href={`${home}#code`}>Real code</Link></li>}
         <li><Link href={`${home}#project`}>Project</Link></li>
-        <li><Link href={`${home}#opportunity`}>Opportunity</Link></li>
+        <li><Link href={`${home}#opportunity`}>{l.prompt ? "What next" : "Opportunity"}</Link></li>
       </ul>
     </div>
   );

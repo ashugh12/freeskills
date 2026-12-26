@@ -20,14 +20,15 @@ const find = (slug: string) => tracks.find((t) => t.slug === slug)!;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = find((await params).role);
   return {
-    title: `${t.title} roadmap`,
-    description: `${t.job} A short roadmap: 12 keywords, ${t.lessons.length} lessons, one project and where to find the work.`,
+    title: t.slug === "everyday-ai" ? "Use AI every day: free course for beginners" : `${t.title} roadmap`,
+    description: t.slug === "everyday-ai" ? "A free, short course for beginners: six lessons on using ChatGPT, Claude or Gemini for planning, emails, documents, spreadsheets and research." : `${t.job} A short roadmap: 12 keywords, ${t.lessons.length} lessons, one project and where to find the work.`,
     alternates: { canonical: `${site.url}/roles/${t.slug}/` },
   };
 }
 
 export default async function RolePage({ params }: Props) {
   const t = find((await params).role);
+  const repos = repoGroups.find((g) => g.id === t.slug)?.repos;
   const others = tracks.filter((x) => x !== t);
   return (
     <div className="role wrap">
@@ -60,11 +61,11 @@ export default async function RolePage({ params }: Props) {
           <Keys keys={t.keys} />
         </li>
 
-        <li id="code">
+        {repos && <li id="code">
           <h2>Read real code</h2>
           <p>{t.slug === "ai-trainer" ? "Optional unless you want coding projects. " : ""}Each guide explains a real project here, before you open its code.</p>
-          <Repos repos={repoGroups.find((g) => g.id === t.slug)!.repos} />
-        </li>
+          <Repos repos={repos} />
+        </li>}
 
         <li id="project">
           <h2>Build the proof</h2>
@@ -74,7 +75,7 @@ export default async function RolePage({ params }: Props) {
         </li>
 
         <li id="opportunity">
-          <h2>Find the opportunity</h2>
+          <h2>{t.slug === "everyday-ai" ? "Use what you learned" : "Find the opportunity"}</h2>
           {t.slug === "ai-trainer" && (
             <div className="callout">
               <p>We checked the public pages of {platforms.length} platforms: what the work is, how to start, and which countries they accept.</p>
@@ -104,7 +105,7 @@ export default async function RolePage({ params }: Props) {
       </ol>
 
       <nav className="others" aria-label="Other roles">
-        <h2>Other roles</h2>
+        <h2>Other maps</h2>
         <ul>{others.map((x) => <li key={x.slug}><Link href={`/roles/${x.slug}/`}>{x.title}</Link></li>)}</ul>
       </nav>
     </div>

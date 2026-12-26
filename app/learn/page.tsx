@@ -13,7 +13,7 @@ import { isEngineering, tracks } from "@/content/tracks";
 
 export const metadata: Metadata = {
   title: "Everything you can learn",
-  description: "Free maps for five fields and four AI engineering roles, plus open source, repos explained and foundations.",
+  description: "A beginner course on everyday AI, free maps for five fields and four AI engineering roles, plus open source, repos explained and foundations.",
   alternates: { canonical: `${site.url}/learn/` },
 };
 
@@ -25,13 +25,23 @@ export default function Learn() {
     <>
       <section className="home-hero wrap">
         <h1>What do you want to learn?</h1>
-        <p className="lead">Start with the field you know. Every map is free and tells you what to do next.</p>
+        <p className="lead">New to AI? Start with the first card. Otherwise, pick the field you know.</p>
       </section>
 
       <Continue maps={[
         ...fields.map((f) => ({ id: f.id as string, name: f.name, color: f.color, steps: fieldSteps(f).map(({ id, title, href }) => ({ id, title, href })) })),
         ...tracks.map((t) => ({ id: t.slug, name: t.title, color: "#17171b", steps: trackSteps(t).map(({ id, title, href }) => ({ id, title, href: href?.startsWith("#") ? `/roles/${t.slug}/${href}` : href })) })),
       ]} />
+
+      <section className="start-here wrap" aria-labelledby="start-here">
+        <Link href="/roles/everyday-ai/">
+          <span className="start-pile" aria-hidden="true"><i>Your week, planned</i><i>That email, sent</i><i>The sheet, fixed</i></span>
+          <span className="start-words">
+            <strong id="start-here">New to AI? Use it every day</strong>
+            <span>Six short lessons with ChatGPT, Claude or Gemini. Each one finishes a real task. No coding.</span>
+          </span>
+        </Link>
+      </section>
 
       <section className="fields wrap" id="fields" aria-label="Fields">
         <ul>
