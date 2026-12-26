@@ -9,7 +9,7 @@ import { Row } from "@/components/Row";
 import { LearnCard } from "@/components/LearnCard";
 import type { Card } from "@/content/cards";
 import { toggleDone, useDone } from "@/lib/progress";
-import { enter, useTurns } from "@/lib/turn";
+import { enter } from "@/lib/turn";
 
 type Stage = { id: string; key: string; title: string; ask: string; body: ReactNode; /** What the cube says, when it differs. */ line?: string };
 const signs: Record<string, string> = {
@@ -21,7 +21,7 @@ const says: Record<string, string> = { words: "Know the words first.", foundatio
 const Sign = ({ id }: { id: string }) => <svg className="ico" viewBox="0 0 32 32" aria-hidden="true"><path d={signs[id]} /></svg>;
 
 /** A path with our cube on it. What is done stays small, the next stop is visible, the rest are only dots. */
-export function SkillSteps({ stages, away }: { stages: Stage[]; away?: { label: string; href: string } }) {
+export function SkillSteps({ stages }: { stages: Stage[] }) {
   const say = useSay();
   const done = useDone();
   const [at, setAt] = useState(0), [hop, setHop] = useState(false);
@@ -40,11 +40,10 @@ export function SkillSteps({ stages, away }: { stages: Stage[]; away?: { label: 
   }, [stages]);
   const go = (i: number, show = false) => {
     if (i === at) return;
-    setAt(i); enter(stages[i].key);
+    setAt(i); enter(stages[i].key, stages[at].key);
     setTimeout(() => { panel.current?.querySelectorAll<HTMLElement>("[data-ask]")[i]?.focus({ preventScroll: true }); if (show || top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView(); }, 0);
   };
   const s = stages[at], is = done.includes(s.id), next = stages[at + 1], all = stages.every((x) => done.includes(x.id));
-  useTurns("screen", { next: next ? { label: next.title, go: () => go(at + 1, true) } : away ?? { label: say("Another skill"), href: "/tech/" }, back: at > 0 ? { label: stages[at - 1].title, go: () => go(at - 1, true) } : undefined }, String(at));
   const finish = () => {
     if (hop) return;
     if (!is) toggleDone(s.id);

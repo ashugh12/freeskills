@@ -1,4 +1,3 @@
-import { TurnTo } from "@/components/Turn";
 import { Away } from "@/components/Away";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
@@ -34,7 +33,6 @@ export default async function FieldPage({ params }: Props) {
   const preview = platforms.flatMap((p) => mine.filter((j) => j.platform === p.id).slice(0, f.id === "humanities" ? 2 : 1));
   return (
     <div className="field-page wrap" style={{ "--accent": f.color } as CSSProperties}>
-      <TurnTo next={{ href: fieldSteps(f)[0].href!, label: fieldSteps(f)[0].title }} />
       <header>
         <FieldIcon id={f.id} />
         <h1>{f.name}</h1>

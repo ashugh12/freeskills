@@ -1,4 +1,3 @@
-import { TurnTo } from "@/components/Turn";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { Keys } from "@/components/Keys";
@@ -50,7 +49,6 @@ export default async function ModulePage({ params }: Props) {
 
   return (
     <div className="lesson wrap">
-      <TurnTo next={next ? { href: `/learn/${next.slug}/`, label: next.title } : { href: "/project/", label: "The project" }} />
       <aside aria-label="All modules"><ModuleList current={m.slug} /></aside>
       <details className="mobile-list">
         <summary>All modules</summary>

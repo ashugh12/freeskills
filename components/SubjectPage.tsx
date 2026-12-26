@@ -51,7 +51,7 @@ export function SubjectPage({ s }: { s: Subject }) {
     <div className="skill wrap">
       <header className="hero-back"><div><Picture slug={s.id} big /><p><Link href="/fields/humanities/">Humanities</Link></p><h1>{s.name}</h1><p className="lead">{s.lead}</p><p className="day"><b>A normal day.</b> {s.day}</p></div><Tutor t={s.tutor} /></header>
       <TakeSkill url={`${site.basePath}/skills/${slug}.md`} name={s.name} words={words.length} what="the path, the lessons and the prompts" />
-      <SkillSteps away={{ label: "Another subject", href: "/fields/humanities/" }} stages={steps.map(([key, title, ask, line, body]) => ({ key, title, ask, line, body, id: `skill/${slug}/${key}` }))} />
+      <SkillSteps stages={steps.map(([key, title, ask, line, body]) => ({ key, title, ask, line, body, id: `skill/${slug}/${key}` }))} />
       <Reader skill="humanities" />
     </div>
   );

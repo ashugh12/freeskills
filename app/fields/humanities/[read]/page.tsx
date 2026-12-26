@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
 import { SubjectPage } from "@/components/SubjectPage";
-import { TurnTo } from "@/components/Turn";
 import { packs, reads } from "@/content/people/humanities";
 import { subject, subjects } from "@/content/people/subjects";
 import { site } from "@/lib/site";
@@ -25,7 +24,6 @@ export default async function HumanitiesRead({ params }: Props) {
   const { r, next, pack } = find(read);
   return (
     <article className="read-page wrap">
-      <TurnTo next={next ? { href: `${home}${next.slug}/`, label: next.title } : { href: `${home}#map`, label: "Get paid to test AI" }} />
       <p><Link href={pack.id === "fluent" ? `${home}#fluent` : `${home}${pack.id}/#ideas`}>{pack.name}</Link></p>
       <h1>{r.title}</h1>
       <p className="lead">{r.hook}</p>

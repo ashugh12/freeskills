@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon as Picture } from "@/components/Icon";
 import { Burst } from "@/components/Burst";
 import { useDone, toggleDone } from "@/lib/progress";
-import { useTurns } from "@/lib/turn";
+import { enter } from "@/lib/turn";
 
 export type Tile = { slug: string; name: string; line: string; ids: string[] };
 export type Area = { id: string; name: string; line: string; tiles: Tile[] };
@@ -27,10 +27,9 @@ export function Choose({ areas }: { areas: Area[] }) {
     addEventListener("hashchange", read); addEventListener("popstate", read);
     return () => { clearTimeout(t); removeEventListener("hashchange", read); removeEventListener("popstate", read); };
   }, [areas]);
-  const go = (id: string) => { location.hash = id; setAt(id); scrollTo({ top: 0 }); setTimeout(() => head.current?.focus({ preventScroll: true }), 0); };
-  const area = areas.find((a) => a.id === at), then = area?.tiles.find((t) => t.ids.some((id) => !done.includes(id)));
-  const leave = () => { history.pushState(null, "", location.pathname); setAt(""); };
-  useTurns("screen", area ? { next: then && { label: then.name, href: `/tech/${then.slug}/` }, back: { label: "all areas", go: leave } } : { next: { label: areas[0].name, go: () => go(areas[0].id) } }, `${at} ${then?.slug}`);
+  const go = (id: string) => { enter(id); setAt(id); scrollTo({ top: 0 }); setTimeout(() => head.current?.focus({ preventScroll: true }), 0); };
+  const area = areas.find((a) => a.id === at);
+  const leave = () => { enter(""); setAt(""); };
   return (
     <div className="choose wrap">
       <h1 ref={head} tabIndex={-1}>{area ? say("Pick one skill") : say("What do you want to work on?")}</h1>
