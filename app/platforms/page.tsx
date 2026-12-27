@@ -7,7 +7,7 @@ import { hasReferrals, platforms, roleSample } from "@/content/platforms";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "AI training platforms",
+  title: "AI training platforms that pay, compared",
   description: "What each AI training platform does, how to start, which countries it accepts and what to know first.",
   alternates: { canonical: `${site.url}/platforms/` },
 };

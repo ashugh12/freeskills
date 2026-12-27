@@ -10,6 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description: "Who makes FreeSkills, how sources are chosen and how to report a mistake.",
+  alternates: { canonical: `${site.url}/about/` },
 };
 
 export default function About() {

@@ -8,5 +8,5 @@ export const site = {
   url: origin + basePath,
   repo: "https://github.com/ashugh12/freeskills",
   description:
-    "Learn AI skills for free, in small steps. Clear maps for tech, business, humanities, law and medicine. No login and no sign-up.",
+    "One website, hundreds of free resources, in order. Learn AI, tech, humanities and business skills step by step. No login and no sign-up.",
 };

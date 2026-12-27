@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  title: { default: "FreeSkills: learn new skills free, with no login", template: "%s | FreeSkills" },
+  title: { default: "FreeSkills: learn AI and tech skills free, step by step", template: "%s | FreeSkills" },
   description: site.description,
   ...shareCard("home"),
 };

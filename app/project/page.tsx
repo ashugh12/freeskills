@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 import Link from "@/components/Go";
 
 export const metadata: Metadata = {
   title: "Foundation project",
   description: "Build one agent that searches, acts, remembers and proves it works.",
+  alternates: { canonical: `${site.url}/project/` },
 };
 
 const parts = [
