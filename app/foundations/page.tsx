@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 import Link from "@/components/Go";
 import { DoneMark, PathMap, StartButton } from "@/components/Progress";
 import { modules, outline, stages, totalHours } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Foundations",
+  title: "AI foundations: 21 free modules, from neuron to agent",
+  alternates: { canonical: `${site.url}/foundations/` },
   description: "21 modules from your first neuron to an agent in production. Learn the keywords first, then the depth.",
 };
 

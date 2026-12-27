@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AiWork } from "@/components/AiWork";
 import { Rooms } from "@/components/FrontendParts";
 import { Videos } from "@/components/BackendParts";
+import { QuickBranch, QuickSkill } from "@/components/Quick";
 import { TakeSkill } from "@/components/TakeSkill";
 import { Words } from "@/components/Words";
 import { branchVideos } from "@/content/branch-videos";
@@ -16,6 +17,7 @@ import { skill, skills } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
 import { languages } from "@/lib/lang";
 import { shareCard } from "@/lib/share";
+import { an, plain, short, Trail } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ branch: string }> };
@@ -25,16 +27,17 @@ export const generateStaticParams = () => [...skills, ...branches].map(({ slug }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
   const alternates = languages(site.url, `/tech/${slug}/`);
-  if (k) return { title: `Become ${/^[aeiouAEI]|^RL/.test(k.name) ? "an" : "a"} ${k.name[1] === k.name[1].toUpperCase() ? k.name : k.name.toLowerCase()}, free`, description: `${k.line} Foundations, tools, a project, hackathons, jobs, certificates, people to follow and daily practice.`, ...shareCard(slug), alternates };
-  return { title: `Learn ${b.name === b.name.toUpperCase() || b.slug === "ai" ? b.name : b.name.toLowerCase()} for free`, description: `${b.line} Five trusted sources in order: ${b.steps.map((s) => s.title).join(", ")}.`, ...shareCard(slug), alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
+  if (k) return { title: `${k.name} roadmap: free, step by step`, description: short(`How to become ${an(k.name)}, free. ${k.line} ${wordsOf(slug).length} keywords, free courses in order, a project and real jobs.`), ...shareCard(slug), alternates };
+  return { title: `Learn ${plain(b.name)} free, step by step`, description: short(`${b.line} ${wordsOf(slug).length} keywords and five trusted free sources, in order: ${b.steps.map((s) => s.title).join(", ")}.`), ...shareCard(slug), alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
 }
 
 export default async function BranchPage({ params }: Props) {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
-  if (k) return <SkillPage k={k} />;
+  if (k) return <><Trail to={[["Skills", "/tech/"], [k.name, `/tech/${slug}/`]]} /><SkillPage k={k} /><div className="wrap"><QuickSkill k={k} /></div></>;
   const words = wordsOf(b.slug), paid = jobs.some((j) => j.skills?.includes(b.slug));
   return (
     <div className="branch wrap">
+      <Trail to={[["Skills", "/tech/"], [b.name, `/tech/${slug}/`]]} />
       <header>
         <Picture slug={b.slug} big />
         <div><p><Link href="/tech/">All skills</Link></p><h1>{b.name}</h1><p className="lead">{b.line}</p></div>
@@ -47,6 +50,7 @@ export default async function BranchPage({ params }: Props) {
         ...(paid ? [{ id: "hired", name: "Get paid", body: <AiWork slug={b.slug} most={8} /> }] : []),
         { id: "join", name: "Mix it", body: <section className="mix"><p className="lead">Two skills together are harder to replace than one.</p><ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Picture slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>{b.ours && <><h3 className="sub">Also on FreeSkills</h3><ul className="ours">{b.ours.map(([href, title]) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul></>}</section> },
       ]} />
+      <QuickBranch b={b} />
       <p className="fine">Links tested {branchesTested}. Found a better source? <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer">Tell us<span className="sr-only"> (opens in a new tab)</span></a>.</p>
     </div>
   );

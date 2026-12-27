@@ -1,6 +1,6 @@
 # FreeSkills
 
-Start with what you know. Pick a field, follow the map, learn to teach and test AI, and see real roles by platform.
+One website, hundreds of free resources, in order. Pick a skill in AI, tech, humanities or business, and take it step by step. No login.
 
 **[Open FreeSkills](https://thefreeskills.com/)**
 

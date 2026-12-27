@@ -1202,3 +1202,4 @@ main :is(h2, h3, h4) a { text-decoration: none !important; color: inherit; trans
 .field-page #fluent { scroll-margin-top: 80px; }
 /* An arrow with nowhere to go */
 .turn button:disabled { visibility: hidden; }
+.quick { margin-top: 72px; } .quick summary { grid-template-columns: 1fr auto; } .quick p { line-height: 1.55; }
