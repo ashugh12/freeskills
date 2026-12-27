@@ -9,11 +9,13 @@ import { subjects } from "@/content/people/subjects";
 import { platforms } from "@/content/platforms";
 import { areas } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
+import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Jobs: contract, full time and internships",
   description: "Paid AI contract work with advertised pay in tech, business, humanities, law and medicine, plus full-time roles and internships from company job boards.",
+  ...shareCard("jobs"),
   alternates: { canonical: `${site.url}/jobs/` },
 };
 

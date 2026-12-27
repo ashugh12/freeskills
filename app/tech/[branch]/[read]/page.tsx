@@ -3,6 +3,7 @@ import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
 import { libraries } from "@/lib/reads";
 import { tile } from "@/lib/branch-tiles";
+import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ branch: string; read: string }> };
@@ -10,7 +11,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => Object.entries(libraries).flatMap(([branch, l]) => l.reads.map((r) => ({ branch, read: r.slug })));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch, read } = await params, it = libraries[branch].reads.find((x) => x.slug === read)!;
-  return { title: `${it.title}: ${branch}, explained simply`, description: `${it.hook} ${it.what}`.slice(0, 158), alternates: { canonical: `${site.url}/tech/${branch}/${it.slug}/` } };
+  return { title: `${it.title}: ${branch}, explained simply`, description: `${it.hook} ${it.what}`.slice(0, 158), ...shareCard(branch), alternates: { canonical: `${site.url}/tech/${branch}/${it.slug}/` } };
 }
 
 export default async function ReadPage({ params }: Props) {

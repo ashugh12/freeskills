@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { branches } from "@/content/branches";
+import { fields } from "@/content/fields";
+import { packs } from "@/content/people/humanities";
+import { subjects } from "@/content/people/subjects";
+import { skills } from "@/content/skills";
+import { site } from "@/lib/site";
+
+/** The picture that X, WhatsApp and LinkedIn show for a link: one name, one short line. */
+type Card = { name: string; line: string };
+const first = (s: string) => s.split(/(?<=\.)\s/)[0].replace(/\.$/, "");
+export const cards: Record<string, Card> = {
+  home: { name: "Learn new skills", line: "Free. No login" },
+  learn: { name: "What should you learn next?", line: "Four questions, one short plan" },
+  skills: { name: "Pick one skill", line: "Then go step by step, for free" },
+  jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
+  ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),
+  ...Object.fromEntries(fields.map((f) => [`field-${f.id}`, { name: f.name, line: { humanities: "Study people and ideas with AI", business: "Test AI on everyday office work", tech: "Test AI on code and systems" }[f.id as string] ?? first(f.line) }])),
+  ...Object.fromEntries(subjects.map((s) => [`hu-${s.id}`, { name: s.name, line: packs.find((p) => p.id === s.id)!.line }])),
+};
+/** Goes into the metadata of a page. Pages without a card of their own show the one for the home page. */
+export const shareCard = (id: string): Pick<Metadata, "openGraph" | "twitter"> => {
+  const c = cards[id], images = [{ url: `${site.url}/share/${id}.png`, width: 1200, height: 630, alt: `${c.name}. ${c.line}.` }];
+  return { openGraph: { siteName: site.name, type: "website", images }, twitter: { card: "summary_large_image", images } };
+};

@@ -13,6 +13,7 @@ import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
 import { platforms } from "@/content/platforms";
 import { isEngineering, tracks } from "@/content/tracks";
+import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 import { fieldSteps } from "@/lib/steps";
 
@@ -23,7 +24,7 @@ export const generateStaticParams = () => fields.map(({ id }) => ({ field: id })
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { field } = await params;
   const f = fields.find((x) => x.id === field)!;
-  return { title: `AI training for ${f.name.toLowerCase()}`, description: `${f.line} A map from your first exercise to real roles.`, alternates: { canonical: `${site.url}/fields/${f.id}/` } };
+  return { title: `AI training for ${f.name.toLowerCase()}`, description: `${f.line} A map from your first exercise to real roles.`, ...shareCard(`field-${f.id}`), alternates: { canonical: `${site.url}/fields/${f.id}/` } };
 }
 
 export default async function FieldPage({ params }: Props) {

@@ -10,14 +10,14 @@ import { AskLang, Foot, Menu, Skip } from "@/components/Shell";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
 import { Mark } from "@/components/Mark";
+import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
   title: { default: "FreeSkills: learn new skills free, with no login", template: "%s | FreeSkills" },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website" },
-  twitter: { card: "summary_large_image" },
+  ...shareCard("home"),
 };
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 

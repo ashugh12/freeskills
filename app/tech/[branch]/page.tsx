@@ -15,6 +15,7 @@ import { branches, branchesTested, stepId, stepNames } from "@/content/branches"
 import { skill, skills } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
 import { languages } from "@/lib/lang";
+import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ branch: string }> };
@@ -24,8 +25,8 @@ export const generateStaticParams = () => [...skills, ...branches].map(({ slug }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
   const alternates = languages(site.url, `/tech/${slug}/`);
-  if (k) return { title: `Become ${/^[aeiouAEI]|^RL/.test(k.name) ? "an" : "a"} ${k.name[1] === k.name[1].toUpperCase() ? k.name : k.name.toLowerCase()}, free`, description: `${k.line} Foundations, tools, a project, hackathons, jobs, certificates, people to follow and daily practice.`, alternates };
-  return { title: `Learn ${b.name === b.name.toUpperCase() || b.slug === "ai" ? b.name : b.name.toLowerCase()} for free`, description: `${b.line} Five trusted sources in order: ${b.steps.map((s) => s.title).join(", ")}.`, alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
+  if (k) return { title: `Become ${/^[aeiouAEI]|^RL/.test(k.name) ? "an" : "a"} ${k.name[1] === k.name[1].toUpperCase() ? k.name : k.name.toLowerCase()}, free`, description: `${k.line} Foundations, tools, a project, hackathons, jobs, certificates, people to follow and daily practice.`, ...shareCard(slug), alternates };
+  return { title: `Learn ${b.name === b.name.toUpperCase() || b.slug === "ai" ? b.name : b.name.toLowerCase()} for free`, description: `${b.line} Five trusted sources in order: ${b.steps.map((s) => s.title).join(", ")}.`, ...shareCard(slug), alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
 }
 
 export default async function BranchPage({ params }: Props) {
