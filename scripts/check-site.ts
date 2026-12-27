@@ -15,6 +15,7 @@ async function main() {
   } else {
     const there = (p: string) => { const f = join(root, decodeURIComponent(p)); return existsSync(p.endsWith("/") ? join(f, "index.html") : f); };
     for (const p of paths) if (!there(p)) wrong.set(p, "in the sitemap, but not built");
+    for (const f of files(root).filter((x) => x.endsWith(".html"))) { const card = /property="og:image" content="[^"]*?(\/share\/[^"]+)"/.exec(readFileSync(f, "utf8"))?.[1]; if (!card || !existsSync(join(root, card))) wrong.set(f, "has no picture for sharing"); }
     for (const f of files(root).filter((x) => x.endsWith(".html"))) for (const m of readFileSync(f, "utf8").matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g)) { const p = m[1].slice(base.length) || "/"; if (!m[1].startsWith("//") && !there(p)) wrong.set(p, `linked from ${f}`); }
   }
   if (wrong.size) { console.error([...wrong].map(([p, why]) => `${p}: ${why}`).join("\n")); process.exit(1); }
