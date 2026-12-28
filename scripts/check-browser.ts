@@ -1,23 +1,15 @@
 /** Opens the built site in a real browser, on a laptop and a phone. A page fails if a script breaks, a file is missing, the heading is gone or it slides sideways. */
-import { createServer } from "node:http";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
-import type { AddressInfo } from "node:net";
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { chromium } from "playwright";
+import { serveOut } from "./serve-out";
 
-const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".wasm": "application/wasm", ".md": "text/markdown", ".txt": "text/plain" };
 const some = (dir: string, n: number) => readdirSync(join("out", dir)).filter((x) => statSync(join("out", dir, x)).isDirectory()).slice(0, n).map((x) => `/${dir}/${x}/`);
 const pages = [...new Set(["/", "/learn/", "/tech/", "/connect/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", "/earn/", "/about/", "/repos/", "/platforms/", "/fields/humanities/", "/fields/humanities/psychology/", "/tech/backend/words/", "/hi/tech/frontend/", "/ja/", ...some("tech", 99), ...some("roles", 2), ...some("repos", 2)])];
 const bad: string[] = [];
 
 async function main() {
-  const server = createServer((q, r) => {
-    const p = decodeURIComponent((q.url ?? "/").split("?")[0]), f = join("out", p.endsWith("/") ? `${p}index.html` : p);
-    if (!existsSync(f) || statSync(f).isDirectory()) { r.statusCode = 404; r.end(); return; }
-    r.setHeader("content-type", types[extname(f)] ?? "application/octet-stream"); r.end(readFileSync(f));
-  });
-  await new Promise<void>((go) => server.listen(0, "127.0.0.1", go));
-  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const { server, at } = await serveOut();
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   for (const [name, width, height] of [["laptop", 1280, 860], ["phone", 390, 844]] as const) {
     const context = await browser.newContext({ viewport: { width, height }, locale: "en-GB" });

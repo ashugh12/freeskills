@@ -1,19 +1,16 @@
 /** Uses the helper the way an AI app does, against the site in out/: every tool, every skill, and a few wrong questions. */
-import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AddressInfo } from "node:net";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { serveOut } from "./serve-out";
 import type { Index, JobRow, LessonRow } from "../mcp/types";
 
 const file = <T,>(f: string) => JSON.parse(readFileSync(`out/data/${f}`, "utf8")) as T, bad: string[] = [];
 async function main() {
-  const site = createServer((q, r) => { const f = join("out", decodeURIComponent((q.url ?? "/").split("?")[0])); if (existsSync(f)) r.end(readFileSync(f)); else { r.statusCode = 404; r.end(); } });
-  await new Promise<void>((go) => site.listen(0, "127.0.0.1", go));
-  const at = `http://127.0.0.1:${(site.address() as AddressInfo).port}`, dir = mkdtempSync(join(tmpdir(), "try-"));
+  const { server: site, at } = await serveOut(), dir = mkdtempSync(join(tmpdir(), "try-"));
   execFileSync("tar", ["xzf", join(process.cwd(), "out/freeskills-mcp.tgz"), "-C", dir]);
   const client = new Client({ name: "check", version: "1" });
   await client.connect(new StdioClientTransport({ command: "node", args: [join(dir, "package/index.mjs")], env: { ...process.env as Record<string, string>, FREESKILLS_SITE: at } }));

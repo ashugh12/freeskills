@@ -34,12 +34,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: No known serious holes in the packages that visitors use
         run: npm audit --omit=dev --audit-level=high
-      - name: A pull request must not add a package with a known serious hole
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
-          fail-on-scopes: runtime
   harbor:
     runs-on: ubuntu-latest
     steps:
