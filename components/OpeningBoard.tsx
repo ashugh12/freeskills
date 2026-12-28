@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { liveSearch } from "@/components/JobBoard";
+import { liveSearch } from "@/lib/live-search";
 import { OpeningCard } from "@/components/OpeningCard";
 import type { Opening } from "@/content/openings";
 

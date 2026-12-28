@@ -6,6 +6,6 @@ export const OpeningCard = ({ j }: { j: Opening }) => (
   <li>
     <span className="logo-plate" aria-hidden="true"><b>{j.company[0].toUpperCase()}</b></span>
     <div><h4><a href={j.url} target="_blank" rel="noopener noreferrer">{j.title}<span className="sr-only"> (opens in a new tab)</span></a></h4><p>{j.company}</p><p className="job-needs">{j.place || "Place not named"}{j.more > 0 && ` and ${j.more} more`}</p></div>
-    <p className="job-pay">{j.pay ? <b className="job-range">{j.pay}</b> : j.posted && <>Posted<b className="job-range">{day(j.posted)}</b></>}</p>
+    <p className="job-pay">{j.pay ? <b className="job-range">{j.pay}</b> : j.posted && <>Posted{" "}<b className="job-range">{day(j.posted)}</b></>}</p>
   </li>
 );

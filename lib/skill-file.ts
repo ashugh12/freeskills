@@ -1,5 +1,6 @@
 import { blanks as frontBlanks, steps as frontSteps } from "@/content/frontend/build";
 import { blanks as backBlanks, steps as backSteps } from "@/content/backend/build";
+import { interview, ladder } from "@/content/backend/practice";
 import { deeps } from "@/content/deep";
 import { blanksOf, stepsOf } from "@/content/deep/tools";
 import { notes } from "@/content/foundation-notes";
@@ -184,7 +185,7 @@ Work through these stages in order. Stop after each one and ask its check questi
 
 ${m.steps.map((s, i) => `### ${i + 1}. ${s.title}\n${fill(s.prompt, word)}\n\nCheck: ${s.check}`).join("\n\n")}
 
-## Open source to add to
+${slug === "backend" ? `## Small projects first\n\n${ladder.map((x, i) => `${i + 1}. ${x.title} (${x.url}), about ${x.days}. Learn: ${x.learn.join("; ")}. Done when: ${x.done}.`).join("\n")}\n\n## Interview questions\n\nAsk one at a time. Wait for the answer, then compare it with the points.\n\n${interview.map((x) => `- ${x.q}\n  A good answer has: ${x.good.join("; ")}. Then ask: ${x.more}`).join("\n")}\n\nPractise SQL in the browser: ${site.url}/tech/backend/#ideas\n\n` : ""}## Open source to add to
 
 ${give[slug].map((g) => `- ${g.name} (https://github.com/${g.repo}): ${g.what}. ${g.first}.`).join("\n")}
 
