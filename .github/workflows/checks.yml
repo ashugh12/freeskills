@@ -1,7 +1,14 @@
 name: Checks
-on: [push, pull_request]
+# Runs on every push and pull request. Nothing reaches the live site without passing the same checks.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   site:
     runs-on: ubuntu-latest
@@ -17,11 +24,22 @@ jobs:
         env:
           SHOW: 1
       - run: npm run build
-      - run: npm run check
-      # The helper for AI apps must answer for every skill.
-      - run: npm run check:mcp
-      - run: npm run check:site
+      - run: npx playwright install --with-deps chromium
+      # Types and content, links inside the site, the helper for AI apps, then real pages in a browser.
+      - run: npm run check:all
       - run: python3 scripts/catalog.py --check
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No known serious holes in the packages that visitors use
+        run: npm audit --omit=dev --audit-level=high
+      - name: A pull request must not add a package with a known serious hole
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime
   harbor:
     runs-on: ubuntu-latest
     steps:
