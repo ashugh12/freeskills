@@ -1,0 +1,27 @@
+name: Try a failed publish again
+# GitHub's own services sometimes do not answer. A publish gets three tries, a few minutes apart. After that the owner is told.
+on:
+  workflow_run:
+    workflows: [Publish website]
+    types: [completed]
+permissions:
+  actions: write
+  issues: write
+jobs:
+  again:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+      TRY: ${{ github.event.workflow_run.run_attempt }}
+      PAGE: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - name: Wait, then try again
+        if: github.event.workflow_run.run_attempt < 3
+        run: sleep $((TRY * 120)) && gh run rerun "$RUN"
+      - name: Tell the owner after three tries
+        if: github.event.workflow_run.run_attempt >= 3
+        run: |
+          [ -n "$(gh issue list --state open --search '"The site could not be published" in:title' --json number --jq '.[0].number // empty')" ] || gh issue create --title "The site could not be published" --body "It failed three times. The last version that worked is still online. What went wrong: $PAGE"
