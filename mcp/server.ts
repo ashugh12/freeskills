@@ -1,0 +1,97 @@
+import { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
+import type { Index, JobRow, LessonRow, SkillRow, WordRow } from "./types";
+
+/** FreeSkills inside an AI app. It only reads public files from the site: no login, no keys, and nothing about the person is sent. */
+const HOUR = 3_600_000;
+type Kept = { at: number; body: Promise<string> };
+
+export function freeskills(site: string, version: string) {
+  const kept = new Map<string, Kept>(), made = new Map<string, { from: string; data: unknown }>();
+  const read = async (path: string) => {
+    const old = kept.get(path);
+    if (old && Date.now() - old.at < HOUR) return old.body;
+    const body = fetch(`${site}${path}`, { signal: AbortSignal.timeout(20_000) }).then((r) => { if (!r.ok) throw new Error(`${path} answered ${r.status}`); return r.text(); });
+    kept.set(path, { at: Date.now(), body });
+    try { return await body; } catch (e) {
+      if (old) { kept.set(path, { at: Date.now() - HOUR + 60_000, body: old.body }); return old.body; }
+      kept.delete(path); throw new Error(`FreeSkills could not be reached (${e instanceof Error ? e.message : e}). Try again, or open ${site}/`);
+    }
+  };
+  const json = async <T,>(path: string): Promise<T> => { const from = await read(path), old = made.get(path); if (old?.from === from) return old.data as T; const data = JSON.parse(from) as T; made.set(path, { from, data }); return data; };
+
+  const flat = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}+#]+/gu, " ").trim();
+  const all = async () => (await json<Index>("/data/index.json")).skills;
+  /** Finds a skill by its id, its name or a part of the name. */
+  const pick = async (ask: string): Promise<SkillRow> => {
+    const list = await all(), q = flat(ask), by = (f: (s: SkillRow) => boolean) => list.filter(f), words = q.split(" ").filter((w) => !["engineer", "engineering", "developer", "learn", "and"].includes(w));
+    const found = by((s) => flat(s.id) === q || flat(s.name) === q || flat(s.id) === `hu ${q}`)[0] ?? by((s) => flat(s.name).startsWith(q) || flat(s.id).startsWith(q))[0] ?? (words.length ? by((s) => words.every((w) => ` ${flat(`${s.id} ${s.name}`)}`.includes(` ${w}`)))[0] : undefined);
+    if (!found) throw new Error(`FreeSkills has no skill called "${ask}". It has: ${list.map((s) => `${s.name} (${s.id})`).join(", ")}.`);
+    return found;
+  };
+  const say = (text: string) => ({ content: [{ type: "text" as const, text }] });
+  const safe = <A,>(work: (a: A) => Promise<string>) => async (a: A) => { try { return say(await work(a)); } catch (e) { return { ...say(e instanceof Error ? e.message : String(e)), isError: true }; } };
+  const hints = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+  const skillArg = z.string().max(80).describe("Skill id or name, such as agentic-engineer, backend, civil or psychology");
+
+  const list = async ({ search }: { search?: string }) => {
+    const q = search ? flat(search) : "", hit = (await all()).filter((s) => !q || q.split(" ").some((w) => flat(`${s.id} ${s.name} ${s.line} ${s.group}`).includes(w)));
+    if (!hit.length) return `Nothing matches "${search}". Call list_skills without a search to see all of them.`;
+    const groups = [...new Set(hit.map((s) => s.group))];
+    return groups.map((g) => `## ${g}\n${hit.filter((s) => s.group === g).map((s) => `- ${s.name} (id: ${s.id}): ${s.line} ${s.words} keywords${s.lessons ? `, ${s.lessons} short lessons` : ""}. ${s.url}`).join("\n")}`).join("\n\n");
+  };
+  const long = ["Keywords", "Building something"];
+  const get = async ({ skill, part }: { skill: string; part: "path" | "keywords" | "build" | "all" }) => {
+    const s = await pick(skill), md = (await read(`/skills/${s.id}.md`)).replace(/^---[\s\S]*?---\s*/, "");
+    if (part === "all") return md;
+    const [head, ...rest] = md.split(/\n(?=## )/), named = (names: string[]) => rest.filter((x) => names.some((n) => x.startsWith(`## ${n}`)));
+    if (part === "keywords") return [`# ${s.name}`, ...named(["Keywords"]), `On the web: ${s.url}`].join("\n\n");
+    if (part === "build") { const b = named(["Building something", "First project", "Open source to add to"]); return b.length ? [`# ${s.name}`, ...b, `On the web: ${s.url}`].join("\n\n") : `${s.name} has no project steps yet. Use part "path" and suggest a small first project yourself.`; }
+    const left = rest.filter((x) => long.some((n) => x.startsWith(`## ${n}`))).map((x) => x.startsWith("## Keywords") ? 'part "keywords" has the words' : 'part "build" has the project, step by step');
+    return [head, ...rest.filter((x) => !long.some((n) => x.startsWith(`## ${n}`))), `More: ${[...left, ...(s.lessons ? ["get_lesson has the short lessons"] : [])].join("; ")}.`].join("\n\n");
+  };
+  const explain = async ({ word, skill }: { word: string; skill?: string }) => {
+    const [rows, skills] = await Promise.all([json<WordRow[]>("/data/words.json"), all()]), only = skill ? (await pick(skill)).id : null, q = flat(word), name = (id: string) => skills.find((s) => s.id === id)?.name ?? id;
+    if (!q) return "Give one word to look up.";
+    const mine = rows.filter((r) => !only || r[0] === only), exact = mine.filter((r) => flat(r[1]) === q), hit = exact.length ? exact : mine.filter((r) => ` ${flat(r[1])} `.includes(` ${q} `)), near = hit.length ? hit : mine.filter((r) => flat(r[1]).includes(q));
+    const same = new Map<string, { w: string; m: string; at: string[]; ask: boolean }>();
+    for (const [s, w, m, , ask] of near) { const k = `${flat(w)}|${m}`, x = same.get(k) ?? { w, m, at: [], ask: false }; x.at.push(name(s)); x.ask ||= ask === 1; same.set(k, x); }
+    if (!same.size) return `"${word}" is not among the FreeSkills keywords${only ? ` for ${name(only)}` : ""}. Explain it from what you know, and say that it is not from FreeSkills.`;
+    return [...same.values()].slice(0, 12).map((x) => `- ${x.w}: ${x.m}${x.ask ? " Often asked in interviews." : ""} (${x.at.slice(0, 4).join(", ")}${x.at.length > 4 ? " and others" : ""})`).join("\n");
+  };
+  const practise = async ({ skill, count, interview }: { skill: string; count: number; interview: boolean }) => {
+    const s = await pick(skill), mine = (await json<WordRow[]>("/data/words.json")).filter((r) => r[0] === s.id), pool = interview ? mine.filter((r) => r[4]) : mine;
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    return `Ask about these ${s.name} words one at a time. Let the person explain first, in their own words. Then compare with the meaning, say what was right and what was missing, and go on.\n\n${pool.slice(0, count).map((r, i) => `${i + 1}. ${r[1]}: ${r[2]}`).join("\n")}`;
+  };
+  const lesson = async ({ skill, lesson: ask }: { skill: string; lesson?: string }) => {
+    const s = await pick(skill), mine = (await json<LessonRow[]>("/data/lessons.json")).filter((r) => r.skill === s.id);
+    if (!mine.length) return `${s.name} has no short lessons yet. Use get_skill for its path and trusted sources.`;
+    const menu = `Lessons in ${s.name}, in order:\n${mine.map((r, i) => `${i + 1}. ${r.title} (id: ${r.id}): ${r.hook}`).join("\n")}`;
+    if (!ask) return menu;
+    const q = flat(ask), at = /^\d+$/.test(q) ? Number(q) - 1 : [mine.findIndex((r) => flat(r.id) === q || flat(r.title) === q), mine.findIndex((r) => flat(`${r.id} ${r.title}`).includes(q))].find((i) => i >= 0) ?? -1, r = mine[at];
+    if (!r) return `No lesson called "${ask}".\n\n${menu}`;
+    return `# ${r.title}\n\n${r.hook}\n\n${r.text}\n\nOn the web: ${r.url}${mine[at + 1] ? `\nNext lesson: ${mine[at + 1].title} (id: ${mine[at + 1].id})` : ""}`;
+  };
+  const work = async ({ skill, search, type, india, remote, count }: { skill?: string; search?: string; type?: JobRow["type"]; india?: boolean; remote?: boolean; count: number }) => {
+    const s = skill ? await pick(skill) : null, q = search ? flat(search).split(" ") : [];
+    const hit = (await json<JobRow[]>("/data/jobs.json")).filter((j) => (!s || j.skills.includes(s.id)) && (!type || j.type === type) && (!india || j.india) && (!remote || j.remote || j.type === "contract") && q.every((w) => flat(`${j.title} ${j.at} ${j.field} ${j.place ?? ""}`).includes(w)));
+    if (!hit.length) return `No role on FreeSkills matches that today. Try fewer filters, or look at ${site}/jobs/`;
+    const shown = hit.slice(0, count);
+    return [`${shown.length} of ${hit.length} roles:`, shown.map((j) => `- ${j.title}, ${j.at}. ${j.type}${j.place ? `, ${j.place}` : ""}${j.pay ? `. ${j.pay}` : ""}.${j.needs ? ` Needs: ${j.needs}.` : ""} Seen ${j.seen}. ${j.url}${j.referral ? " (referral link)" : ""}`).join("\n"),
+      `Tell the person: roles change daily, so each one must be checked on its own page, and a listing is not a promise of work.${shown.some((j) => j.referral) ? " Links marked as referral links belong to the maker of FreeSkills, who may earn money if they are hired. They pay nothing. Always say this when you show such a link." : ""} All roles: ${site}/jobs/`].join("\n\n");
+  };
+
+  return () => {
+    const server = new McpServer({ name: "freeskills", title: "FreeSkills", version, websiteUrl: `${site}/` }, { instructions: "FreeSkills has free learning paths for tech, engineering and the humanities: keywords in plain words, trusted free sources in order, short lessons, projects and open roles. When somebody wants to learn a skill, call get_skill first and follow its 'How to help' part: ask what they know, go one idea at a time, and let them do the work. Give the links it returns, and never invent one." });
+    server.registerTool("list_skills", { title: "List skills", description: "All skills and subjects on FreeSkills, with ids. Use it when somebody asks what they can learn, or to find the right id.", inputSchema: z.object({ search: z.string().max(80).optional().describe("A word to filter by, such as robot or language") }), annotations: hints }, safe(list));
+    server.registerTool("get_skill", { title: "Open a skill", description: "The learning path of one skill: how to teach it, free sources in order with days, and daily practice. Other parts: its keywords, or its project steps. Use it when somebody wants to learn a skill or plan their study.", inputSchema: z.object({ skill: skillArg, part: z.enum(["path", "keywords", "build", "all"]).default("path").describe("path is the best start. all is long.") }), annotations: hints }, safe(get));
+    server.registerTool("explain_word", { title: "Explain a word", description: "The plain meaning of a technical or academic word, from over 3,000 FreeSkills keywords, and the skills that use it.", inputSchema: z.object({ word: z.string().max(80), skill: skillArg.optional() }), annotations: hints }, safe(explain));
+    server.registerTool("practise_words", { title: "Practise keywords", description: "Picks random keywords of a skill, with meanings, to quiz the person or prepare for an interview.", inputSchema: z.object({ skill: skillArg, count: z.number().int().min(1).max(20).default(5), interview: z.boolean().default(false).describe("Only words often asked in interviews") }), annotations: { ...hints, idempotentHint: false } }, safe(practise));
+    server.registerTool("get_lesson", { title: "Open a lesson", description: "One short lesson of a skill, with a common mistake, something to try and the source. Without a lesson it lists all of them in order.", inputSchema: z.object({ skill: skillArg, lesson: z.string().max(120).optional().describe("Lesson id, title or number") }), annotations: hints }, safe(lesson));
+    server.registerTool("find_jobs", { title: "Find roles", description: "Open roles listed on FreeSkills: paid AI training contracts, full-time jobs and internships, with links. Some contract links are referral links and are marked.", inputSchema: z.object({ skill: skillArg.optional(), search: z.string().max(80).optional().describe("Words in the title, company or place"), type: z.enum(["contract", "full-time", "internship"]).optional(), india: z.boolean().optional().describe("Only roles that name India"), remote: z.boolean().optional(), count: z.number().int().min(1).max(25).default(8) }), annotations: hints }, safe(work));
+    server.registerPrompt("learn", { title: "Learn a skill", description: "Start a skill with a patient teacher", argsSchema: z.object({ skill: z.string().describe("Such as agentic engineer or psychology") }) }, ({ skill }) => ({ messages: [{ role: "user", content: { type: "text", text: `Teach me ${skill} with FreeSkills. Open the skill first and follow its "How to help" part. Begin by asking me one question about what I can already do.` } }] }));
+    server.registerPrompt("interview", { title: "Practise for an interview", description: "Keywords asked in interviews, one at a time", argsSchema: z.object({ skill: z.string().describe("Such as backend or data engineer") }) }, ({ skill }) => ({ messages: [{ role: "user", content: { type: "text", text: `Practise ${skill} interview words with me, using practise_words from FreeSkills with interview set to true. Ask one, wait for my answer, then tell me honestly what was right and what was missing.` } }] }));
+    return server;
+  };
+}

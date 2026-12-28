@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Connect } from "@/components/Connect";
+import { CopyBox } from "@/components/CopyBox";
+import Link from "@/components/Go";
+import { Qube } from "@/components/Qube";
+import { shareCard } from "@/lib/share";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Use FreeSkills in Claude, Codex and Gemini",
+  description: "Add FreeSkills to your AI app and learn any skill in the chat: the path, 3,000 keywords, short lessons and open roles. Free, no login and no key.",
+  ...shareCard("connect"),
+  alternates: { canonical: `${site.url}/connect/` },
+};
+const asks: [string, string][] = [
+  ["Start a skill", "Teach me agentic engineering with FreeSkills. I am a beginner."],
+  ["Get ready for an interview", "Practise five backend interview words with me, using FreeSkills."],
+  ["Understand a word", "What is a context window? Use FreeSkills."],
+  ["Look for work", "Find internships on FreeSkills that fit a data engineer."],
+];
+
+export default function ConnectPage() {
+  return (
+    <div className="connect wrap">
+      <header><Qube size={110} mood="happy" /><h1>FreeSkills in your AI app</h1><p className="lead">Add it once. Then learn any skill in the chat.</p></header>
+      <Connect url={`${site.url}/freeskills-mcp.tgz`} file={`${site.basePath}/freeskills.mcpb`} />
+      <section><h2>Then ask</h2><div className="connect-asks">{asks.map(([a, b]) => <CopyBox key={a} label={a} text={b} />)}</div></section>
+      <section className="about-more">
+        <h2>Good to know</h2>
+        <details name="connect"><summary>I use a phone, or ChatGPT in the browser</summary><p>These apps cannot run the helper yet. Open <Link href="/tech/">a skill</Link>, press Copy this skill and paste it in your chat. It works in every app.</p></details>
+        <details name="connect"><summary>What does it do on my computer?</summary><p>It is a small open source program. It reads public pages from this site and gives them to your AI app. It does not open your files, and it sends nothing about you. The question itself goes to the AI app you use, as always. <a href={`${site.repo}/tree/main/mcp`} target="_blank" rel="noopener noreferrer">Read the code</a></p></details>
+        <details name="connect"><summary>Do I have to update it?</summary><p>No. It reads the site each time, so new skills and roles appear by themselves.</p></details>
+        <details name="connect"><summary>Does it show referral links?</summary><p>Only when you ask for contract roles, and each one is marked. If you are hired, I may earn some money. You pay nothing.</p></details>
+      </section>
+    </div>
+  );
+}

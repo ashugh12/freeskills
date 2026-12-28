@@ -18,6 +18,8 @@ jobs:
           SHOW: 1
       - run: npm run build
       - run: npm run check
+      # The helper for AI apps must answer for every skill.
+      - run: npm run check:mcp
       - run: npm run check:site
       - run: python3 scripts/catalog.py --check
   harbor:

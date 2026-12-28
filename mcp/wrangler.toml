@@ -1,0 +1,9 @@
+# The web address for apps that cannot run the helper themselves. Free on Cloudflare Workers.
+# From this folder: npx wrangler deploy
+name = "freeskills-mcp"
+main = "worker.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[define]
+VERSION = "\"1.0.0\""

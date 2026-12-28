@@ -1,0 +1,11 @@
+{
+  "name": "freeskills-mcp",
+  "version": "1.0.0",
+  "description": "FreeSkills inside your AI app: free learning paths, keywords in plain words, short lessons and open roles. No login, no keys.",
+  "type": "module",
+  "bin": { "freeskills-mcp": "index.mjs" },
+  "files": ["index.mjs", "LICENSES.txt"],
+  "engines": { "node": ">=20" },
+  "homepage": "https://thefreeskills.com/connect/",
+  "repository": { "type": "git", "url": "git+https://github.com/ashugh12/freeskills.git", "directory": "mcp" }
+}
