@@ -19,6 +19,10 @@ The [platforms page](https://thefreeskills.com/platforms/) compares places that 
 
 The engineering roles build on 21 foundation modules, from a first neuron to an agent in production. Progress is saved in your browser.
 
+## Use it in your AI app
+
+FreeSkills works inside Claude, Codex, Gemini CLI and other apps that support MCP. See [thefreeskills.com/connect](https://thefreeskills.com/connect/). The code is in `mcp/`: `server.ts` has the tools, `stdio.ts` runs on a computer and `worker.ts` at a web address.
+
 ## Run it locally
 
 You need Node.js 22.

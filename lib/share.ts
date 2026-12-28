@@ -13,6 +13,7 @@ export const cards: Record<string, Card> = {
   home: { name: "Learn new skills", line: "Free. No login" },
   learn: { name: "What should you learn next?", line: "Four questions, one short plan" },
   skills: { name: "Pick one skill", line: "Then go step by step, for free" },
+  connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),
   ...Object.fromEntries(fields.map((f) => [`field-${f.id}`, { name: f.name, line: { humanities: "Study people and ideas with AI", business: "Test AI on everyday office work", tech: "Test AI on code and systems" }[f.id as string] ?? first(f.line) }])),
