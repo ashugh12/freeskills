@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every night, also when nothing changed, so that the open jobs are never older than a day.
+  schedule:
+    - cron: '47 19 * * *'
 permissions:
   contents: read
   pages: write
