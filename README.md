@@ -56,9 +56,12 @@ Open http://localhost:3000.
 
 ## Check your changes
 
+Small fixes go to `main`. Everything else goes to `develop`, which is tested and published at midnight in India. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```sh
 npm run build
-npm run check
+npx playwright install chromium
+npm run check:all
 pip install -r requirements.txt
 python3 content/code/01-introduction-to-deep-learning.py
 ```
