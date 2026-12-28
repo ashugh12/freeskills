@@ -11,3 +11,5 @@ next-env.d.ts
 
 mcp/dist/
 public/sql/
+# Written by "next dev" on your own computer
+AGENTS.md
