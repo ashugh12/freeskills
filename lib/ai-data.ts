@@ -3,9 +3,11 @@ import { jobs, jobSources } from "@/content/jobs";
 import { openings, openingsRead } from "@/content/openings";
 import { packs } from "@/content/people/humanities";
 import { subjects } from "@/content/people/subjects";
+import { pickOf, pickReads, picks } from "@/content/picks";
 import { platforms, roleLink } from "@/content/platforms";
 import { skills } from "@/content/skills";
 import type { Read } from "@/content/frontend/types";
+import { homeOf } from "@/lib/home-of";
 import { libraries } from "@/lib/reads";
 import { site } from "@/lib/site";
 import { studyWords } from "@/lib/study-words";
@@ -15,13 +17,14 @@ import type { Index, JobRow, LessonRow, WordRow } from "@/mcp/types";
 /** What AI apps read from FreeSkills. Plain files, made while the site is built, so they always match the pages. */
 const human = "/fields/humanities/";
 const all = [
+  ...picks.map((p) => ({ id: p.id, name: p.name, line: p.card, group: p.kind === "hot" ? "Hot pick" : "Underdog skill", url: `${site.url}/picks/${p.id}/` })),
   ...skills.map((k) => ({ id: k.slug, name: k.name, line: k.line, group: "Tech jobs", url: `${site.url}/tech/${k.slug}/` })),
   ...branches.map((b) => ({ id: b.slug, name: b.name, line: b.line, group: b.group, url: `${site.url}/tech/${b.slug}/` })),
   ...subjects.map((s) => ({ id: `hu-${s.id}`, name: s.name, line: s.lead, group: "Humanities, with AI", url: `${site.url}${human}${s.id}/` })),
 ];
 const text = (r: Read) => [r.what, r.points.map((p, i) => `${i + 1}. ${p}`).join("\n"), r.words?.map(([w, m]) => `- ${w}: ${m}`).join("\n"), r.copy && `${r.copy.label}:\n${r.copy.text}`, r.mistake && `Common mistake: ${r.mistake}`, r.tryIt && `Try it now: ${r.tryIt}`, r.links && `Go to the source: ${r.links.map(([t, u]) => `${t} (${u})`).join("; ")}`].filter(Boolean).join("\n\n");
-const readsOf = (id: string): Read[] => (id.startsWith("hu-") ? packs.find((p) => p.id === id.slice(3))!.reads : libraries[id]?.reads ?? []);
-const row = (skill: string, r: Read): LessonRow => ({ skill, id: r.slug, title: r.title, hook: r.hook, url: `${site.url}${skill.startsWith("hu-") ? human : `/tech/${skill}/`}${r.slug}/`, text: text(r) });
+const readsOf = (id: string): Read[] => (pickOf(id) ? pickReads(pickOf(id)!) : id.startsWith("hu-") ? packs.find((p) => p.id === id.slice(3))!.reads : libraries[id]?.reads ?? []);
+const row = (skill: string, r: Read): LessonRow => ({ skill, id: r.slug, title: r.title, hook: r.hook, url: `${site.url}${skill.startsWith("hu-") ? human : homeOf(skill)}${r.slug}/`, text: text(r) });
 
 export const files: Record<string, () => unknown> = {
   "index.json": (): Index => ({ skills: all.map((s) => ({ ...s, words: (s.id.startsWith("hu-") ? studyWords(s.id.slice(3)) : wordsOf(s.id)).length, lessons: readsOf(s.id).length })) }),

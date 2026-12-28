@@ -31,6 +31,8 @@ const texts: Record<string, () => Promise<{ reads: Read[] }>> = {
   "security": () => import("@/content/deep/security").then(from),
   "quant": () => import("@/content/deep/quant").then(from),
   "embedded": () => import("@/content/deep/embedded").then(from),
+  "forward-deployed-engineer": () => import("@/content/picks/forward-deployed").then((m) => ({ reads: m.forwardDeployed.stages.flatMap((s) => s.reads) })),
+  accessibility: () => import("@/content/picks/accessibility").then((m) => ({ reads: m.accessibility.stages.flatMap((s) => s.reads) })),
   humanities: () => import("@/content/people/humanities"),
 };
 

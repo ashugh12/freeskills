@@ -578,5 +578,9 @@
  "Ask an AI about a festival in your town. Correct it.": "AI से अपने शहर के एक त्योहार के बारे में पूछें। उसकी ग़लतियाँ सुधारें।",
  "Read one page aloud. Mark each place where you stumble.": "एक पन्ना ज़ोर से पढ़ें। जहाँ अटकें, वहाँ निशान लगाएँ।",
  "Describe a cup as if it were found in a thousand years. What would people get wrong?": "एक कप का ऐसे वर्णन करें जैसे वह हज़ार साल बाद मिला हो। लोग क्या ग़लत समझेंगे?",
- "Ask an AI to ask you five questions about something you are studying. Answer without notes.": "AI से कहें कि वह आपके विषय पर आपसे पाँच सवाल पूछे। Notes देखे बिना जवाब दें।"
+ "Ask an AI to ask you five questions about something you are studying. Answer without notes.": "AI से कहें कि वह आपके विषय पर आपसे पाँच सवाल पूछे। Notes देखे बिना जवाब दें।",
+ "Forward deployed engineer": "Forward deployed engineer",
+ "The engineer who sits with the customer until the thing really works.": "वह engineer जो customer के साथ तब तक बैठता है, जब तक चीज़ सच में काम न करे।",
+ "Digital accessibility": "Digital accessibility",
+ "Make websites and apps work for everybody. Nearly all fail, and few people can fix them.": "Websites और apps सबके काम आएँ। लगभग सभी fail होती हैं, और इन्हें ठीक करने वाले बहुत कम हैं।"
 }

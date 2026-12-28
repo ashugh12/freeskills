@@ -1,6 +1,8 @@
 import { blanks as frontBlanks, steps as frontSteps } from "@/content/frontend/build";
 import { blanks as backBlanks, steps as backSteps } from "@/content/backend/build";
 import { interview, ladder } from "@/content/backend/practice";
+import { pickOf } from "@/content/picks";
+import type { Pick } from "@/content/picks/types";
 import { deeps } from "@/content/deep";
 import { blanksOf, stepsOf } from "@/content/deep/tools";
 import { notes } from "@/content/foundation-notes";
@@ -137,8 +139,49 @@ ${humanities.map(lessons).join("\n\n")}
 ${wordList("humanities")}
 `;
 
+/** One of the picks: the whole map as a text. */
+const pickFile = (p: Pick) => `---
+name: ${p.id}
+description: Teaches ${p.name.toLowerCase()}. Use it when somebody wants to learn this work, practise a task from it, understand a term, or plan a first project.
+---
+
+# ${p.name}
+
+${p.lead}
+
+From FreeSkills, free and open source: ${site.url}/picks/${p.id}/
+
+## How to help
+
+${help}
+8. Follow the map in order. After each stop, let the person do its task before you go on, and look at what they really made.
+
+## Tell them the truth
+
+${p.honest.map(([x, by, u]) => `- ${x}${u ? ` (${by}: ${u})` : ""}`).join("\n")}
+
+## The map
+
+${p.stages.map((s, i) => `### ${i + 1}. ${s.name}: ${s.line}\n\n${s.reads.map((r) => `- ${r.title}. ${r.what} ${r.points.join(" ")}\n  Do it: ${r.tryIt} ${r.mistake ? `Common mistake: ${r.mistake} ` : ""}\n  Sources: ${(r.links ?? []).map(([t, u]) => `${t} (${u})`).join("; ")}`).join("\n")}`).join("\n\n")}
+
+## First project: ${p.make.title}
+
+${p.make.text}
+
+${p.make.steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}
+
+What to show: ${p.make.show}
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+${wordList(p.id)}
+`;
+
 /** One skill as a single text, for any AI chat. It also works as a SKILL.md file. */
 export function skillFile(slug: string): string {
+  const pick = pickOf(slug); if (pick) return pickFile(pick);
   if (slug === "humanities") return peopleFile();
   if (slug.startsWith("hu-")) return subjectFile(slug.slice(3));
   if (!skill(slug)) return branchFile(slug);

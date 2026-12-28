@@ -614,5 +614,9 @@
  "Ask an AI about a festival in your town. Correct it.": "自分の町の祭りについてAIに聞き、間違いを直しましょう。",
  "Read one page aloud. Mark each place where you stumble.": "1ページを声に出して読み、つまずいた所に印をつけましょう。",
  "Describe a cup as if it were found in a thousand years. What would people get wrong?": "千年後に発見されたつもりで、カップを1つ説明しましょう。人々は何を誤解するでしょう？",
- "Ask an AI to ask you five questions about something you are studying. Answer without notes.": "勉強中のことについて、AIに5つ質問してもらいましょう。ノートを見ずに答えます。"
+ "Ask an AI to ask you five questions about something you are studying. Answer without notes.": "勉強中のことについて、AIに5つ質問してもらいましょう。ノートを見ずに答えます。",
+ "Forward deployed engineer": "フォワードデプロイドエンジニア",
+ "The engineer who sits with the customer until the thing really works.": "本当に動くまで、お客さまのそばで作るエンジニア。",
+ "Digital accessibility": "デジタルアクセシビリティ",
+ "Make websites and apps work for everybody. Nearly all fail, and few people can fix them.": "サイトやアプリを、だれでも使えるように。ほとんどが不十分で、直せる人はわずかです。"
 }

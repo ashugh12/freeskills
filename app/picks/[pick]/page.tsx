@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Away } from "@/components/Away";
+import { Rooms } from "@/components/FrontendParts";
+import Link from "@/components/Go";
+import { Icon as Picture } from "@/components/Icon";
+import { formatDate } from "@/components/Lesson";
+import { Openings } from "@/components/Openings";
+import { PickMap } from "@/components/PickMap";
+import { Qube } from "@/components/Qube";
+import { QuickPick } from "@/components/Quick";
+import { Reader } from "@/components/Reader";
+import { TakeSkill } from "@/components/TakeSkill";
+import { Words } from "@/components/Words";
+import { pickOf, picks } from "@/content/picks";
+import { an, plain, short, Trail } from "@/lib/seo";
+import { shareCard } from "@/lib/share";
+import { site } from "@/lib/site";
+import { wordsOf } from "@/lib/words";
+
+type Props = { params: Promise<{ pick: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => picks.map((p) => ({ pick: p.id }));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = pickOf((await params).pick)!, n = p.stages.flatMap((s) => s.reads).length;
+  return { title: p.kind === "hot" ? `${p.name} roadmap, free` : `Learn ${plain(p.name)} free, step by step`, description: short(`${p.kind === "hot" ? `How to become ${an(p.name)}` : p.card} ${p.kind === "hot" ? "for free: " : ""}${n} steps with real tasks, ${wordsOf(p.id).length} keywords, checked sources, a project and open jobs.`), ...shareCard(`pick-${p.id}`), alternates: { canonical: `${site.url}/picks/${p.id}/` } };
+}
+const Fact = ({ f: [text, by, url] }: { f: [string, string, string] }) => <li><p>{text}</p>{url && <a href={url} target="_blank" rel="noopener noreferrer">{by}<Away url={url} /></a>}</li>;
+
+export default async function PickPage({ params }: Props) {
+  const p = pickOf((await params).pick)!, words = wordsOf(p.id), other = picks.find((x) => x.id !== p.id);
+  return (
+    <div className="hotmap wrap">
+      <Trail to={[["Learn", "/learn/"], [p.name, `/picks/${p.id}/`]]} />
+      <header className="hotmap-top">
+        <div><p><Link href="/learn/">Learn</Link></p><p className="hotmap-kind">{p.kind === "hot" ? "Hot pick" : "Underdog skill"}</p><h1>{p.name}</h1><p className="lead">{p.lead}</p><p className="fine">Picked and checked {formatDate(p.picked)}. About {p.days} days at two hours a day, our estimate.</p></div>
+        <Qube size={170} mood="happy" />
+      </header>
+      <div className="hotmap-facts">
+        <section aria-labelledby="why"><h2 id="why">Why now</h2><ul>{p.why.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>
+        <section aria-labelledby="honest"><h2 id="honest">The honest part</h2><ul>{p.honest.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>
+      </div>
+      <section className="hotmap-way" aria-labelledby="way"><h2 id="way">The map</h2><PickMap id={p.id} last={p.make.title} stages={p.stages.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /></section>
+      <section className="hotmap-make" id="make" aria-labelledby="make-title"><h2 id="make-title">{p.make.title}</h2><p className="lead">{p.make.text}</p><ol>{p.make.steps.map((x) => <li key={x}>{x}</li>)}</ol><p><b>Show this:</b> {p.make.show}</p></section>
+      <section className="hotmap-more" aria-label="Keywords and work">
+        <Rooms rooms={[
+          { id: "words", name: "Keywords", body: <Words slug={p.id} words={words} /> },
+          { id: "hired", name: "Open jobs", body: <><Openings skill={p.id} word={p.search} note={p.jobs} live={[`${p.search} intern`, p.search]} /><h3 className="sub">Try these titles too</h3><ul className="titles">{p.titles.map((t) => <li key={t}><a href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(t)}`} target="_blank" rel="noopener noreferrer">{t}<Away url="https://www.linkedin.com/" /></a></li>)}</ul></> },
+          { id: "ready", name: "What they ask for", body: <ul className="asks">{p.asks.map((a) => <li key={a}>{a}</li>)}</ul> },
+        ]} />
+      </section>
+      <TakeSkill url={`${site.basePath}/skills/${p.id}.md`} name={p.name} words={words.length} what="the map, the tasks and the sources" />
+      {other && <p className="hotmap-other"><Link href={`/picks/${other.id}/`}><Picture slug={other.id} /><span><small>{other.kind === "hot" ? "Hot pick" : "Underdog skill"}</small><strong>{other.name}</strong>{other.card}</span></Link></p>}
+      <QuickPick p={p} first={p.stages[0].reads[0].links!.map(([t]) => t)} />
+      <Reader skill={p.id} />
+    </div>
+  );
+}
