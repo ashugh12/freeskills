@@ -88,9 +88,22 @@ jobs:
         uses: actions/deploy-pages@v4
       # Then open every page on the live site, as a visitor would.
       - name: Open every page on the live site
+        id: live
         run: sleep 20 && npm run check:site -- live "${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # If the new site does not open properly, the one from before goes back. The run still ends in red, so it is noticed.
+      - name: Pack the last good site
+        if: failure() && steps.deployment.outcome == 'success' && steps.two.outputs.ready == 'yes'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: last-good
+          path: last/out
+      - name: Put the last good site back
+        if: failure() && steps.deployment.outcome == 'success' && steps.two.outputs.ready == 'yes'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: last-good
       - run: rm -rf last && mv keep last
       - name: Remember this site for next time
         uses: actions/cache/save@v4

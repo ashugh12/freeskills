@@ -1,0 +1,27 @@
+name: Code safety
+# GitHub's own scanner looks for unsafe code. Findings are listed under Security, where only the owner sees them.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  schedule:
+    - cron: '41 4 * * 3'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4

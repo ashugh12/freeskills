@@ -1,0 +1,66 @@
+name: Nightly release
+# At midnight in India: puts develop and main together, tests the result, and only then moves it to main and publishes it.
+# Nothing happens if develop has nothing new, or if the file .github/HOLD exists on develop.
+on:
+  schedule:
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Is there anything to release?
+        id: look
+        run: |
+          if ! git rev-parse -q --verify origin/develop > /dev/null; then echo "There is no develop branch." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if git cat-file -e origin/develop:.github/HOLD 2> /dev/null; then echo "On hold: $(git show origin/develop:.github/HOLD | head -c 300)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if git merge-base --is-ancestor origin/develop HEAD || git diff --quiet HEAD origin/develop; then echo "Nothing new on develop." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "from=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          { echo "Going live:"; git log --no-merges --format='- %s' HEAD..origin/develop | head -40; } >> "$GITHUB_STEP_SUMMARY"
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+      - name: Put develop and main together
+        if: steps.look.outputs.go == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff origin/develop -m "Nightly release"
+      - uses: actions/setup-node@v4
+        if: steps.look.outputs.go == 'yes'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Test exactly what will go live
+        if: steps.look.outputs.go == 'yes'
+        run: |
+          npm ci
+          npm audit --omit=dev --audit-level=high
+          npx playwright install --with-deps chromium
+          npm run openings
+          npm run build
+          npm run check:all
+          git checkout -- .
+      # The push fails if main moved while the tests ran. Then nothing is released, and the next run tries again.
+      - name: Move it to main and publish
+        if: steps.look.outputs.go == 'yes'
+        run: |
+          git push origin HEAD:main
+          gh workflow run site.yml --ref main
+      - name: Tell the owner if it did not work
+        if: failure()
+        run: |
+          gh issue list --state open --search '"The nightly release did not go live" in:title' --json number --jq '.[0].number // empty' > open.txt
+          text="Nothing was published, so the site is as it was. What went wrong: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -s open.txt ]; then gh issue comment "$(cat open.txt)" --body "$text"; else gh issue create --title "The nightly release did not go live" --body "$text"; fi

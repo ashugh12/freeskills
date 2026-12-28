@@ -1,0 +1,37 @@
+name: Keep develop up to date
+# After a small fix or a release on main, develop gets it too, so the two never drift apart.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Nightly release]
+    types: [completed]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          git rev-parse -q --verify origin/develop > /dev/null || exit 0
+          git merge-base --is-ancestor HEAD origin/develop && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B develop origin/develop
+          git merge main -m "Bring main into develop"
+          git push origin develop
+      - name: Say so if the same lines were changed in both
+        if: failure()
+        run: |
+          gh issue list --state open --search '"develop needs a hand" in:title' --json number --jq '.[0].number // empty' > open.txt
+          [ -s open.txt ] || gh issue create --title "develop needs a hand to take in main" --body "The same lines were changed on main and on develop. Merge main into develop by hand before the next release. The live site is not affected."
