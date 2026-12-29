@@ -3,6 +3,7 @@ import { notes } from "@/content/foundation-notes";
 import type { Branch } from "@/content/branches";
 import type { Subject } from "@/content/people/subjects";
 import { packs } from "@/content/people/humanities";
+import type { Pick } from "@/content/picks/types";
 import type { Skill } from "@/content/skills";
 import { libraries } from "@/lib/reads";
 import { an, plain } from "@/lib/seo";
@@ -36,6 +37,15 @@ export function QuickBranch({ b }: { b: Branch }) {
   return <Quick root={`/tech/${b.slug}/`} lessons={libraries[b.slug]?.reads ?? []} asks={[
     [`What is ${plain(b.name)} about?`, b.line],
     [`How do I learn ${plain(b.name)} for free?`, `Learn the keywords, then take these in order. ${order(b.steps)}.`],
+  ]} />;
+}
+export function QuickPick({ p, first }: { p: Pick; first: string[] }) {
+  return <Quick root={`/picks/${p.id}/`} lessons={p.stages.flatMap((s) => s.reads)} asks={[
+    [p.kind === "hot" ? `What does ${an(p.name)} do?` : `What is ${plain(p.name)}?`, p.lead],
+    [p.kind === "hot" ? `How do I become ${an(p.name)} for free?` : `How do I learn ${plain(p.name)} for free?`, `Follow the map in order: ${p.stages.map((s, i) => `${i + 1}. ${s.name}`).join(" ")}. Begin with: ${first.join("; ")}. Then do the project: ${plain(p.make.title)}.`],
+    ["How long does it take?", `About ${p.days} days at two hours a day for the whole map and a small project. This is our estimate for somebody who can code a little.`],
+    ["Is it easy to get a job with it?", p.honest.map(([x]) => x).join(" ")],
+    ["What do job posts ask for?", `${p.asks.join("; ")}. Search for these titles: ${p.titles.join(", ")}.`],
   ]} />;
 }
 export function QuickSubject({ s }: { s: Subject }) {

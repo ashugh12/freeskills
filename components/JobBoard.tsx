@@ -1,4 +1,5 @@
 "use client";
+import { liveSearch } from "@/lib/live-search";
 import { LogoNote } from "@/components/CompanyLogo";
 import { JobCard } from "@/components/JobCard";
 import { useEffect, useState } from "react";
@@ -7,13 +8,6 @@ import type { Job } from "@/content/jobs";
 type Named = { id: string; name: string };
 type Topic = Named & { field: string };
 type Place = Named & { seen: string };
-/** Ordinary jobs, not only AI work. Each one opens a live search for the same words. */
-export const liveSearch = (words: string): [string, string][] => [
-  ["LinkedIn", `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(words)}`],
-  ["Indeed", `https://www.indeed.com/jobs?q=${encodeURIComponent(words)}`],
-  ["Naukri, India", `https://www.naukri.com/${encodeURIComponent(words.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-jobs`],
-];
-
 export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fields: Named[]; skills: Topic[]; platforms: Place[] }) {
   const [field, setField] = useState("all");
   const [skill, setSkill] = useState("all");

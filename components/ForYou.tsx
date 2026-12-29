@@ -27,7 +27,14 @@ const faces: Record<string, string> = { tech: "software", business: "business", 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
-export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doors: Pick[]; subjects: { id: string; name: string; line: string }[]; dailies: Record<string, readonly string[]> }) {
+export type Hot = { id: string; name: string; card: string; hot: boolean };
+/** One skill that many people want today, and one that few people know. */
+const HotPicks = ({ picks }: { picks: Hot[] }) => {
+  const say = useSay();
+  return <nav className="hot" aria-label={say("Picked for today")}>{picks.map((p) => <Link key={p.id} href={`/picks/${p.id}/`} data-hot={p.hot}><Picture slug={p.id} /><span><small>{say(p.hot ? "Today's hot pick" : "Underdog skill")}</small><strong>{p.name}</strong><span>{p.card}</span></span></Link>)}</nav>;
+};
+
+export function ForYou({ cards, doors, subjects, dailies, picks }: { picks: Hot[]; cards: Card[]; doors: Pick[]; subjects: { id: string; name: string; line: string }[]; dailies: Record<string, readonly string[]> }) {
   const say = useSay();
   const [answers, setAnswers] = useState<Answers>({});
   const [at, setAt] = useState(0);
@@ -123,6 +130,7 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
           </div>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{say(words[String(answers[q.id])])}</span>)}<Mini icon="edit" only onClick={again}>{say("Change answers")}</Mini></p>
           </header>
+          <HotPicks picks={picks} />
           {mine}{study}
           <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <div className="you-more">
@@ -155,6 +163,7 @@ export function ForYou({ cards, doors, subjects, dailies }: { cards: Card[]; doo
           </div>
           <p className="ask-foot"><span role="status">{say(at ? "{n} still fit you" : "{n} things to explore", { n: left })}</span><Link href="/explore/">{say("I know what I want")}</Link></p>
         </div>
+        <HotPicks picks={picks} />
       </section>
     </>
   );

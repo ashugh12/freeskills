@@ -1,0 +1,122 @@
+# need | The job
+*Forward deployed engineer: An engineer who works inside the customer's team until the product works there.
+*Customer: The company that pays, not always the people who use it.
+*User: The person who does the work with your tool.
+*Stakeholder: Anybody who can help, stop or be hurt by the project.
+Champion: Somebody at the customer who wants you to succeed, and says so in meetings.
+*Engagement: One project with one customer, with a start and an end.
+On site: At the customer's place, not in your own office.
+Remote: From your own place, over the internet.
+Account owner: The person at your company who looks after the contract.
+Vendor: The company that sells. For the customer, that is you.
+# need | The problem
+*Discovery: Finding out how people work now and what really hurts.
+*Pain point: The part of the work that costs time, money or nerves.
+*Scope: What you will do, and what you will not.
+*Outcome: What is different for people at the end, not what you built.
+*Success metric: The number that shows it worked.
+*Baseline: The same number before you began.
+Workflow: The steps from the start of a task to its end.
+Edge case: A rare case that breaks the simple plan.
+Assumption: Something you believe and have not checked.
+Constraint: A limit you cannot change, such as a law or a date.
+*Ambiguity: When nobody can say exactly what is wanted. Normal here.
+*Decomposition: Breaking a vague problem into parts that a team can build.
+# need | The first version
+*Proof of concept: A quick test that the idea can work at all.
+*Pilot: Real use by a small group for a fixed time.
+*MVP: The smallest version that is really useful.
+Demo: Showing the thing itself, not slides about it.
+Milestone: A step with its own date and its own done.
+*Definition of done: What must be true before a step counts as finished.
+Timeline: Which step happens when.
+Trade-off: Giving up one good thing to get another.
+Feedback: What people say, and what they do, when they use it.
+Synthetic data: Made-up data that looks real, for work before you may see the real one.
+# tech | Data
+*SQL: The language for asking a database.
+*ETL: Taking data out, changing its shape and loading it somewhere else.
+Data cleaning: Repairing empty, double and wrong values.
+*Schema: The names and types of the columns.
+Data quality: How far you can trust the values.
+Source of truth: The one system that is right when two disagree.
+*Join key: The value that connects a row here with a row there.
+Duplicate: The same thing saved twice.
+CSV: A table as plain text. The language of all offices.
+Data dictionary: A list that says what each column means.
+*Personal data: Data that points to a person. It needs care and often permission.
+Backfill: Filling in old data after a new system starts.
+Reconciliation: Comparing two systems until the numbers agree.
+# tech | Connections
+*API: The agreed way for programs to ask each other for something.
+*Integration: Making two systems work together.
+*Webhook: They call you when something happens.
+*OAuth: A way to let an app in without giving it your password.
+*SSO: One company login for all tools.
+SAML: An older standard for company login, still everywhere.
+*Role-based access: What you may see depends on your job.
+API key: A secret text that lets a program in.
+Service account: A login for a program, not for a person.
+*Rate limit: How many calls you may make in a period.
+*Retry: Trying again after a failure, with growing waits.
+*Idempotency: Doing it twice has the same effect as once.
+Middleware: Code in the middle that passes and changes messages.
+Legacy system: An old system that still runs the business.
+Connector: A ready piece that links one known tool.
+Sync: Keeping the same data in two places.
+On-premises: On machines in the customer's own building.
+*VPC: A private part of a cloud that only the customer can enter.
+VPN: A safe tunnel into a private network.
+Firewall: The rule about who may connect to whom.
+# tech | AI at work
+*LLM: A model that predicts the next piece of text.
+*Prompt: What you give the model.
+*RAG: Looking up the right passages first, then letting the model answer with them.
+*Agent: A model that chooses its own next steps, using tools.
+*MCP: One common way to offer tools and data to AI apps.
+MCP server: A small program that offers your tools through MCP.
+Sub-agent: A helper that gets one part of a bigger task.
+Agent skill: A folder of instructions that teaches an agent one kind of work.
+*Evals: Tests with right answers that show how good an AI system is.
+*Hallucination: A confident answer that is not true.
+Guardrail: A check that stops bad input or output.
+*Human in the loop: A person approves the risky steps.
+*Prompt injection: Hidden orders in a text that the model reads.
+Trace: The record of each step in one run.
+Token cost: What the model's reading and writing costs.
+Context window: How much the model can see at once.
+Golden set: A fixed set of cases that everybody agreed on.
+Latency: How long one answer takes.
+# build | Going live
+*Production: Where real people use it.
+Staging: A copy of production for the last tests.
+*Rollout: Giving it to more and more people, step by step.
+*Shadow mode: It runs and suggests, but nobody acts on it yet.
+*Rollback: Going back to the version before.
+Feature flag: A switch that turns a part on for some people.
+Change request: The paper a big company needs before anything changes.
+*Security review: The customer's experts check your system before it may run.
+Procurement: The department that buys things, slowly.
+SLA: A promise in the contract about time and quality.
+Uptime: The share of time that it works.
+Monitoring: Watching the numbers, so that you know before they call.
+Incident: Something broke for real people.
+Escalation: Bringing in somebody with more power or knowledge.
+Audit log: Who did what and when, kept safe.
+Compliance: Following the laws and rules of that industry.
+Data residency: The rule about which country the data must stay in.
+# build | Leaving well
+*Adoption: People really use it, week after week.
+*Handoff: Giving the system to the people who will run it.
+*Runbook: What to do when it breaks, step by step.
+Enablement: Teaching their team until they do not need you.
+Named owner: One person on their side who is responsible.
+Hypercare: The first days after the start, when you watch closely.
+Case study: The story of one project, with its numbers.
+Retrospective: A talk about what went well and what did not.
+*Scope creep: Small extra wishes that slowly sink the project.
+*Pushback: Saying no with a reason and another way.
+*Executive summary: The one paragraph a busy boss reads.
+Product feedback: What you learned, brought back to your own company.
+Reusable pattern: A solution you can take to the next customer.
+Technical debt: Quick work that somebody must repair later.

@@ -3,6 +3,7 @@ import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
 import { packs } from "@/content/people/humanities";
 import { subjects } from "@/content/people/subjects";
+import { picks } from "@/content/picks";
 import { skills } from "@/content/skills";
 import { site } from "@/lib/site";
 
@@ -16,6 +17,7 @@ export const cards: Record<string, Card> = {
   connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),
+  ...Object.fromEntries(picks.map((p) => [`pick-${p.id}`, { name: p.name, line: p.kind === "hot" ? "Hot pick. A free map, step by step" : "Underdog skill. A free map" }])),
   ...Object.fromEntries(fields.map((f) => [`field-${f.id}`, { name: f.name, line: { humanities: "Study people and ideas with AI", business: "Test AI on everyday office work", tech: "Test AI on code and systems" }[f.id as string] ?? first(f.line) }])),
   ...Object.fromEntries(subjects.map((s) => [`hu-${s.id}`, { name: s.name, line: packs.find((p) => p.id === s.id)!.line }])),
 };

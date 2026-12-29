@@ -28,9 +28,11 @@ export function note(moved = false) {
 }
 const can = (step: -1 | 1) => { const n = nav(), i = n?.currentEntry?.index; return n && i !== undefined && i >= 0 ? ours(n.entries()[i + step]?.url ?? null) : !!trail.list[trail.at + step]; };
 const watch = (f: () => void) => {
-  const moved = () => note(true), n = nav();
-  listeners.add(f); addEventListener("popstate", moved); n?.addEventListener("currententrychange", f);
-  return () => { listeners.delete(f); removeEventListener("popstate", moved); n?.removeEventListener("currententrychange", f); };
+  // The browser reports a new address while React may still be drawing the page. The arrows wait until it is done.
+  let on = true;
+  const moved = () => note(true), later = () => queueMicrotask(() => { if (on) f(); }), n = nav();
+  listeners.add(f); addEventListener("popstate", moved); n?.addEventListener("currententrychange", later);
+  return () => { on = false; listeners.delete(f); removeEventListener("popstate", moved); n?.removeEventListener("currententrychange", later); };
 };
 export const useCanBack = () => useSyncExternalStore(watch, () => can(-1), () => false);
 export const useCanForward = () => useSyncExternalStore(watch, () => can(1), () => false);
