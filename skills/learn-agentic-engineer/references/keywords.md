@@ -1,0 +1,141 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Agent *: A model that chooses its own next steps, using tools, until the task is done.
+- Agent loop *: Think, act, look at the result, repeat.
+- API key: The secret that lets you call a model.
+- Context window *: How much the model can see at once.
+- Environment: Where the agent acts, such as a folder, a browser or a shop.
+- Environment variable: Where keys live, outside the code.
+- Error handling: What happens when a tool fails.
+- Function calling *: The model answers with a tool name and its inputs, and your code runs it.
+- Goal: What finished looks like, in words that can be checked.
+- Hallucination *: A confident answer that is not true.
+- Human in the loop: A person approves the risky steps.
+- Inference: Running a trained model to get an answer.
+- JSON schema: A description of the fields a tool accepts.
+- Knowledge cutoff: The date after which the model has read nothing.
+- LLM: A model that predicts the next piece of text.
+- Log: A record of what happened.
+- Multimodal: Understands images or sound as well as text.
+- Observation: What came back from a tool.
+- Prompt: What you give the model.
+- Python: The most used language for this work.
+- Rate limit: How many calls you may make in a period.
+- Reasoning model: A model that works through steps before it answers.
+- SDK: A library that makes an API easy to call.
+- Stop condition: The rule that ends the loop.
+- Streaming *: Showing words as they are made.
+- Structured output *: An answer in a fixed shape that your code can read.
+- System prompt *: Standing instructions that come before the user's words.
+- Temperature *: How much chance there is in the answer. Low is steadier.
+- Token *: A piece of a word. Models read, write and charge in tokens.
+- Tool *: A function the model may ask to run.
+- Turn: One round of the loop.
+- Virtual environment: A project's own set of libraries.
+- Workflow *: Steps you fixed in advance. Simpler and safer than an agent.
+
+### Technical
+- A2A: An open protocol for agents talking to other agents.
+- Agent card: A small file where an agent says what it can do.
+- Agent skill *: A folder of instructions that the agent opens only when a task needs it.
+- Agent-to-agent protocol *: How an agent finds another agent, gives it a task and follows it. Short name A2A.
+- Agentic RAG *: The agent decides what to search, and searches again if needed.
+- AGENTS.md: The file in a project that coding agents read first.
+- Attention *: How a model decides which earlier words matter now.
+- Autonomy *: How much the agent may do without asking.
+- Barge-in: The person speaks while a voice agent is talking, and it stops.
+- Browser agent: An agent that clicks and types on websites.
+- Chain of thought *: Letting the model work step by step.
+- Checkpoint: Saved state, so a run can continue later.
+- Chunking *: Cutting documents into pieces that fit and make sense alone.
+- Code mode *: The agent writes a small program that calls the tools, instead of calling them one by one.
+- Compaction: Replacing a long history with a short summary.
+- Computer use: The model looks at the screen and controls mouse and keyboard.
+- Confused deputy *: A weak user gets something because the agent has a strong key.
+- Context engineering *: Choosing what the model sees at each step.
+- Context rot *: Answers get worse when the context is long and messy.
+- Cosine similarity *: How close two embeddings point. Used to compare meaning.
+- Durable execution: A run that survives a restart.
+- Embedding *: A list of numbers that stands for meaning.
+- Episodic memory *: What happened, and when.
+- Evaluator and optimizer *: One model writes, another criticises, and it repeats.
+- Few-shot *: Showing examples in the prompt.
+- Fine-tuning *: Extra training of a model for a special job.
+- Grounding: Tying each claim to a source.
+- Handoff *: One agent passes the conversation to another.
+- Hybrid search *: Meaning and keywords together.
+- Idempotent tool: Safe to call twice.
+- Knowledge graph *: Facts stored as things and the links between them.
+- Lethal trifecta *: Private data, outside text and a way to send out. Together they are dangerous.
+- Long-term memory: What is saved outside and loaded when needed.
+- LoRA *: Cheap fine-tuning that trains a small added part.
+- Lost in the middle *: Models often miss facts in the middle of a long context.
+- MCP *: An open standard for connecting AI apps to tools and data.
+- MCP client: The part of an AI app that connects to a server.
+- MCP resource: Data that a server offers to read.
+- MCP server: A small program that offers tools, data or prompts.
+- Multi-agent system *: Several agents with different jobs.
+- OAuth: Letting an app act for you without your password.
+- Open weights *: A model whose files you can download and run.
+- Orchestrator and workers *: One model splits the job, others do the parts.
+- Parallelization *: Several calls at once, joined at the end.
+- Planning *: Writing the steps before doing them.
+- Procedural memory *: How to do things, such as skills and rules.
+- Progressive disclosure *: Show a short list first, and details only when needed.
+- Prompt chaining *: The answer of one call feeds the next.
+- Prompt template *: A prompt with blanks for the changing parts.
+- Quantization *: Smaller numbers inside the model, so it needs less memory.
+- Queue: A line of jobs for later.
+- RAG *: Find the right text first, then let the model answer from it.
+- ReAct *: Reason, act, observe, and repeat.
+- Reflection *: Asking the model to check its own work.
+- Reranking *: A second, more careful sort of the results.
+- Routing *: Sending each request to the right prompt or model.
+- Sandbox: A closed place where code can run without harm.
+- Self-consistency *: Ask several times and keep the most common answer.
+- Semantic caching: Reusing an answer for a question with the same meaning.
+- Semantic memory *: Facts that are true, such as a customer's language.
+- Semantic search *: Search by meaning, not by equal words.
+- Shadow mode: The agent works beside people, but its result is only compared.
+- Short-term memory: What is in the context now.
+- State graph: An agent drawn as steps and arrows with shared state.
+- Subagent *: A helper with its own context that returns only a short result.
+- Success at k *: Right in all k tries, or at least once in k tries. Say which one you mean.
+- Supervisor: An agent that decides which other agent works next.
+- Tool choice *: Telling the model it may, must or must not use a tool.
+- Tool poisoning: A tool description that hides orders for the agent.
+- Tool search *: One tool that finds the right tool among many.
+- Top-p *: Choose only from the most likely words that add up to a share.
+- Trajectory *: All steps of one run, from the task to the end.
+- Vector database *: Finds texts with similar meaning.
+- Webhook: Another service calls yours when something happens.
+- Worktree: A second working folder of the same project, so two agents do not disturb each other.
+- Zero-shot *: Asking with no example.
+
+### For building
+- Background task: Work that continues while the user does something else.
+- Budget: A limit on steps, time or money.
+- Cost per task: Money for one finished job, not for one call.
+- Dry run: Show what would happen without doing it.
+- Error compounding: Small mistakes grow over many steps. Ten steps at 95% each finish right about 60% of the time.
+- Escalation: Handing over to a person at the right moment.
+- Eval *: A repeatable test of quality.
+- Fallback: What happens when the model or tool fails.
+- Golden set: Examples with known good answers.
+- Guardrail *: A check on what goes in or comes out.
+- Latency *: How long the user waits.
+- Least privilege *: Give a tool only the access it needs.
+- LLM as judge *: A model that grades answers. Check it against people.
+- Model routing: Small model for easy work, large model for hard work.
+- Progress message: Telling people what the agent is doing.
+- Prompt caching *: Paying less when the beginning of the prompt repeats.
+- Prompt injection *: Text from outside that tries to give your agent orders.
+- Red teaming: Attacking your own system to find weak places.
+- Regression: Something that worked before and now fails.
+- Success rate: The share of tasks that end correctly.
+- Tool description *: The words that teach the model when to use a tool. Often the best fix.
+- Trace *: Every step of one run, with time and cost.
+- Undo: A way back for every action that matters.

@@ -247,7 +247,7 @@
  "Say what you want, then shape it until it works. Every lesson ends with something you made.": "Dis ce que tu veux, puis façonne-le jusqu'à ce que ça marche. Chaque leçon finit par quelque chose que tu as fait.",
  "Be the missing piece in an open source project. Google Summer of Code even pays people to do it.": "Sois la pièce manquante d'un projet open source. Google Summer of Code paie même des gens pour ça.",
  "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee.": "Sois embauché, sois payé pour ce que tu sais, ou lance ton projet. Nous montrons l'entrée, sans garantie.",
- "Free skills for people who want to make things. No login, no sign-up.": "Des compétences gratuites pour ceux qui veulent créer. Sans compte, sans inscription.",
+ "One website, hundreds of resources. All free, all in order. No login.": "Un site, des centaines de ressources. Tout est gratuit et bien rangé. Sans compte.",
  "(plays beside the page)": "(se lit à côté de la page)",
  "Logos belong to their owners. FreeSkills is not run or endorsed by these companies.": "Les logos appartiennent à leurs propriétaires. FreeSkills n'est ni géré ni recommandé par ces entreprises.",
  "Waiting list for projects, not one job": "Liste d'attente pour des projets, pas un poste précis",
@@ -301,5 +301,6 @@
  "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "Ce sont mes liens de parrainage. Si tu es embauché, je peux gagner un peu d'argent. Tu ne paies rien, et personne ne peut te promettre du travail.",
  "Today's hot pick": "Le choix du jour",
  "Underdog skill": "La compétence sous-estimée",
- "Picked for today": "Choisi pour aujourd’hui"
+ "Picked for today": "Choisi pour aujourd’hui",
+ "Or install it in Claude Code, Codex or Cursor:": "Ou installez-le dans Claude Code, Codex ou Cursor :"
 }

@@ -57,3 +57,7 @@ export function QuickSubject({ s }: { s: Subject }) {
     ["What work can it lead to?", `Search for these titles: ${s.titles.join(", ")}.`],
   ]} />;
 }
+export const QuickHumanities = () => <Quick root="/fields/humanities/" lessons={packs.flatMap((p) => p.reads)} asks={[
+  ["Which subjects are here?", `${packs.slice(1).map((p) => p.name).join(", ")}. Each one has its own page with keywords, free courses in order and lessons.`],
+  ["Will AI do the thinking for me?", "No. The prompts make it ask you questions and check your sources. You read, decide and write."],
+]} />;

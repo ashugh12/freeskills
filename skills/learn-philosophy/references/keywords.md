@@ -1,0 +1,68 @@
+# Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Ad hominem *: Attacking the person, not the reason.
+- Aesthetics: What beauty and art are.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Anonymize: Removing what could show who somebody is.
+- Applied ethics: Philosophy on real cases, such as medicine or AI.
+- Argument *: Reasons that lead to a conclusion.
+- Assumption *: Something taken for true without saying so.
+- Begging the question *: Using the conclusion as a reason.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Burden of proof *: Who has to show it.
+- Categorical imperative *: Act only by rules that everybody could follow.
+- Conclusion *: What the reasons are meant to show.
+- Consciousness *: That it feels like something to be you.
+- Context *: What the model can see when it answers. Give it your real text.
+- Counterexample *: One case that breaks a general claim.
+- Deduction *: From a rule to a case. It must follow.
+- Deontology *: Some acts are right or wrong, whatever follows.
+- Determinism *: Everything has causes that fix it.
+- Dharma *: Duty, order, the right way to live. No single English word fits.
+- Disclosure: Saying openly how you used AI.
+- Dualism *: Mind and body are two different things.
+- Empiricism *: Knowledge begins with the senses.
+- Epistemology *: What we can know, and how.
+- Equivocation *: A word changes its meaning halfway.
+- Ethics *: What we should do, and why.
+- Existentialism *: You are not given a meaning. You make one by choosing.
+- Fabricated reference *: A source that looks real and does not exist.
+- Fallacy *: An argument that looks good and is not.
+- False dilemma *: Offering two choices when there are more.
+- Free will *: Could you have done otherwise?
+- Hallucination *: A confident answer that is not true.
+- Human in the loop: A person decides what matters.
+- Induction *: From many cases to a rule. It only makes it likely.
+- Informed judgment: A decision with its reasons and its doubts.
+- Logic *: Rules for what follows from what.
+- Metaphysics *: What there is.
+- Moral dilemma *: Whatever you do, something is wrong.
+- Objection and reply: The best attack, then your honest answer.
+- Phenomenology: Describing how things appear to us.
+- Physicalism *: Everything is physical, the mind too.
+- Pragmatism: Ask what difference an idea makes.
+- Pramana *: In Indian thought, a source of knowledge, such as seeing or reasoning.
+- Premise *: A reason in an argument.
+- Primary text: The philosopher's own words, not a summary.
+- Principle of charity *: Read others in the best sensible way.
+- Prompt *: What you give the model.
+- Rationalism *: Reason is the main road to knowledge.
+- Reconstruction *: Writing an argument as numbered steps.
+- Relativism *: What is right depends on the group. Hard to say without a problem.
+- Rubric: Points that say what a good answer is.
+- Scepticism *: Doubt until there is a good reason.
+- Shunyata *: In Buddhist thought, nothing exists by itself alone.
+- Slippery slope *: Saying one step must lead to the worst.
+- Social contract *: We give up some freedom to live together safely.
+- Sound *: Valid, and the reasons are true.
+- Steel man *: Answering the strongest version.
+- Stoicism: Care about what you control. Accept the rest.
+- Straw man *: Attacking a weaker version of what was said.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Thought experiment *: A made-up case that tests an idea.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Utilitarianism *: Judge an act by its results for everybody.
+- Valid *: If the reasons were true, the conclusion would have to be.
+- Virtue ethics *: Ask what a good person would do.

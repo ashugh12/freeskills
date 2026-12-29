@@ -1,3 +1,4 @@
+import { QuickHumanities } from "@/components/Quick";
 import { Shelves, Videos } from "@/components/BackendParts";
 import { RoleCards, Rooms } from "@/components/FrontendParts";
 import { Reader } from "@/components/Reader";
@@ -33,6 +34,7 @@ export function People() {
         ]} />
       </section>
       <TakeSkill url={`${site.basePath}/skills/humanities.md`} name="Humanities with AI" words={words.length} what="all lessons, prompts and sources" />
+      <QuickHumanities />
       <Reader skill="humanities" />
     </>
   );

@@ -1,0 +1,110 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Aggregate: The sand and stone in concrete.
+- Arch: A curve that turns load into compression.
+- Beam: A long part that carries load by bending.
+- Benchmark *: That fixed point of known height.
+- Cement *: The powder that hardens with water. It is one part of concrete.
+- Column: An upright part that carries load down.
+- Concrete *: Cement, sand, stone and water. Strong when pressed, weak when pulled.
+- Curing *: Keeping new concrete wet so it gains strength.
+- Dead load *: The weight of the structure itself.
+- Drawing: The agreed picture that everybody builds from.
+- Equilibrium *: All forces and moments cancel, so nothing moves.
+- Footing *: The wide base that spreads load into the soil.
+- Force: A push or a pull, in newtons.
+- Foundation: Everything that joins the building to the ground.
+- Free body diagram *: One part drawn alone, with every force on it.
+- Level: Height compared with a fixed point.
+- Live load *: People, furniture and cars that come and go.
+- Load *: Anything that pushes on a structure.
+- Load path: The way a load travels down to the ground.
+- Moment *: The turning effect of a force: force times distance.
+- Reaction *: The push back from a support.
+- Rebar: Steel bars inside concrete.
+- Reinforced concrete *: Concrete with steel where it would be pulled apart.
+- Retaining wall: Holds back soil.
+- Seismic load *: The shaking of an earthquake.
+- Slab: A flat floor or roof.
+- Slump test *: Shows how stiff fresh concrete is.
+- Span: The distance between supports.
+- Steel: Strong both when pressed and when pulled.
+- Support types *: Fixed, pinned or roller. Each stops different movements.
+- Survey: Measuring land before building.
+- Truss: A frame of triangles.
+- Wind load: The push and pull of the wind.
+
+### Technical
+- Atterberg limits *: The water content where soil turns plastic or liquid.
+- Bearing capacity *: How much load soil can take.
+- Bending moment *: The bending effect inside a beam.
+- Bernoulli's equation *: Pressure, speed and height share one energy.
+- BOD *: How much oxygen dirty water uses. High means polluted.
+- Buckling *: A thin column suddenly bends sideways.
+- CBR *: A test for how strong the ground under a road is.
+- Characteristic strength *: The strength that 95 of 100 samples reach.
+- Compaction *: Pressing air out of soil.
+- Concrete grade *: M25 means 25 newtons per square millimetre after 28 days.
+- Consolidation *: Clay slowly loses water and gets thinner.
+- Cover *: The concrete between steel and air. It stops rust and fire.
+- Creep *: Slow bending under a load that stays.
+- Deflection *: How far a beam bends down.
+- Development length *: How long a bar must be inside to hold.
+- Factor of safety *: Strength divided by the expected load.
+- Hydrograph *: River flow over time.
+- Lap length *: How far two bars overlap.
+- Limit state design *: Check collapse, and check daily use, separately.
+- Liquefaction *: Wet sand acts like a liquid in an earthquake.
+- Manning's equation *: The speed of water in an open channel.
+- Moment of inertia *: How a shape resists bending. Height matters most.
+- Neutral axis *: The line in a bent beam that is neither pulled nor pressed.
+- One-way and two-way slab *: Bends mostly in one direction, or in both.
+- Pile *: A long post that reaches stronger ground.
+- Poisson's ratio *: How much something gets thinner when pulled.
+- Prestressed concrete *: Squeezed before it carries load.
+- Reynolds number *: Tells if flow is smooth or rough.
+- Section modulus *: Moment of inertia divided by the distance to the edge.
+- Settlement *: The ground sinks under a building.
+- Shear and moment diagram *: Drawings of both along the beam.
+- Shear force *: The force that slides one part past the next.
+- Shrinkage *: Concrete gets smaller as it dries.
+- Standard penetration test *: Blows needed to drive a tube into the ground.
+- Statically determinate *: Can be solved with equilibrium alone.
+- Stirrup *: A closed bar that resists shear.
+- Strain *: Change in length divided by the first length.
+- Stress *: Force divided by area.
+- Superelevation *: The tilt of a road in a curve.
+- Tension and compression *: Pulled apart, and pressed together.
+- Under-reinforced *: The steel yields first, so there is a warning before failure.
+- Water-cement ratio *: Less water, stronger concrete, harder to place.
+- Yield strength *: The stress where steel stops springing back.
+- Young's modulus *: Stress divided by strain. How stiff a material is.
+
+### For building
+- AutoCAD: Drawings in 2D.
+- Base isolation *: Soft bearings between a building and a shaking ground.
+- Bill of quantities *: Every item, its amount and its price.
+- BIM *: One shared 3D model with data about each part.
+- Building code: The rules you must follow. In India, the IS codes.
+- Critical path *: The chain of tasks that decides the end date.
+- Damper: Takes energy out of movement.
+- Ductility: Bending far before breaking, so people can leave.
+- Durability: How long it lasts in its real weather.
+- Embodied carbon: The CO2 from making the materials.
+- Expansion joint *: A gap for growing and shrinking with heat.
+- Finite element method: Cutting a shape into small pieces to work out stress.
+- Forensic engineering: Finding out why it failed.
+- Formwork *: The mould for wet concrete.
+- Gantt chart *: Tasks as bars on a calendar.
+- Green building: Less energy, water and waste.
+- Life cycle cost: Price to build, run, repair and remove.
+- Quality control: Testing what arrives and what is built.
+- Redundancy: Another path for the load when one part fails.
+- Revit: Buildings as a 3D model.
+- Site safety: Helmet, harness, edges and trenches. First, every day.
+- STAAD.Pro and ETABS: Programs that work out forces in structures.
+- Structural health monitoring: Sensors that watch a bridge.
+- Tender: An offer to do the work for a price.

@@ -1,0 +1,109 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Batch: Examples learned together.
+- Checkpoint *: Saved progress, so a crash does not cost days.
+- Cluster *: Many computers that work as one.
+- Container *: A program with everything it needs, in its own box.
+- CPU: The general chip in each machine.
+- Data centre: The building with the machines, power and cooling.
+- Dataset: What the model learns from.
+- Dockerfile: The recipe for an image.
+- Epoch: One pass over the data.
+- Fine-tuning: Extra training on top of a finished model.
+- GPU *: A chip that does many small sums at once.
+- Gradient: The direction in which to change the weights.
+- Image *: The recipe result a container starts from.
+- Job: Work that ends, such as a training run.
+- Kubernetes *: Keeps the containers you asked for running on many machines.
+- Learning rate: How big each change is.
+- Linux: The system on nearly every server.
+- Log: Lines a program writes about its work.
+- Loss curve: How wrong the model is over time.
+- Namespace: A room inside the cluster.
+- Node: One computer in a group.
+- Pod *: The smallest thing Kubernetes runs, one or more containers.
+- PyTorch: The usual library.
+- Rack: A cupboard of machines.
+- Registry: Where images are kept.
+- Service: A steady address for changing pods.
+- Shell script: Commands saved in a file.
+- SSH: A safe way to work on another machine.
+- Training run: Teaching a model, for hours or months.
+- Uptime: How much of the time it works.
+- VRAM: The memory on a GPU.
+- Weights: The numbers the model learned.
+- YAML: The text format for settings.
+
+### Technical
+- All-reduce *: Every GPU gets the sum of everybody's numbers.
+- Autoscaling *: Adding and removing machines with demand.
+- Bandwidth and latency *: How much fits, and how long the first piece takes.
+- Bisection bandwidth: How much can cross the middle of the network.
+- Collective communication *: Patterns such as broadcast, gather and all-reduce.
+- Congestion: Too much traffic on one road.
+- DaemonSet *: One pod on each node, for things such as monitoring.
+- Data parallelism *: Each GPU has the whole model and different data.
+- DDP *: PyTorch's data parallel training.
+- Device plugin: Tells Kubernetes about GPUs.
+- Fragmentation: Free GPUs that are spread so that no big job fits.
+- FSDP *: Weights and gradients are split, so a larger model fits.
+- Gang scheduling *: All workers start together or not at all.
+- Gradient accumulation *: Several small batches, then one step.
+- Gradient checkpointing *: Less memory, by working out some values twice.
+- InfiniBand *: A fast network between machines.
+- Mixed precision *: Small numbers for speed, large where it matters.
+- Model parallelism *: The model itself is split.
+- NCCL: NVIDIA's library for GPUs talking together.
+- Network partition: Two groups that can no longer reach each other.
+- NVLink *: A fast road between GPUs in one machine.
+- Operator *: A program that knows how to run one kind of system in Kubernetes.
+- Pipeline parallelism *: Each GPU holds some of the layers.
+- Priority and preemption: Important jobs may push others out.
+- Quota: How much each team may use.
+- Rank and world size *: This worker's number, and how many there are.
+- RDMA *: One machine reads another's memory without troubling the CPU.
+- Requests and limits *: What a pod is promised, and the most it may use.
+- RoCE: RDMA over normal Ethernet.
+- Scheduler *: Decides which job runs where, and when.
+- Slurm *: A common scheduler for research clusters.
+- Spot instance: Cheap machines that can be taken away.
+- StatefulSet *: Pods with a fixed name and their own disk.
+- Straggler: One slow worker that everybody waits for.
+- Taints and tolerations *: Marks that keep normal pods away from special nodes.
+- Tensor parallelism *: Each layer is split over several GPUs.
+- Topology: Who is connected to whom.
+- ZERO *: The same idea in DeepSpeed, in three stages.
+
+### For building
+- Alert: A message only when somebody must act.
+- Asynchronous checkpoint: Saving without stopping.
+- Capacity planning: Knowing what you need before you need it.
+- Checkpoint interval: Save too often and you waste time, too rarely and you lose work.
+- Cost per run: Money for one finished training.
+- Data loader bottleneck: The GPU waits for data.
+- ECC error: A bit in memory that flipped.
+- Elastic training: The job continues with fewer or more workers.
+- Fault tolerance *: The job goes on when a machine dies.
+- Golden image: One tested system image for all machines.
+- Goodput: The share of time that really moves training forward.
+- GPU utilization *: How busy the GPUs look.
+- Health check: Finding a bad GPU before a job does.
+- Infrastructure as code *: Machines described in files.
+- MTBF *: Average time between failures. More machines, more failures.
+- Multi-tenancy: Many teams on one cluster, safely.
+- Node draining: Moving work away before repair.
+- Observability *: Metrics, logs and traces together.
+- Parallel file system: Storage that many machines read at once.
+- Postmortem: What happened, why, and what changes. No blame.
+- Power usage effectiveness: How much power goes to computing and not to cooling.
+- Profiling *: Measuring where time goes.
+- Reproducibility: Same code and data, same result.
+- Runbook: Written steps for a known problem.
+- Scaling efficiency: What you really gain when you double the GPUs.
+- Silent data corruption: Wrong numbers and no error.
+- SLO *: The level of service you promise.
+- Thermal throttling: The chip slows down because it is hot.
+- Warm pool: Machines kept ready to start at once.

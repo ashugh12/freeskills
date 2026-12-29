@@ -1,0 +1,113 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Aggregate: One number from many rows, such as a sum.
+- Batch: Many rows at once, for example each night.
+- CSV: A simple text table.
+- CTE *: A named step at the start of a query, with WITH.
+- Dashboard: A page of numbers for people who decide.
+- Database *: Keeps data safe and finds it quickly.
+- Distinct: Remove repeats.
+- ELT *: Load first, transform inside the warehouse.
+- ETL *: Extract, transform, then load.
+- Foreign key *: A value that points to a row in another table.
+- GROUP BY *: One result for each group.
+- HAVING *: Keep some groups, after counting.
+- Ingestion: Bringing data in.
+- Inner join *: Only rows that match on both sides.
+- JSON: Nested data as text.
+- Left join *: All rows from the left, with matches where they exist.
+- Null: No value.
+- Parquet *: A file that stores data by column, small and quick to read.
+- Pipeline *: Steps that move and change data.
+- Primary key *: The value that identifies one row.
+- Python: The usual language around SQL.
+- Row and column: One record, and one fact about each record.
+- Schedule: When a pipeline runs.
+- Schema: The planned shape of the data.
+- SELECT *: Choose columns.
+- Source: Where data comes from.
+- Streaming *: Each event as it happens.
+- Structured and unstructured data *: Fits a table, or does not, such as photos.
+- Subquery: A question inside a question.
+- Table: Rows and columns about one kind of thing.
+- Transformation: Cleaning and reshaping.
+- Union *: Put one result under another.
+- WHERE *: Keep some rows.
+
+### Technical
+- Apache Iceberg: An open table format for files in a lake.
+- Broadcast join *: Send the small table to every machine.
+- Change data capture *: Sending each change of a database onwards.
+- Clustering *: Keeping similar rows together.
+- Columnar storage *: Data kept by column, good for sums.
+- Consumer group *: Programs that share the reading.
+- Cross join *: Every row with every row.
+- Data lake *: Raw files of every kind.
+- Data skew *: One machine gets most of the rows.
+- Data warehouse *: One place for questions across the whole company.
+- Deduplication *: Keeping one of several equal rows.
+- DELETE, TRUNCATE and DROP *: Remove some rows, all rows, or the table itself.
+- Dimension table *: Who, what, where and when.
+- Exactly once *: Each event counts one time, even after a failure.
+- Execution plan *: The steps the database will take.
+- Fact table *: Things that happened, such as sales.
+- Grain *: What one row means. Decide this first.
+- Index *: A helper that finds rows quickly.
+- Kafka *: A lasting log of events that many programs can read.
+- LAG and LEAD *: The value from the row before or after.
+- Lakehouse *: Files in a lake with tables and transactions on top.
+- Lazy evaluation *: Nothing runs until a result is needed.
+- Medallion *: Bronze is raw, silver is clean, gold is ready.
+- Normalization and denormalization *: Store once, or repeat for speed.
+- OLTP and OLAP *: Many small changes, or few large questions.
+- Partition by *: Start again for each group.
+- Partitioning *: Splitting a table by date or place, so a query reads less.
+- Pivot *: Turning rows into columns.
+- ROW_NUMBER, RANK and DENSE_RANK *: Three ways to number rows when values are equal.
+- Self join *: A table joined with itself.
+- Shuffle *: Moving rows between machines. Usually the slow part.
+- Slowly changing dimension *: Keeping history when a description changes.
+- Snowflake schema *: A star whose descriptions are split further.
+- Spark *: Works on one large job with many machines.
+- Star schema *: One fact table with descriptions around it.
+- Surrogate key *: An id made by you, not by the source.
+- Topic, partition and offset *: The name of a stream, its parts, and your place in it.
+- Tumbling and sliding window *: Periods side by side, or periods that overlap.
+- UNION and UNION ALL *: Remove repeats, or keep them. ALL is faster.
+- Watermark *: How long you wait for late events.
+- WHERE and HAVING *: Before grouping, and after it.
+- Window function *: A sum or rank over nearby rows, without joining them into one.
+
+### For building
+- Atomic publish: Readers see the old table or the new one, never half.
+- Backfill *: Running the pipeline for past dates.
+- Cost per query: What each question costs.
+- DAG *: Steps and arrows with no circles. Airflow's plan.
+- Data catalogue: A list of tables, owners and meanings.
+- Data contract *: What a source promises about its data.
+- Data governance *: Who may see and change what.
+- Data quality test *: A rule, such as no empty ids.
+- dbt model: One SQL file that makes one table.
+- Dead letter table: Where broken rows go to be looked at.
+- Documentation: What each column means.
+- Feature store: Ready inputs for machine learning.
+- Freshness: How old the newest row is.
+- Idempotency *: Running it twice gives the same result.
+- Incremental load *: Only new and changed rows.
+- Late-arriving data *: Yesterday's rows that come today.
+- Lineage *: Where a number came from.
+- Masking: Hiding private values.
+- Materialization: Saving a result as a table, not only a view.
+- Metric definition: One written meaning for a number such as active user.
+- Orchestration *: Running steps in order, with retries.
+- PII *: Data that points to a person. Keep little and protect it.
+- Reconciliation: Checking that totals match the source.
+- Reverse ETL: Sending warehouse data back into daily tools.
+- Schema evolution *: Changing the shape without breaking readers.
+- Semantic layer: Shared definitions above the tables.
+- Single source of truth: One table everybody trusts.
+- SLA: When the data must be ready.
+- View and materialized view *: A saved question, or a saved answer.

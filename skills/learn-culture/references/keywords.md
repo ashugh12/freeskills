@@ -1,0 +1,70 @@
+# Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Ahimsa *: Doing no harm.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Animism: Rivers, trees and stones have life.
+- Anonymity *: Nobody can find out who it was.
+- Anonymize: Removing what could show who somebody is.
+- Anthropology *: The study of people, everywhere and at all times.
+- Applied anthropology: Using it for health, design or law.
+- Archaeology *: The past from what is in the ground.
+- Artefact *: A thing made by people.
+- Belief *: What people hold true, often without proof.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Commodification *: Turning it into something for sale.
+- Community ownership *: Some knowledge belongs to a group.
+- Comparative method *: Two cases side by side, with care.
+- Context *: The place where it was found is half of what it tells.
+- Cultural relativism *: Understanding a custom by its own meaning first.
+- Culture *: What a group shares: habits, stories, food, rules.
+- Diaspora *: A people living far from where they came from.
+- Disclosure: Saying openly how you used AI.
+- Emic and etic *: The view from inside, and the view from outside.
+- Endogamy *: Marrying inside the group.
+- Ethnocentrism *: Judging others by the habits of your own group.
+- Ethnography *: Living with people to understand them, and writing it down.
+- Exhibition label: Fifty words that must be right.
+- Fabricated reference *: A source that looks real and does not exist.
+- Field notes *: Facts and guesses, kept apart.
+- Fieldwork *: Being there, for long enough.
+- Generalization *: Which group, where, when?
+- Hallucination *: A confident answer that is not true.
+- Holism *: Food, work, family and faith hang together.
+- Human in the loop: A person decides what matters.
+- Indigenous *: The first peoples of a land.
+- Informant *: Somebody who teaches you about their life.
+- Informed consent *: People know what you do, and agree first.
+- Intangible heritage *: Songs, skills and festivals.
+- Karma *: Acts have results, also beyond this life.
+- Kinship *: Who counts as family.
+- Life history: One person's story, told at length.
+- Liminality *: In between, no longer and not yet.
+- Material culture *: What things say about people.
+- Myth *: A story that explains the world. Not the same as a lie.
+- Participant observation *: Joining in while you watch.
+- Patrilineal and matrilineal *: Family counted through the father, or the mother.
+- Pilgrimage *: A journey that changes the traveller.
+- Polytheism and monotheism *: Many gods, one god. Real life mixes more.
+- Positionality *: Who you are changes what you are shown.
+- Prompt *: What you give the model.
+- Radiocarbon dating *: Age from what was once alive.
+- Reciprocity *: A gift asks for a gift.
+- Repatriation *: Bringing objects back to where they belong.
+- Rite of passage *: From one stage of life to the next.
+- Ritual *: Something done in a fixed way because it means more than it does.
+- Rubric: Points that say what a good answer is.
+- Sacred and profane *: Set apart, and everyday.
+- Sanskritization: A lower caste takes over customs of a higher one.
+- Sect *: A smaller group inside a faith.
+- Secularism *: The state keeps apart from religion, or equally near to all.
+- Stratigraphy *: Deeper is usually older.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Syncretism *: Faiths that grow together.
+- Taboo *: What must not be done or said.
+- Thick description *: Not only the wink, but what it means.
+- Totem *: An animal or plant that stands for a group.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- User research: The same skills, inside a company.
+- Visual ethnography: Photos and film, with permission.

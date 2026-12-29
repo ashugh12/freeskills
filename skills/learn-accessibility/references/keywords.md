@@ -1,0 +1,121 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- a11y: Short for accessibility. There are 11 letters between a and y.
+- Accessibility *: Everybody can use it, also with a disability.
+- Alt text *: Words that are read in place of a picture.
+- Assistive technology *: Tools that help, such as a screen reader or a switch.
+- Audio description: A voice that tells what happens in the picture.
+- Barrier *: Anything that stops somebody.
+- Braille display: Shows the text as dots that fingers can read.
+- Caption: Text for speech and sounds in a video.
+- Cognitive disability: Reading, remembering or concentrating is hard.
+- Colour blindness: Some colours look the same. Often red and green.
+- Colour contrast *: How different the text is from what is behind it.
+- Contrast ratio: That difference as a number, from 1 to 21.
+- Deaf and hard of hearing: Hearing nothing, or little. Text helps.
+- Decorative image: A picture that says nothing. Its alt is empty.
+- Disability *: What happens when a person's body and a badly made thing do not fit.
+- Dyslexia: Letters and words are hard to read.
+- Focus *: Where the keyboard is right now.
+- Focus indicator *: The ring that shows where you are.
+- Heading structure *: Headings in order, like the contents of a book.
+- Inclusive design: Planning for many kinds of people from the start.
+- Keyboard navigation *: Using all of it without a mouse.
+- Label *: The words that belong to a field.
+- Language of the page: Tells a screen reader how to pronounce it.
+- Link text *: Words that say where a link goes. Not "click here".
+- Low vision: Seeing, but not well. Many people read with strong zoom.
+- Motor disability: Moving or using the hands is hard.
+- Page title: The name in the tab. It is read first.
+- Permanent, temporary, situational: Always, for a while, or only right now.
+- Photosensitive epilepsy: Flashing light can cause a seizure.
+- Plain language: Words that everybody understands the first time.
+- Screen magnifier: Makes one part of the screen very large.
+- Screen reader *: Software that speaks what is on the screen.
+- Semantic HTML *: Using the element that says what a thing is.
+- Skip link *: Jumps over the menu to the content.
+- Switch: One big button in place of a keyboard.
+- Tab order *: The order in which Tab goes through the page.
+- Touch target: The area you can tap. Small ones are missed.
+- Transcript: All that was said, as a text.
+- Voice control: Using a computer by speaking.
+
+### Technical
+- Accessibility statement: A page that says what works, what does not and whom to ask.
+- Accessibility tree *: What the browser tells a screen reader about the page.
+- Accessible name *: What a screen reader calls a button or field.
+- ADA: The American law against discrimination of people with disabilities.
+- ARIA *: Extra words in the code for assistive tools.
+- aria-describedby: Adds a longer explanation.
+- aria-expanded: Says if a menu is open.
+- aria-hidden: Hides a part from screen readers. Dangerous on anything you can focus.
+- aria-label: A name that only assistive tools hear.
+- aria-labelledby: Takes the name from another text on the page.
+- Autocomplete attribute: Lets the browser fill in a name or address.
+- Automated testing *: A tool looks for errors. It finds only a part.
+- axe: A test engine that many tools use.
+- Conformance: Meeting all the rules of a level.
+- CPACC: Its certificate about the basics.
+- EN 301 549: The European standard that buyers use.
+- European Accessibility Act: The EU law for products and services, in use since June 2025.
+- False positive: The tool says error, but there is none.
+- Fieldset and legend: Put related choices together under one question.
+- First rule of ARIA *: If normal HTML can do it, do not use ARIA.
+- Focus management: Moving the focus to the right place after something changes.
+- Focus trap *: Keeps the keyboard inside an open dialog.
+- Forced colours: A mode where the person chooses all colours.
+- IAAP: The association behind the best known certificates.
+- JAWS: A paid screen reader, common in companies.
+- Keyboard trap: You get in and cannot get out. A serious error.
+- Landmark *: A named area, such as main, navigation or search.
+- Level A, AA, AAA *: How strict. AA is what most laws and contracts ask for.
+- Lighthouse: The check that is built into Chrome.
+- Live region *: A place whose news is spoken without moving there.
+- Manual testing *: A person checks what no tool can judge.
+- NVDA *: A free screen reader for Windows.
+- Operable: People can use it, in their own way.
+- Perceivable: People can see, hear or feel it.
+- POUR *: Perceivable, operable, understandable, robust. The four ideas of WCAG.
+- Reduced motion: A setting of people who get sick from movement.
+- Reflow: The page fits a narrow screen or strong zoom without sliding sideways.
+- Robust: It works with many browsers and tools.
+- Role *: What a thing is: button, link, dialog.
+- RPwD Act *: India's law from 2016 on the rights of people with disabilities.
+- SEBI circular: The order that made this a duty for India's market firms.
+- Section 508: The American rule for government technology.
+- State: How it is now: open, checked, disabled.
+- Success criterion: One rule in WCAG that a page passes or fails.
+- tabindex: Decides if and when Tab stops there.
+- TalkBack: The screen reader on Android.
+- Text spacing: The page still works with more space between letters and lines.
+- Understandable: People know what it says and what happens next.
+- Usability testing *: Watching real people, also with disabilities, do a real task.
+- Visually hidden text: Text that is heard but not seen.
+- VoiceOver *: The screen reader on Apple devices.
+- VPAT: A form where a company says how accessible its product is.
+- W3C: The group that makes the standards of the web.
+- WAI: The part of the W3C that works on accessibility.
+- WAS: Its certificate for web specialists.
+- WAVE: Draws errors on the page itself.
+- WCAG *: The guidelines for accessible web content, made by the W3C.
+- Zoom test: Looking at the page at 200 and 400 percent.
+
+### For building
+- Accessibility champion: The person in a team who keeps asking about it.
+- Audit *: A planned check against the rules, with a report.
+- Backlog: The list of work that waits.
+- Curb cut effect: What helps some people ends up helping all.
+- Design system: Shared parts. Repair one, and it is repaired everywhere.
+- Finding *: One problem, with place, effect and repair.
+- Nothing about us without us: Do not decide for disabled people. Decide with them.
+- Overlay *: A script that promises to repair a site by itself. It does not.
+- Regression: An error that comes back.
+- Remediation *: Repairing what the audit found.
+- Retest: Checking again after the repair.
+- Sample: The pages you choose to test.
+- Severity *: How badly it stops people.
+- Shift left: Thinking about it early, when it is cheap.
+- WCAG-EM: The method of the W3C for testing a whole site.

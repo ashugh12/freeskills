@@ -247,7 +247,7 @@
  "Say what you want, then shape it until it works. Every lesson ends with something you made.": "बताएँ कि क्या चाहिए, फिर उसे तब तक सुधारें जब तक वह चलने न लगे। हर lesson के अंत में आपकी बनाई कोई चीज़ होगी।",
  "Be the missing piece in an open source project. Google Summer of Code even pays people to do it.": "किसी open source project की वह कड़ी बनें जो अभी नहीं है। Google Summer of Code तो इसके पैसे भी देता है।",
  "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee.": "Job पाएँ, अपनी जानकारी से कमाएँ, या अपना काम शुरू करें। हम रास्ता दिखाते हैं, guarantee नहीं देते।",
- "Free skills for people who want to make things. No login, no sign-up.": "कुछ बनाने की चाह रखने वालों के लिए free skills। न login, न sign-up।",
+ "One website, hundreds of resources. All free, all in order. No login.": "एक website, सैकड़ों resources। सब free, सब सही क्रम में। Login नहीं।",
  "(plays beside the page)": "(इसी page पर चलेगा)",
  "Logos belong to their owners. FreeSkills is not run or endorsed by these companies.": "Logos उनके मालिकों के हैं। इन companies का FreeSkills से कोई संबंध या समर्थन नहीं है।",
  "Waiting list for projects, not one job": "Projects की waiting list, एक job नहीं",
@@ -301,5 +301,6 @@
  "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "ये मेरे referral links हैं। अगर आपको काम मिलता है, तो मुझे कुछ पैसे मिल सकते हैं। आपको कुछ नहीं देना, और काम का वादा कोई नहीं कर सकता।",
  "Today's hot pick": "आज का hot pick",
  "Underdog skill": "Underdog skill",
- "Picked for today": "आज के लिए चुना हुआ"
+ "Picked for today": "आज के लिए चुना हुआ",
+ "Or install it in Claude Code, Codex or Cursor:": "या इसे Claude Code, Codex या Cursor में install करें:"
 }

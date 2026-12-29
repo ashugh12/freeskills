@@ -4,12 +4,15 @@ import { liveSearch } from "@/lib/live-search";
 import { OpeningCard } from "@/components/OpeningCard";
 import type { Opening } from "@/content/openings";
 
+/** A short list first. A new filter starts from the top again. */
+const STEP = 20;
 type Named = { id: string; name: string };
 /** Full-time roles or internships, from companies' own job boards. */
 export function OpeningBoard({ jobs, fields, skills, word }: { jobs: Opening[]; fields: Named[]; skills: Named[]; word: string }) {
-  const [field, setField] = useState("all"), [skill, setSkill] = useState("all"), [where, setWhere] = useState("all"), [term, setTerm] = useState("");
+  const [field, setField] = useState("all"), [skill, setSkill] = useState("all"), [where, setWhere] = useState("all"), [term, setTerm] = useState(""), [page, setPage] = useState({ key: "", most: STEP });
   const q = term.trim().toLowerCase(), name = (l: Named[], id: string) => l.find((x) => x.id === id)?.name;
   const shown = jobs.filter((j) => (field === "all" || j.field === field) && (field !== "tech" || skill === "all" || j.skills.includes(skill)) && (where === "all" || (where === "india" ? j.india : j.remote)) && (!q || `${j.title} ${j.company} ${j.place}`.toLowerCase().includes(q)));
+  const key = [field, skill, where, q].join(), most = page.key === key ? page.most : STEP;
   const words = term.trim() || (field === "tech" && skill !== "all" && name(skills, skill)) || (field !== "all" && name(fields, field)) || "";
   return (
     <div className="board">
@@ -21,7 +24,8 @@ export function OpeningBoard({ jobs, fields, skills, word }: { jobs: Opening[]; 
       </div>
       <p className="pool-count" aria-live="polite"><b>{shown.length}</b> {shown.length === 1 ? "job" : "jobs"}</p>
       {!shown.length && <p>Nothing here matches. Try another word, or use the live search below.</p>}
-      <ul className="jobs16">{shown.map((j) => <OpeningCard key={j.url} j={j} />)}</ul>
+      <ul className="jobs16">{shown.slice(0, most).map((j) => <OpeningCard h="h2" key={j.url} j={j} />)}</ul>
+      {shown.length > most && <button type="button" className="button quiet more-jobs" onClick={() => setPage({ key, most: most + STEP })}>Show {Math.min(STEP, shown.length - most)} more</button>}
       <section className="pool-live" aria-labelledby="pool-live">
         <h2 id="pool-live">Not here?</h2>
         <p>Search the big job sites, live{words && <>, for <b>{words} {word}</b></>}.</p>

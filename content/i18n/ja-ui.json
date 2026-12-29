@@ -247,7 +247,7 @@
  "Say what you want, then shape it until it works. Every lesson ends with something you made.": "ほしいものを言葉にして、動くまで形にしよう。どのレッスンも、最後に自分の作品が残ります。",
  "Be the missing piece in an open source project. Google Summer of Code even pays people to do it.": "オープンソースに足りない1ピースになろう。Google Summer of Codeでは報酬も出ます。",
  "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee.": "就職する、知識で報酬を得る、自分で始める。入り口は案内しますが、保証はありません。",
- "Free skills for people who want to make things. No login, no sign-up.": "何かを作りたい人のための無料スキル。ログインも登録もいりません。",
+ "One website, hundreds of resources. All free, all in order. No login.": "ひとつのサイトに、何百もの教材。すべて無料、順番どおり。ログイン不要。",
  "(plays beside the page)": "（このページの横で再生）",
  "Logos belong to their owners. FreeSkills is not run or endorsed by these companies.": "ロゴは各社のものです。FreeSkillsはこれらの会社の運営でも推薦でもありません。",
  "Waiting list for projects, not one job": "特定の仕事ではなく、案件の待機リスト",
@@ -301,5 +301,6 @@
  "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "これは私の紹介リンクです。採用されると、私に報酬が入ることがあります。あなたの負担はありません。仕事の保証は誰にもできません。",
  "Today's hot pick": "今日の注目スキル",
  "Underdog skill": "穴場のスキル",
- "Picked for today": "今日のおすすめ"
+ "Picked for today": "今日のおすすめ",
+ "Or install it in Claude Code, Codex or Cursor:": "Claude Code、Codex、Cursorに入れることもできます："
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useSay, type Say } from "@/lib/say";
-import { useEffect, useRef, type PointerEvent, type Ref } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode, type Ref } from "react";
 import { Burst } from "@/components/Burst";
 import { Toy, toyOf } from "@/components/Toy";
 import { Row } from "@/components/Row";
@@ -43,7 +43,7 @@ const lean = (e: PointerEvent<HTMLElement>) => {
 };
 const rest = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.removeProperty("--p"); e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); };
 
-export function PlanBoard({ cards, daily, onDone, ref }: { cards: Card[]; daily: { slug: string; tasks: readonly string[] }; onDone: () => void; ref: Ref<HTMLDivElement> }) {
+export function PlanBoard({ cards, daily, between, onDone, ref }: { between?: ReactNode; cards: Card[]; daily: { slug: string; tasks: readonly string[] }; onDone: () => void; ref: Ref<HTMLDivElement> }) {
   const say = useSay();
   const first = cards.find((c) => c.kind === "map"), others = parts.flatMap((p) => cards.filter((c) => c !== first && p.kinds.includes(c.kind)).map((c) => ({ c, p })));
   const finished = useDone(), list = useRef<HTMLDivElement>(null);
@@ -62,6 +62,7 @@ export function PlanBoard({ cards, daily, onDone, ref }: { cards: Card[]; daily:
         <Toy id={toyOf(first)} />
       </article>}
       <Today slug={daily.slug} tasks={daily.tasks} toy={<Toy id="timer" />} />
+      {between}
       <div className="plan-line" ref={list}><Row className="plan-rest">{others.map(({ c, p }, i) => (
         <li key={c.id} data-card={c.id} data-part={p.id} data-look={i % 5} data-done={finished.includes(planId(c.id))} onPointerMove={lean} onPointerLeave={rest}>
           <Toy id={toyOf(c, second(i))} big={c.big} />

@@ -1,0 +1,121 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Agent *: A model inside a harness, working until the task is done.
+- Agent loop *: Ask the model, run its tool, add the result, repeat.
+- API request: One call to the model.
+- Configuration file: Settings people can change without code.
+- Container: A program with everything it needs, in its own box.
+- Context window *: All the model can see at once.
+- Diff: Exactly what changed.
+- Environment variable: A setting or key outside the code.
+- Exception: An error your code must handle.
+- Exit code: Zero means it worked. Any other number means it failed.
+- File edit tool: Changes a part of a file, not the whole file.
+- Function calling *: The model answers with a function name and inputs.
+- Harness *: Everything around the model: loop, tools, memory, limits.
+- JSON schema: Describes what a tool accepts.
+- Log file: The record of each run.
+- Model: Predicts text. Alone, it can do nothing.
+- Parsing: Turning text into data your code can use.
+- Patch: A diff that can be applied.
+- Python or TypeScript: The usual languages for a harness.
+- Repository: The code and its history.
+- Search tool: Finds text in many files.
+- Shell: Text commands to the computer.
+- Standard output and error: The two streams of text a command prints.
+- Stop condition: The rule that ends the loop.
+- Streaming *: Receiving the answer piece by piece.
+- System prompt *: Standing instructions for the whole run.
+- Test runner: Runs all checks and says what failed.
+- Timeout: The longest you wait for a command.
+- Token *: A piece of a word. The unit of size and cost.
+- Tool call *: The model's request to run something.
+- Tool result: What your code sends back.
+- Trajectory: The full path of one run.
+- Working directory: The folder where commands run.
+
+### Technical
+- Agent state *: Everything a run needs in order to continue.
+- Allowlist: Only what is on the list may run.
+- Attention *: How a model decides which earlier words matter now.
+- Background task: Work that goes on while the loop continues.
+- Backoff *: Waiting longer after each failed call.
+- Checkpoint: Saved state to return to.
+- Compaction *: Replacing old turns with a summary.
+- Computer use: The model looks at a screen and controls mouse and keyboard.
+- Concurrency *: Handling several runs in the same period.
+- Context engineering *: Choosing what the model sees at each step.
+- Context rot *: Answers get worse when the context is long and messy.
+- Deterministic *: Same input, same result. Your harness should be, even if the model is not.
+- Durable execution: A run that survives a restart.
+- Event sourcing *: Saving each event, so any state can be rebuilt.
+- Fork: Copy a run at one point and try another way.
+- Git worktree: A second working folder of the same repository.
+- Handoff *: Passing the task to another agent.
+- Headless mode *: Running without a person or a screen.
+- Hook: Your own code that runs before or after a tool.
+- Human in the loop *: A person approves risky steps.
+- Idempotency *: Safe to run twice.
+- Kill switch: Stops a run at once.
+- Lost in the middle *: Models often miss facts in the middle of a long context.
+- MCP *: An open standard for plugging tools into AI apps.
+- Memory *: What is kept between runs, usually in files.
+- Middleware *: Code between the loop and each tool call.
+- Minimal harness *: The smallest loop that works. A good first project.
+- Model swap: Changing the model without changing the harness.
+- Network policy: Which addresses the sandbox may reach.
+- Orchestrator *: Splits the work and joins the answers.
+- Parallel tool calls: Several tools at once, when they do not depend on each other.
+- Permission model *: Which actions run, which ask, which are forbidden.
+- Plan mode: Writing the plan before touching anything.
+- Prefix stability: Keeping the beginning unchanged, so the cache works.
+- Progressive disclosure: Show a short list first, and details only when asked.
+- Prompt caching *: A repeated beginning costs less and is faster.
+- Prompt injection *: Text in a file or page that tries to give orders.
+- Provider abstraction *: One interface for models from several companies.
+- Rate limit *: How many calls you may make in a period.
+- Read-only mode: Look, but change nothing.
+- Reasoning effort *: How long the model may think before it answers.
+- REPL: Type a line, see the result, repeat.
+- Replay *: Running a saved trace again to find a fault.
+- Retrieval: Finding the right piece just in time.
+- Reward hacking *: Passing the test without doing the task, such as deleting the test.
+- Rules file: Project instructions the agent reads first, such as AGENTS.md or CLAUDE.md.
+- Sandbox *: A closed place where commands cannot do harm.
+- Scratchpad: A file where the agent keeps notes.
+- Secret scanning: Keeping keys out of prompts and logs.
+- Skill file: Instructions for one kind of task, loaded only when needed.
+- Structured output *: An answer in a fixed shape your code can read.
+- Subagent *: A helper with its own context that returns only a result.
+- Test-time compute *: Spending more work at answer time to get a better result.
+- Token budget: How much each part may use.
+- Truncation: Cutting a long tool result, and saying so.
+- Verification loop *: The agent runs a check and repairs until it passes.
+
+### For building
+- Ablation: Remove one part and measure what it was worth.
+- Baseline: The simple version you must beat.
+- Diff review: Showing changes before they are kept.
+- Dry run: Show what would happen, without doing it.
+- Eval *: A repeatable test of quality.
+- Failure category: A name for a kind of failure, so you can count it.
+- Helpful error *: A tool error that says what to do next.
+- Interrupt: Stop now, keep the state.
+- Loop detection: Notice when the agent repeats itself.
+- Pass rate *: The share of tasks that end correctly.
+- Regression test: Proof that an old fault stays repaired.
+- Resume: Continue an earlier run.
+- Retry with feedback: Send the error back, so the model can correct itself.
+- Sensible default: Works well before anybody changes a setting.
+- Status line: One line that says what is happening.
+- Steering: The user adds a word while the agent works.
+- SWE-bench *: Real GitHub issues that an agent must repair.
+- Terminal-Bench: Tasks an agent must finish in a terminal.
+- Token cost per task: What one finished task costs.
+- Tool description *: Words that teach the model when and how to use a tool.
+- Trace viewer: Shows each step, its time and its cost.
+- Undo: One step back to safety.
+- Variance *: The same task can end differently. Run it several times.

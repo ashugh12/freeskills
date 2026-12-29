@@ -1,0 +1,65 @@
+# Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Agency *: What people could decide themselves.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Anachronism *: Putting something into a time where it does not belong.
+- Anonymize: Removing what could show who somebody is.
+- Archive *: Where old records are kept, and what was thought worth keeping.
+- Bhakti movement: Devotion in people's own languages, across India.
+- Bias *: A lean in one direction. A biased source is still useful.
+- Cause *: Why it happened. Usually more than one.
+- Chronology *: What came first.
+- Citation *: Showing exactly where you found it.
+- Collective memory: What a group remembers together.
+- Colonialism *: One country rules another and takes from it.
+- Consequence *: What followed, wanted or not.
+- Context *: What else was going on.
+- Continuity *: What stayed the same.
+- Corroboration *: Another source says the same, on its own.
+- Counterfactual: What if it had gone differently? Useful in small doses.
+- Decolonization *: Colonies become free, and minds follow slowly.
+- Digitization *: Turning paper into files.
+- Disclosure: Saying openly how you used AI.
+- Evidence *: What a source can prove, and no more.
+- Fabricated reference *: A source that looks real and does not exist.
+- Feudalism *: Land in return for service. The word fits some places badly.
+- Finding aid: A guide to what is in an archive box.
+- Footnote *: Where the proof lives.
+- Gazetteer: A book that describes places, such as those of British India.
+- Hallucination *: A confident answer that is not true.
+- Hindsight: Knowing the end, and thinking they knew it too.
+- Historiography *: How history has been written, and by whom.
+- Human in the loop: A person decides what matters.
+- Imperialism *: Building power over other lands.
+- Industrialization *: Machines and factories change work and life.
+- Inscription: Words cut into stone or metal.
+- Interpretation: Your careful answer to what it means.
+- Longue durée: Slow changes over centuries.
+- Manuscript *: A text written by hand.
+- Metadata *: Facts about an item: who, when, where, what.
+- Microhistory: One small case, studied very closely.
+- Nationalism *: The belief that a people should have its own state.
+- OCR *: Software that reads printed letters. It makes mistakes.
+- Oral history *: The past, told by those who lived it.
+- Palaeography *: Reading old handwriting.
+- Partition *: Dividing a land. In 1947, India and Pakistan.
+- Periodization *: Cutting time into ages. Somebody chose where.
+- Perspective *: Where somebody stood when they saw it.
+- Primary source *: Made at the time, by somebody who was there.
+- Prompt *: What you give the model.
+- Propaganda: Made to move you, not to inform you.
+- Provenance *: Where an object or text has been since it was made.
+- Revolution *: A fast, deep change of who rules or how people live.
+- Rubric: Points that say what a good answer is.
+- Secondary source *: Written later, about it.
+- Silk Roads: Many trade routes across Asia, for silk, ideas and illness.
+- Social history: The past of ordinary people.
+- Source criticism *: Who made it, when, for whom and why.
+- Subaltern *: People whom the powerful did not listen to.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Teleology: Telling the past as if it had to lead to today.
+- Timeline: Events in order, with how sure you are.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Transcription *: Copying a text exactly, mistakes too.

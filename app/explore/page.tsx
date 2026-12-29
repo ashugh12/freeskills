@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Explore() {
-  const all = [{ href: "/tech/", name: "Learn a tech skill", line: "One skill, step by step", icon: "frontend" }, { href: "/roles/everyday-ai/", name: "Start with AI", line: "Six short lessons, no coding", icon: "advice" }, ...doors.map((d) => ({ ...d, href: `/explore/${d.id}/` }))];
+  const all = [{ href: "/tech/", name: "Learn a tech skill", line: "One skill, step by step", icon: "frontend" }, { href: "/roles/everyday-ai/", name: "Start with AI", line: "Six short lessons, no coding", icon: "advice" }, { href: "/ai-skills/", name: "Give my AI a skill", line: "SEO, design, writing, code. One line to copy", icon: "harness-engineer" }, ...doors.map((d) => ({ ...d, href: `/explore/${d.id}/` }))];
   return (
     <div className="choose wrap">
       <h1>What are you here for?</h1>

@@ -1,0 +1,128 @@
+# Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Binary *: Counting with zeros and ones.
+- Branch *: Your own line of work.
+- Browser: Shows pages from other computers.
+- Bug: Something that does not work as planned.
+- Code review *: Somebody reads it before it goes in.
+- Commit *: One saved step with a message.
+- Compiler and interpreter *: Translates everything first, or line by line.
+- Condition: Do this only if something is true.
+- CPU: Does the instructions.
+- Data type *: What kind of value: number, text, true or false.
+- Debugging: Finding out why.
+- Documentation: How to use it.
+- File: Named data that stays.
+- Function: Steps with a name that you can use again.
+- Git *: Keeps every version of your code.
+- IP address: The number of a computer on the network.
+- Issue: A written problem or wish.
+- Library: Ready code from others.
+- Loop: Do this again.
+- Merge *: Joining two lines.
+- Network: Computers that talk.
+- Open source: Everybody may read, use and improve it.
+- Operating system: Shares the machine between programs.
+- Parameter: What you hand to a function.
+- Program: Instructions a computer follows.
+- Pull request: Asking others to look and accept.
+- RAM: Fast memory that forgets when the power is off.
+- README: What it is and how to start.
+- Return value: What it hands back.
+- Source code: The text people write.
+- Storage: Slower memory that remembers.
+- Terminal: Where you type commands.
+- Test: Code that checks code.
+- Variable: A name for a value.
+
+### Technical
+- Abstraction *: Show what, hide how.
+- API *: How programs talk.
+- Array *: Values side by side. Quick to reach by number.
+- Backtracking *: Try, and step back when it fails.
+- Balanced tree *: Never much deeper on one side, so it stays quick.
+- Big O *: How work grows when the input grows.
+- Binary search *: Halve a sorted list each time.
+- Binary search tree *: Smaller left, larger right.
+- Breadth-first search *: Level by level. Finds the shortest path when all steps are equal.
+- Cache *: A kept copy that is quicker.
+- Class and object *: The plan, and the thing.
+- Collision *: Two keys want the same place.
+- Composition over inheritance *: Build from parts instead of family trees.
+- Deadlock *: Each waits for the other.
+- Depth-first search *: As far as you can, then back.
+- Design pattern *: A known answer to a known problem.
+- Dijkstra *: The shortest path when steps have costs.
+- Divide and conquer *: Split into smaller problems of the same kind.
+- DNS *: Names to addresses.
+- Dynamic programming *: Remember small answers to build the large one.
+- Encapsulation *: Hide the inside.
+- Garbage collection *: Memory nobody uses is freed by itself.
+- Graph *: Points and the lines between them.
+- Greedy *: Take the best now. It is not always right.
+- Hash table *: Finds a value by its key, almost at once.
+- Heap *: The smallest or largest is always on top.
+- HTTP *: The rules for asking a server.
+- Index *: Finds rows quickly.
+- Inheritance *: Get behaviour from a parent.
+- Interface *: A promise about what something can do.
+- Linked list *: Each item points to the next. Quick to insert.
+- Memoization *: Writing answers down as you go.
+- Merge sort *: Split, sort, join. Always n log n.
+- Mutex and semaphore *: One at a time, or a limited number.
+- Normalization *: Every fact in one place.
+- OSI model *: Seven layers of a network.
+- Paging *: Memory in equal pieces.
+- Pointer *: An address in memory.
+- Polymorphism *: One call, different behaviour.
+- Priority queue *: The most important comes first.
+- Process and thread *: A running program, and a worker inside it.
+- Queue *: First in, first out.
+- Quick sort *: Around a pivot. Usually quick, sometimes slow.
+- Race condition *: The result depends on who arrives first.
+- Recursion *: A function that calls itself, with a way to stop.
+- Set *: No repeats.
+- Singleton, factory and observer *: Only one, makes others, and tells others.
+- Sliding window *: A moving part of a list.
+- SOLID *: Five rules for code that is easy to change.
+- SQL *: Asking a database.
+- Stable sort *: Equal items keep their order.
+- Stack *: Last in, first out.
+- Stack and heap *: For calls, and for things that live longer.
+- TCP and UDP *: Every piece in order, or fast with no promise.
+- Time and space complexity *: How long, and how much memory.
+- Topological sort *: An order that respects "this before that".
+- Transaction *: All of it, or none of it.
+- Tree *: A parent with children.
+- Trie *: A tree of letters, good for word search.
+- Two pointers *: Two places that move through one list.
+- Virtual memory *: Each program thinks it has the whole memory.
+
+### For building
+- Agile and Scrum *: Short rounds with something finished each time.
+- CI *: Every change is checked by itself.
+- Clean code *: The next person understands it.
+- Dependency: Code you rely on.
+- DRY *: Do not write the same rule twice.
+- Edge case: Empty, zero, huge or strange.
+- Integration test *: Checks pieces together.
+- KISS: Keep it simple.
+- Legacy code: Old, important, and few people understand it.
+- Licence: What others may do with your code.
+- Linter: Finds small mistakes without running the code.
+- Logging: Lines that tell what happened.
+- Minimal example: The smallest code that shows the bug.
+- MVP: The smallest version that really helps.
+- Profiler: Shows where the time goes.
+- Refactoring *: Better inside, the same outside.
+- Requirement: What it must do.
+- Rubber duck: Explain it aloud, and find the mistake.
+- Scalability *: Still good with many more users.
+- Semantic version: Breaking, new, repaired. Such as 2.4.1.
+- System design *: Which parts, and how they talk.
+- Technical debt *: Quick now, slow later.
+- Test-driven development *: The test first, then the code.
+- Unit test *: Checks one small piece.

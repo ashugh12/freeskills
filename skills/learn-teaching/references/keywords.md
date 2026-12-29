@@ -1,0 +1,68 @@
+# Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Academic integrity *: Work that is honestly yours.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- AI literacy *: Knowing what AI can do, when it is wrong, and when not to use it.
+- Anonymize: Removing what could show who somebody is.
+- Assessment *: Finding out what they learned.
+- Backward design *: Plan from the result to the first minute.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Bloom's taxonomy *: From remembering to creating.
+- Classroom routine *: What happens without words.
+- Cognitive load *: How much the mind must hold at once.
+- Cold call *: Anybody may be asked, kindly.
+- Context *: What the model can see when it answers. Give it your real text.
+- Curriculum *: What is taught, and in which order.
+- Desirable difficulty *: Hard in a way that helps.
+- Differentiation *: One goal, different ways.
+- Direct instruction *: Clear steps, many questions, much practice.
+- Disclosure: Saying openly how you used AI.
+- Distractor *: A wrong answer that makes sense.
+- Dual coding *: Words and a picture together.
+- Engagement *: They think about it. Not only that they are busy.
+- Exit ticket *: One question before they leave.
+- Expert blind spot *: You forgot what was hard.
+- Explanation *: From the known to the new, in small steps.
+- Fabricated reference *: A source that looks real and does not exist.
+- Feedback *: Information for the next step.
+- Formative assessment *: Checking while they learn, to change what you do next.
+- Foundational literacy: Reading and counting by age ten or so. All else needs it.
+- Hallucination *: A confident answer that is not true.
+- Hidden curriculum: What school teaches without saying so.
+- Hinge question *: One question that tells you to go on or go back.
+- Human in the loop: A person decides what matters.
+- Inclusion *: Everybody can take part.
+- Inquiry learning *: Finding out by yourself. Needs a base first.
+- Instructional design *: Building courses for people you may never meet.
+- Interleaving *: Mixing kinds of tasks.
+- Learning goal *: What they can do at the end.
+- Learning management system: The site where a course lives.
+- Learning styles *: The idea that some learn by seeing and others by hearing. Tests do not support it.
+- Lesson plan *: The way to the goal, with a check.
+- Low-stakes quiz: Short, often, and no fear.
+- Mastery learning *: Go on when it is safe, not when the bell rings.
+- Metacognition *: Knowing how well you know it.
+- Misconception *: A wrong idea that makes sense to them.
+- Modelling *: Showing how, and thinking aloud.
+- Motivation: Wanting to. It often follows success.
+- Multilingual classroom *: Use the home language as a bridge.
+- Parent communication: Short, early, and not only bad news.
+- Practice *: Doing it, with less and less help.
+- Prior knowledge *: What they already know, right or wrong.
+- Prompt *: What you give the model.
+- Retrieval practice *: Trying to remember. It teaches more than reading again.
+- Rubric *: Points that say what a good answer is.
+- Scaffolding *: Help that you take away bit by bit.
+- Spacing *: Many short times instead of one long one.
+- Storyboard: The course on paper first.
+- Summative assessment *: The grade at the end.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Think, pair, share *: Alone, with a neighbour, then all.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Transfer *: Using it somewhere new.
+- Universal design for learning: Several ways in for everybody from the start.
+- Wait time *: Three quiet seconds after a question.
+- Worked example *: A solved task to study first.
+- Zone of proximal development *: What they can do with a little help.
