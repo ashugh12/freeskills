@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { aiGroups } from "@/content/ai-skills";
 import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
 import { packs } from "@/content/people/humanities";
@@ -15,6 +16,8 @@ export const cards: Record<string, Card> = {
   learn: { name: "What should you learn next?", line: "Four questions, one short plan" },
   skills: { name: "Pick one skill", line: "Then go step by step, for free" },
   connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
+  "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
+  ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),
   ...Object.fromEntries(picks.map((p) => [`pick-${p.id}`, { name: p.name, line: p.kind === "hot" ? "Hot pick. A free map, step by step" : "Underdog skill. A free map" }])),
@@ -24,5 +27,5 @@ export const cards: Record<string, Card> = {
 /** Goes into the metadata of a page. Pages without a card of their own show the one for the home page. */
 export const shareCard = (id: string): Pick<Metadata, "openGraph" | "twitter"> => {
   const c = cards[id], images = [{ url: `${site.url}/share/${id}.png`, width: 1200, height: 630, alt: `${c.name}. ${c.line}.` }];
-  return { openGraph: { siteName: site.name, type: "website", images }, twitter: { card: "summary_large_image", images } };
+  return { openGraph: { siteName: site.name, type: "website", images }, twitter: { card: "summary_large_image", creator: `@${site.maker.x}`, images } };
 };

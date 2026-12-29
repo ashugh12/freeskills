@@ -1,0 +1,118 @@
+# Quant: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Backtest: Playing a rule on past data.
+- Bayes' theorem *: Updating a belief with new evidence.
+- Bid and ask *: The best buying price and the best selling price.
+- Bond: A loan that pays interest.
+- C++: Used where every microsecond counts.
+- Chart: Look at the data before you model it.
+- Combinations and permutations *: Choosing without order, and with order.
+- Conditional probability *: The chance of A when you know B.
+- Data cleaning: Repairing gaps, errors and splits. Most of the work.
+- Expected value *: The average over very many tries.
+- Git: Keeps every version of your research.
+- Independence *: One result tells you nothing about the other.
+- Index: A basket that stands for a market.
+- Law of large numbers *: Averages settle when you repeat often.
+- Liquidity *: How easily you can trade without moving the price.
+- Long and short *: Gain when it rises, or gain when it falls.
+- Market: Where buyers and sellers meet.
+- Normal distribution *: The bell curve.
+- Notebook: Code, notes and charts in one page.
+- NumPy: Fast sums on many numbers.
+- pandas: Tables and time series in Python.
+- Portfolio: Everything you hold.
+- Probability *: How likely something is, from 0 to 1.
+- Python: The first language for research.
+- Random variable: A number decided by chance.
+- Return *: The gain or loss as a share of what you put in.
+- Risk *: How uncertain the result is.
+- Spread *: The gap between them.
+- SQL: Asking a database.
+- Standard deviation *: The square root of variance, in normal units.
+- Stock: A small part of a company.
+- Time series *: Values in order of time.
+- Variance *: How far results spread from the average.
+- Volatility *: How much a price moves up and down.
+
+### Technical
+- Arbitrage *: A gain without risk. Rare, and gone quickly.
+- ARIMA *: A model of a series from its own past.
+- Autocorrelation *: Today's value depends on yesterday's.
+- Bias and variance *: Too simple, or too nervous.
+- Black-Scholes *: A formula for the price of an option, under simple rules.
+- Brownian motion *: A random walk in continuous time.
+- Call and put *: The right to buy, and the right to sell.
+- Central limit theorem *: Averages of many samples look like a bell curve.
+- Cointegration *: Two prices wander, and their distance does not.
+- Confidence interval *: The range where the true value probably is.
+- Correlation *: How much two things move together. It is not cause.
+- Covariance *: The same idea, in the units of the data.
+- Delta and gamma *: The reaction to price, and how that reaction changes.
+- Duration *: How a bond's price reacts to interest rates.
+- Fat tails *: Extreme days come more often than the bell curve says.
+- Futures *: An agreement to trade later at a price fixed now.
+- GARCH *: A model of volatility that comes in groups.
+- Greeks *: How an option's price reacts to each input.
+- Hedging *: A second position that lowers the risk of the first.
+- Heteroskedasticity *: The size of the errors changes over time.
+- Hypothesis test *: Could this be only luck?
+- Implied volatility *: The volatility hidden in an option's price.
+- Ito's lemma *: The chain rule for random movement.
+- Linear regression *: The straight line that fits best.
+- Markov chain *: The next state depends only on this one.
+- Martingale *: Your best guess for tomorrow is today.
+- Maximum likelihood *: The settings that make the data most likely.
+- Mean reversion *: Going back to an average.
+- Momentum *: What rose keeps rising for a while.
+- Monte Carlo *: Many random runs instead of one formula.
+- Multicollinearity *: Inputs that say nearly the same thing.
+- Option *: The right, but not the duty, to buy or sell at a fixed price.
+- Overfitting *: Learning the noise, not the pattern.
+- P-value *: How often luck alone would give a result at least this strong.
+- Put-call parity *: The link between call, put and stock price.
+- R-squared *: How much of the movement the line explains.
+- Random walk *: Each step is chance. Yesterday does not help.
+- Risk-neutral pricing *: Pricing as if everybody is calm about risk.
+- Skewness and kurtosis *: Leaning to one side, and heavy ends.
+- Stationarity *: The rules of the series do not change with time.
+- Strike and expiry *: The fixed price and the last day.
+- Theta and vega *: The reaction to time, and to volatility.
+
+### For building
+- Alpha and beta *: Return from skill, and return from the market.
+- Benchmark: What you must beat to be useful.
+- Data snooping: Trying many ideas until one looks good by luck.
+- Diversification *: Risks that do not move together.
+- Drawdown *: The fall from the highest point.
+- Execution: Turning a decision into trades with little cost.
+- Expected shortfall *: The average loss on the days that are worse.
+- Factor model *: Returns explained by a few shared causes.
+- Kelly criterion *: A size from your edge and odds. Many use much less.
+- Latency: The delay between seeing and acting.
+- Leverage: Borrowed size. It grows gains and losses.
+- Look-ahead bias *: Using data you could not have had that day.
+- Market impact: Your own trade moves the price.
+- Market making *: Offering both prices and living from the spread.
+- Mental maths *: Quick sums with fractions. Still asked in interviews.
+- Order book *: All waiting orders, by price.
+- Out of sample *: Data you kept away from the model.
+- Paper trading: Practice with no real money.
+- Position sizing: How much to put into one idea.
+- Regime change: The market begins to follow other rules.
+- Reproducible research: Somebody else gets your result from your code.
+- Sharpe ratio *: Return above the safe rate, divided by volatility.
+- Signal: A number that says something about the future.
+- Signal decay: How quickly it stops working.
+- Slippage *: The gap between the price you expected and the price you got.
+- Stop condition: When you switch it off, decided before.
+- Stress test: What happens on a terrible day?
+- Survivorship bias *: Testing only on companies that still exist.
+- Transaction costs *: Fees, spread and movement you cause. They kill many ideas.
+- Value at risk *: A loss you should not pass on most days.
+- Walk-forward test *: Train on the past, test on the next period, repeat.

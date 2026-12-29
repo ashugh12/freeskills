@@ -1,0 +1,72 @@
+# Politics and economics: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Anonymize: Removing what could show who somebody is.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Budget line *: Where the money is written down.
+- Civil society *: Groups between family and state.
+- Coalition *: Parties rule together.
+- Comparative advantage *: Do what you give up least for. Trade the rest.
+- Constitution *: The rules for making rules.
+- Context *: What the model can see when it answers. Give it your real text.
+- Cost-benefit analysis *: Adding up both sides, with doubts.
+- Counterfactual *: What would have happened without it?
+- Democracy *: People choose who rules, and can remove them.
+- Disclosure: Saying openly how you used AI.
+- Elasticity *: How much people react to a price.
+- Electoral system *: How votes become seats.
+- Evaluation: Did it work, for whom, at what price?
+- Externality *: A cost or gain for somebody who was not asked.
+- Fabricated reference *: A source that looks real and does not exist.
+- Federalism *: Power is shared between centre and states.
+- First past the post *: Most votes in one area wins it, even below half.
+- Fiscal policy *: What the state takes and spends.
+- GDP *: The value of all that is produced in a year. Not the same as well-being.
+- Gini coefficient *: One number for how unequal incomes are.
+- Government *: The people who run the state for now.
+- Hallucination *: A confident answer that is not true.
+- Human in the loop: A person decides what matters.
+- Ideology *: A set of ideas about how things should be.
+- Implementation: What happens after the announcement.
+- Inflation *: Prices rise, and money buys less.
+- Informal work *: Work without a contract or protection.
+- Lobbying *: Trying to move those who decide.
+- Market failure *: The market alone gives a bad result.
+- Median *: The one in the middle. Better than the average for income.
+- Monetary policy *: What the central bank does with interest and money.
+- Monopoly *: One seller, no choice.
+- Moral hazard: You take risks because others pay.
+- Natural experiment *: Life made two similar groups.
+- Op-ed: An opinion piece with a name.
+- Opportunity cost *: What you give up by choosing.
+- Per capita *: Divided by the number of people.
+- Policy *: What a government decides to do.
+- Policy brief *: Two pages for somebody busy.
+- Populism *: The pure people against a bad elite.
+- Primary legislation *: The law itself, not the news about it.
+- Prompt *: What you give the model.
+- Public good *: Everybody can use it, and nobody can be shut out.
+- Purchasing power parity *: Comparing money by what it buys.
+- Randomized trial *: Chance decides who gets the programme.
+- Real and nominal *: With and without inflation removed.
+- Right to information *: In India, a law that lets you ask offices for papers.
+- Rights *: What the state must not take, or must give.
+- Rubric: Points that say what a good answer is.
+- Rule of law *: The law also binds the powerful.
+- Scarcity *: There is never enough of everything.
+- Separation of powers *: One makes laws, one carries them out, one judges.
+- Sovereignty *: Nobody above you.
+- Stakeholder *: Anybody who gains, loses or decides.
+- State *: An organization that makes and enforces rules in a territory.
+- Subsidy: Public money that makes something cheaper.
+- Supply and demand *: How much is offered, how much is wanted, at each price.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Tax *: Money everybody gives for things everybody uses.
+- Think tank: Researchers who want to change policy. Ask who pays.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Unemployment rate *: Those who look for work and find none. The others are not counted.
+- Unintended consequence: What nobody planned.

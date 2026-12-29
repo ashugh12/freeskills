@@ -1,0 +1,73 @@
+# Literature and writing: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Alliteration *: The same first sound again.
+- Allusion *: A quiet hint at another work.
+- Anonymize: Removing what could show who somebody is.
+- Archetype: A figure that returns everywhere, such as the trickster.
+- Beta reader: An honest first reader.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Byline: Your name on it.
+- Canon *: The works a culture calls important. Who chose them?
+- Catharsis: Feeling cleaned by sorrow or fear.
+- Character *: A person made of words and actions.
+- Cliché *: Once fresh, now dead.
+- Close reading *: Looking at how a short passage is made.
+- Conflict *: Somebody wants something and cannot have it.
+- Context *: What the model can see when it answers. Give it your real text.
+- Copyediting *: Grammar, spelling, consistency.
+- Dialogue *: What people say, and avoid saying.
+- Disclosure: Saying openly how you used AI.
+- Draft *: The version that shows you what to fix.
+- Enjambment *: The sentence runs over the end of the line.
+- Evidence *: A quote, and what it shows.
+- Fabricated reference *: A source that looks real and does not exist.
+- Feminist reading *: How are women shown, and who speaks?
+- Foreshadowing *: An early sign of what will come.
+- Free indirect style *: The narrator slips into a character's thoughts.
+- Genre *: A kind of text with its own rules.
+- Ghazal: Couplets with one refrain, each complete in itself.
+- Hallucination *: A confident answer that is not true.
+- Hook *: The reason to read the next line.
+- Human in the loop: A person decides what matters.
+- Imagery *: Words you can see, hear or smell.
+- Intertextuality *: Texts talk to other texts.
+- Irony *: Saying one thing and meaning another, or an outcome nobody expected.
+- Line editing *: Making each sentence work.
+- Magical realism: Wonders told as if they were normal.
+- Metaphor *: Speaking of one thing as if it were another.
+- Microcopy: The small words on buttons and forms.
+- Mood *: What the reader feels.
+- Narrator *: The voice that tells the story. It is not the author.
+- Passive voice *: Hides who did it. Sometimes that is right.
+- Pitch: Your work in three sentences, for an editor.
+- Plot *: What happens, in the order it is told.
+- Point of view *: Through whose eyes we see it.
+- Postcolonial reading *: What did empire do to this story?
+- Prompt *: What you give the model.
+- Proofreading *: The last look for small errors.
+- Quotation *: Their exact words, with the place.
+- Rasa *: In Indian theory, the flavour a work awakens in you.
+- Revision *: Seeing it again, and changing the large things.
+- Rhythm and metre *: The beat of a line.
+- Rubric: Points that say what a good answer is.
+- Scene and summary *: Showing a moment, or passing over time.
+- Setting *: Where and when.
+- Show, do not tell *: Let a detail do the work.
+- Simile *: Saying it is like something.
+- Stream of consciousness *: Thought as it runs.
+- Style guide: Rules that keep many writers sounding like one.
+- Subtext: What nobody says.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Symbol *: A thing that stands for more than itself.
+- Theme *: What a work keeps coming back to.
+- Thesis *: The one thing your text will show.
+- Tone *: How the voice feels about what it says.
+- Topic sentence *: What this paragraph is about.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Unreliable narrator *: You cannot trust the voice.
+- Voice *: What makes it sound like you.

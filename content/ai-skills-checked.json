@@ -1,0 +1,155 @@
+{
+ "on": "2026-12-29",
+ "skills": {
+  "seo-audit": {
+   "files": 11,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/seo-audit"
+  },
+  "ai-seo": {
+   "files": 20,
+   "scripts": 1,
+   "warnings": 0,
+   "path": "skills/ai-seo"
+  },
+  "schema": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/schema"
+  },
+  "copywriting": {
+   "files": 5,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/copywriting"
+  },
+  "copy-editing": {
+   "files": 5,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/copy-editing"
+  },
+  "customer-research": {
+   "files": 4,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/customer-research"
+  },
+  "launch": {
+   "files": 5,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/launch"
+  },
+  "seo": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/seo"
+  },
+  "accessibility": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/accessibility"
+  },
+  "spec-driven-development": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/spec-driven-development"
+  },
+  "code-review-and-quality": {
+   "files": 4,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/code-review-and-quality"
+  },
+  "git-workflow-and-versioning": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/git-workflow-and-versioning"
+  },
+  "api-and-interface-design": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/api-and-interface-design"
+  },
+  "frontend-design": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/frontend-design"
+  },
+  "canvas-design": {
+   "files": 83,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/canvas-design"
+  },
+  "webapp-testing": {
+   "files": 6,
+   "scripts": 4,
+   "warnings": 0,
+   "path": "skills/webapp-testing"
+  },
+  "skill-creator": {
+   "files": 18,
+   "scripts": 10,
+   "warnings": 0,
+   "path": "skills/skill-creator"
+  },
+  "mcp-builder": {
+   "files": 11,
+   "scripts": 2,
+   "warnings": 0,
+   "path": "skills/mcp-builder"
+  },
+  "tdd": {
+   "files": 4,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/engineering/tdd"
+  },
+  "grilling": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/productivity/grilling"
+  },
+  "teach": {
+   "files": 5,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/productivity/teach"
+  },
+  "systematic-debugging": {
+   "files": 6,
+   "scripts": 2,
+   "warnings": 0,
+   "path": "skills/systematic-debugging"
+  },
+  "supabase-postgres-best-practices": {
+   "files": 36,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/supabase-postgres-best-practices"
+  },
+  "vercel-react-best-practices": {
+   "files": 76,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/react-best-practices"
+  },
+  "differential-review": {
+   "files": 7,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "plugins/differential-review/skills/differential-review"
+  }
+ }
+}

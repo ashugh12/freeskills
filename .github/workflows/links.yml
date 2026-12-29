@@ -18,3 +18,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run links
+      # The outside AI skills must still exist at the version we offer, and pass the scan.
+      - run: npm run ai-skills

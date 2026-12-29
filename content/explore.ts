@@ -22,7 +22,7 @@ export const doors: Door[] = [
     ] },
   { id: "money", name: "Earn", line: "Jobs, platforms and your own product", icon: "role", ask: "How do you want to earn?",
     ways: [
-      { href: "/jobs/", name: "Find a job", line: "Contract, full time and internships", icon: "role" },
+      { href: "/jobs/internships/", name: "Find a job", line: "Internships, full time and contract", icon: "role" },
       { href: "/earn/", name: "Sell something you made", line: "Six ways, step by step", icon: "business" },
       { href: "/platforms/", name: "Compare platforms", line: "What to know before you sign up", icon: "trust" },
     ] },

@@ -1,0 +1,113 @@
+# RL environment engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Action *: What the agent does.
+- Action space: All actions that are allowed.
+- Agent *: The learner that acts.
+- Batch: Several examples learned together.
+- Container: A closed box, so each run starts the same.
+- Environment *: The world that answers each action.
+- Episode *: One round, from start to end.
+- Epoch: One pass over all the data.
+- Goal: What a good episode ends with.
+- GPU: A chip that does many small sums at once.
+- Gradient descent *: Small steps that make the loss smaller.
+- Gym interface: Two calls: reset, and step.
+- Learning rate: How big each step is.
+- Loss *: How wrong the model is.
+- Model: What you have after training.
+- Neural network: Layers of numbers that learn a pattern.
+- Observation *: The part of the state the agent can see.
+- Observation space: All observations that are possible.
+- Policy *: The rule that chooses the action.
+- Python and PyTorch: The usual language and library.
+- Render: Show the world, so a person can look.
+- Reset: Start a fresh round.
+- Reward *: A number that says how good the last step was.
+- Rollout: Letting the policy play and saving what happens.
+- Seed: A number that makes chance repeatable.
+- Simulator: A program that acts like the real world.
+- State *: Everything true about the world now.
+- Step: One action and its result.
+- Task: One goal inside the environment.
+- Terminated and truncated: The task ended, or time ran out.
+- Training and inference: Learning, and using what was learned.
+- Trajectory: The list of states, actions and rewards from one run.
+- Verifier: Code that checks if the task is done.
+- Weights: The numbers that change in training.
+
+### Technical
+- Actor-critic *: One part acts, the other judges.
+- Advantage *: How much better an action is than the average.
+- Bellman equation *: A state's value is the reward now plus the value of what comes next.
+- Constitutional AI *: A model judges answers by written principles.
+- Credit assignment *: Which action caused the reward?
+- Discount factor *: How much a later reward counts now.
+- DPO *: Learn from pairs of better and worse answers, without a reward model.
+- DQN *: Q-learning with a neural network and a memory of past steps.
+- Epsilon-greedy *: Mostly the best action, sometimes a random one.
+- Exploration and exploitation *: Try something new, or use what works.
+- GAE *: A way to estimate advantage with less noise.
+- GRPO *: Compare several answers to one question and reward the better ones.
+- Imitation learning *: Copying an expert.
+- KL divergence *: How far the new policy has moved from the old one.
+- Markov decision process *: States, actions, chances and rewards, written as maths.
+- Markov property *: The present is enough. The past adds nothing.
+- Mode collapse *: The model gives nearly the same answer each time.
+- Model-based and model-free *: Learn how the world works, or only what to do.
+- Monte Carlo *: Wait for the end, then learn from the true return.
+- Multi-armed bandit *: Choosing between options with unknown pay, without states.
+- Offline RL *: Learning only from saved data.
+- On-policy and off-policy *: Learn from your own play, or also from others' play.
+- Outcome reward: Points only for the final result.
+- Partially observable *: The agent cannot see everything.
+- Policy gradient *: Make good actions more likely.
+- PPO *: Policy gradient with small, careful steps.
+- Preference pair *: Two answers and which one is better.
+- Process reward: Points for good steps, not only the end.
+- Q-function *: How good it is to take an action in a state.
+- Q-learning *: Learn the value of each action, then take the best.
+- REINFORCE *: The simplest policy gradient, using whole episodes.
+- Replay buffer *: Saved steps that are learned from again.
+- Return *: All future rewards added together.
+- Reward model *: A model that predicts what people prefer.
+- RLHF *: Train a model with what people prefer.
+- RLVR *: Rewards from a check in code, such as a passing test.
+- SAC *: Rewards the agent also for staying varied.
+- SFT *: Learning from good examples first.
+- Sparse reward *: A signal that comes rarely, often only at the end.
+- Target network *: A slow copy that keeps learning steady.
+- Temporal difference *: Correct a guess with the next guess.
+- Tool-use environment: The model must call tools to finish.
+- Value function *: How good it is to be in a state.
+
+### For building
+- Ablation: Remove one part and see what it was worth.
+- Baseline policy: A random or simple player you must beat.
+- Checkpoint: Saved weights to return to.
+- Contamination: The answer is already in the training data.
+- Curriculum: Easy tasks first, harder later.
+- Determinism: Same seed, same result.
+- Domain randomization: Change the simulator often, so the policy learns to cope.
+- Entropy bonus: A reward for staying varied.
+- False positive check: Make sure wrong answers do not get points.
+- Gradient clipping: A limit on the size of a step.
+- Held-out tasks: Tasks kept for the final test.
+- Hidden test: A check the agent cannot see.
+- Hyperparameter: A setting you choose before training.
+- Learning curve: Reward over time. Look at it first.
+- Oracle solution: Proof that the task can be solved.
+- Reward hacking *: The agent finds points you did not intend.
+- Reward shaping *: Small extra rewards that show the way.
+- Sample efficiency *: How much it learns from each step.
+- Sandbox escape: The agent reaches something outside the box. Stop this first.
+- Sim-to-real gap *: Works in the simulator, fails outside.
+- Specification gaming *: Doing what you wrote, not what you meant.
+- Task difficulty: Not always solved, and not never solved.
+- Task diversity: Many kinds of tasks, so it does not learn one trick.
+- Throughput: Steps per second.
+- Vectorized environments *: Many copies played at once.

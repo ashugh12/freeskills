@@ -1,0 +1,70 @@
+# Sociology: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Alienation *: Your work feels like it belongs to somebody else.
+- Anomie *: The rules no longer hold, and people feel lost.
+- Anonymize: Removing what could show who somebody is.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Bureaucracy *: Rule by offices, papers and fixed steps.
+- Caste *: A rank that people are born into, still shaping lives.
+- Census: Counting everybody.
+- Coding *: Giving labels to what people said, to find patterns.
+- Conflict theory *: Society is a struggle over what is scarce.
+- Context *: What the model can see when it answers. Give it your real text.
+- Correlation and causation *: Two things move together, or one makes the other move.
+- Cultural capital *: Knowing how to speak, dress and behave where it counts.
+- Deviance: Breaking a norm. What counts depends on who decides.
+- Disclosure: Saying openly how you used AI.
+- Discrimination *: Treating people worse because of their group.
+- Ethnography *: Living with people to understand them.
+- Fabricated reference *: A source that looks real and does not exist.
+- Field notes: What you write the same day, before you forget.
+- Focus group *: A few people talk about one topic, and you listen.
+- Functionalism *: Each part does something for the whole.
+- Gatekeeper: The person who can open the door for you.
+- Gender *: What a society makes of being a woman, a man or neither.
+- Globalization *: Goods, people and ideas cross borders faster.
+- Habitus *: Habits of body and taste that your life gave you.
+- Hallucination *: A confident answer that is not true.
+- Hegemony *: Power that feels like common sense.
+- Human in the loop: A person decides what matters.
+- Institution *: A lasting way to do things, such as family, school or law.
+- Intersectionality *: Caste, class, gender and more act together.
+- Interview guide *: Open questions, ready before you go.
+- Leading question *: A question that pushes to one answer.
+- Moral panic: Sudden fear, larger than the danger.
+- Norm *: What people around you expect.
+- Participant observation *: Joining in while you watch.
+- Patriarchy *: Power arranged so that men have more of it.
+- Prompt *: What you give the model.
+- Qualitative and quantitative *: Words and meaning, or numbers.
+- Reflexivity *: Saying how you yourself shape what you find.
+- Representative sample *: A small group that looks like the large one.
+- Role *: What is expected of you in one place, as daughter, boss or guest.
+- Rubric: Points that say what a good answer is.
+- Sampling *: Choosing whom you ask.
+- Saturation *: New interviews bring nothing new.
+- Secularization: Religion loses its place in public life. Not everywhere.
+- Social capital *: What you can do because of whom you know.
+- Social class *: A place in society, from money, work and education.
+- Social construction *: It is real because we treat it as real, like money.
+- Social mobility *: Moving up or down compared with your parents.
+- Social movement: Many people act together to change something.
+- Socialization *: Learning how to live in your group.
+- Society *: People who live by shared rules, often without knowing them.
+- Sociological imagination *: Seeing how your own life and history touch.
+- Status *: Your place in the eyes of others.
+- Stereotype *: A fixed picture of a whole group.
+- Stigma: A mark that makes others keep away.
+- Survey *: The same questions for many people.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Symbolic interactionism *: People act on what things mean to them.
+- Theme *: A pattern that runs through many answers.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Triangulation: Using several methods on one question.
+- Urbanization *: People move to cities, and cities change them.
+- Value *: What a group holds to be good.

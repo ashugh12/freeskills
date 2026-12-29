@@ -6,7 +6,7 @@ import { SubjectPage } from "@/components/SubjectPage";
 import { packs, reads } from "@/content/people/humanities";
 import { subject, subjects } from "@/content/people/subjects";
 import { shareCard } from "@/lib/share";
-import { plain, short, Trail } from "@/lib/seo";
+import { fitTitle, plain, short, Trail } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ read: string }> };
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { read } = await params, s = subject(read);
   if (s) return { title: `Learn ${plain(s.name)} free, with AI`, description: short(`${s.lead} Keywords, free courses in order, lessons and real roles.`), ...shareCard(`hu-${s.id}`), alternates: { canonical: `${site.url}${home}${s.id}/` } };
   const { r, pack } = find(read);
-  return { title: { absolute: `${r.title} | ${pack.name} | FreeSkills` }, description: short(`${r.hook} ${r.what}`), ...shareCard(pack.id === "fluent" ? "field-humanities" : `hu-${pack.id}`), alternates: { canonical: `${site.url}${home}${r.slug}/` } };
+  return { title: { absolute: fitTitle(r.title, pack.name) }, description: short(`${r.hook} ${r.what}`), ...shareCard(pack.id === "fluent" ? "field-humanities" : `hu-${pack.id}`), alternates: { canonical: `${site.url}${home}${r.slug}/` } };
 }
 
 export default async function HumanitiesRead({ params }: Props) {
@@ -31,7 +31,7 @@ export default async function HumanitiesRead({ params }: Props) {
       <p><Link href={pack.id === "fluent" ? `${home}#fluent` : `${home}${pack.id}/#ideas`}>{pack.name}</Link></p>
       <h1>{r.title}</h1>
       <p className="lead">{r.hook}</p>
-      <ReadBody r={r} />
+      <ReadBody r={r} page />
       <p className="read-next">{next ? <Link className="button" href={`${home}${next.slug}/`}>Next: {next.title}</Link> : <Link className="button" href={`${home}#map`}>Get paid to test AI</Link>}</p>
     </article>
   );

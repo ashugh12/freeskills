@@ -1,0 +1,70 @@
+# Psychology: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Anonymize: Removing what could show who somebody is.
+- Attachment *: The early bond between a child and those who care for it.
+- Attention *: Choosing one thing and losing the rest.
+- Attitude: What you think and feel about something.
+- Availability heuristic *: What comes to mind easily seems common.
+- Behaviour *: Anything a person does that others could see.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Bystander effect *: The more people watch, the less each one feels asked.
+- CBT: A therapy that works on thoughts and habits.
+- Classical conditioning *: Two things come together, and one starts to call the other.
+- Cognition *: Thinking, remembering, deciding.
+- Cognitive dissonance *: The bad feeling when what you do and what you believe do not fit.
+- Confirmation bias *: Seeing mostly what fits what you already think.
+- Conformity *: Doing as the group does.
+- Confounder *: Something else that could explain the result.
+- Conscious and unconscious *: What you notice in your mind, and what you do not.
+- Context *: What the model can see when it answers. Give it your real text.
+- Control group *: The people for whom nothing was changed.
+- Debriefing: Telling people afterwards what the study was about.
+- Disclosure: Saying openly how you used AI.
+- Double blind *: Neither the people nor the researchers know who got what.
+- DSM and ICD: Books that define diagnoses. Only trained people may use them on somebody.
+- Effect size *: How big the difference is, not only if there is one.
+- Emotion *: A feeling with a body, a thought and an urge to act.
+- Fabricated reference *: A source that looks real and does not exist.
+- Fundamental attribution error *: Blaming the person and forgetting the situation.
+- Growth mindset *: Seeing ability as something that can grow. The effect is smaller than posters say.
+- Hallucination *: A confident answer that is not true.
+- Human in the loop: A person decides what matters.
+- Hypothesis *: A prediction that could turn out false.
+- Independent and dependent variable *: What you change, and what you measure.
+- Informed consent *: People know what will happen, and agree first.
+- Long-term memory *: What stays, and is rebuilt each time you use it.
+- Meta-analysis: Many studies counted together.
+- Motivation *: What starts you and keeps you going.
+- Nature and nurture *: What we are born with, and what life adds.
+- Neurotransmitter: A substance that carries a signal between nerve cells.
+- Operant conditioning *: What is rewarded happens more.
+- Operational definition *: Exactly how you will measure an idea.
+- P-value *: How odd the data would be if nothing were going on.
+- Perception *: How the brain makes sense of what the senses bring.
+- Personality: How a person usually thinks, feels and acts.
+- Placebo effect *: It helps because you expect help.
+- Plasticity: The brain changes with use.
+- Preregistration *: Writing the plan down before you see data.
+- Priming: One thing nudges how you see the next. Many famous results did not repeat.
+- Prompt *: What you give the model.
+- Random assignment *: Chance decides who is in which group.
+- Reinforcement *: Something that makes a behaviour more likely.
+- Reliability *: The same result each time.
+- Replication *: Somebody else repeats the study. Does it hold?
+- Resilience: Getting back on your feet, with help.
+- Rubric: Points that say what a good answer is.
+- Schema *: A pattern in the head that we use to understand new things.
+- Self-efficacy *: Believing that you can do this thing.
+- Self-report: People tell you about themselves. They may be wrong.
+- Stress *: What happens when demands seem larger than what you have.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Theory of mind *: Knowing that others think something else.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Validity *: You really measure what you say.
+- WEIRD sample *: People from Western, educated, industrialized, rich and democratic countries.
+- Working memory *: What you can hold in mind right now. It is little.

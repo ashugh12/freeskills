@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { serveOut } from "./serve-out";
 
 const some = (dir: string, n: number) => readdirSync(join("out", dir)).filter((x) => statSync(join("out", dir, x)).isDirectory()).slice(0, n).map((x) => `/${dir}/${x}/`);
-const pages = [...new Set(["/", "/learn/", "/tech/", "/connect/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", "/earn/", "/about/", "/repos/", "/platforms/", "/fields/humanities/", "/fields/humanities/psychology/", "/tech/backend/words/", "/hi/tech/frontend/", "/ja/", "/picks/forward-deployed-engineer/words/", ...some("picks", 9), ...some("tech", 99), ...some("roles", 2), ...some("repos", 2)])];
+const pages = [...new Set(["/", "/learn/", "/tech/", "/connect/", "/ai-skills/", "/ai-skills/seo/", "/ai-skills/code/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", "/earn/", "/about/", "/repos/", "/platforms/", "/fields/humanities/", "/fields/humanities/psychology/", "/tech/backend/words/", "/hi/tech/frontend/", "/ja/", "/picks/forward-deployed-engineer/words/", ...some("picks", 9), ...some("tech", 99), ...some("roles", 2), ...some("repos", 2)])];
 const bad: string[] = [];
 
 async function main() {

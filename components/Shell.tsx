@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
 import { shell } from "@/content/i18n/shell";
 import { bare, guess, langOf, langs, twin, type Lang } from "@/lib/lang";
+import { Report } from "@/components/Report";
 import { site } from "@/lib/site";
 
 export const useShell = () => { const lang = langOf(usePathname()); return { lang, say: (s: string) => shell[lang]?.[s] ?? s }; };
@@ -22,7 +23,7 @@ export function Menu() {
   if (home) return <div className="lang-home">{swap}</div>;
   return (
     <nav aria-label="Main">
-      <Link href="/learn/">{say("Learn")}</Link><Link href="/tech/">{say("Skills")}</Link><Link href="/roles/open-source/">{say("Open source")}</Link><Link href="/jobs/">{say("Jobs")}</Link><Link href="/earn/">{say("Earn")}</Link><Link href="/about/">{say("About")}</Link>{swap}
+      <Link href="/learn/">{say("Learn")}</Link><Link href="/tech/">{say("Skills")}</Link><Link href="/roles/open-source/">{say("Open source")}</Link><Link href="/jobs/internships/">{say("Jobs")}</Link><Link href="/earn/">{say("Earn")}</Link><Link href="/about/">{say("About")}</Link>{swap}
     </nav>
   );
 }
@@ -32,7 +33,7 @@ export function Foot() {
   return (
     <footer className="site-footer"><div className="wrap">
       <p>{say("FreeSkills is free and open source. Your progress stays in this browser.")}</p>
-      <p><Link href="/jobs/">{say("All jobs")}</Link><Link href="/connect/">{say("In your AI app")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><a href={`${site.repo}/issues/new`}>{say("Report a problem")}</a></p>
+      <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("Skill library")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/connect/">{say("In your AI app")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
     </div></footer>
   );
 }
@@ -45,12 +46,12 @@ export function AskLang() {
       try { if (localStorage.getItem(KEY)) return; } catch { return; }
       if (langOf(path) !== "en") return;
       setTo(guess(navigator.languages, Intl.DateTimeFormat().resolvedOptions().timeZone));
-    }, path === "/" ? 6500 : 1200);
+    }, path === "/" ? 3000 : 1200);
     return () => clearTimeout(t);
   }, [path]);
   if (!there) return null;
   const l = langs.find((x) => x.id === to)!, close = (keep: string) => { remember(keep); setTo(null); };
   return (
-    <aside className="ask-lang" lang={l.id}><p>{l.ask}</p><div><button type="button" className="button small" onClick={() => { close(l.id); router.push(there); }}>{l.yes}</button><button type="button" className="button quiet small" onClick={() => close("en")}>{l.no}</button></div></aside>
+    <aside className="ask-lang" lang={l.id} aria-label={l.ask}><button type="button" onClick={() => { close(l.id); router.push(there); }}>{l.yes}</button><button type="button" aria-label={l.no} onClick={() => close("en")}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg></button></aside>
   );
 }

@@ -4,7 +4,7 @@ import { ReadBody } from "@/components/ReadBody";
 import { libraries } from "@/lib/reads";
 import { tile } from "@/lib/branch-tiles";
 import { shareCard } from "@/lib/share";
-import { short, Trail } from "@/lib/seo";
+import { fitTitle, short, Trail } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ branch: string; read: string }> };
@@ -12,7 +12,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => Object.entries(libraries).flatMap(([branch, l]) => l.reads.map((r) => ({ branch, read: r.slug })));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch, read } = await params, it = libraries[branch].reads.find((x) => x.slug === read)!;
-  return { title: { absolute: `${it.title} | ${tile(branch).name} | FreeSkills` }, description: short(`${it.hook} ${it.what}`), ...shareCard(branch), alternates: { canonical: `${site.url}/tech/${branch}/${it.slug}/` } };
+  return { title: { absolute: fitTitle(it.title, tile(branch).name) }, description: short(`${it.hook} ${it.what}`), ...shareCard(branch), alternates: { canonical: `${site.url}/tech/${branch}/${it.slug}/` } };
 }
 
 export default async function ReadPage({ params }: Props) {
@@ -23,7 +23,7 @@ export default async function ReadPage({ params }: Props) {
       <p><Link href={`/tech/${branch}/`}>{tile(branch).name}</Link>, {shelf(r.slug)}</p>
       <h1>{r.title}</h1>
       <p className="lead">{r.hook}</p>
-      <ReadBody r={r} />
+      <ReadBody r={r} page />
       <p className="read-next">{next ? <Link className="button" href={`/tech/${branch}/${next.slug}/`}>Next: {next.title}</Link> : <Link className="button" href={`/tech/${branch}/#build`}>Build something</Link>}</p>
     </article>
   );

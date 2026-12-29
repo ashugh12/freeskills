@@ -1,0 +1,124 @@
+# Full stack engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Accessibility: It works for everybody, also without a mouse.
+- API: The agreed way for two programs to talk.
+- Backend: The part that keeps data and rules.
+- Client and server *: One asks, the other answers.
+- Component *: A piece of the screen that you use again.
+- CRUD *: Create, read, update, delete. Most apps are these four.
+- CSS: The look of a page.
+- Database: Where data stays when the server restarts.
+- Deploy: Putting a new version online.
+- DOM *: The live tree of the page that JavaScript changes.
+- Domain: The name people type.
+- Event *: Something that happened, such as a click.
+- Foreign key *: A value that points to a row in another table.
+- Form: Where people give you information.
+- Frontend: The part people see and touch.
+- Full stack: One person who can finish both sides.
+- Hosting: A computer on the internet that runs your site.
+- HTML: The structure of a page.
+- Join *: Combining rows from two tables that belong together.
+- JSON: Text for sending data between programs.
+- Migration: A recorded change to the shape of the database.
+- ORM: Code that turns rows into objects and back.
+- Primary key *: The value that identifies one row.
+- Props *: Values a parent hands to a component.
+- Repository: The folder and history of your code.
+- Request and response *: The question and the answer in HTTP.
+- Responsive design *: One page that fits every screen.
+- Router: Decides which screen belongs to which address.
+- Schema: The planned shape of your data.
+- Seed data: Example rows for working and testing.
+- SQL *: The language for asking a database.
+- State *: What the screen remembers right now.
+- Table: Rows and columns about one kind of thing.
+
+### Technical
+- ACID *: Four promises of a transaction: all or nothing, valid, separate, and saved.
+- Arrow function *: A short function that keeps the this of the place where it was written.
+- Async and await *: Promises that read from top to bottom.
+- Authentication and authorization *: Who you are, and what you may do.
+- Box model *: Content, padding, border and margin.
+- Closure *: A function that remembers the variables around it.
+- Context *: Passing a value deep into the component tree.
+- Cookie *: A small value the browser sends back with each request.
+- CORS *: The rule that stops a page reading another site's data without permission.
+- CSRF *: Another site makes your browser send a request.
+- Debounce *: Wait until somebody stops, then run once.
+- Dependency injection *: Handing a part what it needs, so it can be swapped.
+- Design token: One named value, such as a colour, used everywhere.
+- Docker: Runs your app the same way on every machine.
+- Environment variable: A setting or key kept outside the code.
+- Error boundary *: Shows something else when a part of the screen fails.
+- Event delegation *: One listener on the parent handles all its children.
+- Event loop *: Runs one task at a time, then takes the next from the queue.
+- Flexbox and grid *: Layout in one direction, or in two.
+- Git merge and rebase *: Join two histories, or replay your commits on top.
+- GraphQL *: The client asks for exactly the fields it needs.
+- Hashing *: One-way scrambling, used for passwords.
+- Hoisting *: Declarations are read before the code runs.
+- Hook *: A React function that adds memory or effects.
+- Hydration *: Adding behaviour to HTML from the server.
+- Index *: A helper that finds rows quickly.
+- Interface *: The agreed shape of an object.
+- JWT *: A signed token that carries who you are.
+- Load balancer *: Spreads requests over several servers.
+- Memoization *: Remembering a result.
+- Message queue *: A line of jobs that workers take when ready.
+- Middleware *: Code that runs before or after each request.
+- Module *: A file that shares some names and hides the rest.
+- MVC *: Splitting data, screen and control.
+- N+1 query *: One query for a list, then one for each item.
+- Node.js *: JavaScript outside the browser, good at waiting for many things.
+- Null and undefined *: Empty on purpose, and never given a value.
+- OAuth *: Signing in through another service without sharing the password.
+- Promise *: A value that will arrive later, or fail.
+- Race condition *: The result depends on who arrives first.
+- Rate limiting *: A cap on requests in a period.
+- REST *: Each thing has an address, and the method says what to do.
+- Row level security *: The database itself decides which rows each user can see.
+- Server action: A function that runs on the server and is called from a form.
+- Server and client rendering *: HTML made on the server, or in the browser.
+- Session *: The server remembers who you are.
+- SQL and NoSQL *: Tables with fixed rules, or flexible documents.
+- SQL injection *: Input that becomes part of your query.
+- Stateless *: The server keeps nothing between requests.
+- Status code *: A number for the result. 2xx worked, 4xx client, 5xx server.
+- This *: The object a function was called on.
+- Transaction *: Several changes that all happen, or none.
+- TypeScript: JavaScript with checked types.
+- Validation: Checking input on the server, even if the form checked it.
+- Virtual DOM *: React's copy of the screen, used to find the smallest change.
+- WebSocket *: An open line where both sides can speak.
+- XSS *: Somebody else's script runs on your page.
+
+### For building
+- Caching *: Keeping a ready answer close by.
+- CDN *: Copies of your files near the visitor.
+- CI and CD *: Checks run on each change, then the new version goes out.
+- Core Web Vitals *: How fast the page loads, answers and stays still.
+- Edge function: Small server code that runs near the visitor.
+- Error tracking: A tool that tells you when a user meets a fault.
+- Feature flag: A switch that shows something to some people only.
+- Funnel: The steps people take, and where they leave.
+- Idempotency *: Doing it twice has the same result as once. Vital for payments.
+- Lazy loading *: Loading something only when it is needed.
+- Monorepo: Many projects in one repository.
+- Multi-tenant: Many customers in one app, each seeing only their own data.
+- MVP *: The smallest version that really helps somebody.
+- Onboarding: The first minutes, until a new user gets something useful.
+- Optimistic update: Show the result at once, and undo it if the server says no.
+- Pagination *: Sending a long list in pages.
+- Preview deploy: A private copy of the site for one change.
+- Pull request: A change that you ask others to review.
+- Rollback: Going back to the last good version.
+- SEO: Being found by search.
+- Unit, integration and end-to-end test *: One piece, several pieces together, or the whole path like a user.
+- Vertical slice: One small feature that works from screen to database.
+- Webhook: Another service calls yours, for example after a payment.

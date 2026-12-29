@@ -1,0 +1,73 @@
+# Art, music and film: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Abstract art *: It does not show things. It shows form.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Alt text: Words for people who cannot see the picture.
+- Anonymize: Removing what could show who somebody is.
+- Artist statement: Five plain sentences about your work.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Chord *: Three or more notes at once.
+- Close-up *: The face fills the frame.
+- Colour *: Hue, how light it is and how strong it is.
+- Colour palette *: Few colours, chosen first.
+- Commission *: Somebody pays you to make it.
+- Composition *: Where things are placed.
+- Context *: What the model can see when it answers. Give it your real text.
+- Continuity *: Cuts you do not notice.
+- Contrast *: The difference that makes you look.
+- Copyright *: Who may copy a work, and for how long.
+- Creative Commons *: The maker says what you may do.
+- Critique *: What works, what does not, and one question.
+- Curator: Chooses what hangs beside what.
+- Diegetic sound *: The people in the film can hear it.
+- Disclosure: Saying openly how you used AI.
+- Dynamics *: Loud and soft.
+- Editing *: Joining shots to make sense and feeling.
+- Fabricated reference *: A source that looks real and does not exist.
+- Form *: The plan of a piece, such as verse and chorus.
+- Generative image: Made by a model from a description. Say so.
+- Genre: Horror, romance, documentary. Rules to follow or break.
+- Grid *: Hidden lines that keep order.
+- Hallucination *: A confident answer that is not true.
+- Harmony *: Notes sounding together.
+- Human in the loop: A person decides what matters.
+- Iconography *: What the signs in a picture stand for.
+- Jump cut: A cut you should notice.
+- Light and shadow *: What gives things weight.
+- Line *: A path for the eye.
+- Medium *: What it is made of.
+- Melody *: One note after another, that you can sing.
+- Mise-en-scène *: Everything placed in front of the camera.
+- Mixing *: Balancing the sounds.
+- Modernism *: Breaking old forms on purpose.
+- Montage *: Meaning made by joining pictures.
+- Moodboard: Pictures that show the feeling you want.
+- Patron *: Who paid, and what they wanted.
+- Perspective *: Making depth on a flat surface.
+- Perspective in miniatures *: Mughal and Pahari painters showed several views at once.
+- Portfolio *: A few finished pieces, each with why and how.
+- Prompt *: What you give the model.
+- Public domain *: Free for everybody to use.
+- Raga *: A set of notes with its own path, mood and time of day.
+- Reference *: What you look at while you work.
+- Renaissance *: In Europe, old Greek and Roman ideas come alive again.
+- Resolution: How many dots. Print needs more.
+- Rhythm *: Order in time.
+- Rubric: Points that say what a good answer is.
+- Sampling *: Using a piece of another recording. Ask first.
+- Scale *: The notes a piece may use.
+- Shot *: Film from one cut to the next.
+- Sketch *: A cheap way to be wrong.
+- Space *: What is near, far or empty.
+- Storyboard *: The film in small drawings.
+- Style *: What makes works of one hand or time look related.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Tala *: A cycle of beats.
+- Tempo *: How fast.
+- Timbre *: Why a flute is not a violin.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Typography *: How letters look and sit.

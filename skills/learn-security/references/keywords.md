@@ -1,0 +1,115 @@
+# Security engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Asset: What you protect.
+- Attack surface: All the places an attacker can try.
+- Authentication *: Who are you?
+- Authorization *: What may you do?
+- Backup: A tested copy for bad days.
+- Brute force *: Trying many passwords.
+- CIA triad *: Keep it private, correct and available.
+- Credential stuffing *: Trying passwords stolen from other sites.
+- Denial of service *: Too much traffic, so real users cannot get in.
+- DNS *: Turns names into addresses.
+- Exploit: A way to use a weak place.
+- Firewall *: Decides which traffic may pass.
+- Insider threat: Harm from somebody who already has access.
+- Linux: The system you will use most.
+- Log: Lines that show what happened.
+- Malware *: Software made to harm.
+- Man in the middle *: Somebody reads or changes traffic on the way.
+- Packet: One small piece of traffic.
+- Patch: A repair for software.
+- Phishing *: A false message that steals a password or a click.
+- Port *: The numbered door where a program listens. HTTPS uses 443.
+- Ransomware *: Locks your files and asks for money.
+- Risk *: How likely the harm is, and how bad.
+- Shell: Where you type commands.
+- Social engineering *: Tricking people, not machines.
+- TCP/IP *: The rules that move data on the internet.
+- Threat *: Something that could cause harm.
+- Three-way handshake *: How a TCP connection starts: SYN, SYN-ACK, ACK.
+- Trojan: Harmful software that looks useful.
+- Virtual machine: A safe computer inside your computer, for practice.
+- VPN *: A private road through a public network.
+- Vulnerability *: A weak place.
+- Zero-day *: A weak place with no repair yet.
+
+### Technical
+- Asymmetric encryption *: A public key and a private key. RSA and elliptic curves.
+- Broken access control *: Reaching data that is not yours.
+- Certificate authority *: A trusted party that signs certificates.
+- Command injection *: Input that becomes part of a system command.
+- Content Security Policy *: Tells the browser which scripts may run.
+- CSRF *: Another site makes your browser send a request.
+- Defence in depth *: Several layers, so one failure is not the end.
+- Digital signature *: Proof of who wrote it and that nothing changed.
+- EDR *: Watches each computer for strange behaviour.
+- Encoding: Changing the form, such as Base64. It protects nothing.
+- Encryption *: Two-way scrambling with a key.
+- Forward secrecy *: Old talks stay private even if a key is stolen later.
+- Hashing *: One-way scrambling.
+- HMAC *: A hash with a key. Proves the message is real.
+- Honeypot *: A false target that shows who is looking.
+- IDOR *: Changing an id in the address and seeing another person's data.
+- IDS and IPS *: One notices an attack, the other also stops it.
+- Input validation *: Checking all data before you trust it.
+- Key exchange *: Agreeing on a secret in public. Diffie-Hellman does this.
+- Least privilege *: Only the access that is needed.
+- MFA *: Something you know plus something you have.
+- Network segmentation *: Rooms with doors, not one open hall.
+- OWASP Top 10 *: The best-known list of web risks.
+- Parameterized query *: Keeps data apart from the command. Stops SQL injection.
+- Password hash functions *: Slow on purpose, such as bcrypt and Argon2.
+- Path traversal *: Using ../ to reach files outside the folder.
+- RBAC *: Access by role.
+- Salt *: Random text added before hashing a password.
+- Same-origin policy *: A page may read only data from its own site.
+- Sandbox *: A closed place to open something risky.
+- Session hijacking *: Using somebody's login token.
+- SIEM *: Collects logs and looks for danger.
+- SQL injection *: Input that becomes part of a database query.
+- SSO *: One login for many systems.
+- SSRF *: Making a server send a request for you, often to the inside.
+- Symmetric encryption *: One shared key. Fast. AES is common.
+- TLS handshake *: How two sides agree on a key.
+- WAF *: A filter in front of a web app.
+- XSS *: Somebody else's script runs on your page.
+- Zero trust *: Check every request, also from inside.
+
+### For building
+- Bug bounty *: Paid reports, inside published rules.
+- Chain of custody: Who held the evidence, and when.
+- Compliance: Following rules such as GDPR, ISO 27001 or SOC 2.
+- Containment: Stopping the spread.
+- CVE *: A public number for one known weak place.
+- CVSS *: A score from 0 to 10 for how serious it is.
+- False positive *: An alarm with no attack.
+- Forensics *: Saving and reading evidence.
+- Fuzzing: Feeding strange input until something breaks.
+- Incident response *: Prepare, notice, contain, remove, recover, learn.
+- Indicator of compromise: A trace that somebody was here.
+- Kill chain *: The stages of an attack.
+- Lateral movement *: Going from one machine to the next.
+- MITRE ATT&CK *: A map of what attackers really do.
+- Penetration test *: An allowed attack to find weak places.
+- Playbook: Written steps for one kind of incident.
+- Privilege escalation *: Going from a small account to a powerful one.
+- Prompt injection: Text that gives orders to an AI system.
+- Proof of concept: The smallest harmless example that shows the problem.
+- Red, blue and purple team *: Attack, defend, and learn together.
+- Responsible disclosure *: Telling the owner first, and giving time to repair.
+- Root cause: Why it was possible.
+- SAST and DAST *: Checking the code, or checking the running app.
+- SBOM: A list of all parts inside your software.
+- Scope *: What you are allowed to test, in writing. Never go outside it.
+- Secret scanning: Looking for keys in code.
+- Security champion: The person in each team who asks early.
+- STRIDE *: Six kinds of threat, from false identity to stolen rights.
+- Supply chain attack: Harm that arrives through software you trust.
+- Threat modelling *: Asking what can go wrong before you build.
+- Triage: Which alarm first?

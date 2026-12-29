@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["key", 8]];
 /** The opening plays on every visit and every refresh, but not when somebody comes back from another page. */
 let opened = false;
-const rest = "Free skills for people who want to make things. No login, no sign-up.";
+const rest = "One website, hundreds of resources. All free, all in order. No login.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
   { line: "Build with it.", text: "Say what you want, then shape it until it works. Every lesson ends with something you made." },
@@ -44,7 +44,7 @@ export function Film() {
     let raf = 0, gone = false, before = 0, slow = 0, seen = 0, skip = false;
     const root = film.current!, el = canvas.current!, c = clock.current, off: (() => void)[] = [];
     const still = quiet();
-    const setQuiet = setTimeout(() => { if (localStorage.getItem("freeskills-sound") === "off") { setSoundOn(false); setSound(false); } }, 0);
+    const setQuiet = setTimeout(() => { try { if (localStorage.getItem("freeskills-sound") === "off") { setSoundOn(false); setSound(false); } } catch {} }, 0);
 
     const measure = (): Places => {
       const o = el.getBoundingClientRect(), box = (q: string) => root.querySelector(q)!.getBoundingClientRect();
@@ -147,7 +147,10 @@ export function Film() {
   };
   const enter = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || quiet() || !stage.current) return;
-    e.preventDefault(); wake(); play("merge"); stage.current.dive();
+    e.preventDefault();
+    // Nobody has to wait for the opening to end.
+    if (clock.current.t < INTRO) { router.push(follow(lang, "/learn/")); return; }
+    wake(); play("merge"); stage.current.dive();
     setTimeout(() => router.push(follow(lang, "/learn/")), 620);
   };
   const press = () => { wake(); stage.current?.jump(); };

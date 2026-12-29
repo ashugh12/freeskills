@@ -247,7 +247,7 @@
  "Say what you want, then shape it until it works. Every lesson ends with something you made.": "说出你想要的，再一点点打磨到能用。每节课结束时，你都会做出一样东西。",
  "Be the missing piece in an open source project. Google Summer of Code even pays people to do it.": "成为开源项目缺的那一块。Google Summer of Code 甚至会付钱请人来做。",
  "Get hired, get paid for what you know, or start your own. We show the way in, not a guarantee.": "找到工作，用你懂的赚钱，或自己创业。我们指出入口，但不作保证。",
- "Free skills for people who want to make things. No login, no sign-up.": "给想动手做东西的人的免费技能。无需登录，无需注册。",
+ "One website, hundreds of resources. All free, all in order. No login.": "一个网站，数百份资源。全部免费，循序渐进。无需登录。",
  "(plays beside the page)": "（在本页旁边播放）",
  "Logos belong to their owners. FreeSkills is not run or endorsed by these companies.": "标志归各自的公司所有。FreeSkills 并非由这些公司运营或推荐。",
  "Waiting list for projects, not one job": "项目候补名单，不是某一个岗位",
@@ -301,5 +301,12 @@
  "These are my referral links. If you are hired, I may earn some money. You pay nothing, and nobody can promise you work.": "这些是我的推荐链接。如果你被录用，我可能会获得一些报酬。你无需付费，也没有人能保证工作。",
  "Today's hot pick": "今日热门",
  "Underdog skill": "冷门好技能",
- "Picked for today": "今日精选"
+ "Picked for today": "今日精选",
+ "Or install it in Claude Code, Codex or Cursor:": "或者安装到 Claude Code、Codex 或 Cursor：",
+ "Learn it myself": "我自己学",
+ "Give it to my AI": "交给我的 AI",
+ "Two ways to use a skill": "使用技能的两种方式",
+ "Learn this inside your AI": "在你的 AI 里学",
+ "Download a skill, and your AI becomes the teacher.": "下载一个技能，你的 AI 就成了老师。",
+ "Open the skill library": "打开技能库"
 }

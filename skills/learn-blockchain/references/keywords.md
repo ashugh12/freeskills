@@ -1,0 +1,112 @@
+# Blockchain: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Address *: Where others send to.
+- Bitcoin *: The first one. Made for payments.
+- Block *: One page of that list.
+- Block explorer: A website where everybody can look.
+- Blockchain *: A shared list of records that no single person owns.
+- Coin and token *: Belongs to its own chain, or lives on another.
+- Consensus *: How all copies agree.
+- Custody: Who holds the keys.
+- Decentralized *: No single boss.
+- Digital signature *: Proves it was you without showing the key.
+- Ethereum *: Also runs programs.
+- Exchange: Where people trade.
+- Faucet: Gives you practice coins.
+- Gas *: The fee for work on the chain.
+- Gwei: A very small part of an ether, used for gas prices.
+- Hardware wallet: A small device that never shows the key.
+- Hot and cold wallet: Connected, or kept offline.
+- Immutable *: Very hard to change afterwards.
+- Ledger *: The list of who has what.
+- Mainnet: The real one.
+- Network: All nodes together.
+- Node *: A computer that keeps a copy.
+- Peer to peer: Computers talk directly.
+- Private key *: The secret that controls everything. Lost means gone.
+- Public key *: What others may see.
+- Scam: Somebody promises quick money. Leave.
+- Seed phrase *: Words that bring your wallet back. Never type them on a website.
+- Stablecoin *: Tries to stay equal to a normal currency.
+- Testnet: A practice chain with worthless coins.
+- Transaction *: One change, such as "A sends 2 to B".
+- Volatility: Prices jump. You can lose everything.
+- Wallet *: Keeps your keys, not your coins.
+
+### Technical
+- 51% attack *: One group controls most of the power.
+- ABI *: How others call your contract.
+- Access control bug *: Anybody can call what only the owner should.
+- Audit: Experts read the code. It is not a promise.
+- Bytecode *: What is really stored.
+- Byzantine fault tolerance *: Agreeing even when some lie.
+- Checks, effects, interactions *: The order that prevents it.
+- Denial of service *: Making a contract unusable.
+- Double spending *: Paying twice with the same coin. This is what it prevents.
+- Elliptic curve cryptography *: The mathematics behind the keys.
+- ERC-1155 *: Both in one contract.
+- ERC-20 *: The standard for equal tokens.
+- ERC-721 *: The standard for unique ones.
+- Event *: A log that apps can listen to.
+- EVM *: The machine that runs it on every node.
+- Fallback and receive *: What runs when nothing else fits.
+- Finality *: From here on it will not change.
+- Flash loan *: Borrow and repay in one transaction.
+- Fork *: The chain splits. Soft works with old rules, hard does not.
+- Front-running *: Somebody sees your transaction and goes first.
+- Genesis block *: The first one.
+- Hash function *: Any input, a short fixed answer, no way back.
+- Integer overflow *: A number too large starts again. Solidity stops it since version 0.8.
+- Mempool *: Where transactions wait.
+- Merkle tree *: Proves one record belongs without showing all.
+- MEV *: Gain from choosing the order of transactions.
+- Modifier *: A check in front of a function.
+- msg.sender *: Who called.
+- Nonce *: A number that changes, for mining or for ordering your transactions.
+- Oracle manipulation *: Lying to a contract about a price.
+- Payable *: A function that can receive value.
+- Proof of stake *: Whoever locks up value may add it, and can lose it.
+- Proof of work *: Whoever solves a hard puzzle adds the block.
+- Proxy contract *: Lets you change the logic and keep the address.
+- Reentrancy *: Calling back in before the first call is done.
+- Rug pull: The makers take the money and go.
+- Slashing *: Losing your stake for cheating.
+- Smart contract *: A program on the chain. It runs exactly as written, also the mistakes.
+- Solidity *: The most used language for it.
+- Storage, memory and calldata *: Stays, lives for one call, and arrives with the call.
+- tx.origin *: Do not use it for login.
+- UTXO and account model *: Counting coins like notes, or like a bank balance.
+- Validator *: The one who checks and adds blocks.
+- View and pure *: Only reads, or does not even read.
+
+### For building
+- Account abstraction: Wallets with their own rules, such as recovery.
+- Automated market maker *: Trades against a pool, by a formula.
+- Bridge *: Moves value between chains. Often attacked.
+- DAO *: A group that decides by voting on the chain.
+- dApp *: An app whose rules live on a chain.
+- DeFi *: Finance as contracts.
+- Fork test: Trying against a copy of the real chain.
+- Foundry and Hardhat *: Tools for building and testing contracts.
+- Fuzz testing: Strange inputs until something breaks.
+- Gas optimization *: Doing the same for less.
+- Impermanent loss *: What you may lose by doing so.
+- IPFS *: Files found by their content, not their place.
+- Layer 2 *: Works beside the main chain and writes back.
+- Liquidity pool *: What people put together for that.
+- Multisig: Several people must sign.
+- OpenZeppelin: Checked contracts to start from.
+- Oracle *: Brings outside facts in.
+- Private chain: Only known members. Ask if a database would do.
+- Regulation: The law still counts.
+- Rollup *: Many transactions in one. Optimistic waits for complaints, ZK sends a proof.
+- RPC: The door to a node.
+- The Graph: Makes chain data easy to search.
+- Timelock: A change waits, so people can react.
+- viem and ethers.js: Talk to a chain from JavaScript.
+- Zero-knowledge proof *: Proving it without showing it.

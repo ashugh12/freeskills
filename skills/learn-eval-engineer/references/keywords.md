@@ -1,0 +1,123 @@
+# Eval engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Agent: A model that uses tools in a loop.
+- Baseline: The simple system you compare with.
+- Benchmark *: A public test that many systems take.
+- Dataset *: The collection of test cases.
+- Edge case: A rare input at the limit.
+- Error analysis: Reading real failures and naming them. Always the first step.
+- Eval *: A repeatable test of how good an AI system is.
+- Failure mode: One way in which it goes wrong.
+- Fine-tuning: Extra training for a special job.
+- Golden set *: Cases with answers that experts agreed on.
+- Grader: Whatever decides if an answer is good.
+- Ground truth *: The answer we accept as correct.
+- Hallucination *: A confident answer that is not true.
+- Happy path: The normal case, where all goes well.
+- Label: The verdict a person gives to one answer.
+- LLM: A model that predicts the next piece of text.
+- Model version: Which model answered. Always write it down.
+- Non-determinism *: The same input can give different answers.
+- Open coding: Writing a free note on each failure before making groups.
+- Pass rate: The share of cases that pass.
+- Prompt: What you give the model.
+- RAG *: The model answers from texts that were found first.
+- Representative: Similar to what real users do.
+- Sample: A small part you look at instead of everything.
+- Score: The result as a number.
+- Spreadsheet: Still the fastest place to begin.
+- Structured output: An answer in a fixed shape.
+- Task: One thing the system must do.
+- Temperature *: How much chance there is in the answer.
+- Test case: An input, and a way to know if the answer is good.
+- Token *: A piece of a word.
+- Trace: Every step of one run.
+- User report: What a person says went wrong.
+
+### Technical
+- Accuracy *: The share of correct answers. It misleads when one answer is much more common.
+- Adversarial example: An input made to break the system.
+- Annotation guideline: The written rules for people who label.
+- Assertion: Something that must always be true.
+- Bias and variance *: Wrong in the same direction, or wrong in a different way each time.
+- Binary judgement: Pass or fail. Easier to agree on than 1 to 5.
+- BLEU and ROUGE *: Old scores that count shared words. They miss meaning.
+- Bootstrap *: Resampling your own data to see how sure a number is.
+- Calibration *: When it says 80 per cent sure, it is right 80 per cent of the time.
+- Code-based grader *: A rule in code, such as exact match or a passing test.
+- Cohen's kappa *: Agreement after removing what luck would give.
+- Confidence interval *: The range where the true value probably is.
+- Confusion matrix *: A table of right and wrong for each kind of answer.
+- Contamination: Test questions are inside the training data.
+- Cross-validation *: Testing on each part of the data in turn.
+- Data leakage *: The model has already seen the test.
+- Distribution shift *: Real use is no longer like your test.
+- Effect size *: How big the difference is, not only if it is real.
+- Elo rating *: A score from many one-against-one comparisons.
+- Exact match *: The answer must be the same text.
+- F1 score *: One number that balances precision and recall.
+- False negative *: You said no, and it was yes.
+- False positive *: You said yes, and it was no.
+- Flaky test: Passes and fails without a change.
+- Goodhart's law *: When a measure becomes a target, it stops being a good measure.
+- Guardrail metric: A number that must not get worse while another improves.
+- Human evaluation *: People grade. Slow, and still the reference.
+- Hypothesis test *: Asking if a result could be only luck.
+- Inter-annotator agreement *: How often two people give the same label.
+- Judge bias *: A judge prefers long answers, the first answer, or its own style.
+- Jury: Several judges vote.
+- LLM as judge *: A model that grades with a clear instruction.
+- MMLU and GPQA *: Public tests with questions from many school and science subjects.
+- MRR and nDCG *: Search scores that reward good results near the top.
+- Outcome grading: Judge the final result, not the path.
+- Overfitting to the eval *: It gets better at the test and not at the job.
+- P-value *: How often luck alone would give a result at least this strong.
+- Pairwise comparison *: Which of two answers is better?
+- Partial credit: Points for the parts that are right.
+- Pass@k and pass^k *: Right at least once in k tries, or right in all k tries.
+- Perplexity *: How surprised a model is by a text. Lower is better.
+- Position bias: The order of two answers changes the verdict.
+- Power *: The chance that your test notices a real difference.
+- Precision *: Of all you flagged, how many were right?
+- Recall *: Of all you should have found, how many did you find?
+- Recall at k *: Was the right text among the first k results?
+- Red teaming: Attacking your own system to find weak places.
+- Reference answer: A good answer to compare with.
+- Reward hacking: Winning points without doing the task.
+- Rubric *: A list of points that says what good means.
+- Sample size *: How many cases you tested. Small samples lie.
+- Saturation: Everybody passes, so the test tells you nothing.
+- Statistical significance *: The difference is probably not luck.
+- Survivorship bias: You only look at the runs that finished.
+- SWE-bench *: Real GitHub issues that an agent must repair.
+- Type one and type two error *: A false alarm, and a missed problem.
+
+### For building
+- A/B test *: Two versions for two groups of real users.
+- Canary: A few users get the new version first.
+- Capability eval: Hard cases that show what is not possible yet.
+- CI for prompts *: Tests run on each change of a prompt.
+- Context recall: Did the search find the needed text?
+- Cost per eval: What one full run costs.
+- Decision rule: The number that makes you ship or stop, chosen before you look.
+- Drift monitoring: Watching for slow change.
+- Eval card: A page that says what a test measures and what it does not.
+- Eval harness: The code that runs all cases and collects scores.
+- Faithfulness: The answer says only what the source says.
+- Held-out set: Cases you never look at while improving.
+- Judge alignment *: Checking the judge against human labels.
+- Leaderboard: Systems in order of score.
+- Offline eval *: Before release, on saved cases.
+- Online eval *: After release, on real use.
+- Regression suite *: Cases that must never fail again.
+- Slice: One group of cases, such as one language.
+- Stratified sample: Some cases from each important group.
+- Synthetic data: Cases made by a model, then checked by a person.
+- Task success: Did the person get what they came for?
+- Trials: Running each case several times.
+- User feedback signal: Thumbs, edits and repeated questions.

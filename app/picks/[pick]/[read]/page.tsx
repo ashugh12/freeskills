@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";
 import { pickOf, pickReads, picks } from "@/content/picks";
-import { short, Trail } from "@/lib/seo";
+import { fitTitle, short, Trail } from "@/lib/seo";
 import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
 
@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => picks.flatMap((p) => pickReads(p).map((r) => ({ pick: p.id, read: r.slug })));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pick, read } = await params, p = pickOf(pick)!, r = pickReads(p).find((x) => x.slug === read)!;
-  return { title: { absolute: `${r.title} | ${p.short} | FreeSkills` }, description: short(`${r.hook} ${r.what}`), ...shareCard(`pick-${p.id}`), alternates: { canonical: `${site.url}/picks/${p.id}/${r.slug}/` } };
+  return { title: { absolute: fitTitle(r.title, p.short) }, description: short(`${r.hook} ${r.what}`), ...shareCard(`pick-${p.id}`), alternates: { canonical: `${site.url}/picks/${p.id}/${r.slug}/` } };
 }
 
 export default async function PickRead({ params }: Props) {
@@ -22,7 +22,7 @@ export default async function PickRead({ params }: Props) {
       <p><Link href={`/picks/${p.id}/`}>{p.name}</Link>, {stage.name}</p>
       <h1>{r.title}</h1>
       <p className="lead">{r.hook}</p>
-      <ReadBody r={r} />
+      <ReadBody r={r} page />
       <p className="read-next">{next ? <Link className="button" href={`/picks/${p.id}/${next.slug}/`}>Next: {next.title}</Link> : <Link className="button" href={`/picks/${p.id}/#make`}>Do the project</Link>}</p>
     </article>
   );

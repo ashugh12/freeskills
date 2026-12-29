@@ -1,0 +1,123 @@
+# Embedded engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Actuator: Turns a signal into movement.
+- ADC *: Turns a voltage into a number.
+- Binary and hex: Two ways to write the bits of a number.
+- Board: A chip with power, pins and a USB port, ready to use.
+- Breadboard: Parts without soldering.
+- C: The main language on small chips.
+- C++ and Rust: Also used, with more help from the compiler.
+- Clock speed: How many steps in a second.
+- Compiler: Turns your code into machine code.
+- Cross-compiler *: Runs on your laptop, makes code for the chip.
+- DAC *: Turns a number into a voltage.
+- Datasheet: The full description of a part. Learn to search in it.
+- Delay: Waiting and doing nothing. Avoid it later.
+- Embedded system *: A computer inside a thing, made for one job.
+- Firmware *: Software that lives in the device.
+- Flash the chip: Copying your program onto it.
+- GPIO *: A pin you can read or switch.
+- Ground: The shared zero. Everything must share it.
+- Header file: Lists what another file offers.
+- Integer sizes: uint8_t, uint16_t and uint32_t say exactly how many bits.
+- Interrupt *: The hardware taps you on the shoulder.
+- LED: The first light you will blink.
+- Library: Ready code for a part.
+- Microcontroller *: Processor, memory and pins in one chip.
+- Microcontroller and microprocessor *: All in one chip, or a processor that needs outside memory.
+- Pointer *: A variable that holds an address.
+- Polling *: Asking again and again.
+- Pull-up resistor *: Keeps a pin from floating when nobody drives it.
+- PWM *: Fast on and off, to dim a light or drive a motor.
+- Schematic: The drawing of a circuit.
+- Sensor: Turns the world into a signal.
+- Serial monitor: Text from the chip on your screen.
+- Setup and loop: Prepare once, then repeat for ever.
+- Timer *: Counts by itself while you do other work.
+- Voltage: The push of electricity. Check 3.3 or 5 volts before you connect.
+
+### Technical
+- Baud rate *: Symbols per second on a line.
+- Bit masking *: Setting, clearing or testing single bits.
+- BLE: Bluetooth that uses little power.
+- Bus arbitration *: Who may speak when two start together.
+- CAN bus *: The strong network in cars.
+- Circular buffer *: A ring of fixed size for data that keeps coming.
+- Const *: May not be changed by your code.
+- Context switch *: Saving one task and starting another.
+- CRC *: A check number that shows if data was damaged.
+- Critical section *: Code that must not be interrupted.
+- Deadlock *: Two tasks each wait for the other.
+- Debouncing *: Ignoring the noise when a button is pressed.
+- DMA *: Data moves without the processor.
+- Dynamic memory *: malloc at run time. Often forbidden on small devices.
+- Endianness *: Which byte comes first.
+- Function pointer *: An address of a function, used for callbacks.
+- Hard and soft real time *: Late is failure, or late is only worse.
+- I2C *: Two wires, many devices, each with an address.
+- I2C and SPI *: Fewer wires, or more speed.
+- Inline and macro *: Code put in place. Inline functions check types, macros do not.
+- Interrupt latency *: The time from the signal to your code.
+- Interrupt service routine *: The function an interrupt calls. Keep it short.
+- Logic analyzer: Shows the signals on wires over time.
+- Memory-mapped register *: An address that controls hardware.
+- MQTT: Small messages between devices and a server.
+- Mutex *: A lock for one shared thing.
+- Oscilloscope: Shows the true shape of a voltage.
+- Preemption *: A more important task takes over.
+- Priority inheritance *: The low task is raised for a moment, to repair that.
+- Priority inversion *: A low task holds what a high task needs.
+- Race condition *: The result depends on who arrives first.
+- Real time *: On time, every time. Not the same as fast.
+- RTOS *: A small system that runs tasks on time.
+- Scheduler *: Chooses which task runs.
+- Segmentation fault *: Touching memory that is not yours.
+- Semaphore *: A counter that lets tasks wait and signal.
+- SPI *: Four wires, fast, one select line for each device.
+- Stack and heap *: Memory for calls, and memory you ask for.
+- Stack overflow *: The stack grows into other memory.
+- Static *: Keeps its value between calls, or stays private to one file.
+- Struct and union *: Fields side by side, or sharing the same memory.
+- Struct padding *: Empty bytes the compiler adds for alignment.
+- Task *: A piece of work with its own stack and priority.
+- UART *: Two wires, no shared clock. Both sides agree on a speed.
+- USB: Power and data in one cable.
+- Volatile *: Read it from memory each time, because something else may change it.
+
+### For building
+- Assertion: Stops at once when something impossible happens.
+- Bill of materials: All parts and their prices.
+- Bootloader *: The first program. It loads yours, and can update it.
+- Breakpoint: Stop here and let me look.
+- Brown-out *: The voltage falls too low.
+- Decoupling capacitor: A small store that keeps power steady near a chip.
+- Device driver: Code that knows one part.
+- Devicetree: A file that describes the hardware.
+- Edge AI: A small model that runs on the device.
+- EEPROM: Small memory for settings that stay.
+- EMI: Unwanted signals through the air.
+- Field failure: It broke at the customer. Plan how you will learn why.
+- Flash and RAM *: Stays without power, or fast and lost.
+- HAL *: A layer that hides the differences between chips.
+- Hardware in the loop: Tests with the real board.
+- JTAG and SWD *: Wires for looking inside a running chip.
+- Linker script: Says where code and data live in memory.
+- Memory map file: Shows what uses your memory.
+- MISRA C: Rules for safe C in cars and machines.
+- OTA update *: New firmware over the air.
+- PCB: The printed board that holds the parts.
+- Power budget: How long the battery really lasts.
+- Rollback: Return to the old firmware when the new one fails.
+- Secure boot: Only signed firmware may start.
+- Simulator: Practise with no hardware.
+- Sleep mode *: Doing nothing for very little power.
+- State machine *: Clear states and the events that move between them.
+- Timing measurement: Switch a pin and measure it.
+- Unit test on host: Testing the logic on your laptop.
+- Watchdog timer *: Restarts the device if the program hangs.
+- Wear levelling *: Spreading writes, because flash wears out.

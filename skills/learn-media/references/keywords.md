@@ -1,0 +1,73 @@
+# Media and journalism: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Agenda setting *: Not what to think, but what to think about.
+- AI disclosure: Saying where a machine helped.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Algorithm *: Decides what you see next.
+- Angle *: Which side of the topic you tell.
+- Anonymize: Removing what could show who somebody is.
+- Anonymous source *: You know who. The reader does not. Say why.
+- Attribution *: Saying who said it.
+- Audience *: The people you write for.
+- Beat *: The field you follow for years.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Caption *: Who, where, when, and what we cannot see.
+- Clickbait *: The headline promises more than the text.
+- Conflict of interest *: You gain if the story goes one way.
+- Context *: What the model can see when it answers. Give it your real text.
+- Correction *: Saying openly what was wrong.
+- Data journalism *: Asking questions to a table.
+- Deadline *: When it must be done.
+- Deepfake *: A made picture, voice or video of a real person.
+- Defamation *: Harming a name with something untrue.
+- Disclosure: Saying openly how you used AI.
+- Disinformation *: Wrong on purpose.
+- Echo chamber *: You hear only your own side.
+- Editor *: The first strict reader.
+- Embargo *: Not before this hour.
+- Fabricated reference *: A source that looks real and does not exist.
+- Fact *: Something that can be checked.
+- Fact check *: Going through each fact and its source.
+- False balance *: Treating a fact and a mistake as equal.
+- Framing *: The same facts, shown in another light.
+- Geolocation *: Finding the place from what is in the picture.
+- Hallucination *: A confident answer that is not true.
+- Headline *: Short, true, and makes you look.
+- Human in the loop: A person decides what matters.
+- Interview *: Few questions, short ones, and silence.
+- Inverted pyramid *: The most important first.
+- Investigative journalism *: Finding what somebody wants hidden.
+- Lateral reading *: Leaving the page to see what others say about it.
+- Lead *: The first sentence, with what matters most.
+- Media literacy *: Knowing who made it, why, and what it leaves out.
+- Misinformation *: Wrong, but not on purpose.
+- Native advertising: An advertisement dressed as an article.
+- News *: Something new that matters to somebody.
+- Newsletter *: You go to the reader.
+- Nut graf *: The paragraph that says why it matters.
+- Off the record *: Not to be used. Agree before they speak.
+- Open-source intelligence: Finding things in public places online.
+- Opinion *: A view. It should have a name on it.
+- Pitch *: Your story in three sentences, for an editor.
+- Podcast script *: Written for the ear. Short sentences.
+- Press freedom: Reporting without fear.
+- Press release: What a company wants you to print.
+- Primary document *: The paper itself, not talk about it.
+- Prompt *: What you give the model.
+- Public interest *: People need to know. Not only want to.
+- Quote *: Their exact words.
+- Reverse image search *: Where was this picture before?
+- Right of reply *: They may answer before you publish.
+- Rubric: Points that say what a good answer is.
+- Solutions journalism *: What was tried, and did it work?
+- Source *: Where you know it from.
+- Style guide *: One way to write names, dates and numbers.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Transcript *: Speech written down.
+- Verification *: Checking before you publish.
+- Wire service: Sells news to other newsrooms.

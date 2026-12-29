@@ -1,0 +1,112 @@
+# Cloud and DevOps engineer: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Artifact: The result of a build.
+- Availability zone *: A separate data centre inside a region.
+- Billing alert: A warning before the bill grows. Set it first.
+- Block storage: A disk you attach to a machine.
+- Build: Turning code into something that runs.
+- CD *: Tested changes go out in small steps.
+- CI *: Every change is built and tested at once.
+- Cloud *: Somebody else's computers, rented by the hour or second.
+- Console: The website where you manage it all.
+- Cron: Starts work at a fixed time.
+- Deploy: Putting a new version to work.
+- DevOps *: The people who write software also run it, with automation.
+- DNS *: Turns names into addresses.
+- Environment: A place to run, such as test or production.
+- Firewall: Decides which traffic may pass.
+- Git: Keeps every version of your files.
+- IaaS, PaaS and SaaS *: Rent machines, rent a platform, or rent finished software.
+- Instance: One running virtual machine.
+- IP address: The number of a machine on the network.
+- Linux: The system on most servers.
+- Load balancer *: Spreads requests over several machines.
+- Object storage: Files kept by name, such as S3.
+- Pay as you go: You pay for what runs. Turn it off when you are done.
+- Permission: Who may read, write or run a file.
+- Pipeline: Steps that run on each change.
+- Port: The numbered door where a program listens.
+- Process: A running program.
+- Region: A place in the world with data centres.
+- Rollback *: Going back to the last good version.
+- Secret: A key or password. Never in the code.
+- Shell: Where you type commands.
+- SSH *: A safe way to work on another machine.
+- Virtual machine *: A computer made of software inside a bigger one.
+
+### Technical
+- Ansible *: Sets up many machines over SSH.
+- Bastion host: One guarded door into a private network.
+- CDN *: Copies near the visitor.
+- CIDR *: A short way to write a range of addresses, such as 10.0.0.0/16.
+- ConfigMap and Secret *: Settings, and private settings.
+- Container *: A program with all it needs, sharing the system of the machine.
+- Container and virtual machine *: A container shares the kernel. A virtual machine brings its own.
+- Declarative and imperative *: Say what you want, or say each step.
+- Deployment *: Says how many copies, and how to update them.
+- Dockerfile *: The recipe for an image.
+- Drift *: Reality no longer matches the files.
+- GitOps *: Git holds the truth, and a program makes the system match.
+- Helm *: Packages for Kubernetes.
+- IAM *: Who may do what.
+- Idempotency *: Running it twice changes nothing the second time.
+- Image *: What a container starts from.
+- Immutable infrastructure *: Replace machines, do not repair them by hand.
+- Infrastructure as code *: Servers and networks described in files.
+- Ingress *: The door from outside into the cluster.
+- Kubernetes *: Keeps the containers you asked for running.
+- Layer *: One step of an image, kept and reused.
+- Least privilege *: Only the access that is needed.
+- Liveness and readiness probe *: Is it alive, and can it take work?
+- Module: A part you use again.
+- NAT gateway *: Private machines can go out, and nobody can come in.
+- Plan and apply *: Show the change, then do it.
+- Pod *: The smallest thing Kubernetes runs.
+- Role *: Access you wear for a time, instead of a fixed key.
+- Route table *: Tells traffic where to go.
+- Security group *: Rules for traffic to one machine.
+- Service *: A steady address for changing pods.
+- State file *: Terraform's memory of what it made.
+- Subnet *: A part of that network, public or private.
+- Terraform *: Compares your files with what exists, then changes it.
+- TLS certificate *: Proof that a site is who it says, and the key for privacy.
+- Volume *: Storage that stays when the container is gone.
+- VPC *: Your own private network in the cloud.
+- VPN *: A private road through a public network.
+
+### For building
+- Alert: A message only when a person must act.
+- Autoscaling *: More machines when busy, fewer when quiet.
+- Backup: A copy you have tested by restoring it.
+- Blue-green deployment *: Two copies, and traffic moves at once.
+- Canary *: A few users get the new version first.
+- Chaos test: Break something on purpose to see if it holds.
+- Dashboard: Few numbers that answer one question.
+- Disaster recovery *: How you come back after losing a whole place.
+- DORA metrics *: Four numbers for how fast and how safely a team ships.
+- Error budget *: How much failure is allowed before you stop adding features.
+- Four golden signals *: Latency, traffic, errors and saturation.
+- High availability *: It keeps working when one part fails.
+- Metrics, logs and traces *: Numbers, lines, and the path of one request.
+- MTTR *: Average time to repair.
+- On call: The person who answers tonight.
+- Platform engineering: Building tools that make other teams faster.
+- Postmortem *: What happened, why, and what changes. No blame.
+- Prometheus and Grafana *: One collects numbers, the other draws them.
+- Right-sizing: Choosing a machine that fits.
+- Rolling update *: Copies are replaced one by one.
+- RTO and RPO *: How long you may be down, and how much data you may lose.
+- Runbook: Written steps for a known problem.
+- Serverless *: You bring a function, they run the machines.
+- Service mesh: A layer that handles traffic between services.
+- Shift left *: Testing security and quality earlier.
+- SLI, SLO and SLA *: What you measure, what you aim for, what you promise a customer.
+- Spot instance: Cheap machines that can be taken away.
+- Tag: A label that shows who pays.
+- Toil: Manual work that a script should do.
+- Vertical and horizontal scaling *: A bigger machine, or more machines.

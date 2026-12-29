@@ -1,0 +1,73 @@
+# Languages and philology: keywords
+
+## Keywords
+
+A star marks a word that is often asked in exams and interviews.
+
+- Adequacy and fluency *: Is the meaning right, and does it sound right?
+- Agreement *: Words in a sentence match in form.
+- AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.
+- Anonymize: Removing what could show who somebody is.
+- Back translation *: Translating it back to find errors.
+- Bias *: A lean in one direction, from the data, the question or the person.
+- Case *: A form that shows the job of a noun.
+- CEFR *: Levels from A1 to C2.
+- Code-switching *: Moving between languages in one talk.
+- Cognate *: Words with the same ancestor, such as mata and mother.
+- Comprehensible input *: Language just a little above your level.
+- Context *: What the model can see when it answers. Give it your real text.
+- Corpus: A large collection of real texts or speech.
+- Creole *: A full language born where several met.
+- Dialect *: A way of speaking in one place or group. It has full rules.
+- Diglossia: One form for writing and speeches, another for home.
+- Disclosure: Saying openly how you used AI.
+- Equivalence *: The same effect, not the same words.
+- Ergative *: Marking the doer in a special way, as Hindi does with ne.
+- Etymology *: Where a word comes from.
+- Fabricated reference *: A source that looks real and does not exist.
+- False friend *: Looks the same, means something else.
+- Fluency *: Speaking without stopping to build each sentence.
+- Gender *: Classes of nouns. It has little to do with people.
+- Glossary *: Fixed translations for important words.
+- Grammar *: The rules speakers follow without thinking.
+- Hallucination *: A confident answer that is not true.
+- Honorific *: A form that shows respect, such as aap.
+- Human in the loop: A person decides what matters.
+- Inflection *: A word changes its form for grammar.
+- Interlinear gloss *: Three lines: sentence, parts, translation.
+- Interpreter: Translates speech, in the moment.
+- IPA *: One alphabet for the sounds of all languages.
+- Language death *: The last speaker is gone.
+- Language family *: Languages with one ancestor, such as Dravidian.
+- Loanword *: A word taken from another language.
+- Localization *: Making something feel at home in another place.
+- Low-resource language: Few texts for machines to learn from. Many Indian languages.
+- Machine translation *: A first draft without understanding.
+- Morpheme *: The smallest part that has a meaning.
+- Mother tongue *: The language you had first.
+- MQM *: A list of error types that professionals use.
+- Philology *: Studying a language through its old texts.
+- Phoneme *: The smallest sound that changes a meaning.
+- Polysemy: One word with several related meanings.
+- Post-editing *: Repairing a machine translation.
+- Pragmatics *: What people mean by saying it.
+- Prompt *: What you give the model.
+- Proto-language: An ancestor rebuilt from its children.
+- Register *: Speaking differently to a friend and to a judge.
+- Rubric: Points that say what a good answer is.
+- Sandhi *: Sounds melt together where words meet.
+- Script *: The signs a language is written in.
+- Semantics *: What words and sentences mean.
+- Shadowing *: Speaking along with a recording.
+- Source and target language *: From which, and into which, you translate.
+- Spaced repetition *: Seeing it again just before you forget.
+- Style guide: How this client wants to sound.
+- Subtitle limit: Few letters, few seconds. You must choose.
+- Sycophancy *: The model agrees with you because you seem to want it.
+- Syntax *: How words are put in order.
+- Tense and aspect *: When it happened, and how it unfolds.
+- Tone: The melody of a syllable changes its meaning.
+- Training data: What the model learned from. Much English, much internet, few villages.
+- Transcreation: Writing it new, so that it works there.
+- Untranslatable *: Something the other language has no simple way to say.
+- Word order *: Subject, verb, object, or another order. Hindi puts the verb last.

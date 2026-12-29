@@ -5,6 +5,8 @@ import { JobCard } from "@/components/JobCard";
 import { useEffect, useState } from "react";
 import type { Job } from "@/content/jobs";
 
+/** A short list first. A new filter starts from the top again. */
+const STEP = 20;
 type Named = { id: string; name: string };
 type Topic = Named & { field: string };
 type Place = Named & { seen: string };
@@ -14,6 +16,7 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
   const [platform, setPlatform] = useState("all");
   const [india, setIndia] = useState(false);
   const [term, setTerm] = useState("");
+  const [page, setPage] = useState({ key: "", most: STEP });
   useEffect(() => {
     const asked = new URLSearchParams(location.search).get("field");
     if (!asked || !fields.some((f) => f.id === asked)) return;
@@ -26,6 +29,7 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
   const shown = jobs.filter((j) =>
     (field === "all" || j.field === field) && (!topics.length || skill === "all" || j.skills?.includes(skill)) && (platform === "all" || j.platform === platform) && (!india || j.india) &&
     (!q || `${j.title} ${j.needs ?? ""}`.toLowerCase().includes(q)));
+  const key = [field, skill, platform, india, q].join(), most = page.key === key ? page.most : STEP;
   const words = term.trim() || (topics.length > 0 && skill !== "all" && byName(topics, skill)) || (field !== "all" && byName(fields, field)) || "";
 
   return (
@@ -53,7 +57,8 @@ export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fie
       </div>
       <p className="pool-count" aria-live="polite"><b>{shown.length}</b> {shown.length === 1 ? "job" : "jobs"}</p>
       {shown.length === 0 && <p>Nothing here matches. Try another word, or use the live search below.</p>}
-      <ul className="jobs16">{shown.map((j, i) => <JobCard key={`${j.title}${j.platform}${j.pay}${i}`} j={j} />)}</ul>
+      <ul className="jobs16">{shown.slice(0, most).map((j, i) => <JobCard key={`${j.title}${j.platform}${j.pay}${i}`} h="h2" j={j} />)}</ul>
+      {shown.length > most && <button type="button" className="button quiet more-jobs" onClick={() => setPage({ key, most: most + STEP })}>Show {Math.min(STEP, shown.length - most)} more</button>}
       <section className="pool-live" aria-labelledby="pool-live">
         <h2 id="pool-live">Want an ordinary job?</h2>
         <p>The jobs above are contract work that trains AI. For {words ? <>every other <b>{words.toLowerCase() === "ai" ? "AI" : words}</b> job</> : "every other kind of job"}, search the big job sites, live.</p>

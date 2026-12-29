@@ -93,6 +93,7 @@ export function ForYou({ cards, doors, subjects, dailies, picks }: { picks: Hot[
     enter("plan", `q${at + 1}`); countEvent(`plan/${next.field}`);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
     const deal = () => {
+      if (!wall.current) return; // a second fast tap: the plan is there already
       if (!calm()) from.current = new Map([...wall.current!.querySelectorAll<HTMLElement>("[data-mini]")].map((el) => [el.dataset.mini!, el.getBoundingClientRect()]));
       setAt(questions.length); scrollTo({ top: 0 });
     };
@@ -105,7 +106,7 @@ export function ForYou({ cards, doors, subjects, dailies, picks }: { picks: Hot[
     // Without a skill in progress, everybody gets a small task that needs no setup.
     const count = chosen.filter((c) => finished.includes(planId(c.id))).length;
     const slug = skill in dailies ? skill : answers.field && answers.field in dailies ? answers.field : "everyone";
-    // The skills come first. The plan below them is smaller.
+    // One clear start comes first, then the skills, then everything else.
     const mine = answers.field === "tech" && (
       <section className="your-branch" aria-labelledby="your-branch">
         <h2 id="your-branch">{say("Pick one skill to get good at")}</h2>
@@ -130,9 +131,9 @@ export function ForYou({ cards, doors, subjects, dailies, picks }: { picks: Hot[
           </div>
           <p className="you-tags">{questions.map((q) => <span key={q.id}>{say(words[String(answers[q.id])])}</span>)}<Mini icon="edit" only onClick={again}>{say("Change answers")}</Mini></p>
           </header>
+          <PlanBoard between={<>{mine}{study}</>} ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <HotPicks picks={picks} />
-          {mine}{study}
-          <PlanBoard ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
+          <Link className="you-ai" href="/ai-skills/"><Picture slug="teaching" /><span><strong>{say("Learn this inside your AI")}</strong><span>{say("Download a skill, and your AI becomes the teacher.")}</span></span><b>{say("Open the skill library")}</b></Link>
           <div className="you-more">
             <p>{say("{n} chosen from {all}. Your ticks stay in this browser.", { n: chosen.length, all: open.length })}</p>
             <Link className="button" href="/explore/">{say("Look for something else")}</Link>
