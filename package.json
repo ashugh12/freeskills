@@ -4,14 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "tsx scripts/copy-sql.ts && next dev",
-    "build": "tsx scripts/copy-sql.ts && next build && tsx scripts/lang-tag.ts && tsx scripts/build-mcp.ts && tsx scripts/build-zips.ts",
+    "build": "tsx scripts/copy-sql.ts && next build && tsx scripts/lang-tag.ts && tsx scripts/build-mcp.ts",
     "links": "tsx scripts/check-links.ts",
     "check": "tsc --noEmit && tsx scripts/check-content.ts && tsx scripts/check-sql.ts && tsx scripts/write-skills.ts --check",
     "left": "tsx scripts/left.ts",
     "check:browser": "tsx scripts/check-browser.ts",
     "check:all": "npm run check && npm run check:site && npm run check:mcp && npm run check:browser",
     "check:mcp": "tsx scripts/check-mcp.ts",
-    "check:site": "tsx scripts/check-site.ts",
+    "check:site": "tsx scripts/check-site.ts && tsx scripts/check-zips.ts",
     "openings": "tsx scripts/read-openings.ts",
     "skills": "tsx scripts/write-skills.ts",
     "ai-skills": "tsx scripts/check-ai-skills.ts"
