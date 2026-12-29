@@ -27,5 +27,5 @@ export const cards: Record<string, Card> = {
 /** Goes into the metadata of a page. Pages without a card of their own show the one for the home page. */
 export const shareCard = (id: string): Pick<Metadata, "openGraph" | "twitter"> => {
   const c = cards[id], images = [{ url: `${site.url}/share/${id}.png`, width: 1200, height: 630, alt: `${c.name}. ${c.line}.` }];
-  return { openGraph: { siteName: site.name, type: "website", images }, twitter: { card: "summary_large_image", images } };
+  return { openGraph: { siteName: site.name, type: "website", images }, twitter: { card: "summary_large_image", creator: `@${site.maker.x}`, images } };
 };

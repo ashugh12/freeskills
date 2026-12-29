@@ -1243,3 +1243,6 @@ main :is(h2, h3, h4) a { text-decoration: none !important; color: inherit; trans
 .site-footer .foot-links > button { font-family: inherit; line-height: inherit; cursor: pointer; white-space: nowrap; } .report .report-end button { min-height: 42px; padding: 0 20px; border: 0; border-radius: 11px; background: var(--ink); color: #fff; font: 600 16px/1 "Instrument Sans Variable", sans-serif; cursor: pointer; }
 .take-cmd { min-width: 0; max-width: 100%; } .plan > .your-branch > p { margin-bottom: 18px; }
 @media (max-width: 720px) { body:has(.film) .ask-lang { right: 8px; } body:has(.film) .ask-lang button { font-size: 14px; min-height: 36px; padding-left: 11px; } body:has(.film) .ask-lang button + button { width: 32px; padding: 0; } }
+/* The person behind the site */
+.maker { display: flex; align-items: center; gap: 30px; width: fit-content; max-width: 720px; margin: 44px auto 0; padding: 28px 34px; border-radius: 28px; background: #fff; box-shadow: var(--lift); text-align: left; } .maker img { flex: none; width: 132px; height: 132px; border-radius: 26px; object-fit: cover; } .maker h2 { font-size: 27px; letter-spacing: -.03em; margin: 0 0 6px; } .maker p { margin: 0 0 16px; font-size: 18px; } .maker .titles { margin: 0; }
+@media (max-width: 620px) { .maker { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 22px; } }
