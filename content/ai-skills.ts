@@ -33,7 +33,7 @@ export const aiGroups: AiGroup[] = [
       { name: "customer-research", repo: corey, title: "Learn what people need", what: "Turns interviews and reviews into things you can act on, and says what you cannot conclude.", ask: "Here are ten comments from users. What do they really need?" },
       { name: "launch", repo: corey, title: "Plan a launch", what: "What to do before, on and after the day you show it to the world.", ask: "I launch a free website for students in two weeks. Make the plan." },
     ],
-    learn: [["Plain language guidelines", "US government", "https://www.plainlanguage.gov/guidelines/"], ["How to talk to users", "Y Combinator", "https://www.ycombinator.com/library/6g-how-to-talk-to-users"]] },
+    learn: [["Plain language guidelines", "US government", "https://www.plainlanguage.gov/guidelines/"], ["How to talk to users", "Eric Migicovsky, Y Combinator", "https://ericmigi.com/blog/startup-school-how-to-talk-to-users"]] },
   { id: "design", name: "Design", line: "Screens, posters and access for all", icon: "frontend", title: "Free design skills for Claude, Codex and Cursor", lead: "Screens that do not look like every other AI page.",
     skills: [
       { name: "frontend-design", repo: anthropic, title: "A look of its own", what: "Makes your AI choose colours, type and layout on purpose, not by habit.", ask: "Design the home page for a small bakery. No template look." },

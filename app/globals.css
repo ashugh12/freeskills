@@ -1242,3 +1242,4 @@ main :is(h2, h3, h4) a { text-decoration: none !important; color: inherit; trans
 .plan > .your-branch { grid-column: 1 / -1; margin: 26px 0 20px; } .plan > .your-branch h2 { color: var(--ink); } .you > .wrap > .hot, .you .plan ~ .hot { width: 100%; margin: 34px 0 0; }
 .site-footer .foot-links > button { font-family: inherit; line-height: inherit; cursor: pointer; white-space: nowrap; } .report .report-end button { min-height: 42px; padding: 0 20px; border: 0; border-radius: 11px; background: var(--ink); color: #fff; font: 600 16px/1 "Instrument Sans Variable", sans-serif; cursor: pointer; }
 .take-cmd { min-width: 0; max-width: 100%; } .plan > .your-branch > p { margin-bottom: 18px; }
+@media (max-width: 720px) { body:has(.film) .ask-lang { right: 8px; } body:has(.film) .ask-lang button { font-size: 14px; min-height: 36px; padding-left: 11px; } body:has(.film) .ask-lang button + button { width: 32px; padding: 0; } }
