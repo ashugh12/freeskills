@@ -33,7 +33,7 @@ export function Foot() {
   return (
     <footer className="site-footer"><div className="wrap">
       <p>{say("FreeSkills is free and open source. Your progress stays in this browser.")}</p>
-      <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("AI skills")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/connect/">{say("In your AI app")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
+      <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("Skill library")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/connect/">{say("In your AI app")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
     </div></footer>
   );
 }

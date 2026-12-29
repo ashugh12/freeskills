@@ -133,6 +133,7 @@ export function ForYou({ cards, doors, subjects, dailies, picks }: { picks: Hot[
           </header>
           <PlanBoard between={<>{mine}{study}</>} ref={board} cards={chosen} daily={{ slug, tasks: dailies[slug] }} onDone={() => setCheer((n) => n + 1)} />
           <HotPicks picks={picks} />
+          <Link className="you-ai" href="/ai-skills/"><Picture slug="teaching" /><span><strong>{say("Learn this inside your AI")}</strong><span>{say("Download a skill, and your AI becomes the teacher.")}</span></span><b>{say("Open the skill library")}</b></Link>
           <div className="you-more">
             <p>{say("{n} chosen from {all}. Your ticks stay in this browser.", { n: chosen.length, all: open.length })}</p>
             <Link className="button" href="/explore/">{say("Look for something else")}</Link>

@@ -302,5 +302,11 @@
  "Today's hot pick": "今日の注目スキル",
  "Underdog skill": "穴場のスキル",
  "Picked for today": "今日のおすすめ",
- "Or install it in Claude Code, Codex or Cursor:": "Claude Code、Codex、Cursorに入れることもできます："
+ "Or install it in Claude Code, Codex or Cursor:": "Claude Code、Codex、Cursorに入れることもできます：",
+ "Learn it myself": "自分で学ぶ",
+ "Give it to my AI": "AIに渡す",
+ "Two ways to use a skill": "スキルの使い方は2通り",
+ "Learn this inside your AI": "AIの中で学ぶ",
+ "Download a skill, and your AI becomes the teacher.": "スキルをダウンロードすると、AIが先生になります。",
+ "Open the skill library": "スキルライブラリを開く"
 }

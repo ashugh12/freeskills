@@ -16,7 +16,7 @@ export function TakeSkill({ url, name, words, what = "the path, the pages to rea
   return (
     <section className="take-skill" aria-label={say("Copy the whole skill")}>
       <div><strong>{say("Take the whole skill to your AI")}</strong><p>{say("{name}: {n} keywords, {what}, in one text.", { name, n: words, what: say(what) })}</p></div>
-      <div><button type="button" className="button" onPointerEnter={near} onFocus={near} onClick={() => get().then(copy, () => copy(new URL(url, location.href).href))} aria-live="polite">{word === "Copied" ? say("Copied. Paste it in your chat") : word === "Copy" ? say("Copy this skill") : word}</button><a href={url} download>{say("Download")}</a><Link href="/connect/">{say("Use it in your AI app")}</Link></div>
+      <div><button type="button" className="button" onPointerEnter={near} onFocus={near} onClick={() => get().then(copy, () => copy(new URL(url, location.href).href))} aria-live="polite">{word === "Copied" ? say("Copied. Paste it in your chat") : word === "Copy" ? say("Copy this skill") : word}</button><a href={url.replace(/[^/]+$/, `${installName(slug)}.zip`)} download>{say("Download")}</a><Link href="/connect/">{say("Use it in your AI app")}</Link></div>
       <div className="take-cmd"><p>{say("Or install it in Claude Code, Codex or Cursor:")}</p><CommandLine text={installLine(slug)} id={installName(slug)} /></div>
     </section>
   );

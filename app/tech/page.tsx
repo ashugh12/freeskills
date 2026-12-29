@@ -1,3 +1,4 @@
+import { SkillSwitch } from "@/components/SkillSwitch";
 import type { Metadata } from "next";
 import { Choose } from "@/components/Branches";
 import { areaTiles } from "@/lib/branch-tiles";
@@ -11,4 +12,4 @@ export const metadata: Metadata = {
   ...shareCard("skills"),
   alternates: languages(site.url, "/tech/"),
 };
-export default function Tech() { return <Choose areas={areaTiles} />; }
+export default function Tech() { return <><div className="wrap sw-row"><SkillSwitch on="me" /></div><Choose areas={areaTiles} /></>; }

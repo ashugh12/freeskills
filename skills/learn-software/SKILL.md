@@ -14,10 +14,15 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/software/
 1. First ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the keywords below in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place, and explain each one the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
-6. Send them to the sources listed below first.
+6. Send them to the sources named in this skill first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.
+
+## Open a file only when you need it
+
+- [references/reading.md](references/reading.md): When they need a page, a video or a tool for one topic.
+- [references/keywords.md](references/keywords.md): Before you explain a term, or to practise words. Every word has a short meaning.
 
 ## The path
 
@@ -26,13 +31,3 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/software/
 3. Go deeper: Introduction to Algorithms, 6.006, MIT OpenCourseWare (https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/). Lectures, problem sets and solutions.
 4. Practise: Exercism, Exercism, a non-profit (https://exercism.org/). Small exercises in many languages, with free mentoring.
 5. Prove it: Codeforces, Codeforces (https://codeforces.com/). Regular contests with a public rating.
-
-## Free videos
-
-- Computer science, CrashCourse (https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo). From switches to the internet, in short episodes.
-- Data structures, mycodeschool (https://www.youtube.com/playlist?list=PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P). Slow and clear, with drawings. A favourite before interviews.
-- Introduction to algorithms, 6.006, MIT OpenCourseWare (https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY). Lectures and problem sessions together.
-
-## Keywords
-
-Every word with its meaning is in [references/keywords.md](references/keywords.md). Open it before you explain a term or practise words.

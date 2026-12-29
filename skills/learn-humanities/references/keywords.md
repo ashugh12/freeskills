@@ -1,4 +1,6 @@
-# Keywords
+# Humanities with AI: keywords
+
+## Keywords
 
 ### Need to know
 - AI fluency *: Knowing what to give to AI, how to ask, how to judge the answer and when to say no.

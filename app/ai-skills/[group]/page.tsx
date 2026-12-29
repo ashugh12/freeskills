@@ -21,12 +21,12 @@ export default async function Group({ params }: Props) {
   const { group } = await params, at = aiGroups.findIndex((x) => x.id === group), g = aiGroups[at], next = aiGroups[(at + 1) % aiGroups.length];
   return (
     <div className="choose aik wrap">
-      <Trail to={[["AI skills", "/ai-skills/"], [g.name, `/ai-skills/${g.id}/`]]} />
+      <Trail to={[["Skill library", "/ai-skills/"], [g.name, `/ai-skills/${g.id}/`]]} />
       <h1>{g.name}</h1>
       <p className="lead">{g.lead}</p>
       <ul className="aik-list">{g.skills.map((s) => { const p = pins[s.repo], r = rows[s.name]; return <AiSkillCard key={s.name} id={s.name} title={s.title} what={s.what} ask={s.ask} note={s.note} command={command(s)} by={p.by} licence={p.licence} files={r.files} scripts={r.scripts} read={`https://github.com/${s.repo}/blob/${p.commit}/${r.path}/SKILL.md`} />; })}</ul>
       <section className="aik-learn"><h2>Learn it yourself too</h2><ul className="titles">{g.learn.map(([t, by, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{t}, {by}<Away url={u} /></a></li>)}</ul></section>
-      <p className="aik-next"><Link className="button" href={`/ai-skills/${next.id}/`}>Next: {next.name}</Link> <Link className="button quiet" href="/ai-skills/">All AI skills, and is it safe?</Link></p>
+      <p className="aik-next"><Link className="button" href={`/ai-skills/${next.id}/`}>Next: {next.name}</Link> <Link className="button quiet" href="/ai-skills/">Back to the library</Link></p>
     </div>
   );
 }

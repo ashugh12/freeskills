@@ -76,4 +76,4 @@ Pushing to `main` publishes the site to GitHub Pages. See [CONTRIBUTING.md](CONT
 npx skills add ashugh12/freeskills
 ```
 
-These files are written by `npm run skills` from the same content as the pages, so do not edit them by hand. The [AI skills page](https://thefreeskills.com/ai-skills/) lists skills by other people. Their versions are pinned in `content/ai-skills.ts`, and `npm run ai-skills` fetches and scans them again with [skill-safety-lint](https://github.com/ashugh12/skill-safety-lint).
+These files are written by `npm run skills` from the same content as the pages, so do not edit them by hand. `SKILL.md` stays short, and the rest waits in `references/`. The build also makes a ZIP of each one for the Claude app. The [skill library](https://thefreeskills.com/ai-skills/) lists them with skills by other people. Their versions are pinned in `content/ai-skills.ts`, and `npm run ai-skills` fetches and scans them again with [skill-safety-lint](https://github.com/ashugh12/skill-safety-lint).

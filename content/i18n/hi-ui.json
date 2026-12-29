@@ -302,5 +302,11 @@
  "Today's hot pick": "आज का hot pick",
  "Underdog skill": "Underdog skill",
  "Picked for today": "आज के लिए चुना हुआ",
- "Or install it in Claude Code, Codex or Cursor:": "या इसे Claude Code, Codex या Cursor में install करें:"
+ "Or install it in Claude Code, Codex or Cursor:": "या इसे Claude Code, Codex या Cursor में install करें:",
+ "Learn it myself": "मैं खुद सीखूँ",
+ "Give it to my AI": "मेरे AI को दें",
+ "Two ways to use a skill": "Skill इस्तेमाल करने के दो तरीके",
+ "Learn this inside your AI": "इसे अपने AI में सीखें",
+ "Download a skill, and your AI becomes the teacher.": "इन skills को download करें, आपका AI teacher बन जाएगा।",
+ "Open the skill library": "Skill library खोलें"
 }

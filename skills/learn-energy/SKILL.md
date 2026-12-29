@@ -14,11 +14,16 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/energy/
 1. First ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the keywords below in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place, and explain each one the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
-6. Send them to the sources listed below first.
+6. Send them to the sources named in this skill first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.
 8. For anything people will build, plug in, eat, breathe or stand on, say that a qualified engineer and the local rules must check it.
+
+## Open a file only when you need it
+
+- [references/reading.md](references/reading.md): When they need a page, a video or a tool for one topic.
+- [references/keywords.md](references/keywords.md): Before you explain a term, or to practise words. Every word has a short meaning.
 
 ## The path
 
@@ -27,13 +32,3 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/energy/
 3. Go deeper: Fundamentals of Photovoltaics, 2.627, MIT OpenCourseWare (https://ocw.mit.edu/courses/2-627-fundamentals-of-photovoltaics-fall-2013/). How a solar cell works, from the physics to the factory.
 4. Practise: PVWatts calculator, National Laboratory of the Rockies, US (https://pvwatts.nlr.gov/). Estimate what solar panels on your own roof would produce.
 5. Prove it: Solar Decathlon India, Solar Decathlon India (https://solardecathlonindia.in/). Student teams design buildings that make as much energy as they use.
-
-## Free videos
-
-- Engineering, CrashCourse (https://www.youtube.com/playlist?list=PL8dPuuaLjXtO4A_tL6DLZRotxEb114cMR). Short tours of every field, with much on fluids, heat and reactors.
-- Electrical engineering basics, The Engineering Mindset (https://www.youtube.com/playlist?list=PLWv9VM947MKi_7yJ0_FCfzTBXpQU-Qd3K). You will need it for every solar plant.
-- Classical control theory, Brian Douglas (https://www.youtube.com/playlist?list=PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk). Feedback drawn by hand, one idea at a time.
-
-## Keywords
-
-Every word with its meaning is in [references/keywords.md](references/keywords.md). Open it before you explain a term or practise words.

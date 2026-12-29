@@ -3,8 +3,8 @@ import type { Lang } from "@/lib/lang";
 /** The words around every page, so that no page has to carry a whole dictionary for them. */
 export const shell: Partial<Record<Lang, Record<string, string>>> = {
   hi: {
+    "Skill library": "Skill library",
     "All skills": "सारी skills",
-    "AI skills": "AI skills",
     "What is wrong on this page?": "इस page पर क्या गड़बड़ है?",
     "A link does not work": "कोई link नहीं खुलता",
     "Something is not true": "कोई बात सही नहीं है",
@@ -20,8 +20,8 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
   Back: "पीछे", Next: "आगे", Forward: "आगे", "Back and forward": "पीछे और आगे", "Choose one first": "पहले एक चुनें", "Open on YouTube": "YouTube पर खोलें", "(opens in a new tab)": "(नए tab में खुलेगा)", Close: "बंद करें", "What do you want to remember?": "आप क्या याद रखना चाहते हैं?", "One idea, in your own words": "एक बात, अपने शब्दों में", "Your note stays in this browser. The video comes from YouTube.": "आपका note इसी browser में रहता है। Video YouTube से आता है।",
 },
   ja: {
+    "Skill library": "スキルライブラリ",
     "All skills": "すべてのスキル",
-    "AI skills": "AIスキル",
     "What is wrong on this page?": "このページのどこに問題がありますか？",
     "A link does not work": "リンクが開かない",
     "Something is not true": "内容が正しくない",
@@ -56,8 +56,8 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "メモはこのブラウザに残ります。動画はYouTubeのものです。",
   },
   de: {
+    "Skill library": "Skill-Bibliothek",
     "All skills": "Alle Skills",
-    "AI skills": "KI-Skills",
     "What is wrong on this page?": "Was stimmt auf dieser Seite nicht?",
     "A link does not work": "Ein Link geht nicht",
     "Something is not true": "Etwas stimmt nicht",
@@ -92,8 +92,8 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "Deine Notiz bleibt in diesem Browser. Das Video kommt von YouTube.",
   },
   fr: {
+    "Skill library": "Bibliothèque de skills",
     "All skills": "Toutes les compétences",
-    "AI skills": "Skills IA",
     "What is wrong on this page?": "Qu'est-ce qui ne va pas sur cette page ?",
     "A link does not work": "Un lien ne marche pas",
     "Something is not true": "Une information est fausse",
@@ -128,8 +128,8 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "Ta note reste dans ce navigateur. La vidéo vient de YouTube.",
   },
   zh: {
+    "Skill library": "技能库",
     "All skills": "所有技能",
-    "AI skills": "AI 技能",
     "What is wrong on this page?": "这个页面有什么问题？",
     "A link does not work": "有链接打不开",
     "Something is not true": "有内容不正确",

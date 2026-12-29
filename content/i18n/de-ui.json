@@ -302,5 +302,11 @@
  "Today's hot pick": "Heute gefragt",
  "Underdog skill": "Unterschätzter Skill",
  "Picked for today": "Für heute ausgewählt",
- "Or install it in Claude Code, Codex or Cursor:": "Oder in Claude Code, Codex oder Cursor installieren:"
+ "Or install it in Claude Code, Codex or Cursor:": "Oder in Claude Code, Codex oder Cursor installieren:",
+ "Learn it myself": "Selbst lernen",
+ "Give it to my AI": "Meiner KI geben",
+ "Two ways to use a skill": "Zwei Wege, einen Skill zu nutzen",
+ "Learn this inside your AI": "In deiner KI lernen",
+ "Download a skill, and your AI becomes the teacher.": "Lade einen Skill herunter, und deine KI wird zum Lehrer.",
+ "Open the skill library": "Skill-Bibliothek öffnen"
 }

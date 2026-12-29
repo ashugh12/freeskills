@@ -14,10 +14,15 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/ai/
 1. First ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the keywords below in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place, and explain each one the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
-6. Send them to the sources listed below first.
+6. Send them to the sources named in this skill first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.
+
+## Open a file only when you need it
+
+- [references/reading.md](references/reading.md): When they need a page, a video or a tool for one topic.
+- [references/keywords.md](references/keywords.md): Before you explain a term, or to practise words. Every word has a short meaning.
 
 ## The path
 
@@ -26,12 +31,3 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/ai/
 3. Go deeper: Neural Networks: Zero to Hero, Andrej Karpathy, YouTube (https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ). Build a small GPT from nothing, line by line.
 4. Practise: Kaggle Learn, Kaggle, by Google (https://www.kaggle.com/learn). Practise in the browser. Nothing to install.
 5. Prove it: AI Agents Course, Hugging Face (https://huggingface.co/learn/agents-course/unit0/introduction). Finish with an agent that has to pass a test.
-
-## Free videos
-
-- Machine learning, StatQuest with Josh Starmer (https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF). Every model in small steps, with pictures.
-- Deep dive into LLMs like ChatGPT, Andrej Karpathy (https://www.youtube.com/watch?v=7xTGNNLPyMI). How a language model is really made.
-
-## Keywords
-
-Every word with its meaning is in [references/keywords.md](references/keywords.md). Open it before you explain a term or practise words.
