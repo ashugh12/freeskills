@@ -3,7 +3,12 @@ name: Nightly release
 # Nothing happens if develop has nothing new, or if the file .github/HOLD exists on develop.
 on:
   schedule:
+    # Midnight in India, then three more tries, because GitHub sometimes starts hours late or skips one.
+    # A later try does nothing if an earlier one did the work.
     - cron: '30 18 * * *'
+    - cron: '13 19 * * *'
+    - cron: '37 20 * * *'
+    - cron: '7 23 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -58,6 +63,13 @@ jobs:
         run: |
           git push origin HEAD:main
           gh workflow run site.yml --ref main
+      # Nothing new, or on hold: publish main again, so that the open jobs are read again once a day.
+      - name: Read the open jobs again
+        if: steps.look.outputs.go != 'yes'
+        run: |
+          last=$(gh run list --workflow site.yml --branch main --limit 20 --json status,conclusion,createdAt --jq '[.[] | select(.status != "completed" or .conclusion == "success") | .createdAt][0] // "2000-01-01T00:00:00Z"')
+          hours=$(( ($(date +%s) - $(date -d "$last" +%s)) / 3600 ))
+          if [ "$hours" -ge 12 ]; then gh workflow run site.yml --ref main; echo "The jobs were $hours hours old, so they are read again." >> "$GITHUB_STEP_SUMMARY"; else echo "The site was published $hours hours ago." >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Tell the owner if it did not work
         if: failure()
         run: |
