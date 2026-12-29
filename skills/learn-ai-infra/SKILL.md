@@ -1,6 +1,6 @@
 ---
 name: learn-ai-infra
-description: Teaches the skills of the job "ai infrastructure engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
+description: Teaches the skills of the job "AI infrastructure engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
 ---
 
 # AI infrastructure engineer

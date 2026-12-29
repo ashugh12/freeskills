@@ -1,6 +1,6 @@
 ---
 name: learn-cloud
-description: Teaches the skills of the job "cloud and devops engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
+description: Teaches the skills of the job "cloud and DevOps engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
 ---
 
 # Cloud and DevOps engineer
