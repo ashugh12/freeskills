@@ -1,6 +1,6 @@
 ---
 name: learn-rl-engineer
-description: Teaches the skills of the job "rl environment engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
+description: Teaches the skills of the job "RL environment engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
 ---
 
 # RL environment engineer

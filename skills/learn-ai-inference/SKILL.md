@@ -1,6 +1,6 @@
 ---
 name: learn-ai-inference
-description: Teaches the skills of the job "ai inference engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
+description: Teaches the skills of the job "AI inference engineer". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
 ---
 
 # AI inference engineer

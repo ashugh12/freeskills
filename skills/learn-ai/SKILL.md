@@ -1,6 +1,6 @@
 ---
 name: learn-ai
-description: Teaches ai and machine learning. Use it when somebody wants to learn this field, prepare for an exam or interview, understand a term, or plan a first project.
+description: Teaches AI and machine learning. Use it when somebody wants to learn this field, prepare for an exam or interview, understand a term, or plan a first project.
 ---
 
 # AI and machine learning

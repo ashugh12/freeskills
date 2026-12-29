@@ -22,6 +22,8 @@ function making(slug: string): { blanks: Blank[]; steps: Step[]; stack?: string 
   return slug === "frontend" ? { blanks: frontBlanks, steps: frontSteps } : slug === "backend" ? { blanks: backBlanks, steps: backSteps } : { blanks: blanksOf(d.make.blanks), steps: stepsOf(d.make), stack: d.make.stack };
 }
 
+/** Small letters inside a sentence, but AI, RL and DevOps stay as they are. */
+const small = (name: string) => name.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase());
 const levels = ["Need to know", "Technical", "For building"];
 const wordList = (slug: string) => levels.map((n, l) => `### ${n}\n${wordsOf(slug).filter((x) => x.level === l).map((x) => `- ${x.w}${x.ask ? " *" : ""}: ${x.m}`).join("\n")}`).join("\n\n");
 const help = `1. First ask what the person can do already and how much time they have. One question at a time.
@@ -36,7 +38,7 @@ function branchFile(slug: string): string {
   const b = branches.find((x) => x.slug === slug)!;
   return `---
 name: ${slug}
-description: Teaches ${b.name.toLowerCase()}. Use it when somebody wants to learn this field, prepare for an exam or interview, understand a term, or plan a first project.
+description: Teaches ${small(b.name)}. Use it when somebody wants to learn this field, prepare for an exam or interview, understand a term, or plan a first project.
 ---
 
 # ${b.name}
@@ -142,7 +144,7 @@ ${wordList("humanities")}
 /** One of the picks: the whole map as a text. */
 const pickFile = (p: Pick) => `---
 name: ${p.id}
-description: Teaches ${p.name.toLowerCase()}. Use it when somebody wants to learn this work, practise a task from it, understand a term, or plan a first project.
+description: Teaches ${/engineer$/.test(p.name) ? `the skills of the job "${small(p.name)}"` : small(p.name)}. Use it when somebody wants to learn this work, practise a task from it, understand a term, or plan a first project.
 ---
 
 # ${p.name}
@@ -189,7 +191,7 @@ export function skillFile(slug: string): string {
   const word = (id: string) => (id === "stack" ? m.stack ?? "the tools we agreed on" : `[${m.blanks.find((b) => b.id === id)?.label.replace(/\?$/, "").toLowerCase() ?? id}]`);
   return `---
 name: ${slug}
-description: Teaches the skills of the job "${k.name.toLowerCase()}". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
+description: Teaches the skills of the job "${small(k.name)}". Use it when somebody wants to learn this skill, prepare for an interview, understand a term, or build and review a project in this field.
 ---
 
 # ${k.name}

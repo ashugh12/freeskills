@@ -1,6 +1,6 @@
 ---
 name: learn-forward-deployed-engineer
-description: Teaches forward deployed engineer. Use it when somebody wants to learn this work, practise a task from it, understand a term, or plan a first project.
+description: Teaches the skills of the job "forward deployed engineer". Use it when somebody wants to learn this work, practise a task from it, understand a term, or plan a first project.
 ---
 
 # Forward deployed engineer
