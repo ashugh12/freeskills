@@ -1,4 +1,4 @@
-/** Skills that other people made for AI apps. Each one was read with AI help and scanned before it came here.
+/** Skills that other people made for AI apps. Before one comes here, its purpose, scripts and downloads are looked at with AI help, and the folder is scanned.
  *  `npm run ai-skills` fetches the exact version named below and scans it again. */
 export type AiSkill = { name: string; repo: string; title: string; what: string; ask: string; note?: string };
 export type AiGroup = { id: string; name: string; line: string; icon: string; title: string; lead: string; skills: AiSkill[]; learn: [title: string, by: string, url: string][] };
