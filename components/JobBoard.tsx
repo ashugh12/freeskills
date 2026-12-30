@@ -1,70 +1,38 @@
 "use client";
-import { liveSearch } from "@/lib/live-search";
-import { LogoNote } from "@/components/CompanyLogo";
+import { useMemo, useState } from "react";
+import { Checked } from "@/components/Checked";
 import { JobCard } from "@/components/JobCard";
-import { useEffect, useState } from "react";
+import { JobTools } from "@/components/JobTools";
+import type { Counts } from "@/components/JobTypes";
 import type { Job } from "@/content/jobs";
+import { hits, type Allowed } from "@/lib/job-filter";
+import { liveSearch } from "@/lib/live-search";
+import { useBoard } from "@/lib/use-board";
 
 /** A short list first. A new filter starts from the top again. */
 const STEP = 20;
 type Named = { id: string; name: string };
-type Topic = Named & { field: string };
-type Place = Named & { seen: string };
-export function JobBoard({ jobs, fields, skills, platforms }: { jobs: Job[]; fields: Named[]; skills: Topic[]; platforms: Place[] }) {
-  const [field, setField] = useState("all");
-  const [skill, setSkill] = useState("all");
-  const [platform, setPlatform] = useState("all");
-  const [india, setIndia] = useState(false);
-  const [term, setTerm] = useState("");
-  const [page, setPage] = useState({ key: "", most: STEP });
-  useEffect(() => {
-    const asked = new URLSearchParams(location.search).get("field");
-    if (!asked || !fields.some((f) => f.id === asked)) return;
-    const t = setTimeout(() => setField(asked), 0);
-    return () => clearTimeout(t);
-  }, [fields]);
-
-  const q = term.trim().toLowerCase(), byName = (list: Named[], id: string) => list.find((x) => x.id === id)?.name;
-  const topics = skills.filter((s) => s.field === field);
-  const shown = jobs.filter((j) =>
-    (field === "all" || j.field === field) && (!topics.length || skill === "all" || j.skills?.includes(skill)) && (platform === "all" || j.platform === platform) && (!india || j.india) &&
-    (!q || `${j.title} ${j.needs ?? ""}`.toLowerCase().includes(q)));
-  const key = [field, skill, platform, india, q].join(), most = page.key === key ? page.most : STEP;
-  const words = term.trim() || (topics.length > 0 && skill !== "all" && byName(topics, skill)) || (field !== "all" && byName(fields, field)) || "";
-
+const asList = (d: unknown) => { if (!Array.isArray(d)) throw new Error("unknown file"); return d as Job[]; };
+/** Contract work that trains AI, with the pay as advertised. */
+export function JobBoard({ first, total, file, counts, fields, skills, platforms, read }: { first: Job[]; total: number; file: string; counts: Counts; fields: Named[]; skills: (Named & { field: string })[]; platforms: Named[]; read: string }) {
+  const allowed = useMemo<Allowed>(() => ({ field: fields, skill: skills, where: [{ id: "india", name: "Names India" }], platform: platforms }), [fields, skills, platforms]);
+  const { looking: l, change, reset, list, whole, state, load, search } = useBoard({ first, total, file, allowed, open: asList, name: "contract" }), [page, setPage] = useState({ key: "", most: STEP });
+  const name = (from: Named[], id: string) => from.find((x) => x.id === id)?.name;
+  const shown = list.filter((j) => (!l.field || j.field === l.field) && (!l.skill || j.skills?.includes(l.skill)) && (!l.platform || j.platform === l.platform) && (!l.where || j.india) && hits(`${j.title} ${j.needs ?? ""} ${name(platforms, j.platform) ?? ""}${j.india ? " india" : ""}`, l.q));
+  const most = page.key === search ? page.most : STEP, words = l.q.trim() || (l.skill && name(skills, l.skill)) || (l.field && name(fields, l.field)) || "";
+  const start = !search && whole ? [...first, ...shown.filter((j) => !first.some((f) => f.title === j.title && f.platform === j.platform && f.pay === j.pay))] : shown;
   return (
     <div className="board">
-      <label className="pool-search"><span className="sr-only">Search jobs</span><input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Teacher, nurse, frontend" /></label>
-      <div className="chips" role="group" aria-label="Kind of work">
-        {[{ id: "all", name: "All jobs" }, ...fields].map((f) => (
-          <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => { setField(f.id); setSkill("all"); }}>{f.name}</button>
-        ))}
-      </div>
-      <div className="board-tools">
-        {topics.length > 0 && <label><span>{field === "tech" ? "Skill" : "Subject"}</span>
-          <select value={skill} onChange={(e) => setSkill(e.target.value)}>
-            <option value="all">{field === "tech" ? "Every skill" : "Every subject"}</option>
-            {topics.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </label>}
-        <label><span>Platform</span>
-          <select value={platform} onChange={(e) => setPlatform(e.target.value)}>
-            <option value="all">All platforms</option>
-            {platforms.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
-        </label>
-        <label className="board-check"><input type="checkbox" checked={india} onChange={(e) => setIndia(e.target.checked)} />Names India</label>
-      </div>
-      <p className="pool-count" aria-live="polite"><b>{shown.length}</b> {shown.length === 1 ? "job" : "jobs"}</p>
-      {shown.length === 0 && <p>Nothing here matches. Try another word, or use the live search below.</p>}
-      <ul className="jobs16">{shown.slice(0, most).map((j, i) => <JobCard key={`${j.title}${j.platform}${j.pay}${i}`} h="h2" j={j} />)}</ul>
-      {shown.length > most && <button type="button" className="button quiet more-jobs" onClick={() => setPage({ key, most: most + STEP })}>Show {Math.min(STEP, shown.length - most)} more</button>}
+      <JobTools on="contract" counts={counts} allowed={allowed} looking={l} change={change} reset={reset} load={load} shown={search || whole ? shown.length : total} search={search} busy={!!search && state === "loading"} hint="Teacher, nurse, frontend" note={<Checked read={read} by="paid by the hour. Referral links are marked." />} />
+      {state === "failed" && <p className="job-trouble" role="alert">The full list did not load. You can still use the first {first.length} below. <button type="button" onClick={load}>Try again</button></p>}
+      {!shown.length && (state === "loading" ? <p className="job-none">Reading all {total} jobs</p> : <p className="job-none">No job here matches{l.q.trim() && <> <b>{l.q.trim()}</b></>}. Try one shorter word, <button type="button" onClick={reset}>clear everything</button>, or search the big sites below.</p>)}
+      <ul className="jobs16">{start.slice(0, most).map((j, i) => <JobCard key={`${j.title}${j.platform}${j.pay}${i}`} h="h2" j={j} />)}</ul>
+      {(start.length > most || (!whole && !search && total > list.length)) && <button type="button" className="button quiet more-jobs" disabled={state === "loading"} onClick={() => { load(); setPage({ key: search, most: most + STEP }); }}>{state === "loading" ? "Reading more" : `Show ${Math.min(STEP, (search || whole ? start.length : total) - Math.min(most, start.length))} more`}</button>}
       <section className="pool-live" aria-labelledby="pool-live">
         <h2 id="pool-live">Want an ordinary job?</h2>
         <p>The jobs above are contract work that trains AI. For {words ? <>every other <b>{words.toLowerCase() === "ai" ? "AI" : words}</b> job</> : "every other kind of job"}, search the big job sites, live.</p>
-        <ul className="titles">{liveSearch(words || "jobs").map(([name, url]) => <li key={name}><a href={words ? url : new URL(url).origin} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+        <ul className="titles">{liveSearch(words || "jobs").map(([n, url]) => <li key={n}><a href={words ? url : new URL(url).origin} target="_blank" rel="noopener noreferrer">{n}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
       </section>
-      <p className="fine">{platforms.map((p) => `${p.name}: ${p.seen}`).join(" ")} Some cards open the exact role. For the others, search for the title on the platform. With a referral link, I may earn money if you are hired. <LogoNote /></p>
     </div>
   );
 }

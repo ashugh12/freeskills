@@ -14,11 +14,14 @@ export function Phone({ word, onHole, ref }: { word: string; onHole: (n: number)
   useEffect(() => {
     let gone = false;
     const quiet = setTimeout(() => { try { if (localStorage.getItem(KEY) === "off") { setOn(false); setSound(false); } } catch { /* no storage */ } }, 0);
-    import("@/lib/phone3d").then(({ createPhone }) => {
+    // The 3D part is large, so it loads when the telephone comes near the screen.
+    let load = () => {};
+    const near = new Promise<void>((ok) => { load = ok; }), eye = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) load(); }, { rootMargin: "300px" }); eye.observe(canvas.current!);
+    near.then(() => { eye.disconnect(); return import("@/lib/phone3d"); }).then(({ createPhone }) => {
       if (gone || !canvas.current) return;
       live.current = createPhone(canvas.current, (s, long, n) => { const c = dry(); if (c) phoneSound(c, s, long, n); }, (n) => hole.current(n)); live.current.word(now.current);
     }).catch(() => { if (!gone) setPlain(true); });
-    return () => { gone = true; clearTimeout(quiet); live.current?.dispose(); live.current = undefined; };
+    return () => { gone = true; clearTimeout(quiet); eye.disconnect(); live.current?.dispose(); live.current = undefined; };
   }, []);
   useImperativeHandle(ref, () => ({ dial: async (what) => { wake(); await (live.current ?? flat.current)?.dial(what); } }), []);
   const toggle = () => { setSound(!sound); setOn(!sound); if (!sound) setTimeout(() => { const c = dry(); if (c) phoneSound(c, "ring", 0.3); }, 80); try { localStorage.setItem(KEY, sound ? "off" : "on"); } catch { /* no storage */ } };

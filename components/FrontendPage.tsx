@@ -22,15 +22,8 @@ type Group = { id: string; name: string; line: string; tools: { name: string; by
 export const AiTools = ({ groups, plain = true }: { groups: Group[]; plain?: boolean }) => <div className="ai-tools">{groups.map((g) => <section key={g.id}><h3>{g.name}</h3><p>{g.line}</p><ul>{g.tools.map((t) => <li key={t.name}><h4><Out url={t.url}>{t.name}</Out> <small>{t.by}</small></h4><p>{t.best}{dot(t.best)}</p><p><b><T>You get</T></b> {plain ? t.gives.charAt(0).toLowerCase() + t.gives.slice(1) : t.gives}{dot(t.gives)}</p><p><b><T>Watch out.</T></b> {t.watch}</p></li>)}</ul></section>)}</div>;
 export const RepoCards = ({ repos }: { repos: { repo: string; name: string; why: string; read: string }[] }) => <ul className="repo-cards">{repos.map((r) => <li key={r.repo}><h3><Out url={`https://github.com/${r.repo}`}>{r.name}</Out></h3><p>{r.why}</p><p className="repo-read">{r.read}</p></li>)}</ul>;
 
-export const FrontendHero = ({ area, lang }: { area: ReactNode; lang: Lang }) => (
-  <header className="hero-pit">
-    <Playground cards={translate(lang, kit).map((c) => ({ ...brief(c), tone: c.tone }))}>
-      {area}
-      <h1>{translate(lang, "Frontend engineer")}</h1>
-      <p className="lead"><T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T></p>
-      <p className="pit-hint"><T>The cards are your design kit. Open one for words, prompts and repos.</T></p>
-    </Playground>
-  </header>
+export const FrontendPlay = ({ lang }: { lang: Lang }) => (
+  <div className="hero-pit"><Playground cards={translate(lang, kit).map((c) => ({ ...brief(c), tone: c.tone }))}><p className="pit-hint"><T>The cards are your design kit. Open one for words, prompts and repos.</T></p></Playground></div>
 );
 
 export const deepBody = ({ k, lang, compete, certificates }: { k: Skill; lang: Lang; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => { const tr = <X,>(x: X) => translate(lang, x); return ({

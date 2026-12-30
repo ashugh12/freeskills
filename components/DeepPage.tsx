@@ -1,4 +1,3 @@
-import { Icon as Picture } from "@/components/Icon";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { Detective, Shelves, Videos } from "@/components/BackendParts";
@@ -11,12 +10,7 @@ import { aiTools } from "@/content/backend/tools";
 import { blanksOf, stepsOf } from "@/content/deep/tools";
 import type { Deep } from "@/content/deep/types";
 
-export const DeepHero = ({ slug, name, area, d }: { slug: string; name: string; area: ReactNode; d: Deep }) => (
-  <>
-    <header className="hero-back"><div><Picture slug={slug} big />{area}<h1>{name}</h1><p className="lead">{d.lead}</p></div><DeepTeacher t={d.teacher} /></header>
-    <Machine scene={d.scene} />
-  </>
-);
+export const DeepPlay = ({ d }: { d: Deep }) => <><Machine scene={d.scene} /><DeepTeacher t={d.teacher} /></>;
 export const bodyOf = ({ slug, d, compete, certificates }: { slug: string; d: Deep; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => ({
   ideas: [d.ask.ideas, <Rooms key="i" rooms={[
     { id: "read", name: "Read", body: <Packs packs={d.packs.map(({ id, name, line, reads }) => ({ id, name, line, cards: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /> },

@@ -1,31 +1,37 @@
 "use client";
-import { useState } from "react";
-import { liveSearch } from "@/lib/live-search";
+import { Fragment, useMemo, useState } from "react";
+import { Checked } from "@/components/Checked";
+import { JobTools } from "@/components/JobTools";
+import type { Counts } from "@/components/JobTypes";
 import { OpeningCard } from "@/components/OpeningCard";
 import type { Opening } from "@/content/openings";
+import { hits, type Allowed } from "@/lib/job-filter";
+import { liveSearch } from "@/lib/live-search";
+import { unpack } from "@/lib/openings-file";
+import { useBoard } from "@/lib/use-board";
 
 /** A short list first. A new filter starts from the top again. */
 const STEP = 20;
 type Named = { id: string; name: string };
 /** Full-time roles or internships, from companies' own job boards. */
-export function OpeningBoard({ jobs, fields, skills, word }: { jobs: Opening[]; fields: Named[]; skills: Named[]; word: string }) {
-  const [field, setField] = useState("all"), [skill, setSkill] = useState("all"), [where, setWhere] = useState("all"), [term, setTerm] = useState(""), [page, setPage] = useState({ key: "", most: STEP });
-  const q = term.trim().toLowerCase(), name = (l: Named[], id: string) => l.find((x) => x.id === id)?.name;
-  const shown = jobs.filter((j) => (field === "all" || j.field === field) && (field !== "tech" || skill === "all" || j.skills.includes(skill)) && (where === "all" || (where === "india" ? j.india : j.remote)) && (!q || `${j.title} ${j.company} ${j.place}`.toLowerCase().includes(q)));
-  const key = [field, skill, where, q].join(), most = page.key === key ? page.most : STEP;
-  const words = term.trim() || (field === "tech" && skill !== "all" && name(skills, skill)) || (field !== "all" && name(fields, field)) || "";
+export function OpeningBoard({ type, first, total, file, counts, fields, skills, read, late, word }: { type: "full" | "intern"; first: Opening[]; total: number; file: string; counts: Counts; fields: Named[]; skills: Named[]; read: string | null; /** Boards that did not answer the last time. */ late: number; word: string }) {
+  const allowed = useMemo<Allowed>(() => ({ field: fields, skill: skills.map((s) => ({ ...s, field: "tech" })), where: [{ id: "india", name: "India" }, { id: "remote", name: "Remote" }] }), [fields, skills]);
+  const { looking: l, change, reset, list, whole, state, load, search } = useBoard({ first, total, file, allowed, open: unpack, name: type }), [page, setPage] = useState({ key: "", most: STEP });
+  const shown = list.filter((j) => (!l.field || j.field === l.field) && (!l.skill || j.skills.includes(l.skill)) && (!l.where || (l.where === "india" ? j.india : j.remote)) && hits(`${j.title} ${j.company} ${j.place}${j.remote ? " remote" : ""}${j.india ? " india" : ""}`, l.q));
+  const most = page.key === search ? page.most : STEP, name = (from: Named[], id: string) => from.find((x) => x.id === id)?.name, words = l.q.trim() || (l.skill && name(skills, l.skill)) || (l.field && name(fields, l.field)) || "";
+  const count = search || whole ? shown.length : total;
   return (
     <div className="board">
-      <label className="pool-search"><span className="sr-only">Search jobs</span><input type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Frontend, design, Bengaluru" /></label>
-      <div className="chips" role="group" aria-label="Kind of work">{[{ id: "all", name: "All fields" }, ...fields].map((f) => <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => setField(f.id)}>{f.name}</button>)}</div>
-      <div className="board-tools">
-        {field === "tech" && <label><span>Skill</span><select value={skill} onChange={(e) => setSkill(e.target.value)}><option value="all">Every skill</option>{skills.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>}
-        <label><span>Where</span><select value={where} onChange={(e) => setWhere(e.target.value)}><option value="all">Anywhere</option><option value="india">India</option><option value="remote">Remote</option></select></label>
-      </div>
-      <p className="pool-count" aria-live="polite"><b>{shown.length}</b> {shown.length === 1 ? "job" : "jobs"}</p>
-      {!shown.length && <p>Nothing here matches. Try another word, or use the live search below.</p>}
-      <ul className="jobs16">{shown.slice(0, most).map((j) => <OpeningCard h="h2" key={j.url} j={j} />)}</ul>
-      {shown.length > most && <button type="button" className="button quiet more-jobs" onClick={() => setPage({ key, most: most + STEP })}>Show {Math.min(STEP, shown.length - most)} more</button>}
+      <JobTools on={type} counts={counts} allowed={allowed} looking={l} change={change} reset={reset} load={load} shown={count} search={search} busy={!!search && state === "loading"} hint="Design, Bengaluru" note={<Checked read={read} late={late} />} />
+      {state === "failed" && <p className="job-trouble" role="alert">The full list did not load. You can still use the first {first.length} below. <button type="button" onClick={load}>Try again</button></p>}
+      {!shown.length && (total === 0 ? <p className="job-none">The list is filled in when the site is published. The live search below works now.</p> : state === "loading" ? <p className="job-none">Reading all {total} jobs</p> : <p className="job-none">No job here matches{l.q.trim() && <> <b>{l.q.trim()}</b></>}. Try one shorter word, <button type="button" onClick={reset}>clear everything</button>, or search the big sites below.</p>)}
+      <ul className="jobs16">{shown.slice(0, most).map((j) => <Fragment key={j.url}>
+        {/* A sponsor could stand here one day, after the first ten results. It is not built, and nothing is reserved for it.
+            If a later release adds one, it must: be labelled as a sponsor; keep the order of the real jobs; reserve only its own
+            height for this screen width in the first render; and leave no gap or jump when an ad blocker or an empty answer removes it.
+            Never on the home page, the questions, lessons, quizzes, downloads or controls. */}
+        <OpeningCard h="h2" j={j} /></Fragment>)}</ul>
+      {(shown.length > most || (!whole && !search && total > list.length)) && <button type="button" className="button quiet more-jobs" disabled={state === "loading"} onClick={() => { load(); setPage({ key: search, most: most + STEP }); }}>{state === "loading" ? "Reading more" : `Show ${Math.min(STEP, (search || whole ? shown.length : total) - Math.min(most, shown.length))} more`}</button>}
       <section className="pool-live" aria-labelledby="pool-live">
         <h2 id="pool-live">Not here?</h2>
         <p>Search the big job sites, live{words && <>, for <b>{words} {word}</b></>}.</p>

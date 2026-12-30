@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { Keys } from "@/components/Keys";
 import { checkedLabel } from "@/components/Lesson";
-import { DoneMark, ProjectDone, RoleButton } from "@/components/Progress";
+import { PathTop } from "@/components/PathTop";
+import { DoneMark, ProjectDone } from "@/components/Progress";
 import { modules } from "@/content";
 import { Repos } from "@/components/Repos";
 import { QuestMap } from "@/components/QuestMap";
@@ -32,11 +33,8 @@ export default async function RolePage({ params }: Props) {
   const others = tracks.filter((x) => x !== t);
   return (
     <div className="role wrap">
-      <header>
-        <h1>{t.title}</h1>
-        <p className="lead">{t.job}</p>
-        <RoleButton steps={t.lessons.map((l) => ({ id: l.id, title: l.title, href: `/roles/${t.slug}/${l.slug}/` }))} />
-      </header>
+      <PathTop crumbs={t.slug === "open-source" ? [["Build", "/build/"]] : [["Learn", "/learn/"]]} title={t.title} lead={t.job} make={t.project.task} time={`${t.lessons.length} lessons, about ${t.slug === "everyday-ai" ? "half an hour" : "an hour"} each. Then one project`} need={(t.needs ?? "Basic Python, and the foundation modules named below.").split(". ")[0].replace(/^You need /, "").replace(/^./, (x) => x.toUpperCase()).replace(/\.$/, "")} start={{ href: "#project", ids: t.lessons.map((l) => l.id), steps: t.lessons.map((l) => ({ id: l.id, href: `/roles/${t.slug}/${l.slug}/` })) }}><a className="button quiet" href="#first">Learn the 12 keywords</a></PathTop>
+      <section aria-labelledby="lessons" className="path-lessons"><h2 id="lessons">The lessons, in order</h2><ol>{t.lessons.map((l) => <li key={l.id}><Link href={`/roles/${t.slug}/${l.slug}/`}><DoneMark slug={l.id} /><span><strong>{l.title}</strong><span>{l.outcome}</span></span></Link></li>)}</ol></section>
 
       <section aria-labelledby="map-title" className="role-map">
         <h2 id="map-title">Your map</h2>

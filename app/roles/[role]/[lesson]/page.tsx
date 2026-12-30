@@ -41,7 +41,7 @@ export default async function RoleLesson({ params }: Props) {
       <aside aria-label="This role">{list}</aside>
       <details className="mobile-list"><summary>{track.title} roadmap</summary>{list}</details>
       <article>
-        <p className="crumb"><Link href={home}>{track.title}</Link>, lesson {l.number} of {track.lessons.length}</p>
+        <nav className="crumbs lesson-crumbs" aria-label="You are here"><Link href="/learn/">Learn</Link><Link href={home}>{track.title}</Link><span>Lesson {l.number} of {track.lessons.length}</span>{next && <Link className="crumb-next" href={`/roles/${next.id}/`}>Next: {next.title}</Link>}</nav>
         <h1>{l.title}</h1>
         <p className="lead">{l.outcome}</p>
         <Lesson

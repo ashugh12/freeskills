@@ -1,5 +1,4 @@
 import { Away } from "@/components/Away";
-import { Icon as Picture } from "@/components/Icon";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";
 import { BackendLab, Detective, FarAway, OtherLang, Shelves, Talks, Teacher, Videos } from "@/components/BackendParts";
@@ -17,15 +16,7 @@ import { aiTools, cases, far, libs, repos, shelves, talks, videos } from "@/cont
 
 const brief = ({ slug, title, hook }: { slug: string; title: string; hook: string }) => ({ slug, title, hook });
 
-export const BackendHero = ({ area }: { area: ReactNode }) => (
-  <>
-    <header className="hero-back">
-      <div><Picture slug="backend" big />{area}<h1>Backend engineer</h1><p className="lead">AI writes the code. You decide what must never go wrong, and find out why it did.</p></div>
-      <Teacher />
-    </header>
-    <ServerRoom />
-  </>
-);
+export const BackendPlay = () => <><ServerRoom /><Teacher /></>;
 export { OtherLang };
 
 export const backendBody = ({ compete, certificates }: { k?: unknown; compete: ReactNode; certificates: ReactNode }): Record<string, [string, ReactNode]> => ({

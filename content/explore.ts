@@ -20,10 +20,10 @@ export const doors: Door[] = [
       { href: "/repos/", name: "Repos, explained", line: `${repoGroups.reduce((n, g) => n + g.repos.length, 0)} open projects, in plain words`, icon: "repo" },
       { href: "/roles/open-source/", name: "Contribute", line: "Get your first pull request merged", icon: "hackathon" },
     ] },
-  { id: "money", name: "Earn", line: "Jobs, platforms and your own product", icon: "role", ask: "How do you want to earn?",
+  { id: "money", name: "Earn", line: "Three different ways, one page each", icon: "role", ask: "How do you want to earn?",
     ways: [
-      { href: "/jobs/internships/", name: "Find a job", line: "Internships, full time and contract", icon: "role" },
-      { href: "/earn/", name: "Sell something you made", line: "Six ways, step by step", icon: "business" },
-      { href: "/platforms/", name: "Compare platforms", line: "What to know before you sign up", icon: "trust" },
+      { href: "/jobs/internships/", name: "Get hired", line: "Internships and full-time roles at companies", icon: "role" },
+      { href: "/jobs/", name: "Find contract work", line: "Paid by the hour, for what you already know", icon: "trust" },
+      { href: "/build/first-customer/", name: "Find your first customer", line: "Six steps from an idea to somebody who pays", icon: "business" },
     ] },
 ];

@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Find what to learn next",
-  description: "Answer four questions and get a short plan: free lessons, certificates, hackathons and paid work that fit you.",
+  description: "Browse free learning paths, or answer a few short questions and get one first step that fits your goal and your time.",
   ...shareCard("learn"),
   alternates: languages(site.url, "/learn/"),
 };

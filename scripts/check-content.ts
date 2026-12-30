@@ -1,12 +1,12 @@
 import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
-import { modules } from "../content/index";
+import { totalHours, modules } from "../content/index";
 import { quick, skip, topics } from "../content/dial";
 import book from "../content/dial.json";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
-import { cards, plan, type Goal } from "../content/cards";
+import { cards, choices, plan, questionsFor } from "../content/cards";
 import { has, langs } from "../lib/lang";
 import { pickReads, picks } from "../content/picks";
 import { pickIds } from "../lib/home-of";
@@ -72,11 +72,18 @@ for (const f of fields) {
   if (!jobs.some((j) => j.field === f.id)) problems.push(`${f.id}: has no roles`);
 }
 // Every possible set of answers must give a real plan that starts with a map.
-for (const f of fields) for (const code of ["yes", "no"] as const) for (const goal of ["work", "build", "proof", "earn"] as Goal[]) for (const hours of [1, 3, 6] as const) {
-  const lasting = plan(cards.filter((x) => !x.until), { field: f.id, code, goal, hours });
+for (const f of fields) for (const code of ["yes", "no"] as const) for (const goal of choices.goal) for (const hours of [1, 3, 6] as const) {
+  const made = plan(cards.filter((x) => !x.until), { field: f.id, code, goal, hours }), lasting = made.cards;
+  if (!made.first || !made.first.goals.includes(goal) || (made.first.hours > hours) !== (made.needs !== undefined)) problems.push(`plan ${f.id}/${code}/${goal}/${hours}: ${made.first?.id} does not fit, and the page would not say so`);
   if (lasting.length < 3) problems.push(`plan ${f.id}/${code}/${goal}/${hours}: only ${lasting.length} cards`);
   else if (lasting[0].kind !== "map") problems.push(`plan ${f.id}/${code}/${goal}/${hours}: has no map to start with`);
 }
+if (cards.find((x) => x.id === "foundations")!.total !== totalHours) problems.push(`the foundations card must say ${totalHours} hours`);
+// Reported once by a visitor: tech, no code, a project, one hour a week gave the map for a first customer.
+const small = plan(cards, { field: "tech", code: "no", goal: "build", hours: 1 }).first;
+if (small?.href !== "/build/first-ai-helper/" || small.hours > 1 || small.code === "yes") problems.push(`plan: a project without code in one hour a week starts with ${small?.id}`);
+if (plan(cards, { goal: "customer", hours: 3 }).first?.href !== "/build/first-customer/") problems.push("plan: a first customer must start with its own path");
+if (questionsFor(cards, { goal: "customer" }).asked.join() !== "goal,hours" || !questionsFor(cards, { goal: "build", field: "tech", code: "no" }).asked.includes("hours")) problems.push("plan: a question is asked that changes nothing");
 if (new Set(cards.map((x) => x.id)).size !== cards.length) problems.push("two cards share an id");
 for (const x of cards.filter((k) => k.kind === "hackathon")) if (!x.until) problems.push(`${x.id}: a hackathon needs a last day`);
 const known = new Set([...branches, ...skills].map((x) => x.slug));

@@ -1,4 +1,5 @@
 "use client";
+import { readId } from "@/lib/read-id";
 import { useLangNow, useSay } from "@/lib/say";
 import { Mini } from "@/components/Mini";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -9,7 +10,7 @@ import type { Deep } from "@/content/deep/types";
 import type { Read } from "@/content/frontend/types";
 import { toggleDone, useDone } from "@/lib/progress";
 
-export const readId = (slug: string) => `read/${slug}`;
+export { readId };
 type Ask = { slug: string; list: string[] };
 /** Any card can open the reader. The texts load the first time one is opened. */
 export const openRead = (slug: string, list: string[]) => dispatchEvent(new CustomEvent<Ask>("open-read", { detail: { slug, list } }));

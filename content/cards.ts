@@ -1,33 +1,8 @@
 import { fields } from "./fields";
 import { jobs, type FieldId } from "./jobs";
+import type { Card } from "./plan";
 
-/** Everything that can appear in someone's plan. Each card says who it is for, so the page can leave the rest out. */
-export type Kind = "map" | "certificate" | "hackathon" | "join" | "repo" | "role" | "read" | "advice";
-export type Goal = "work" | "build" | "proof" | "earn";
-export type Card = {
-  id: string;
-  kind: Kind;
-  title: string;
-  by: string;
-  line: string;
-  href: string;
-  /** The large text on the card: a number, a date or a word. */
-  big?: string;
-  /** Leave out when it suits every field. */
-  fields?: FieldId[];
-  /** Only for people who code, or only for people who do not. */
-  code?: "yes" | "no";
-  /** Best match first. */
-  goals: Goal[];
-  /** Hours a week needed to get something out of it. */
-  hours: 1 | 3 | 6;
-  /** Who may join, or anything to know before starting. */
-  note?: string;
-  /** The card disappears after this day. */
-  until?: string;
-  /** Date the page was opened and read. Leave out if nobody has. */
-  checked?: string;
-};
+export * from "./plan";
 
 const c = "2026-12-26";
 const count = (id: FieldId) => jobs.filter((j) => j.field === id).length;
@@ -38,16 +13,19 @@ const three: Record<FieldId, string> = {
 
 export const cards: Card[] = [
   // Our own maps
-  { id: "everyday", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Six short lessons. Each one finishes a real task from your week.", href: "/roles/everyday-ai/", goals: ["work", "proof", "build", "earn"], code: "no", hours: 1 },
-  { id: "everyday-code", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Planning, documents, spreadsheets and research, with less effort.", href: "/roles/everyday-ai/", goals: ["work"], code: "yes", hours: 1 },
-  { id: "subjects", kind: "map", title: "Study people and ideas with AI", by: "FreeSkills", big: "50", line: "Psychology, history, philosophy, languages, arts and more. Learn to think with AI, and to catch it when it is wrong.", href: "/fields/humanities/", fields: ["humanities"], goals: ["work", "build", "proof", "earn"], hours: 1 },
-  ...fields.map((f): Card => ({ id: `field-${f.id}`, kind: "map", title: `Test AI in ${f.name.toLowerCase()}`, by: "FreeSkills", big: "5", line: f.line, href: `/fields/${f.id}/${f.id === "humanities" ? "#map" : ""}`, fields: [f.id], goals: ["earn", "work", "proof"], hours: 3 })),
-  { id: "open-source", kind: "map", title: "Get your first pull request merged", by: "FreeSkills", big: "4", line: "Read a big codebase, choose real work and write messages people answer.", href: "/roles/open-source/", code: "yes", goals: ["proof", "build"], hours: 3 },
-  { id: "harness", kind: "map", title: "Build an AI agent", by: "FreeSkills", big: "4", line: "The loop, the tools, permissions and long tasks, with code that runs.", href: "/roles/agent-harness-engineer/", code: "yes", goals: ["build", "earn"], hours: 3 },
-  { id: "evals", kind: "map", title: "Become an eval engineer", by: "FreeSkills", big: "4", line: "Measure whether an AI product works, and find out why it fails.", href: "/roles/eval-engineer/", code: "yes", fields: ["tech", "business"], goals: ["earn", "proof"], hours: 3 },
-  { id: "rl", kind: "map", title: "Build worlds that train AI", by: "FreeSkills", big: "4", line: "Environments, rewards, and how models cheat them.", href: "/roles/rl-environment-engineer/", code: "yes", fields: ["tech"], goals: ["build", "earn"], hours: 6 },
-  { id: "foundations", kind: "map", title: "How AI works, from the first neuron", by: "FreeSkills", big: "21", line: "Twenty-one modules, for people who want to understand all of it.", href: "/foundations/", code: "yes", fields: ["tech"], goals: ["build", "proof"], hours: 6 },
-  { id: "customer", kind: "map", title: "Find your first paying customer", by: "FreeSkills", big: "6", line: "Six steps, and most of them happen away from the screen.", href: "/earn/", goals: ["earn", "build"], hours: 3 },
+  { id: "helper", kind: "map", title: "Build your first AI helper", by: "FreeSkills", big: "5", line: "Write one good instruction, test it on five real examples, and keep it for next week. No code needed.", href: "/build/first-ai-helper/", goals: ["build"], hours: 1, total: 1 },
+  { id: "portfolio", kind: "map", title: "Create an internship portfolio", by: "FreeSkills", big: "6", line: "One finished project, and one page that explains it to a stranger.", href: "/build/internship-portfolio/", goals: ["proof", "build"], hours: 1, total: 9 },
+  { id: "everyday", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Six short lessons. Each one finishes a real task from your week.", href: "/roles/everyday-ai/", goals: ["work", "proof"], code: "no", hours: 1, total: 4 },
+  { id: "everyday-code", kind: "map", title: "Use AI every day", by: "FreeSkills", big: "6", line: "Planning, documents, spreadsheets and research, with less effort.", href: "/roles/everyday-ai/", goals: ["work"], code: "yes", hours: 1, total: 4 },
+  { id: "subjects", kind: "map", title: "Study people and ideas with AI", by: "FreeSkills", big: "50", line: "Psychology, history, philosophy, languages, arts and more. Four short lessons for each subject.", href: "/fields/humanities/", fields: ["humanities"], goals: ["work", "proof"], hours: 1, total: 4 },
+  ...fields.map((f): Card => ({ id: `field-${f.id}`, kind: "map", title: `Test AI in ${f.name.toLowerCase()}`, by: "FreeSkills", big: "5", line: f.line, href: `/fields/${f.id}/${f.id === "humanities" ? "#map" : ""}`, fields: [f.id], goals: ["earn", "work", "proof"], hours: 3, total: 8 })),
+  { id: "open-source", kind: "map", title: "Get your first pull request merged", by: "FreeSkills", big: "4", line: "Read a big codebase, choose real work and write messages people answer.", href: "/roles/open-source/", code: "yes", goals: ["proof", "build"], hours: 3, total: 8 },
+  { id: "harness", kind: "map", title: "Build an AI agent", by: "FreeSkills", big: "4", line: "The loop, the tools, permissions and long tasks, with code that runs.", href: "/roles/agent-harness-engineer/", code: "yes", goals: ["build", "earn"], hours: 3, total: 10 },
+  { id: "evals", kind: "map", title: "Become an eval engineer", by: "FreeSkills", big: "4", line: "Measure whether an AI product works, and find out why it fails.", href: "/roles/eval-engineer/", code: "yes", fields: ["tech", "business"], goals: ["earn", "proof"], hours: 3, total: 10 },
+  { id: "rl", kind: "map", title: "Build worlds that train AI", by: "FreeSkills", big: "4", line: "Environments, rewards, and how models cheat them.", href: "/roles/rl-environment-engineer/", code: "yes", fields: ["tech"], goals: ["build", "earn"], hours: 6, total: 10 },
+  { id: "foundations", kind: "map", title: "How AI works, from the first neuron", by: "FreeSkills", big: "21", line: "Twenty-one modules, for people who want to understand all of it.", href: "/foundations/", code: "yes", fields: ["tech"], goals: ["build", "proof"], hours: 6, total: 126 },
+  { id: "customer", kind: "map", title: "Find your first customer", by: "FreeSkills", big: "6", line: "Test an idea with real people before you build it. Most of this happens away from the screen.", href: "/build/first-customer/", goals: ["customer"], hours: 3, total: 18 },
+  { id: "ways", kind: "read", title: "Six ways to earn", by: "FreeSkills", big: "6", line: "What you build, how you are paid and what is hard about each one.", href: "/earn/#ways", goals: ["customer"], hours: 1 },
 
   // Certificates
   { id: "fluency", kind: "certificate", title: "AI Fluency: framework and foundations", by: "Anthropic", line: "What to hand to AI, how to describe it and how to judge the result. 14 lessons and a completion badge.", href: "https://academy.claude.com/courses/ai-fluency-framework-foundations/introduction-to-ai-fluency", goals: ["proof", "work"], hours: 3, checked: c },
@@ -82,7 +60,8 @@ export const cards: Card[] = [
   { id: "repo-micrograd", kind: "repo", title: "How a network learns, in one small file", by: "micrograd, explained", line: "The clearest way to see backpropagation.", href: "/repos/micrograd/", code: "yes", fields: ["tech"], goals: ["build", "proof"], hours: 1 },
   { id: "repo-us", kind: "repo", title: "The code behind this website", by: "FreeSkills, explained", line: "Small enough to finish. A good place for a first pull request.", href: "/repos/freeskills/", code: "yes", goals: ["proof", "build"], hours: 1 },
 
-  // Paid work
+  // Openings, and paid work
+  { id: "openings", kind: "role", title: "Internships and first jobs", by: "Company job boards", line: "Real openings. Each one opens on the company's own page.", href: "/jobs/internships/", goals: ["proof"], hours: 1, note: "Read them first, to see which skills they ask for." },
   ...fields.map((f): Card => ({ id: `role-${f.id}`, kind: "role", title: `Paid AI work in ${f.name.toLowerCase()}`, by: "All jobs", big: String(count(f.id)), line: three[f.id], href: `/jobs/?field=${f.id}`, fields: [f.id], goals: ["earn"], hours: 1, note: "Examples with advertised pay. They change daily and nothing is guaranteed." })),
   { id: "platforms", kind: "role", title: "Which platform should you trust?", by: "Platform guide", big: "8", line: "What to know about each one before you sign up.", href: "/platforms/", goals: ["earn"], hours: 1, note: "For adults. Some links are referral links, and each one says so." },
 
@@ -100,27 +79,5 @@ export const cards: Card[] = [
   { id: "first-hackathon", kind: "advice", title: "Apply before you feel ready", by: "Zakaria Haruna, on DEV", line: "He nearly skipped his first hackathon out of self-doubt. A real project taught him more than tutorials.", href: "https://dev.to/zakaria_haruna_b4d3cfd189/my-first-hackathon-experience-what-i-learned-as-a-beginner-developer-2n50", goals: ["build", "proof"], code: "yes", hours: 1, checked: c },
   { id: "one-thing", kind: "advice", title: "Learn in order, and build early", by: "Willy Wijaya, on Medium", line: "Jumping between topics and joining too many contests at once burned him out.", href: "https://medium.com/@willywijaya577/how-i-started-learning-machine-learning-from-scratch-and-what-id-do-differently-b0329a4b8db8", goals: ["build", "proof", "earn"], code: "yes", hours: 1, checked: c },
   { id: "mlh-prepare", kind: "advice", title: "Install your tools the day before", by: "Major League Hacking", line: "Bring loose ideas, not a full plan. Going alone is fine.", href: "https://www.mlh.com/how-to-prepare-for-a-hackathon", goals: ["build"], hours: 1, checked: c },
-  { id: "customers", kind: "advice", title: "Talk to people before you build", by: "Stripe, your first 10 customers", line: "Practical advice on finding and asking the first ones.", href: "https://stripe.com/guides/atlas/starting-sales", goals: ["earn", "build"], hours: 1, checked: c },
+  { id: "customers", kind: "advice", title: "Talk to people before you build", by: "Stripe, your first 10 customers", line: "Practical advice on finding and asking the first ones.", href: "https://stripe.com/guides/atlas/starting-sales", goals: ["customer"], hours: 1, checked: c },
 ];
-
-export type Answers = { field?: FieldId; code?: "yes" | "no"; goal?: Goal; hours?: 1 | 3 | 6 };
-
-export const fits = (x: Card, a: Answers) =>
-  (!a.field || !x.fields || x.fields.includes(a.field)) && (!a.code || !x.code || x.code === a.code) &&
-  (!a.goal || x.goals.includes(a.goal)) && (!a.hours || x.hours <= a.hours);
-
-/** A short plan: best matches first, never more than two of a kind, and one map to start with. */
-export function plan(all: Card[], a: Answers): Card[] {
-  const size = a.hours === 1 ? 5 : a.hours === 3 ? 7 : 9;
-  const score = (x: Card) => (a.goal ? 6 - x.goals.indexOf(a.goal) * 2 : 0) + (x.fields ? 1.5 : 0) + (x.hours === a.hours ? 1 : 0) + (x.id === "everyday" && a.goal === "work" ? 3 : 0) + (x.id === "subjects" ? 4 : 0);
-  const best = (list: Card[]) => list.sort((x, y) => score(y) - score(x));
-  const anyTime = best(all.filter((x) => fits(x, { ...a, hours: undefined })));
-  // Maps have no deadline, so little time never rules one out. Longer courses only fill a plan that is too short.
-  const inTime = anyTime.filter((x) => fits(x, a)), good = [...inTime, ...(inTime.length < 5 ? anyTime.filter((x) => !inTime.includes(x)) : [])];
-  const first = anyTime.find((x) => x.kind === "map"), out = first ? [first] : [], used: Partial<Record<Kind, number>> = { map: first ? 1 : 0 };
-  for (const most of [1, 2]) for (const x of good) {
-    if (out.length >= size || out.includes(x) || (used[x.kind] ?? 0) >= most) continue;
-    out.push(x); used[x.kind] = (used[x.kind] ?? 0) + 1;
-  }
-  return out;
-}

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { Card } from "@/content/cards";
+import type { Card } from "@/content/plan";
 
 /** Small flat things to play with. Every one moves with --p, from 0 to 1: the mouse sets it, and a finished card is at 1. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -49,6 +49,6 @@ const art: Record<string, (big?: string) => ReactNode> = {
 export type ToyId = keyof typeof art;
 const kinds: Record<Card["kind"], [string, string]> = { map: ["path", "path"], certificate: ["stamp", "medal"], repo: ["code", "merge"], hackathon: ["date", "date"], join: ["puzzle", "lens"], role: ["coins", "coins"], read: ["book", "bars"], advice: ["talk", "bulb"] };
 /** Which thing belongs to a card. The second one of a kind gets another, so that neighbours differ. */
-export const toyOf = (c: Card, second = false) => (c.id.startsWith("everyday") ? "list" : c.id.startsWith("field-") ? "pen" : c.id === "customer" ? "talk" : c.id === "open-source" ? "merge" : c.id === "platforms" ? "lens" : kinds[c.kind][second ? 1 : 0]);
+export const toyOf = (c: Card, second = false) => (c.id.startsWith("everyday") ? "list" : c.id.startsWith("field-") ? "pen" : c.id === "customer" ? "talk" : c.id === "helper" ? "list" : c.id === "portfolio" ? "stamp" : c.id === "open-source" ? "merge" : c.id === "platforms" ? "lens" : kinds[c.kind][second ? 1 : 0]);
 /** Always beside a title, so silent for screen readers. */
 export const Toy = ({ id, big }: { id: string; big?: string }) => <span className="toy" data-toy={id} aria-hidden="true"><svg viewBox="0 0 240 150">{art[id](big)}</svg></span>;

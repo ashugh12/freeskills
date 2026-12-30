@@ -18,9 +18,9 @@ export function MagicPage({ topic }: { topic?: string }) {
   const at = listed.find((t) => t.id === topic);
   return (
     <div className="magic-wrap wrap">
-      <Trail to={at ? [["GitHub Magic", "/github/"], [at.name, `/github/${at.id}/`]] : [["GitHub Magic", "/github/"]]} />
-      <h1>{at ? `GitHub repos for ${at.name}` : "GitHub Magic"}</h1>
-      <p className="lead">Say a word. Get ten repositories worth opening, each with three scores.</p>
+      <Trail to={at ? [["Build", "/build/"], ["Find a repo", "/github/"], [at.name, `/github/${at.id}/`]] : [["Build", "/build/"], ["Find a repo", "/github/"]]} />
+      <h1>{at ? `GitHub repos for ${at.name}` : "Find a repo"}</h1>
+      <p className="lead">GitHub Magic: say a word, get ten projects worth opening, each with three scores.</p>
       <Magic topics={listed.map(({ id, name, also, group }) => ({ id, name, also, group }))} quick={quick} start={topic ?? "eval"} book={{ [topic ?? "eval"]: all[topic ?? "eval"] }} guides={Object.fromEntries(Object.entries(repoGuides).map(([r, g]) => [r, g.slug]))} />
       <section className="magic-hand" aria-labelledby="hand">
         <div><h2 id="hand">Learn it like this</h2><p>Read a paper. Close it. Then write the idea in code, without looking at anybody else&apos;s. Where you get stuck, your understanding has a hole.</p><p>Naivedyam does this with the paper behind every AI chat, in plain C++ without any AI library. It is not finished, and that is what makes it worth reading.</p></div>
@@ -34,7 +34,7 @@ export function MagicPage({ topic }: { topic?: string }) {
         <details name="magic"><summary>Structure</summary><p>How easily you find your way. Is there a README with headings, a docs folder, examples, tests, a licence and a guide for helpers?</p></details>
         <details name="magic"><summary>Can I trust a score?</summary><p>It tells you where to look first. A program counts files. It cannot see if the code is good or the text is true. Read a project before you run it on your computer.</p></details>
         <details name="magic"><summary>Who decides the order?</summary><p>A few classics for each word come first. We chose those by hand, and for the big topics we read articles by other people first. Everything after them is found by a program, which also reads curated lists and articles on the web. Relevance counts for 40 percent, and depth and structure for 30 percent each. Stars only decide a draw. We begin with repositories that have more than 300 stars, so a small or new project can be missing. Nobody can pay to be here.</p></details>
-        <details name="magic"><summary>What happens when I search for another word?</summary><p>Our phone book has {listed.length} topics, last filled on {formatDate(book.on)}. For any other word, your browser asks GitHub directly, with your word and your internet address. GitHub allows only a few of these searches each hour. We do not see the word.</p></details>
+        <details name="magic"><summary>What happens when I search for another word?</summary><p>Our phone book has {listed.length} topics, last filled on {formatDate(book.on)}. For any other word, your browser asks GitHub directly, with your word and your internet address. GitHub allows only a few of these searches each hour. Results stay in your browser for a day. We do not see the word.</p></details>
       </section>
     </div>
   );

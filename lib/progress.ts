@@ -1,5 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { saveLeft } from "@/lib/resume";
+import { site } from "@/lib/site";
 
 const KEY = "freeskills-path-v1";
 const NONE: string[] = [];
@@ -35,6 +37,7 @@ function subscribe(listener: () => void) {
 export function toggleDone(slug: string) {
   const current = read();
   done = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+  if (done.includes(slug)) saveLeft(site.basePath);
   try {
     localStorage.setItem(KEY, JSON.stringify(done));
   } catch {

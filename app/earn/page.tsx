@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import type { ReactNode } from "react";
 import { QuestMap } from "@/components/QuestMap";
+import { builds } from "@/content/build";
 import { site } from "@/lib/site";
 import type { Step } from "@/lib/steps";
 
@@ -11,14 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${site.url}/earn/` },
 };
 
-const plan: Step[] = [
-  { id: "earn/person", title: "Pick a person", hint: "Choose people you can already reach, with a problem you can see.", points: ["A shop, clinic, coach or teacher you know", "Someone who can decide and pay without asking others", "One kind of customer, not everybody"], action: "I picked one" },
-  { id: "earn/ask", title: "Ask five of them", hint: "Ask about their week, not about your idea.", points: ["What takes too long every week?", "What have you tried?", "What does it cost you?"], action: "I asked five" },
-  { id: "earn/small", title: "Build the smallest useful thing", hint: "One job, done well, within a week.", points: ["Do part of it by hand if that is faster", "Use AI to build, and test it yourself", "Show it to one person on day three"], action: "I built it" },
-  { id: "earn/charge", title: "Ask for money", hint: "A small payment teaches you more than a hundred compliments.", points: ["Name a price before you start the work", "Skip the free trial and offer a refund instead", "Write down what is included"], action: "Someone paid me" },
-  { id: "earn/improve", title: "Watch them use it", hint: "Fix what stops them, not what bores you.", points: ["Sit beside them once and stay quiet", "Fix the first thing that confuses them", "Ask who else has the same problem"], action: "I improved it" },
-  { id: "earn/repeat", title: "Find four more", hint: "Five paying customers with the same problem is a real business.", points: ["Ask your first customer to introduce you", "Send short messages with one small request", "Follow up twice, politely"], action: "I have five" },
-];
+const mine = builds.find((b) => b.id === "first-customer")!;
+const plan: Step[] = mine.parts.map((p, i) => ({ id: p.id, title: p.title, hint: p.text, points: p.points ?? [p.time], action: ["I picked one", "I asked five", "I built it", "Someone paid me", "I improved it", "I have five"][i] }));
 
 const ways: { name: string; line: string; build: string; paid: string; first: ReactNode; honest: string }[] = [
   { name: "Solve one problem for a local business", line: "The fastest start", build: "A tool that answers common questions, sorts invoices or writes follow-ups.", paid: "A fixed price, then a small monthly fee to keep it running.", first: "Ask three owners what they do again and again.", honest: "You are selling saved time, not AI. Most will say no." },
@@ -34,12 +29,13 @@ export default function Earn() {
     <div className="earn-page wrap">
       <header>
         <h1>Build something, then get paid</h1>
-        <p className="lead">Being ready for a job is good. Having made something that people use is better.</p>
+        <p className="lead">Three different ways. Each has its own page.</p>
+        <ul className="earn-three">{([["/jobs/internships/", "Get hired", "Internships and full-time roles, on company job boards"], ["/jobs/", "Find contract work", "Paid by the hour, for what you already know"], ["/build/first-customer/", "Find your first customer", "Six steps from an idea to somebody who pays"]] as const).map(([href, n, l]) => <li key={href}><Link href={href}><strong>{n}</strong><span>{l}</span></Link></li>)}</ul>
       </header>
 
       <section aria-labelledby="plan">
         <h2 id="plan">Your first paying customer</h2>
-        <p className="muted">Most of this happens away from the screen. Tap a step to look inside.</p>
+        <p className="muted">Most of this happens away from the screen. Tap a step to look inside, or <Link href="/build/first-customer/">open the full page</Link> with messages to copy.</p>
         <QuestMap mapId="earn" steps={plan} color="#6558ad" remember={false} />
       </section>
 

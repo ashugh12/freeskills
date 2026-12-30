@@ -10,6 +10,7 @@ import { jobs } from "@/content/jobs";
 import { wordsOf } from "@/lib/words";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
+import { PathTop } from "@/components/PathTop";
 import { Route } from "@/components/Branches";
 import { SkillPage } from "@/components/SkillPage";
 import { branches, branchesTested, stepId, stepNames } from "@/content/branches";
@@ -38,18 +39,15 @@ export default async function BranchPage({ params }: Props) {
   return (
     <div className="branch wrap">
       <Trail to={[["Skills", "/tech/"], [b.name, `/tech/${slug}/`]]} />
-      <header>
-        <Picture slug={b.slug} big />
-        <div><p><Link href="/tech/">All skills</Link></p><h1>{b.name}</h1><p className="lead">{b.line}</p></div>
-      </header>
-      <TakeSkill url={`${site.basePath}/skills/${b.slug}.md`} name={b.name} words={words.length} what="the path and the free courses" />
+      <PathTop crumbs={[["Skills", "/tech/"]]} icon={<Picture slug={b.slug} />} title={b.name} lead={b.line} make={`Practice work from ${b.steps.find((s) => s.kind === "practise")?.title ?? b.steps[3].title}`} time={`${b.steps.length} free sources, in order. Take one at a time`} need="A laptop. The first source begins simply" start={{ href: "#path", ids: b.steps.map((s) => stepId(b, s)) }} />
+      <section className="branch-path" id="path" aria-label="Learn it, in order"><Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} /></section>
       <Rooms rooms={[
         { id: "words", name: "Keywords", body: <Words slug={b.slug} words={words} /> },
-        { id: "path", name: "Learn it, in order", body: <Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} /> },
         { id: "watch", name: "Free courses to watch", body: <Videos videos={branchVideos[b.slug]} /> },
         ...(paid ? [{ id: "hired", name: "Get paid", body: <AiWork slug={b.slug} most={8} /> }] : []),
         { id: "join", name: "Mix it", body: <section className="mix"><p className="lead">Two skills together are harder to replace than one.</p><ul>{b.mix.map(([slug, why]) => <li key={slug}><Link href={`/tech/${slug}/`}><Picture slug={slug} /><span><strong>{tile(slug).name}</strong>{why}</span></Link></li>)}</ul>{b.ours && <><h3 className="sub">Also on FreeSkills</h3><ul className="ours">{b.ours.map(([href, title]) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul></>}</section> },
       ]} />
+      <TakeSkill url={`${site.basePath}/skills/${b.slug}.md`} name={b.name} words={words.length} what="the path and the free courses" />
       <QuickBranch b={b} />
       <p className="fine">Links tested {branchesTested}. Found a better source? <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer">Tell us<span className="sr-only"> (opens in a new tab)</span></a>.</p>
     </div>
