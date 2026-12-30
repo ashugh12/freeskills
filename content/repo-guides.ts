@@ -39,6 +39,18 @@ export const repoGuides: Record<string, RepoGuide> = {
     answer: "Look for the masked_fill line in the attention class. It takes the scores for later tokens and replaces them with minus infinity. Softmax then turns those into zero, so a token gets nothing from the future.",
     tryIt: "Do the exercises at the end of chapter 3 before you open the solutions notebook in the same folder.",
   },
+  "naivedyam1/llms": {
+    slug: "transformer-in-plain-cpp", name: "A transformer in plain C++",
+    why: "Naivedyam read the 2017 paper, looked at no other code, and wrote each part himself in C++ with nothing but its standard library. When he got stuck, he went back to the maths. You can copy this way of learning for any paper. If you do competitive programming, you already know the tools: nested vectors, loops and sorting.",
+    map: [["Linear Algebra", "Adding, turning and multiplying matrices, by hand."], ["Attention Mechanism", "Softmax, one head, several heads, and the decoder looking at the encoder."], ["Transformer Architecture", "Positions, layer norm, the feed-forward part, then encoder and decoder."], ["Training", "The loss, the Adam optimiser and beam search. The backward pass is still missing."]],
+    ideas: [
+      { title: "A matrix product is many small questions", text: "Each number in the result is one inner product. In attention it asks: **how well does this word's question fit that word's label?**" },
+      { title: "Attention is a weighted mean", text: "The scores go through softmax, so they add up to 1. Then **each word becomes a mix of all the words**, more of the ones that fit." },
+      { title: "The hole shows you what to learn", text: "You can read about Adam and nod. **Writing it forces you to know what is kept from one step to the next.** Where you cannot write the line, you have found your gap." },
+    ],
+    answer: "The mask. While the decoder writes a word, it must not see the words that come later. The paper sets those scores to minus infinity before softmax, so they become zero. In this version, the decoder's own attention uses the same function as the encoder, so each word can see the future.",
+    tryIt: "Take a paper or a chapter that you think you understand. Read it, close it, and write the main idea in code without help from an AI or from other code. Write down the first line where you got stuck. That is your next lesson.",
+  },
   "huggingface/agents-course": {
     slug: "agents-course", name: "Hugging Face agents course",
     why: "It is a complete free course, and this repo is its source. Unit 1 explains agents without assuming you know any framework.",

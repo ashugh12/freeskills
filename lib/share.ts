@@ -18,6 +18,7 @@ export const cards: Record<string, Card> = {
   connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
   "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
   ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
+  github: { name: "GitHub Magic", line: "Say a word, get ten repos to learn from" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),
   ...Object.fromEntries(picks.map((p) => [`pick-${p.id}`, { name: p.name, line: p.kind === "hot" ? "Hot pick. A free map, step by step" : "Underdog skill. A free map" }])),
