@@ -9,6 +9,7 @@ export const slugs = [...picks.map((p) => p.id), ...skills.map((s) => s.slug), .
 const human = "/fields/humanities/";
 /** On a small card a line has to fit without being cut. */
 const short: Record<string, string> = {
+  "ai-training": "Practise the work that AI companies pay for.",
   "forward-deployed-engineer": "Make the product work for a real customer.",
   "accessibility": "Make websites and apps work for everybody.",
   "quant": "Use maths and code to understand markets.",

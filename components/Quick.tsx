@@ -41,8 +41,8 @@ export function QuickBranch({ b }: { b: Branch }) {
 }
 export function QuickPick({ p, first }: { p: Pick; first: string[] }) {
   return <Quick root={`/picks/${p.id}/`} lessons={p.stages.flatMap((s) => s.reads)} asks={[
-    [p.kind === "hot" ? `What does ${an(p.name)} do?` : `What is ${plain(p.name)}?`, p.lead],
-    [p.kind === "hot" ? `How do I become ${an(p.name)} for free?` : `How do I learn ${plain(p.name)} for free?`, `Follow the map in order: ${p.stages.map((s, i) => `${i + 1}. ${s.name}`).join(" ")}. Begin with: ${first.join("; ")}. Then do the project: ${plain(p.make.title)}.`],
+    [p.kind === "hot" ? `What does ${an(p.who ?? p.name)} do?` : `What is ${plain(p.name)}?`, p.lead],
+    [p.kind === "hot" ? `How do I become ${an(p.who ?? p.name)} for free?` : `How do I learn ${plain(p.name)} for free?`, `Follow the map in order: ${p.stages.map((s, i) => `${i + 1}. ${s.name}`).join(" ")}. Begin with: ${first.join("; ")}. Then do the project: ${plain(p.make.title)}.`],
     ["How long does it take?", `About ${p.days} days at two hours a day for the whole map and a small project. This is our estimate for somebody who can code a little.`],
     ["Is it easy to get a job with it?", p.honest.map(([x]) => x).join(" ")],
     ["What do job posts ask for?", `${p.asks.join("; ")}. Search for these titles: ${p.titles.join(", ")}.`],

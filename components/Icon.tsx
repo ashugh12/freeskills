@@ -3,6 +3,7 @@ import type { FieldId } from "@/content/jobs";
 
 /* One pen for every icon: a dark line, one soft shape that moves, and a pale disc behind them. */
 const art: Record<string, [line: string, fill: string]> = {
+  "ai-training": ["M8 9h32v24H26l-8 7v-7H8zM15 21l5 5 12-11", "M30 29a7 7 0 1 0 .1 0z"],
   "forward-deployed-engineer": ["M6 40V18l14-8v30M20 22h22v18M4 40h40M12 20v.1M12 27v.1M12 34v.1M27 29h.1M35 29h.1", "M31 6a4.500 4.500 0 1 0 .1 0zM25 20c0-4 2.500-6 6-6s6 2 6 6z"],
   accessibility: ["M24 5a19 19 0 1 0 .1 0M13 19l11 3 11-3M24 22v8M24 30l-5 9M24 30l5 9", "M24 11a3.500 3.500 0 1 0 .1 0z"],
   seo: ["M31 31l12 12M21 6a15 15 0 1 0 .1 0", "M21 14a7 7 0 1 0 .1 0z"],
