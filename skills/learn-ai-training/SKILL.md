@@ -52,13 +52,18 @@ From FreeSkills, free and open source: https://thefreeskills.com/picks/ai-traini
 4. Build tasks for AI: For people who code
 - Think in two groups of tests.
 - Find the broken task.
-- Make a Harbor task.
 
-5. Use what you know: Better paid, and harder to replace
+5. Build a Harbor task: From an idea to a task that holds
+- Know the parts of Harbor.
+- Find an idea that is worth it.
+- Write tests that are fair.
+- Prove that your task holds.
+
+6. Use what you know: Better paid, and harder to replace
 - Check an AI that talks about money.
 - Repair a document that an AI made.
 
-6. Get in: Show how you think
+7. Get in: Show how you think
 - Make your own sample.
 - Pass the first interview.
 - Survive the first week.
@@ -66,3 +71,20 @@ From FreeSkills, free and open source: https://thefreeskills.com/picks/ai-traini
 ## Where to practise
 
 Nine tasks that score themselves. Our open practice repo. It runs on your computer, needs only Python, and holds nothing from any paid project. https://github.com/ashugh12/ai-training-practice
+
+Want to build a task for AI agents? This skill turns your AI app into a teacher for Harbor. `npx skills add ashugh12/ai-training-practice --skill build-harbor-task`
+
+## Videos
+
+- Terminal-Bench: evaluating AI agents, Stanford Online, 73 min. The makers of Harbor on writing tasks and verifiers, and on stopping an agent that cheats. https://www.youtube.com/watch?v=7GW-9ug2nvw
+- How SWE-bench was built, Stanford Online, 82 min. Its makers explain why a GitHub issue and its fix make a natural test. https://www.youtube.com/watch?v=heiGKFgvJvk
+- Using Harbor to run agent evals at scale, Daytona, 18 min. Short on time? Begin with this one. https://www.youtube.com/watch?v=3Hggv3abkmI
+- Everything is a rollout, AI Engineer, 21 min. How boxes, tests and training belong together. https://www.youtube.com/watch?v=jRCpXUjz4CI
+- Docker in 100 seconds, Fireship, 2 min. What the box is. Watch it before your first Harbor task. https://www.youtube.com/watch?v=Gjnup-PuquQ
+- Bounding box, overview, CVAT, 3 min. Two ways to draw a box, and the shortcuts. https://www.youtube.com/watch?v=TDae8RkGbKk
+- Bounding box, practical task, CVAT, 8 min. A small project from start to end. https://www.youtube.com/watch?v=Ry16KHOe4gw
+- Track mode, overview, CVAT, 15 min. Mark a few frames, and let the tool fill the rest. https://www.youtube.com/watch?v=vzaFFfRFbb8
+- Track mode, practical task, CVAT, 17 min. The same thing in a real video. https://www.youtube.com/watch?v=4c6zFssovNY
+- Getting started with Label Studio, Label Studio, 8 min. From the install to your first labelled item. https://www.youtube.com/watch?v=oHKzVhyIj-o
+- AI evaluations in 50 minutes, Peter Yang, with Hamel Husain, 53 min. Real answers, a simple sheet, and why pass or fail beats a score from 1 to 5. https://www.youtube.com/watch?v=uiza7wp1KrE
+- Learning from human feedback, Hugging Face, 61 min. Why companies pay for your choice between two answers. From 2022, but the basics still hold. https://www.youtube.com/watch?v=2MBJOuVq380

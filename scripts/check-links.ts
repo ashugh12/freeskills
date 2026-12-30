@@ -31,6 +31,7 @@ const named = new Map<string, string>([
   ...subjects.flatMap((s) => [...s.base.map((b): [string, string] => [b[3], `humanities/${s.id}, start: ${b[0]}`]), ...s.tools.map((t): [string, string] => [t[3], `humanities/${s.id}, tool: ${t[0]}`])]),
   ...picks.flatMap((p) => [...p.why, ...p.honest].filter((x) => x[2]).map(([, by, u]): [string, string] => [u, `${p.id}, fact: ${by}`])),
   ...picks.flatMap((p) => pickReads(p).flatMap((r) => (r.links ?? []).map(([t, u]): [string, string] => [u, `${p.id}/${r.slug}: ${t}`]))),
+  ...picks.flatMap((p) => (p.videos ?? []).flatMap((g) => g.list.map((v): [string, string] => [v.url, `${p.id}, video: ${v.title}`]))),
   ...ladder.map((x): [string, string] => [x.url, `backend, small project: ${x.title}`]),
   ...jobs.filter((j) => j.list).map((j): [string, string] => [roleLink(j.platform, j.list), `Mercor list: ${j.title}`]),
   ...platforms.filter((p) => p.referral).map((p): [string, string] => [p.referral!, `referral: ${p.name}`]),

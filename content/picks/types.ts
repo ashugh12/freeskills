@@ -1,3 +1,4 @@
+import type { videosOf } from "../deep/tools";
 import type { Pack } from "../frontend/types";
 
 /** One skill worth a look right now, as a short map. `hot`: many people want it. `underdog`: few people know it. */
@@ -6,7 +7,9 @@ export type Pick = {
   /** The person, when the name is the work and not a job. */
   who?: string;
   /** A place to do the tasks, and one more thing to read here. */
-  practice?: { title: string; text: string; command: string; url: string; more: [name: string, href: string] };
+  practice?: { title: string; text: string; command: string; url: string; skill?: { text: string; command: string }; more: [name: string, href: string] };
+  /** Public videos only, each from its own maker's channel. */
+  videos?: ReturnType<typeof videosOf>;
   /** One line for the card on the Learn page. */
   card: string;
   lead: string;
