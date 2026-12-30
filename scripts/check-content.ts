@@ -2,6 +2,8 @@ import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
 import { existsSync, readdirSync } from "node:fs";
 import { modules } from "../content/index";
+import { quick, skip, topics } from "../content/dial";
+import book from "../content/dial.json";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { cards, plan, type Goal } from "../content/cards";
@@ -58,6 +60,8 @@ for (const t of tracks) {
   }
 }
 for (const t of tracks) if (t.lessons.some((l) => !l.prompt) && !repoGroups.some((g) => g.id === t.slug && g.repos.length)) problems.push(`${t.slug}: needs at least one repo`);
+for (const t of topics) { const l = (book.topics as Record<string, { repo: string; relevance: number; depth: number; structure: number }[]>)[t.id]; if (!l || l.length < 5) problems.push(`GitHub Magic, ${t.id}: ${l?.length ?? 0} repositories. Run: npm run dial -- ${t.id}`); else if (l.length > 10 || l.some((e) => skip.has(e.repo) || [e.relevance, e.depth, e.structure].some((n) => !(n >= 0 && n <= 10)))) problems.push(`GitHub Magic, ${t.id}: a wrong entry`); }
+for (const id of quick) if (!topics.some((t) => t.id === id)) problems.push(`GitHub Magic: ${id} is on the dial but not in the book`);
 for (const r of repoGroups.flatMap((g) => g.repos)) {
   const guide = repoGuides[r.repo];
   if (!guide) { problems.push(`${r.repo}: guide is missing`); continue; }

@@ -1,5 +1,6 @@
 // Opens every outside link and fails if a page is gone (404 or 410) or a YouTube video was removed.
 // Other errors are only printed, because many sites block automated visits.
+import book from "../content/dial.json";
 import { aiGroups, pins } from "../content/ai-skills";
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
@@ -32,6 +33,9 @@ const named = new Map<string, string>([
   ...picks.flatMap((p) => [...p.why, ...p.honest].filter((x) => x[2]).map(([, by, u]): [string, string] => [u, `${p.id}, fact: ${by}`])),
   ...picks.flatMap((p) => pickReads(p).flatMap((r) => (r.links ?? []).map(([t, u]): [string, string] => [u, `${p.id}/${r.slug}: ${t}`]))),
   ...picks.flatMap((p) => (p.videos ?? []).flatMap((g) => g.list.map((v): [string, string] => [v.url, `${p.id}, video: ${v.title}`]))),
+  ["https://arxiv.org/abs/1706.03762", "GitHub Magic, the paper"],
+  ["https://www.elenkus.in/c/attention-is-all-you-need-essential-path-to-deep-understandi", "GitHub Magic, the course"],
+  ...(Object.values(book.topics) as { repo: string }[][]).flat().map((e): [string, string] => [`https://github.com/${e.repo}`, `GitHub Magic: ${e.repo}`]),
   ...ladder.map((x): [string, string] => [x.url, `backend, small project: ${x.title}`]),
   ...jobs.filter((j) => j.list).map((j): [string, string] => [roleLink(j.platform, j.list), `Mercor list: ${j.title}`]),
   ...platforms.filter((p) => p.referral).map((p): [string, string] => [p.referral!, `referral: ${p.name}`]),
