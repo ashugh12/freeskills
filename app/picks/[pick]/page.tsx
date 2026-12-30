@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import type { Metadata } from "next";
 import { CommandLine } from "@/components/AiSkillCard";
 import { AiWork } from "@/components/AiWork";

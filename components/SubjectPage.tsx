@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { Away } from "@/components/Away";
 import { AiWork } from "@/components/AiWork";
 import Link from "@/components/Go";

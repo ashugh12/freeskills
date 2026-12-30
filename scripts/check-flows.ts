@@ -25,6 +25,13 @@ async function main() {
     await p.context().close();
   }
 
+  {
+    // On its side, the key of the film must not cover a link.
+    const p = await open(667, 375, "/", { reducedMotion: "no-preference" }); await p.waitForTimeout(500);
+    const key = await p.locator(".film-key").boundingBox(); for (const l of await p.locator("main .film-ways a, main .film-actions a").all()) { const b = await l.boundingBox(); must(b && key && (b.x + b.width <= key.x || key.x + key.width <= b.x || b.y + b.height <= key.y || key.y + key.height <= b.y), "Home on its side: the key covers a link"); must(b && b.y + b.height <= 375, "Home on its side: a link is below the screen", b); }
+    await p.context().close();
+  }
+
   // 2. Every step of a path fits a narrow screen.
   for (const path of ["/tech/frontend/", "/tech/backend/", "/fields/humanities/psychology/", "/fields/humanities/sociology/", "/de/tech/frontend/"]) {
     const p = await open(320, 568, path), steps = await p.locator(".step-pick option").count(); must(steps >= 6, `${path}: no list of steps`);

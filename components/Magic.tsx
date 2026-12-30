@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/magic.css";
 import { type CSSProperties, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";

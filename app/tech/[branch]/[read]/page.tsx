@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { ReadBody } from "@/components/ReadBody";

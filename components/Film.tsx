@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/home.css";
 import { useLangNow, useSay } from "@/lib/say";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { createLetters, type Letters } from "@/lib/letters";

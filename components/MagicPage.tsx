@@ -1,3 +1,4 @@
+import "@/app/styles/magic.css";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
 import { formatDate } from "@/components/Lesson";

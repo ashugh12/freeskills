@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { FindWords } from "@/components/FindWords";
 import Link from "@/components/Go";
 import { branches } from "@/content/branches";

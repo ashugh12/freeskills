@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/magic.css";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { PhoneFlat } from "@/components/PhoneFlat";
 import type { Dialler } from "@/lib/dial-number";

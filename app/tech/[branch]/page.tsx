@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import type { Metadata } from "next";
 import { AiWork } from "@/components/AiWork";
 import { Rooms } from "@/components/FrontendParts";

@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { Away } from "@/components/Away";
 import type { ReactNode } from "react";
 import { AiWork } from "@/components/AiWork";

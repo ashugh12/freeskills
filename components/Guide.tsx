@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { dot } from "@/lib/pieces";
 import { T } from "@/lib/say";
 import type { ReactNode } from "react";

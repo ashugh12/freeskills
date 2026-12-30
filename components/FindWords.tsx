@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { useEffect, useRef, useState } from "react";
 import { useSay } from "@/lib/say";
 

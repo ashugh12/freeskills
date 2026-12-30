@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { useRef, useState } from "react";
 import { openRead, readId } from "@/components/Reader";
 import { TreasurePath } from "@/components/TreasurePath";
