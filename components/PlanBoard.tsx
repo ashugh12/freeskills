@@ -50,7 +50,7 @@ export function PlanBoard({ cards, daily, between, onDone, ref }: { between?: Re
   // Without a mouse, each toy plays once when its card comes into view.
   useEffect(() => {
     if (matchMedia("(hover: hover), (prefers-reduced-motion: reduce)").matches) return;
-    const see = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("play"); see.unobserve(e.target); } }), { threshold: 0.6 });
+    const see = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("toy-on"); see.unobserve(e.target); } }), { threshold: 0.6 });
     list.current?.parentElement?.querySelectorAll("[data-card], .today").forEach((el) => see.observe(el));
     return () => see.disconnect();
   }, [cards]);
