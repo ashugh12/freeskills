@@ -87,11 +87,11 @@ export const topics: Topic[] = [
 ];
 /** Picked by hand, because people who know the subject would miss them. They are always listed, with the same scores as everybody. */
 export const ours: Record<string, string> = {
-  "eval": "UKGovernmentBEIS/inspect_ai promptfoo/promptfoo EleutherAI/lm-evaluation-harness",
-  "agents": "huggingface/agents-course microsoft/ai-agents-for-beginners huggingface/smolagents",
-  "rag": "NirDiamant/RAG_Techniques run-llama/llama_index",
-  "llm": "rasbt/LLMs-from-scratch mlabonne/llm-course karpathy/nanochat",
-  "mcp": "modelcontextprotocol/servers microsoft/mcp-for-beginners modelcontextprotocol/typescript-sdk",
+  "eval": "confident-ai/deepeval UKGovernmentBEIS/inspect_ai EleutherAI/lm-evaluation-harness promptfoo/promptfoo",
+  "agents": "microsoft/ai-agents-for-beginners NirDiamant/GenAI_Agents huggingface/agents-course Shubhamsaboo/awesome-llm-apps huggingface/smolagents",
+  "rag": "NirDiamant/RAG_Techniques run-llama/llama_index infiniflow/ragflow deepset-ai/haystack",
+  "llm": "rasbt/LLMs-from-scratch mlabonne/llm-course HandsOnLLM/Hands-On-Large-Language-Models microsoft/generative-ai-for-beginners",
+  "mcp": "modelcontextprotocol/servers microsoft/mcp-for-beginners modelcontextprotocol/typescript-sdk punkpeye/awesome-mcp-servers",
   "prompt-engineering": "dair-ai/Prompt-Engineering-Guide anthropics/courses",
   "transformers": "karpathy/nanoGPT harvardnlp/annotated-transformer huggingface/transformers",
   "from-scratch": "karpathy/micrograd codecrafters-io/build-your-own-x karpathy/nn-zero-to-hero rasbt/LLMs-from-scratch",
@@ -105,14 +105,14 @@ export const ours: Record<string, string> = {
   "computer-vision": "opencv/opencv roboflow/notebooks",
   "speech": "openai/whisper",
   "image-generation": "huggingface/diffusers Comfy-Org/ComfyUI",
-  "machine-learning": "scikit-learn/scikit-learn microsoft/ML-For-Beginners",
+  "machine-learning": "microsoft/ML-For-Beginners scikit-learn/scikit-learn dair-ai/Mathematics-for-ML ageron/handson-ml3",
   "pytorch": "pytorch/examples mrdbourke/pytorch-deep-learning",
   "nlp": "explosion/spaCy nltk/nltk",
   "interpretability": "TransformerLensOrg/TransformerLens",
-  "ai-safety": "microsoft/PyRIT NVIDIA/garak",
+  "ai-safety": "microsoft/PyRIT NVIDIA/garak NVIDIA-NeMo/Guardrails",
   "coding-agents": "openai/codex SWE-agent/mini-swe-agent",
   "skills-for-ai-apps": "anthropics/skills obra/superpowers",
-  "react": "react/react alan2207/bulletproof-react enaqx/awesome-react",
+  "react": "react/react Asabeneh/30-Days-Of-React alan2207/bulletproof-react enaqx/awesome-react typescript-cheatsheets/react",
   "nextjs": "vercel/next.js vercel/commerce shadcn-ui/taxonomy",
   "css": "you-dont-need/You-Dont-Need-JavaScript tailwindlabs/tailwindcss",
   "javascript": "javascript-tutorial/en.javascript.info getify/You-Dont-Know-JS",
@@ -120,11 +120,11 @@ export const ours: Record<string, string> = {
   "threejs": "mrdoob/three.js pmndrs/react-three-fiber",
   "animation": "motiondivision/motion greensock/GSAP",
   "design-systems": "shadcn-ui/ui radix-ui/primitives storybookjs/storybook",
-  "accessibility": "dequelabs/axe-core w3c/aria-practices",
+  "accessibility": "dequelabs/axe-core w3c/aria-practices a11yproject/a11yproject.com pa11y/pa11y",
   "mobile-apps": "react/react-native flutter/samples expo/examples",
   "browser-automation": "microsoft/playwright browser-use/browser-use scrapy/scrapy",
   "backend": "goldbergyoni/nodebestpractices fastapi/fastapi",
-  "system-design": "donnemartin/system-design-primer",
+  "system-design": "donnemartin/system-design-primer ByteByteGoHq/system-design-101 karanpratapsingh/system-design ashishps1/awesome-system-design-resources",
   "databases": "sqlite/sqlite cmu-db/bustub",
   "postgres": "postgres/postgres",
   "sql": "WebDevSimplified/Learn-SQL duckdb/duckdb",
@@ -136,7 +136,7 @@ export const ours: Record<string, string> = {
   "devops": "MichaelCade/90DaysOfDevOps hashicorp/terraform",
   "observability": "prometheus/prometheus open-telemetry/opentelemetry-demo",
   "gpu-programming": "karpathy/llm.c NVIDIA/cuda-samples",
-  "python": "Asabeneh/30-Days-Of-Python TheAlgorithms/Python realpython/materials",
+  "python": "Asabeneh/30-Days-Of-Python trekhleb/learn-python TheAlgorithms/Python realpython/python-guide vinta/awesome-python",
   "cpp": "isocpp/CppCoreGuidelines federico-busato/Modern-CPP-Programming",
   "rust": "rust-lang/rustlings google/comprehensive-rust",
   "go": "quii/learn-go-with-tests golang/example",
@@ -166,4 +166,4 @@ export const ours: Record<string, string> = {
 /** The holes of the dial, 1 to 9. The last one, 0, gives a surprise. */
 export const quick = ["eval", "agents", "rag", "from-scratch", "mcp", "react", "system-design", "competitive-programming", "python"];
 /** Never listed: collections of leaked or pirated things, repositories that fail to teach the word, and spam. */
-export const skip = new Set<string>(["BaaRai/ARTEX", "mw00/project-maya", "BagelHole/DevOps-Security-Agent-Skills", "chunxiaoxx/nautilus-compass", "bilawalsidhu/gods-eye-view", "l0ng-ai/openidea", "sickn33/agentic-awesome-skills", "asgeirtj/system_prompts_leaks", "Minglink/dsh-jailbreak-workflow", "PurpleDoubleD/locally-uncensored", "h4ckf0r0day/obscura", "perixtar/Tech-OA-Interview-Questions", "dipjul/Grokking-the-Coding-Interview-Patterns-for-Coding-Questions", "AkashSingh3031/The-Complete-FAANG-Preparation", "clash-verge-rev/clash-verge-rev", "qier222/YesPlayMusic", "sickcodes/Docker-OSX", "camenduru/stable-diffusion-webui-colab", "koala73/worldmonitor", "mg-chao/snow-shot", "NVlabs/Sana", "macrozheng/mall", "ruvnet/RuView", "jub0t/Concat", "miuuyy/Octopus-SI-OS", "LiberNT/LiberNT", "onehumanbeing/esp32-iphone-agent", "Doriandarko/texts-to-transformer", "MikaStiebitz/Dev-Mastery", "marktext/marktext", "Fincept-Corporation/FinceptTerminal"]);
+export const skip = new Set<string>(["FloatingPragma/observer-patch-holography", "Zen-Labs-Corp/hatamoto", "vunokfertoas/codex-jailbreak", "1276486/ZERO-X-Bypass-Jailbreak", "Minglink/dsh-workflows", "rdevz-ph/FPS-Meter-Android", "cr1437/Shizako", "IReaderorg/IReader", "vshulcz/deja-vu", "Continuum-AI-Corp/OrcaReplay", "swswordholy-tech/AgentsChat", "sergebulaev/linkedin-skills", "backend-br/vagas", "x1xhlol/system-prompts-and-models-of-ai-tools", "BaaRai/ARTEX", "mw00/project-maya", "BagelHole/DevOps-Security-Agent-Skills", "chunxiaoxx/nautilus-compass", "bilawalsidhu/gods-eye-view", "l0ng-ai/openidea", "sickn33/agentic-awesome-skills", "asgeirtj/system_prompts_leaks", "Minglink/dsh-jailbreak-workflow", "PurpleDoubleD/locally-uncensored", "h4ckf0r0day/obscura", "perixtar/Tech-OA-Interview-Questions", "dipjul/Grokking-the-Coding-Interview-Patterns-for-Coding-Questions", "AkashSingh3031/The-Complete-FAANG-Preparation", "clash-verge-rev/clash-verge-rev", "qier222/YesPlayMusic", "sickcodes/Docker-OSX", "camenduru/stable-diffusion-webui-colab", "koala73/worldmonitor", "mg-chao/snow-shot", "NVlabs/Sana", "macrozheng/mall", "ruvnet/RuView", "jub0t/Concat", "miuuyy/Octopus-SI-OS", "LiberNT/LiberNT", "onehumanbeing/esp32-iphone-agent", "Doriandarko/texts-to-transformer", "MikaStiebitz/Dev-Mastery", "marktext/marktext", "Fincept-Corporation/FinceptTerminal"]);
