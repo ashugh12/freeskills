@@ -15,7 +15,8 @@
     "openings": "tsx scripts/read-openings.ts",
     "skills": "tsx scripts/write-skills.ts",
     "ai-skills": "tsx scripts/check-ai-skills.ts",
-    "dial": "tsx scripts/dial.ts"
+    "dial": "tsx scripts/dial.ts",
+    "dial:lists": "tsx scripts/dial-lists.ts"
   },
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "^6.0.0",

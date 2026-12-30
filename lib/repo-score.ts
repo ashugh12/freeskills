@@ -1,7 +1,7 @@
 /** Three scores for a repository, from 0 to 10. All of them come from things that a program can count.
  *  The same rules run when we build the phone book, and in the browser for a live search. */
 export type Facts = { repo: string; about: string; topics: string[]; licence: string | null; stars: number; paths: string[]; readme: string };
-export type Entry = { repo: string; about: string; stars: number; licence: string | null; relevance: number; depth: number; structure: number; ours?: true; start: string; startIs: "folder" | "file" };
+export type Entry = { repo: string; about: string; stars: number; licence: string | null; relevance: number; depth: number; structure: number; ours?: true; guides?: number; start: string; startIs: "folder" | "file" };
 
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9+#]+/g, " ").trim();
 /** The word must stand alone, or have a small ending. So "rag" does not match "storage", and "react" does not match "reactive". */
@@ -34,9 +34,11 @@ const first = (paths: string[]): [string, Entry["startIs"]] => {
   for (const r of [/^(quickstarts?|tutorials?|lessons?|examples?|cookbooks?|notebooks?|guides?|samples?|demos?)\//i, /^(docs?)\//i]) { const p = paths.find((x) => r.test(x)); if (p) return [p.split("/")[0], "folder"]; }
   return [paths.find((p) => /^readme(\.\w+)?$/i.test(p)) ?? "", "file"];
 };
+/** Lists and articles by other people about this very word are worth up to 2 of the 10 points. */
+export const recommended = (e: Entry, guides: number): Entry => ({ ...e, relevance: round(e.relevance * 0.8 + 2 * Math.min(1, guides / 5)), ...(guides ? { guides } : {}) });
 export const total = (e: Pick<Entry, "relevance" | "depth" | "structure">) => 0.4 * e.relevance + 0.3 * e.depth + 0.3 * e.structure;
 export const entry = (f: Facts, terms: string[]): Entry => { const [start, startIs] = first(f.paths); return { repo: f.repo, about: f.about, stars: f.stars, licence: f.licence, relevance: relevance(f, terms), depth: depth(f), structure: structure(f), start, startIs }; };
-/** What we picked by hand comes first. */
-export const best = (a: Entry, b: Entry) => +!!b.ours - +!!a.ours || total(b) - total(a) || b.stars - a.stars;
+/** What we picked by hand comes first, in our own order: the best place to begin is on top. */
+export const best = (a: Entry, b: Entry) => +!!b.ours - +!!a.ours || (a.ours ? 0 : total(b) - total(a) || b.stars - a.stars);
 /** Relevant enough, best first, never more than ten. */
-export const topTen = (list: Entry[]) => { const ours = list.filter((e) => e.ours).slice(0, 10); return [...ours, ...list.filter((e) => !e.ours && e.relevance >= 4).sort(best).slice(0, 10 - ours.length)].sort(best); };
+export const topTen = (list: Entry[], least = 4) => { const ours = list.filter((e) => e.ours).slice(0, 10); return [...ours, ...list.filter((e) => !e.ours && e.relevance >= least).sort(best).slice(0, 10 - ours.length)].sort(best); };

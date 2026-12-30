@@ -31,6 +31,8 @@ const slide = (a: number, b: number, long: number, loud: number) => {
   o.connect(g); g.connect(out); o.start(t); o.stop(t + long + 0.05);
 };
 
+/** For sounds that need no echo, such as the telephone. Null while the sound is off or the browser does not allow it yet. */
+export const dry = () => (on && ctx?.state === "running" ? ctx : null);
 /** Browsers allow sound only after a press, so call this from one. */
 export const wake = () => { if (!on) return; try { if (!ctx) start(); void ctx!.resume(); } catch { on = false; } };
 export const setSound = (value: boolean) => { on = value; if (value) wake(); else void ctx?.suspend(); };
