@@ -49,7 +49,7 @@ export default async function PickPage({ params }: Props) {
         <p className="hotmap-links"><a className="button" href={p.practice.url} target="_blank" rel="noopener noreferrer">Open the practice repo<span className="sr-only"> (opens in a new tab)</span></a> <Link className="button quiet" href={p.practice.more[1]}>{p.practice.more[0]}</Link></p>
       </section>}
       <section className="hotmap-way" aria-labelledby="way"><h2 id="way">The map</h2><PickMap id={p.id} last={p.make.title} stages={p.stages.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /></section>
-      {p.videos && <section className="hotmap-watch" aria-labelledby="watch"><h2 id="watch">Watch and learn</h2><p>Free lessons from the people who make these tools. They play here, next to the page.</p><Videos videos={p.videos} /></section>}
+      {p.videos && <section className="hotmap-watch" aria-labelledby="watch"><h2 id="watch">Watch and learn</h2><p>Free public lessons, most of them from the people who make these tools. They play here, next to the page.</p><Videos videos={p.videos} /></section>}
       <section className="hotmap-make" id="make" aria-labelledby="make-title"><h2 id="make-title">{p.make.title}</h2><p className="lead">{p.make.text}</p><ol>{p.make.steps.map((x) => <li key={x}>{x}</li>)}</ol><p><b>Show this:</b> {p.make.show}</p></section>
       <section className="hotmap-more" aria-label="Keywords and work">
         <Rooms rooms={[
