@@ -85,7 +85,7 @@ export const topics: Topic[] = [
     ["Automation", "workflow, automate, workflows", "topic:workflow-automation | topic:automation"],
     ["Productivity", "notes, note taking, self hosted", "topic:productivity | topic:note-taking"]),
 ];
-/** Picked by hand, because people who know the subject would miss them. They are always listed, with the same scores as everybody. */
+/** Picked by hand, because people who know the subject would miss them. They are always listed, in this order: the best place to begin is first. */
 export const ours: Record<string, string> = {
   "eval": "confident-ai/deepeval UKGovernmentBEIS/inspect_ai EleutherAI/lm-evaluation-harness promptfoo/promptfoo",
   "agents": "microsoft/ai-agents-for-beginners NirDiamant/GenAI_Agents huggingface/agents-course Shubhamsaboo/awesome-llm-apps huggingface/smolagents",

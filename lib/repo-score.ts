@@ -38,7 +38,7 @@ const first = (paths: string[]): [string, Entry["startIs"]] => {
 export const recommended = (e: Entry, guides: number): Entry => ({ ...e, relevance: round(e.relevance * 0.8 + 2 * Math.min(1, guides / 5)), ...(guides ? { guides } : {}) });
 export const total = (e: Pick<Entry, "relevance" | "depth" | "structure">) => 0.4 * e.relevance + 0.3 * e.depth + 0.3 * e.structure;
 export const entry = (f: Facts, terms: string[]): Entry => { const [start, startIs] = first(f.paths); return { repo: f.repo, about: f.about, stars: f.stars, licence: f.licence, relevance: relevance(f, terms), depth: depth(f), structure: structure(f), start, startIs }; };
-/** What we picked by hand comes first. */
-export const best = (a: Entry, b: Entry) => +!!b.ours - +!!a.ours || total(b) - total(a) || b.stars - a.stars;
+/** What we picked by hand comes first, in our own order: the best place to begin is on top. */
+export const best = (a: Entry, b: Entry) => +!!b.ours - +!!a.ours || (a.ours ? 0 : total(b) - total(a) || b.stars - a.stars);
 /** Relevant enough, best first, never more than ten. */
 export const topTen = (list: Entry[], least = 4) => { const ours = list.filter((e) => e.ours).slice(0, 10); return [...ours, ...list.filter((e) => !e.ours && e.relevance >= least).sort(best).slice(0, 10 - ours.length)].sort(best); };

@@ -16,19 +16,6 @@
     "ours": true
    },
    {
-    "repo": "EleutherAI/lm-evaluation-harness",
-    "about": "A framework for few-shot evaluation of language models.",
-    "stars": 14788,
-    "licence": "MIT",
-    "relevance": 9.2,
-    "depth": 7.8,
-    "structure": 8,
-    "start": "examples",
-    "startIs": "folder",
-    "guides": 3,
-    "ours": true
-   },
-   {
     "repo": "UKGovernmentBEIS/inspect_ai",
     "about": "Inspect: A framework for large language model evaluations",
     "stars": 3718,
@@ -36,6 +23,19 @@
     "relevance": 4.2,
     "depth": 7.8,
     "structure": 8.3,
+    "start": "examples",
+    "startIs": "folder",
+    "guides": 3,
+    "ours": true
+   },
+   {
+    "repo": "EleutherAI/lm-evaluation-harness",
+    "about": "A framework for few-shot evaluation of language models.",
+    "stars": 14788,
+    "licence": "MIT",
+    "relevance": 9.2,
+    "depth": 7.8,
+    "structure": 8,
     "start": "examples",
     "startIs": "folder",
     "guides": 3,
@@ -136,19 +136,6 @@
     "ours": true
    },
    {
-    "repo": "Shubhamsaboo/awesome-llm-apps",
-    "about": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
-    "stars": 150054,
-    "licence": "Apache-2.0",
-    "relevance": 6.4,
-    "depth": 6.5,
-    "structure": 7.6,
-    "start": "docs",
-    "startIs": "folder",
-    "guides": 1,
-    "ours": true
-   },
-   {
     "repo": "NirDiamant/GenAI_Agents",
     "about": "50+ tutorials and implementations for Generative AI Agent techniques, from basic conversational bots to complex multi-agent systems.",
     "stars": 25442,
@@ -162,18 +149,6 @@
     "ours": true
    },
    {
-    "repo": "huggingface/smolagents",
-    "about": "🤗 smolagents: a barebones library for agents that think in code.",
-    "stars": 31055,
-    "licence": "Apache-2.0",
-    "relevance": 3.6,
-    "depth": 5.8,
-    "structure": 9.1,
-    "start": "examples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "huggingface/agents-course",
     "about": "This repository contains the Hugging Face Agents Course.",
     "stars": 37455,
@@ -183,6 +158,31 @@
     "structure": 3.9,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "about": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+    "stars": 150054,
+    "licence": "Apache-2.0",
+    "relevance": 6.4,
+    "depth": 6.5,
+    "structure": 7.6,
+    "start": "docs",
+    "startIs": "folder",
+    "guides": 1,
+    "ours": true
+   },
+   {
+    "repo": "huggingface/smolagents",
+    "about": "🤗 smolagents: a barebones library for agents that think in code.",
+    "stars": 31055,
+    "licence": "Apache-2.0",
+    "relevance": 3.6,
+    "depth": 5.8,
+    "structure": 9.1,
+    "start": "examples",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -244,16 +244,16 @@
   ],
   "rag": [
    {
-    "repo": "infiniflow/ragflow",
-    "about": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
-    "stars": 96983,
-    "licence": "Apache-2.0",
-    "relevance": 6,
-    "depth": 8.5,
-    "structure": 9,
-    "start": "example",
-    "startIs": "folder",
-    "guides": 7,
+    "repo": "NirDiamant/RAG_Techniques",
+    "about": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.",
+    "stars": 30937,
+    "licence": "Own licence",
+    "relevance": 10,
+    "depth": 4.9,
+    "structure": 5.4,
+    "start": "README.md",
+    "startIs": "file",
+    "guides": 6,
     "ours": true
    },
    {
@@ -270,16 +270,16 @@
     "ours": true
    },
    {
-    "repo": "NirDiamant/RAG_Techniques",
-    "about": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.",
-    "stars": 30937,
-    "licence": "Own licence",
-    "relevance": 10,
-    "depth": 4.9,
-    "structure": 5.4,
-    "start": "README.md",
-    "startIs": "file",
-    "guides": 6,
+    "repo": "infiniflow/ragflow",
+    "about": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+    "stars": 96983,
+    "licence": "Apache-2.0",
+    "relevance": 6,
+    "depth": 8.5,
+    "structure": 9,
+    "start": "example",
+    "startIs": "folder",
+    "guides": 7,
     "ours": true
    },
    {
@@ -493,6 +493,19 @@
   ],
   "mcp": [
    {
+    "repo": "modelcontextprotocol/servers",
+    "about": "Model Context Protocol Reference Servers",
+    "stars": 93312,
+    "licence": "Own licence",
+    "relevance": 6.4,
+    "depth": 5.2,
+    "structure": 6.9,
+    "start": "docs",
+    "startIs": "folder",
+    "guides": 5,
+    "ours": true
+   },
+   {
     "repo": "microsoft/mcp-for-beginners",
     "about": "This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python. Designed for developers, it focuses on practical techniques for building modular, scalable, and secure AI workflows from session setup to service orchestration.",
     "stars": 17966,
@@ -514,19 +527,6 @@
     "structure": 9,
     "start": "examples",
     "startIs": "folder",
-    "ours": true
-   },
-   {
-    "repo": "modelcontextprotocol/servers",
-    "about": "Model Context Protocol Reference Servers",
-    "stars": 93312,
-    "licence": "Own licence",
-    "relevance": 6.4,
-    "depth": 5.2,
-    "structure": 6.9,
-    "start": "docs",
-    "startIs": "folder",
-    "guides": 5,
     "ours": true
    },
    {
@@ -727,15 +727,15 @@
   ],
   "transformers": [
    {
-    "repo": "huggingface/transformers",
-    "about": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
-    "stars": 170510,
-    "licence": "Apache-2.0",
-    "relevance": 8,
-    "depth": 8.5,
-    "structure": 8.6,
-    "start": "examples",
-    "startIs": "folder",
+    "repo": "karpathy/nanoGPT",
+    "about": "The simplest, fastest repository for training/finetuning medium-sized GPTs.",
+    "stars": 66025,
+    "licence": "MIT",
+    "relevance": 1,
+    "depth": 2.9,
+    "structure": 4.5,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -751,15 +751,15 @@
     "ours": true
    },
    {
-    "repo": "karpathy/nanoGPT",
-    "about": "The simplest, fastest repository for training/finetuning medium-sized GPTs.",
-    "stars": 66025,
-    "licence": "MIT",
-    "relevance": 1,
-    "depth": 2.9,
-    "structure": 4.5,
-    "start": "README.md",
-    "startIs": "file",
+    "repo": "huggingface/transformers",
+    "about": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+    "stars": 170510,
+    "licence": "Apache-2.0",
+    "relevance": 8,
+    "depth": 8.5,
+    "structure": 8.6,
+    "start": "examples",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -842,13 +842,13 @@
   ],
   "from-scratch": [
    {
-    "repo": "rasbt/LLMs-from-scratch",
-    "about": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
-    "stars": 110772,
-    "licence": "Own licence",
-    "relevance": 8,
-    "depth": 5.4,
-    "structure": 5.3,
+    "repo": "karpathy/micrograd",
+    "about": "A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API",
+    "stars": 19613,
+    "licence": "MIT",
+    "relevance": 0,
+    "depth": 1.7,
+    "structure": 4.2,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -866,18 +866,6 @@
     "ours": true
    },
    {
-    "repo": "karpathy/micrograd",
-    "about": "A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API",
-    "stars": 19613,
-    "licence": "MIT",
-    "relevance": 0,
-    "depth": 1.7,
-    "structure": 4.2,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "karpathy/nn-zero-to-hero",
     "about": "Neural Networks: Zero to Hero",
     "stars": 26875,
@@ -885,6 +873,18 @@
     "relevance": 0.1,
     "depth": 2.1,
     "structure": 2.1,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "rasbt/LLMs-from-scratch",
+    "about": "Implement a ChatGPT-like LLM in PyTorch from scratch, step by step",
+    "stars": 110772,
+    "licence": "Own licence",
+    "relevance": 8,
+    "depth": 5.4,
+    "structure": 5.3,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -1073,6 +1073,18 @@
   ],
   "reinforcement-learning": [
    {
+    "repo": "openai/spinningup",
+    "about": "An educational resource to help anyone learn deep reinforcement learning.",
+    "stars": 12071,
+    "licence": "MIT",
+    "relevance": 3.2,
+    "depth": 4.4,
+    "structure": 6.2,
+    "start": "docs",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
     "repo": "DLR-RM/stable-baselines3",
     "about": "PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms.",
     "stars": 14174,
@@ -1092,18 +1104,6 @@
     "relevance": 6,
     "depth": 4.8,
     "structure": 8.3,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
-    "repo": "openai/spinningup",
-    "about": "An educational resource to help anyone learn deep reinforcement learning.",
-    "stars": 12071,
-    "licence": "MIT",
-    "relevance": 3.2,
-    "depth": 4.4,
-    "structure": 6.2,
     "start": "docs",
     "startIs": "folder",
     "ours": true
@@ -1212,18 +1212,6 @@
     "ours": true
    },
    {
-    "repo": "harbor-framework/harbor",
-    "about": "Framework for evaluating and improving agents",
-    "stars": 8523,
-    "licence": "Apache-2.0",
-    "relevance": 2.6,
-    "depth": 8.4,
-    "structure": 8.2,
-    "start": "examples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "PrimeIntellect-ai/verifiers",
     "about": "Our library for RL environments + evals",
     "stars": 4909,
@@ -1231,6 +1219,18 @@
     "relevance": 3,
     "depth": 4.5,
     "structure": 6.7,
+    "start": "examples",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "harbor-framework/harbor",
+    "about": "Framework for evaluating and improving agents",
+    "stars": 8523,
+    "licence": "Apache-2.0",
+    "relevance": 2.6,
+    "depth": 8.4,
+    "structure": 8.2,
     "start": "examples",
     "startIs": "folder",
     "ours": true
@@ -1304,14 +1304,14 @@
   ],
   "benchmarks": [
    {
-    "repo": "sierra-research/tau2-bench",
-    "about": "τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
-    "stars": 2719,
+    "repo": "SWE-bench/SWE-bench",
+    "about": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+    "stars": 6381,
     "licence": "MIT",
-    "relevance": 5.4,
-    "depth": 6.7,
-    "structure": 8.2,
-    "start": "examples",
+    "relevance": 1.7,
+    "depth": 4.9,
+    "structure": 8.1,
+    "start": "docs",
     "startIs": "folder",
     "ours": true
    },
@@ -1328,14 +1328,14 @@
     "ours": true
    },
    {
-    "repo": "SWE-bench/SWE-bench",
-    "about": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
-    "stars": 6381,
+    "repo": "sierra-research/tau2-bench",
+    "about": "τ-Bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "stars": 2719,
     "licence": "MIT",
-    "relevance": 1.7,
-    "depth": 4.9,
-    "structure": 8.1,
-    "start": "docs",
+    "relevance": 5.4,
+    "depth": 6.7,
+    "structure": 8.2,
+    "start": "examples",
     "startIs": "folder",
     "ours": true
    },
@@ -1419,19 +1419,6 @@
   ],
   "inference": [
    {
-    "repo": "sgl-project/sglang",
-    "about": "SGLang is a high-performance serving framework for large language models and multimodal models.",
-    "stars": 40323,
-    "licence": "Apache-2.0",
-    "relevance": 5.9,
-    "depth": 9,
-    "structure": 9.3,
-    "start": "examples",
-    "startIs": "folder",
-    "guides": 3,
-    "ours": true
-   },
-   {
     "repo": "vllm-project/vllm",
     "about": "A high-throughput and memory-efficient inference and serving engine for LLMs",
     "stars": 99883,
@@ -1454,6 +1441,19 @@
     "structure": 9,
     "start": "examples",
     "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "sgl-project/sglang",
+    "about": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+    "stars": 40323,
+    "licence": "Apache-2.0",
+    "relevance": 5.9,
+    "depth": 9,
+    "structure": 9.3,
+    "start": "examples",
+    "startIs": "folder",
+    "guides": 3,
     "ours": true
    },
    {
@@ -1652,18 +1652,6 @@
   ],
   "data-annotation": [
    {
-    "repo": "HumanSignal/label-studio",
-    "about": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
-    "stars": 28952,
-    "licence": "Apache-2.0",
-    "relevance": 5,
-    "depth": 9.2,
-    "structure": 9,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "cvat-ai/cvat",
     "about": "CVAT is a leading data annotation platform for image, video, audio, and 3D datasets. It offers open-source, cloud, and enterprise products, as well as labeling services, with AI-assisted labeling, quality assurance, team collaboration, analytics, and developer APIs.",
     "stars": 17387,
@@ -1673,6 +1661,18 @@
     "structure": 6.5,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "HumanSignal/label-studio",
+    "about": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
+    "stars": 28952,
+    "licence": "Apache-2.0",
+    "relevance": 5,
+    "depth": 9.2,
+    "structure": 9,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -2232,18 +2232,6 @@
   ],
   "pytorch": [
    {
-    "repo": "mrdbourke/pytorch-deep-learning",
-    "about": "Materials for the Learn PyTorch for Deep Learning: Zero to Mastery course.",
-    "stars": 19626,
-    "licence": "MIT",
-    "relevance": 8,
-    "depth": 5.7,
-    "structure": 6,
-    "start": "demos",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "pytorch/examples",
     "about": "A set of examples around pytorch in Vision, Text, Reinforcement Learning, etc.",
     "stars": 24126,
@@ -2252,6 +2240,18 @@
     "depth": 3.4,
     "structure": 3.3,
     "start": "docs",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "mrdbourke/pytorch-deep-learning",
+    "about": "Materials for the Learn PyTorch for Deep Learning: Zero to Mastery course.",
+    "stars": 19626,
+    "licence": "MIT",
+    "relevance": 8,
+    "depth": 5.7,
+    "structure": 6,
+    "start": "demos",
     "startIs": "folder",
     "ours": true
    },
@@ -2574,18 +2574,6 @@
   ],
   "ai-safety": [
    {
-    "repo": "NVIDIA-NeMo/Guardrails",
-    "about": "NeMo Guardrails is an open-source library for applying programmable safety and security controls to LLM and agentic applications.",
-    "stars": 7898,
-    "licence": "Own licence",
-    "relevance": 8,
-    "depth": 9,
-    "structure": 9,
-    "start": "examples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "microsoft/PyRIT",
     "about": "Open-source AI red teaming toolkit from Microsoft. Test generative AI systems with automated scans, adaptive multi-turn attacks, and a web UI.",
     "stars": 5489,
@@ -2606,6 +2594,18 @@
     "depth": 6.2,
     "structure": 8,
     "start": "docs",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "NVIDIA-NeMo/Guardrails",
+    "about": "NeMo Guardrails is an open-source library for applying programmable safety and security controls to LLM and agentic applications.",
+    "stars": 7898,
+    "licence": "Own licence",
+    "relevance": 8,
+    "depth": 9,
+    "structure": 9,
+    "start": "examples",
     "startIs": "folder",
     "ours": true
    },
@@ -2920,19 +2920,6 @@
   ],
   "react": [
    {
-    "repo": "typescript-cheatsheets/react",
-    "about": "Cheatsheets for experienced React developers getting started with TypeScript",
-    "stars": 47081,
-    "licence": "MIT",
-    "relevance": 8.8,
-    "depth": 3.3,
-    "structure": 6.8,
-    "start": "docs",
-    "startIs": "folder",
-    "guides": 2,
-    "ours": true
-   },
-   {
     "repo": "react/react",
     "about": "The library for web and native user interfaces.",
     "stars": 251715,
@@ -2941,6 +2928,19 @@
     "depth": 6.8,
     "structure": 5.1,
     "start": "README.md",
+    "startIs": "file",
+    "guides": 2,
+    "ours": true
+   },
+   {
+    "repo": "Asabeneh/30-Days-Of-React",
+    "about": "30 Days of  React challenge is a step by step guide to learn React in 30 days.  These videos may help too: https://www.youtube.com/channel/UC7PNRuno1rzYPb1xLa4yktw",
+    "stars": 27533,
+    "licence": null,
+    "relevance": 8.8,
+    "depth": 4.6,
+    "structure": 2.5,
+    "start": "readMe.md",
     "startIs": "file",
     "guides": 2,
     "ours": true
@@ -2959,19 +2959,6 @@
     "ours": true
    },
    {
-    "repo": "Asabeneh/30-Days-Of-React",
-    "about": "30 Days of  React challenge is a step by step guide to learn React in 30 days.  These videos may help too: https://www.youtube.com/channel/UC7PNRuno1rzYPb1xLa4yktw",
-    "stars": 27533,
-    "licence": null,
-    "relevance": 8.8,
-    "depth": 4.6,
-    "structure": 2.5,
-    "start": "readMe.md",
-    "startIs": "file",
-    "guides": 2,
-    "ours": true
-   },
-   {
     "repo": "enaqx/awesome-react",
     "about": "A collection of awesome things regarding React ecosystem",
     "stars": 75734,
@@ -2981,6 +2968,19 @@
     "structure": 3,
     "start": "README.md",
     "startIs": "file",
+    "guides": 2,
+    "ours": true
+   },
+   {
+    "repo": "typescript-cheatsheets/react",
+    "about": "Cheatsheets for experienced React developers getting started with TypeScript",
+    "stars": 47081,
+    "licence": "MIT",
+    "relevance": 8.8,
+    "depth": 3.3,
+    "structure": 6.8,
+    "start": "docs",
+    "startIs": "folder",
     "guides": 2,
     "ours": true
    },
@@ -3056,18 +3056,6 @@
     "ours": true
    },
    {
-    "repo": "shadcn-ui/taxonomy",
-    "about": "An open source application built using the new router, server components and everything new in Next.js 13.",
-    "stars": 19283,
-    "licence": "MIT",
-    "relevance": 4.9,
-    "depth": 3.8,
-    "structure": 3.8,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "vercel/commerce",
     "about": "Next.js Commerce",
     "stars": 14298,
@@ -3075,6 +3063,18 @@
     "relevance": 5.1,
     "depth": 2.2,
     "structure": 3.6,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "shadcn-ui/taxonomy",
+    "about": "An open source application built using the new router, server components and everything new in Next.js 13.",
+    "stars": 19283,
+    "licence": "MIT",
+    "relevance": 4.9,
+    "depth": 3.8,
+    "structure": 3.8,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -3395,18 +3395,6 @@
   ],
   "typescript": [
    {
-    "repo": "microsoft/TypeScript",
-    "about": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
-    "stars": 112271,
-    "licence": "Apache-2.0",
-    "relevance": 7.9,
-    "depth": 7.1,
-    "structure": 7.6,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "type-challenges/type-challenges",
     "about": "Collection of TypeScript type challenges with online judge",
     "stars": 48559,
@@ -3415,6 +3403,18 @@
     "depth": 6.9,
     "structure": 5.6,
     "start": "guides",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "microsoft/TypeScript",
+    "about": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
+    "stars": 112271,
+    "licence": "Apache-2.0",
+    "relevance": 7.9,
+    "depth": 7.1,
+    "structure": 7.6,
+    "start": "docs",
     "startIs": "folder",
     "ours": true
    },
@@ -3740,18 +3740,6 @@
   ],
   "design-systems": [
    {
-    "repo": "storybookjs/storybook",
-    "about": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
-    "stars": 92110,
-    "licence": "MIT",
-    "relevance": 3.8,
-    "depth": 8.5,
-    "structure": 9,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "shadcn-ui/ui",
     "about": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
     "stars": 132042,
@@ -3773,6 +3761,18 @@
     "structure": 5.5,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "storybookjs/storybook",
+    "about": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+    "stars": 92110,
+    "licence": "MIT",
+    "relevance": 3.8,
+    "depth": 8.5,
+    "structure": 9,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -3867,15 +3867,15 @@
     "ours": true
    },
    {
-    "repo": "pa11y/pa11y",
-    "about": "Pa11y is your automated accessibility testing pal",
-    "stars": 4619,
-    "licence": "LGPL-3.0",
-    "relevance": 4.8,
-    "depth": 5.3,
-    "structure": 6.8,
-    "start": "example",
-    "startIs": "folder",
+    "repo": "w3c/aria-practices",
+    "about": "WAI-ARIA Authoring Practices Guide (APG)",
+    "stars": 1379,
+    "licence": "Own licence",
+    "relevance": 0,
+    "depth": 5.7,
+    "structure": 7.1,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -3891,15 +3891,15 @@
     "ours": true
    },
    {
-    "repo": "w3c/aria-practices",
-    "about": "WAI-ARIA Authoring Practices Guide (APG)",
-    "stars": 1379,
-    "licence": "Own licence",
-    "relevance": 0,
-    "depth": 5.7,
-    "structure": 7.1,
-    "start": "README.md",
-    "startIs": "file",
+    "repo": "pa11y/pa11y",
+    "about": "Pa11y is your automated accessibility testing pal",
+    "stars": 4619,
+    "licence": "LGPL-3.0",
+    "relevance": 4.8,
+    "depth": 5.3,
+    "structure": 6.8,
+    "start": "example",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -4099,18 +4099,6 @@
     "ours": true
    },
    {
-    "repo": "scrapy/scrapy",
-    "about": "Scrapy, a fast high-level web crawling & scraping framework for Python.",
-    "stars": 66064,
-    "licence": "BSD-3-Clause",
-    "relevance": 4.5,
-    "depth": 5.1,
-    "structure": 6,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "browser-use/browser-use",
     "about": "Stealth browser infrastructure for AI agents.",
     "stars": 124682,
@@ -4119,6 +4107,18 @@
     "depth": 5.1,
     "structure": 6.3,
     "start": "examples",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "scrapy/scrapy",
+    "about": "Scrapy, a fast high-level web crawling & scraping framework for Python.",
+    "stars": 66064,
+    "licence": "BSD-3-Clause",
+    "relevance": 4.5,
+    "depth": 5.1,
+    "structure": 6,
+    "start": "docs",
     "startIs": "folder",
     "ours": true
    },
@@ -4202,18 +4202,6 @@
   ],
   "backend": [
    {
-    "repo": "fastapi/fastapi",
-    "about": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
-    "stars": 105922,
-    "licence": "MIT",
-    "relevance": 1.1,
-    "depth": 9.4,
-    "structure": 10,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "goldbergyoni/nodebestpractices",
     "about": "✅ The Node.js best practices list (July 2026)",
     "stars": 105821,
@@ -4223,6 +4211,18 @@
     "structure": 6,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "fastapi/fastapi",
+    "about": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+    "stars": 105922,
+    "licence": "MIT",
+    "relevance": 1.1,
+    "depth": 9.4,
+    "structure": 10,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -4316,19 +4316,6 @@
   ],
   "system-design": [
    {
-    "repo": "ByteByteGoHq/system-design-101",
-    "about": "Explain complex systems using visuals and simple terms. Help you prepare for system design interviews.",
-    "stars": 92070,
-    "licence": "Own licence",
-    "relevance": 8.1,
-    "depth": 6,
-    "structure": 4.9,
-    "start": "README.md",
-    "startIs": "file",
-    "guides": 1,
-    "ours": true
-   },
-   {
     "repo": "donnemartin/system-design-primer",
     "about": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
     "stars": 382184,
@@ -4339,6 +4326,19 @@
     "start": "README.md",
     "startIs": "file",
     "guides": 5,
+    "ours": true
+   },
+   {
+    "repo": "ByteByteGoHq/system-design-101",
+    "about": "Explain complex systems using visuals and simple terms. Help you prepare for system design interviews.",
+    "stars": 92070,
+    "licence": "Own licence",
+    "relevance": 8.1,
+    "depth": 6,
+    "structure": 4.9,
+    "start": "README.md",
+    "startIs": "file",
+    "guides": 1,
     "ours": true
    },
    {
@@ -4436,18 +4436,6 @@
   ],
   "databases": [
    {
-    "repo": "cmu-db/bustub",
-    "about": "The BusTub Relational Database Management System (Educational)",
-    "stars": 5220,
-    "licence": "MIT",
-    "relevance": 6.8,
-    "depth": 7,
-    "structure": 7.4,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "sqlite/sqlite",
     "about": "Official Git mirror of the SQLite source tree",
     "stars": 11503,
@@ -4456,6 +4444,18 @@
     "depth": 6.2,
     "structure": 5.8,
     "start": "doc",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "cmu-db/bustub",
+    "about": "The BusTub Relational Database Management System (Educational)",
+    "stars": 5220,
+    "licence": "MIT",
+    "relevance": 6.8,
+    "depth": 7,
+    "structure": 7.4,
+    "start": "docs",
     "startIs": "folder",
     "ours": true
    },
@@ -4663,18 +4663,6 @@
   ],
   "sql": [
    {
-    "repo": "duckdb/duckdb",
-    "about": "DuckDB is a high-performance analytical database system",
-    "stars": 44654,
-    "licence": "MIT",
-    "relevance": 3,
-    "depth": 7.3,
-    "structure": 6.5,
-    "start": "examples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "WebDevSimplified/Learn-SQL",
     "about": "Exercises for beginners to learn SQL",
     "stars": 1837,
@@ -4684,6 +4672,18 @@
     "structure": 2.5,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "duckdb/duckdb",
+    "about": "DuckDB is a high-performance analytical database system",
+    "stars": 44654,
+    "licence": "MIT",
+    "relevance": 3,
+    "depth": 7.3,
+    "structure": 6.5,
+    "start": "examples",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -4777,18 +4777,6 @@
   ],
   "vector-database": [
    {
-    "repo": "facebookresearch/faiss",
-    "about": "A library for efficient similarity search and clustering of dense vectors.",
-    "stars": 42201,
-    "licence": "MIT",
-    "relevance": 3,
-    "depth": 6.8,
-    "structure": 7.3,
-    "start": "demos",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "pgvector/pgvector",
     "about": "Open-source vector similarity search for Postgres",
     "stars": 24156,
@@ -4798,6 +4786,18 @@
     "structure": 6,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "facebookresearch/faiss",
+    "about": "A library for efficient similarity search and clustering of dense vectors.",
+    "stars": 42201,
+    "licence": "MIT",
+    "relevance": 3,
+    "depth": 6.8,
+    "structure": 7.3,
+    "start": "demos",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -5006,14 +5006,14 @@
   ],
   "data-visualization": [
    {
-    "repo": "matplotlib/matplotlib",
-    "about": "matplotlib: plotting with Python",
-    "stars": 23607,
-    "licence": null,
-    "relevance": 1.7,
-    "depth": 8.1,
-    "structure": 6.5,
-    "start": "doc",
+    "repo": "d3/d3",
+    "about": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
+    "stars": 114288,
+    "licence": "ISC",
+    "relevance": 2.5,
+    "depth": 3.5,
+    "structure": 4.6,
+    "start": "docs",
     "startIs": "folder",
     "ours": true
    },
@@ -5030,14 +5030,14 @@
     "ours": true
    },
    {
-    "repo": "d3/d3",
-    "about": "Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:",
-    "stars": 114288,
-    "licence": "ISC",
-    "relevance": 2.5,
-    "depth": 3.5,
-    "structure": 4.6,
-    "start": "docs",
+    "repo": "matplotlib/matplotlib",
+    "about": "matplotlib: plotting with Python",
+    "stars": 23607,
+    "licence": null,
+    "relevance": 1.7,
+    "depth": 8.1,
+    "structure": 6.5,
+    "start": "doc",
     "startIs": "folder",
     "ours": true
    },
@@ -5349,18 +5349,6 @@
   ],
   "devops": [
    {
-    "repo": "hashicorp/terraform",
-    "about": "Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.",
-    "stars": 50679,
-    "licence": "Own licence",
-    "relevance": 2.5,
-    "depth": 6.9,
-    "structure": 7.2,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "MichaelCade/90DaysOfDevOps",
     "about": "This repository started out as a learning in public project for myself and has now become a structured learning map for many in the community. We have 3 years under our belt covering all things DevOps, including Principles, Processes, Tooling and Use Cases surrounding this vast topic.",
     "stars": 31051,
@@ -5370,6 +5358,18 @@
     "structure": 4.8,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "hashicorp/terraform",
+    "about": "Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.",
+    "stars": 50679,
+    "licence": "Own licence",
+    "relevance": 2.5,
+    "depth": 6.9,
+    "structure": 7.2,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -5577,18 +5577,6 @@
   ],
   "gpu-programming": [
    {
-    "repo": "NVIDIA/cuda-samples",
-    "about": "Samples for CUDA Developers which demonstrates features in CUDA Toolkit",
-    "stars": 9884,
-    "licence": "Own licence",
-    "relevance": 8,
-    "depth": 6.2,
-    "structure": 4.8,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "karpathy/llm.c",
     "about": "LLM training in simple, raw C/CUDA",
     "stars": 31819,
@@ -5598,6 +5586,18 @@
     "structure": 5.8,
     "start": "doc",
     "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "NVIDIA/cuda-samples",
+    "about": "Samples for CUDA Developers which demonstrates features in CUDA Toolkit",
+    "stars": 9884,
+    "licence": "Own licence",
+    "relevance": 8,
+    "depth": 6.2,
+    "structure": 4.8,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -5691,28 +5691,15 @@
   ],
   "python": [
    {
-    "repo": "vinta/awesome-python",
-    "about": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
-    "stars": 343587,
-    "licence": "Own licence",
+    "repo": "Asabeneh/30-Days-Of-Python",
+    "about": "The 30 Days of Python programming challenge is a step-by-step guide to learn the Python programming language in 30 days. This challenge may take more than 100 days. Follow your own pace. These videos may help too: https://www.youtube.com/channel/UC7PNRuno1rzYPb1xLa4yktw",
+    "stars": 81554,
+    "licence": null,
     "relevance": 8.8,
-    "depth": 4.8,
-    "structure": 7.1,
-    "start": "docs",
-    "startIs": "folder",
-    "guides": 2,
-    "ours": true
-   },
-   {
-    "repo": "TheAlgorithms/Python",
-    "about": "All Algorithms implemented in Python",
-    "stars": 227048,
-    "licence": "MIT",
-    "relevance": 7.6,
-    "depth": 5.5,
-    "structure": 5.4,
-    "start": "docs",
-    "startIs": "folder",
+    "depth": 5.3,
+    "structure": 2.9,
+    "start": "readme.md",
+    "startIs": "file",
     "guides": 2,
     "ours": true
    },
@@ -5730,15 +5717,15 @@
     "ours": true
    },
    {
-    "repo": "Asabeneh/30-Days-Of-Python",
-    "about": "The 30 Days of Python programming challenge is a step-by-step guide to learn the Python programming language in 30 days. This challenge may take more than 100 days. Follow your own pace. These videos may help too: https://www.youtube.com/channel/UC7PNRuno1rzYPb1xLa4yktw",
-    "stars": 81554,
-    "licence": null,
-    "relevance": 8.8,
-    "depth": 5.3,
-    "structure": 2.9,
-    "start": "readme.md",
-    "startIs": "file",
+    "repo": "TheAlgorithms/Python",
+    "about": "All Algorithms implemented in Python",
+    "stars": 227048,
+    "licence": "MIT",
+    "relevance": 7.6,
+    "depth": 5.5,
+    "structure": 5.4,
+    "start": "docs",
+    "startIs": "folder",
     "guides": 2,
     "ours": true
    },
@@ -5750,6 +5737,19 @@
     "relevance": 7.7,
     "depth": 2.3,
     "structure": 5,
+    "start": "docs",
+    "startIs": "folder",
+    "guides": 2,
+    "ours": true
+   },
+   {
+    "repo": "vinta/awesome-python",
+    "about": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+    "stars": 343587,
+    "licence": "Own licence",
+    "relevance": 8.8,
+    "depth": 4.8,
+    "structure": 7.1,
     "start": "docs",
     "startIs": "folder",
     "guides": 2,
@@ -5815,18 +5815,6 @@
   ],
   "cpp": [
    {
-    "repo": "federico-busato/Modern-CPP-Programming",
-    "about": "Modern C++ Programming Course (C++03/11/14/17/20/23/26)",
-    "stars": 16433,
-    "licence": "CC-BY-SA-4.0",
-    "relevance": 8,
-    "depth": 2.2,
-    "structure": 2.6,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "isocpp/CppCoreGuidelines",
     "about": "The C++ Core Guidelines are a set of tried-and-true guidelines, rules, and best practices about coding in C++",
     "stars": 45553,
@@ -5836,6 +5824,18 @@
     "structure": 4.3,
     "start": "docs",
     "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "federico-busato/Modern-CPP-Programming",
+    "about": "Modern C++ Programming Course (C++03/11/14/17/20/23/26)",
+    "stars": 16433,
+    "licence": "CC-BY-SA-4.0",
+    "relevance": 8,
+    "depth": 2.2,
+    "structure": 2.6,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -5934,18 +5934,6 @@
   ],
   "rust": [
    {
-    "repo": "google/comprehensive-rust",
-    "about": "This is the Rust course used by the Android team at Google. It provides you the material to quickly teach Rust.",
-    "stars": 33793,
-    "licence": "Apache-2.0",
-    "relevance": 8,
-    "depth": 6.6,
-    "structure": 6.8,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "rust-lang/rustlings",
     "about": ":crab: Small exercises to get you used to reading and writing Rust code!",
     "stars": 65219,
@@ -5953,6 +5941,18 @@
     "relevance": 6.8,
     "depth": 5.5,
     "structure": 6.3,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "google/comprehensive-rust",
+    "about": "This is the Rust course used by the Android team at Google. It provides you the material to quickly teach Rust.",
+    "stars": 33793,
+    "licence": "Apache-2.0",
+    "relevance": 8,
+    "depth": 6.6,
+    "structure": 6.8,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -6286,18 +6286,6 @@
   ],
   "algorithms": [
    {
-    "repo": "trekhleb/javascript-algorithms",
-    "about": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
-    "stars": 196783,
-    "licence": "MIT",
-    "relevance": 8,
-    "depth": 6.6,
-    "structure": 5.5,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "TheAlgorithms/Python",
     "about": "All Algorithms implemented in Python",
     "stars": 227048,
@@ -6307,6 +6295,18 @@
     "structure": 5.4,
     "start": "docs",
     "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "trekhleb/javascript-algorithms",
+    "about": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
+    "stars": 196783,
+    "licence": "MIT",
+    "relevance": 8,
+    "depth": 6.6,
+    "structure": 5.5,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -6514,24 +6514,24 @@
   ],
   "git": [
    {
-    "repo": "git/git",
-    "about": "Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.",
-    "stars": 65031,
-    "licence": "Own licence",
-    "relevance": 6.3,
-    "depth": 6.6,
-    "structure": 6,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "pcottle/learnGitBranching",
     "about": "An interactive git visualization and tutorial. Aspiring students of git can use this app to educate and challenge themselves towards mastery of git!",
     "stars": 34374,
     "licence": "MIT",
     "relevance": 3.5,
     "depth": 3.8,
+    "structure": 6,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "git/git",
+    "about": "Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.",
+    "stars": 65031,
+    "licence": "Own licence",
+    "relevance": 6.3,
+    "depth": 6.6,
     "structure": 6,
     "start": "README.md",
     "startIs": "file",
@@ -6628,18 +6628,6 @@
   ],
   "testing": [
    {
-    "repo": "pytest-dev/pytest",
-    "about": "The pytest framework makes it easy to write small tests, yet scales to support complex functional testing",
-    "stars": 15120,
-    "licence": "MIT",
-    "relevance": 5.2,
-    "depth": 6.8,
-    "structure": 7.5,
-    "start": "doc",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "goldbergyoni/javascript-testing-best-practices",
     "about": "📗🌐 🚢 Comprehensive and exhaustive JavaScript & Node.js testing best practices (August 2025)",
     "stars": 24616,
@@ -6649,6 +6637,18 @@
     "structure": 4,
     "start": "readme.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "pytest-dev/pytest",
+    "about": "The pytest framework makes it easy to write small tests, yet scales to support complex functional testing",
+    "stars": 15120,
+    "licence": "MIT",
+    "relevance": 5.2,
+    "depth": 6.8,
+    "structure": 7.5,
+    "start": "doc",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -6743,6 +6743,18 @@
   ],
   "operating-systems": [
    {
+    "repo": "mit-pdos/xv6-riscv",
+    "about": "Xv6 for RISC-V",
+    "stars": 11052,
+    "licence": "Own licence",
+    "relevance": 0.1,
+    "depth": 1.7,
+    "structure": 3,
+    "start": "README",
+    "startIs": "file",
+    "ours": true
+   },
+   {
     "repo": "phil-opp/blog_os",
     "about": "Writing an OS in Rust",
     "stars": 17925,
@@ -6763,18 +6775,6 @@
     "depth": 3.4,
     "structure": 1.5,
     "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
-    "repo": "mit-pdos/xv6-riscv",
-    "about": "Xv6 for RISC-V",
-    "stars": 11052,
-    "licence": "Own licence",
-    "relevance": 0.1,
-    "depth": 1.7,
-    "structure": 3,
-    "start": "README",
     "startIs": "file",
     "ours": true
    },
@@ -6870,18 +6870,6 @@
     "ours": true
    },
    {
-    "repo": "llvm/llvm-project",
-    "about": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies.",
-    "stars": 42028,
-    "licence": "Own licence",
-    "relevance": 2.9,
-    "depth": 8.6,
-    "structure": 5.4,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "rui314/chibicc",
     "about": "A small C compiler",
     "stars": 12095,
@@ -6889,6 +6877,18 @@
     "relevance": 3.9,
     "depth": 3.3,
     "structure": 3.4,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "llvm/llvm-project",
+    "about": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies.",
+    "stars": 42028,
+    "licence": "Own licence",
+    "relevance": 2.9,
+    "depth": 8.6,
+    "structure": 5.4,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -6973,18 +6973,6 @@
   ],
   "linux": [
    {
-    "repo": "torvalds/linux",
-    "about": "Linux kernel source tree",
-    "stars": 258405,
-    "licence": "Own licence",
-    "relevance": 5.1,
-    "depth": 8.8,
-    "structure": 6.5,
-    "start": "samples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "jlevy/the-art-of-command-line",
     "about": "Master the command line, in one page",
     "stars": 163026,
@@ -6994,6 +6982,18 @@
     "structure": 3.5,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "torvalds/linux",
+    "about": "Linux kernel source tree",
+    "stars": 258405,
+    "licence": "Own licence",
+    "relevance": 5.1,
+    "depth": 8.8,
+    "structure": 6.5,
+    "start": "samples",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -7093,18 +7093,6 @@
   ],
   "security": [
    {
-    "repo": "OWASP/wstg",
-    "about": "The Web Security Testing Guide is a comprehensive Open Source guide to testing the security of web applications and web services.",
-    "stars": 10791,
-    "licence": "CC-BY-SA-4.0",
-    "relevance": 5,
-    "depth": 3.9,
-    "structure": 5.8,
-    "start": "README.md",
-    "startIs": "file",
-    "ours": true
-   },
-   {
     "repo": "OWASP/CheatSheetSeries",
     "about": "The OWASP Cheat Sheet Series was created to provide a concise collection of high value information on specific application security topics.",
     "stars": 34710,
@@ -7124,6 +7112,18 @@
     "relevance": 1.8,
     "depth": 5.5,
     "structure": 5,
+    "start": "README.md",
+    "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "OWASP/wstg",
+    "about": "The Web Security Testing Guide is a comprehensive Open Source guide to testing the security of web applications and web services.",
+    "stars": 10791,
+    "licence": "CC-BY-SA-4.0",
+    "relevance": 5,
+    "depth": 3.9,
+    "structure": 5.8,
     "start": "README.md",
     "startIs": "file",
     "ours": true
@@ -7323,15 +7323,15 @@
   ],
   "blockchain": [
    {
-    "repo": "OpenZeppelin/openzeppelin-contracts",
-    "about": "OpenZeppelin Contracts is a library for secure smart contract development.",
-    "stars": 27400,
-    "licence": "MIT",
-    "relevance": 2.8,
-    "depth": 6,
-    "structure": 7.7,
-    "start": "docs",
-    "startIs": "folder",
+    "repo": "bitcoinbook/bitcoinbook",
+    "about": "Mastering Bitcoin 3rd Edition - Programming the Open Blockchain",
+    "stars": 25391,
+    "licence": "Own licence",
+    "relevance": 3.8,
+    "depth": 2.3,
+    "structure": 2.6,
+    "start": "README.md",
+    "startIs": "file",
     "ours": true
    },
    {
@@ -7348,15 +7348,15 @@
     "ours": true
    },
    {
-    "repo": "bitcoinbook/bitcoinbook",
-    "about": "Mastering Bitcoin 3rd Edition - Programming the Open Blockchain",
-    "stars": 25391,
-    "licence": "Own licence",
-    "relevance": 3.8,
-    "depth": 2.3,
-    "structure": 2.6,
-    "start": "README.md",
-    "startIs": "file",
+    "repo": "OpenZeppelin/openzeppelin-contracts",
+    "about": "OpenZeppelin Contracts is a library for secure smart contract development.",
+    "stars": 27400,
+    "licence": "MIT",
+    "relevance": 2.8,
+    "depth": 6,
+    "structure": 7.7,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {
@@ -7562,19 +7562,6 @@
   ],
   "robotics": [
    {
-    "repo": "huggingface/lerobot",
-    "about": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
-    "stars": 29799,
-    "licence": "Apache-2.0",
-    "relevance": 6.2,
-    "depth": 7.8,
-    "structure": 9.5,
-    "start": "examples",
-    "startIs": "folder",
-    "guides": 7,
-    "ours": true
-   },
-   {
     "repo": "AtsushiSakai/PythonRobotics",
     "about": "Python sample codes and textbook for robotics algorithms.",
     "stars": 31258,
@@ -7585,6 +7572,19 @@
     "start": "docs",
     "startIs": "folder",
     "guides": 6,
+    "ours": true
+   },
+   {
+    "repo": "huggingface/lerobot",
+    "about": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+    "stars": 29799,
+    "licence": "Apache-2.0",
+    "relevance": 6.2,
+    "depth": 7.8,
+    "structure": 9.5,
+    "start": "examples",
+    "startIs": "folder",
+    "guides": 7,
     "ours": true
    },
    {
@@ -7683,18 +7683,6 @@
   ],
   "embedded": [
    {
-    "repo": "espressif/esp-idf",
-    "about": "Espressif IoT Development Framework. Official development framework for Espressif SoCs.",
-    "stars": 19882,
-    "licence": "Apache-2.0",
-    "relevance": 3,
-    "depth": 8.9,
-    "structure": 8.5,
-    "start": "examples",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "zephyrproject-rtos/zephyr",
     "about": "Primary Git Repository for the Zephyr Project. Zephyr is a new generation, scalable, optimized, secure RTOS for multiple hardware architectures.",
     "stars": 17461,
@@ -7703,6 +7691,18 @@
     "depth": 8.7,
     "structure": 7,
     "start": "samples",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "espressif/esp-idf",
+    "about": "Espressif IoT Development Framework. Official development framework for Espressif SoCs.",
+    "stars": 19882,
+    "licence": "Apache-2.0",
+    "relevance": 3,
+    "depth": 8.9,
+    "structure": 8.5,
+    "start": "examples",
     "startIs": "folder",
     "ours": true
    },
@@ -8028,18 +8028,6 @@
   ],
   "maths": [
    {
-    "repo": "sympy/sympy",
-    "about": "A computer algebra system written in pure Python",
-    "stars": 15258,
-    "licence": "Own licence",
-    "relevance": 1.6,
-    "depth": 8.3,
-    "structure": 9.4,
-    "start": "doc",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "3b1b/manim",
     "about": "Animation engine for explanatory math videos",
     "stars": 98352,
@@ -8048,6 +8036,18 @@
     "depth": 3.9,
     "structure": 7.8,
     "start": "docs",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "sympy/sympy",
+    "about": "A computer algebra system written in pure Python",
+    "stars": 15258,
+    "licence": "Own licence",
+    "relevance": 1.6,
+    "depth": 8.3,
+    "structure": 9.4,
+    "start": "doc",
     "startIs": "folder",
     "ours": true
    },
@@ -8143,18 +8143,6 @@
   ],
   "physics": [
    {
-    "repo": "google-deepmind/mujoco",
-    "about": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
-    "stars": 19452,
-    "licence": "Apache-2.0",
-    "relevance": 4.6,
-    "depth": 7.3,
-    "structure": 9,
-    "start": "sample",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "erincatto/box2d",
     "about": "Box2D is a 2D physics engine for games",
     "stars": 10607,
@@ -8163,6 +8151,18 @@
     "depth": 5.6,
     "structure": 9,
     "start": "samples",
+    "startIs": "folder",
+    "ours": true
+   },
+   {
+    "repo": "google-deepmind/mujoco",
+    "about": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
+    "stars": 19452,
+    "licence": "Apache-2.0",
+    "relevance": 4.6,
+    "depth": 7.3,
+    "structure": 9,
+    "start": "sample",
     "startIs": "folder",
     "ours": true
    },
@@ -8602,18 +8602,6 @@
   ],
   "productivity": [
    {
-    "repo": "super-productivity/super-productivity",
-    "about": "A to-do list, time tracker and daily planner for focused personal work. Private, offline-first and open source.",
-    "stars": 25037,
-    "licence": "MIT",
-    "relevance": 6,
-    "depth": 8.1,
-    "structure": 7.9,
-    "start": "docs",
-    "startIs": "folder",
-    "ours": true
-   },
-   {
     "repo": "laurent22/joplin",
     "about": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
     "stars": 57885,
@@ -8623,6 +8611,18 @@
     "structure": 5,
     "start": "README.md",
     "startIs": "file",
+    "ours": true
+   },
+   {
+    "repo": "super-productivity/super-productivity",
+    "about": "A to-do list, time tracker and daily planner for focused personal work. Private, offline-first and open source.",
+    "stars": 25037,
+    "licence": "MIT",
+    "relevance": 6,
+    "depth": 8.1,
+    "structure": 7.9,
+    "start": "docs",
+    "startIs": "folder",
     "ours": true
    },
    {

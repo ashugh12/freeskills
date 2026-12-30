@@ -28,7 +28,8 @@ for (const t of topics) {
     // Small projects put themselves into many lists, and old lists keep old projects. So three guides must agree, and the project must be popular and alive.
     const g = known || (n >= 3 && f.stars >= 1500 && x.h.pushed_at > "2025-06-01") ? n : 0;
     if (!hand.has(f.repo) && !known && (own.relevance < 4 && !(g >= 4 && own.relevance >= 2.5) || f.stars < 300 || x.h.pushed_at < "2024-06-01")) continue; found.push({ ...recommended(own, g), ...(hand.has(f.repo) ? { ours: true as const } : {}) }); } }));
-  old[t.id] = topTen(found, 0);
+  const place = (e: Entry) => { const i = want.findIndex((r) => r.toLowerCase() === e.repo.toLowerCase()); return i < 0 ? 99 : i; };
+  old[t.id] = topTen(found.sort((a, b) => place(a) - place(b)), 0);
   console.log(`${t.name}: ${hits.size} found, ${old[t.id].length} listed`);
   writeFileSync(file, `${JSON.stringify({ on: new Date().toISOString().slice(0, 10), topics: Object.fromEntries(topics.filter((x) => old[x.id]).map((x) => [x.id, old[x.id]])) }, null, 1)}\n`);
 }
