@@ -13,6 +13,8 @@ export const pins: Record<string, { commit: string; by: string; licence: string 
   "obra/superpowers": { commit: "522986dabe61efd8bee711a6ffe30df679cf6195", by: "Jesse Vincent", licence: "MIT" },
   "supabase/agent-skills": { commit: "c9be0e931b7930f7d02126d04774d904c381e7d7", by: "Supabase", licence: "MIT" },
   "vercel-labs/agent-skills": { commit: "18e8440f8e9eebe072fe1617bf19af957e942a97", by: "Vercel", licence: "MIT" },
+  "ashugh12/ai-training-practice": { commit: "13a180cdf3741a61669e18fb101803b0ad93e013", by: "FreeSkills", licence: "MIT" },
+  "harbor-framework/harbor": { commit: "c2ba50d22c7456f6d099af8527049d8da1d06c96", by: "Harbor", licence: "Apache 2.0" },
   "trailofbits/skills": { commit: "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5", by: "Trail of Bits", licence: "CC BY-SA 4.0" },
 };
 const corey = "coreyhaines31/marketingskills", web = "addyosmani/web-quality-skills", addy = "addyosmani/agent-skills", anthropic = "anthropics/skills", matt = "mattpocock/skills";
@@ -59,6 +61,12 @@ export const aiGroups: AiGroup[] = [
       { name: "webapp-testing", repo: anthropic, title: "Test it in a browser", card: "Clicks through your app and reports.", what: "Opens your app in a real browser, clicks through it and shows what broke.", ask: "Open my app, sign up as a new user and show me what breaks.", note: "Needs Python and Playwright." },
     ],
     learn: [["Next.js Learn", "Vercel", "https://nextjs.org/learn"], ["Use The Index, Luke", "Markus Winand", "https://use-the-index-luke.com/"]] },
+  { id: "harbor", name: "Build tasks for AI agents", line: "Make, test and prove a Harbor task", icon: "ai-training", title: "Free Harbor skills: build a task for AI agents", lead: "Harbor puts an AI agent in a closed box and scores its work. These skills help you build such a task.",
+    skills: [
+      { name: "build-harbor-task", repo: "ashugh12/ai-training-practice", title: "Learn Harbor and build a task", card: "Teaches Harbor, then proves your task.", what: "Teaches you step by step, or builds with you. Then it runs right and wrong solutions, to see if the task can be cheated.", ask: "Teach me Harbor. I want to build my first task, one step at a time.", note: "Made by us. The proof needs Docker and Harbor on your computer, but no AI key. Many paid projects forbid AI help, so read their rules first." },
+      { name: "rewardkit", repo: "harbor-framework/harbor", title: "Score with more than one number", card: "Partial points and AI judges.", what: "From the makers of Harbor. It writes tests with several checks, partial points or an AI as judge.", ask: "Score this task with four checks and partial points.", note: "An AI judge needs a key and costs money on each run." },
+    ],
+    learn: [["Your first Harbor task", "FreeSkills", "https://github.com/ashugh12/ai-training-practice/blob/main/docs/HARBOR.md"], ["Create a task", "Harbor", "https://docs.harborframework.com/tutorials/create-a-task"], ["All settings of a task", "Harbor", "https://docs.harborframework.com/tasks/configuration"], ["What makes a good task", "Terminal-Bench", "https://www.tbench.ai/news/writing-a-good-terminal-bench-task"]] },
   { id: "think", name: "Think and learn", line: "A strict partner and a patient teacher", icon: "teaching", title: "Free thinking and learning skills for AI apps", lead: "Let the AI ask the questions, so that you do the thinking.",
     skills: [
       { name: "grilling", repo: matt, title: "Question my plan", card: "Hard questions until no hole is left.", what: "Asks you hard questions, round after round, until the plan has no holes.", ask: "Grill me on my idea for a final year project." },

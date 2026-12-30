@@ -1,0 +1,127 @@
+# AI training work: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- AI trainer *: A person who makes or checks the examples that a model learns from.
+- Confidentiality: What you see in a project stays there.
+- Contractor: You work for yourself. No fixed hours, and tax is your own business.
+- Data annotation: Adding labels to pictures, sound, clips or text.
+- Demonstration: A perfect answer that you write, so that a model can copy it.
+- Domain expert: Somebody who knows one field really well.
+- Edge case: A strange case that the rules did not think of.
+- Fact-checking: Testing each claim with a source that you trust.
+- Factual accuracy: Are the facts true? Look them up yourself.
+- False premise: A question that already holds a mistake.
+- Generalist: Somebody who does work that needs no special field.
+- Ground truth: The answer that is known to be right.
+- Guidelines: The rules of one project. They are stronger than your own taste.
+- Hallucination *: A model says something invented as if it were true.
+- Human data: Everything that people write, choose or mark for a model.
+- Identity check: You show who you are, on the site of the platform only.
+- Instruction following: Did the answer do what was asked? Check this first.
+- Justification *: Your short reason, with the proof in it.
+- Label: The name that you give to a thing or a moment.
+- Licence agreement: What they may do with the things that you give them.
+- Likert scale: Points from 1 to 5 or 1 to 7. People use them in different ways.
+- LLM policy: The rule about using AI tools while you work.
+- NDA: A promise in writing to keep things secret.
+- Off-boarding: You are taken off a project.
+- Onboarding: The training and tests before your first paid task.
+- PII: Data that shows who a person is. It means personally identifiable information.
+- Position bias: Choosing the first answer more often, without a reason.
+- Preference data *: Pairs of answers, and which one people chose.
+- Prompt: The question or task that a model gets.
+- Rationale: Another word for the reason behind a score.
+- Referral link: Somebody earns money if you join through it. An honest page says so.
+- Refusal: The model says no. Sometimes right, sometimes too careful.
+- Response: The answer of a model.
+- Reward: The points that a model gets for what it did.
+- Reward model: A model that learned to guess what people would choose.
+- RLHF *: Training a model with choices that people made. It means reinforcement learning from human feedback.
+- SFT: Training on perfect answers. It means supervised fine-tuning.
+- Side by side: Two answers next to each other, for one question.
+- Task queue: The list of work that waits. It can be empty tomorrow.
+- Task scam: False work that asks you to pay first.
+- Tie: Both answers are equally good. Many projects want you to use it rarely.
+- Time tracking: A program that writes down your hours, and sometimes your screen.
+- Verbosity bias: Choosing the longer answer only because it is longer.
+
+### Technical
+- Adjudication: A third person decides when two disagree.
+- Agreement *: How often two people give the same label.
+- Atomic *: One line checks one thing only.
+- Binary: Only yes or no.
+- Bounding box *: A rectangle that just fits around a thing.
+- Calibration: Everybody scores the same few items and talks about the differences.
+- COCO format: A common JSON file for boxes and shapes.
+- Cohen's kappa: Agreement between two people, without the part that is luck.
+- Consensus: The answer that most people gave.
+- Criterion *: One line of a rubric.
+- CVAT: A free, open tool for pictures and clips.
+- Discrimination: A good rubric gives good and bad answers clearly different points.
+- Event segmentation *: Cutting a clip into events, with start and end.
+- Expert review: A second expert checks the rubric itself.
+- Gold item: A task with a known answer, hidden among the others to test you.
+- Interpolation: The tool fills in the boxes between two keyframes.
+- IoU *: How much two boxes overlap, from 0 to 1. It means intersection over union.
+- Keyframe: A picture in a clip where you set the box yourself.
+- Keypoint: One exact point, such as an elbow.
+- Krippendorff's alpha: Agreement for many people, also when some labels are missing.
+- Label Studio: A free, open tool for text, sound, pictures and more.
+- LLM as a judge: A model scores the answers with your rubric.
+- Negative criterion: A line that takes points away, for harm or a bad mistake.
+- Occlusion: Something stands in front of the thing.
+- Polygon: A shape with many corners, for things that are not square.
+- Pre-labelling: A model marks first, and you repair it.
+- Precision: How many of your marks were right.
+- QA: A second person checks a part of the work.
+- Recall: How many of the right things you found.
+- Reference answer: The right answer that others are compared with.
+- Rubric *: A checklist with points, to score an answer.
+- Segmentation: Marking each pixel that belongs to a thing.
+- Self-contained: You can score the line without looking anything up.
+- Temporal IoU: How much two pieces of time overlap.
+- Throughput: How much you finish in an hour. It comes after quality.
+- Timestamp: The exact second of a moment.
+- Track: The same thing, followed through a clip.
+- Truncation: The thing is cut off by the edge of the picture.
+- Weight: How many points a line is worth.
+
+### For building
+- Agent: A model that uses tools and works in steps.
+- Contamination: The model already saw the task while it was trained.
+- Deliverable: The thing that a customer gets: a document, a sheet or slides.
+- Docker image: A saved box with everything that a program needs.
+- FAIL_TO_PASS *: Tests that were red and must be green after the fix.
+- Flaky test: Green today and red tomorrow, with the same code.
+- Gold answer: The full answer that an expert would sign.
+- Gold patch: The change that really solved the issue.
+- Harbor *: An open tool that runs tasks for agents and scores them.
+- Hidden test: A test that the model does not see.
+- Instruction file: What the agent is asked to do, in instruction.md.
+- Issue: The text that says what is wrong.
+- Leak *: The answer lies where the model can see it.
+- Nop run *: Nothing is done, and the score must be zero.
+- Open position: Something that was bought and not yet sold. It has no final result.
+- Oracle run *: The reference solution runs, and must get full points.
+- Overspecified test: It wants something that the task never said.
+- Partial credit: Some points for a part of the work.
+- PASS_TO_PASS *: Tests that were green and must stay green.
+- Provenance: Where a piece of data comes from.
+- Realised result: What a closed trade made or lost, after fees.
+- Regression: Something that worked is broken now.
+- Reproducible *: The same steps give the same result, on any computer.
+- Reward hacking *: Getting points without solving the task.
+- RL environment: A place where an agent acts and gets a reward.
+- Sandbox: A closed box, so that nothing outside can break.
+- SWE-bench *: A test for coding models, made from real issues on GitHub.
+- Terminal-Bench: A set of hard tasks in the command line.
+- Test harness: The program that runs the tests and counts the points.
+- Then and now: The reason at that time, kept apart from what you know today.
+- Timeout: The time after which a run is stopped.
+- Trajectory: Each step that an agent took, written down.
+- Verifier *: The part that looks at the result and writes the reward.
+- Work sample: A small piece of your own work that shows how you think.

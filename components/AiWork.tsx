@@ -7,8 +7,8 @@ import { jobSources, jobs } from "@/content/jobs";
 
 const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /** Paid roles that name this skill, and no others. Everything else is in the job pool. */
-export function AiWork({ slug, most = 99 }: { slug: string; most?: number }) {
-  const mine = jobs.filter((j) => j.skills?.includes(slug)).sort((a, b) => +!!b.india - +!!a.india || a.skills!.length - b.skills!.length);
+export function AiWork({ slug, titles, most = 99 }: { slug?: string; titles?: RegExp; most?: number }) {
+  const mine = jobs.filter((j) => (titles ? titles.test(j.title) : j.skills?.includes(slug!))).sort((a, b) => +!!b.india - +!!a.india || (a.skills?.length ?? 0) - (b.skills?.length ?? 0));
   if (!mine.length) return null;
   const seen = [...new Set(mine.map((j) => jobSources[j.platform].seen))].sort().at(-1)!;
   return (

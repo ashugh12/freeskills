@@ -1,5 +1,5 @@
 {
- "on": "2026-12-29",
+ "on": "2026-12-30",
  "skills": {
   "seo-audit": {
    "files": 11,
@@ -144,6 +144,18 @@
    "scripts": 0,
    "warnings": 0,
    "path": "skills/react-best-practices"
+  },
+  "build-harbor-task": {
+   "files": 23,
+   "scripts": 12,
+   "warnings": 0,
+   "path": "skills/build-harbor-task"
+  },
+  "rewardkit": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/rewardkit"
   },
   "differential-review": {
    "files": 7,

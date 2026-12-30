@@ -166,7 +166,7 @@ ${p.honest.map(([x, by, u]) => `- ${x}${u ? ` (${by}: ${u})` : ""}`).join("\n")}
 
 ${p.stages.map((s, i) => `### ${i + 1}. ${s.name}: ${s.line}\n\n${s.reads.map((r) => `- ${r.title}. ${r.what} ${r.points.join(" ")}\n  Do it: ${r.tryIt} ${r.mistake ? `Common mistake: ${r.mistake} ` : ""}\n  Sources: ${(r.links ?? []).map(([t, u]) => `${t} (${u})`).join("; ")}`).join("\n")}`).join("\n\n")}
 
-## First project: ${p.make.title}
+${p.practice ? `## Where to practise\n\n${p.practice.title}. ${p.practice.text} ${p.practice.url}\n\n${p.practice.skill ? `${p.practice.skill.text} \`${p.practice.skill.command}\`\n\n` : ""}` : ""}${p.videos ? `## Videos\n\n${p.videos.map((g) => g.list.map((v) => `- ${v.title}, ${v.by}, ${v.long}. ${v.why} ${v.url}`).join("\n")).join("\n")}\n\n` : ""}## First project: ${p.make.title}
 
 ${p.make.text}
 
