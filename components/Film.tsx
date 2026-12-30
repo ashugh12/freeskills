@@ -1,12 +1,13 @@
 "use client";
+import "@/app/styles/home.css";
 import { useLangNow, useSay } from "@/lib/say";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { createLetters, type Letters } from "@/lib/letters";
 import { CHAPTER, END, INTRO, LEAP } from "@/lib/film-times";
 import { play, rest as hush, setSound, wake } from "@/lib/sound";
 import type { Places, Stage } from "@/lib/stage";
-import { follow } from "@/lib/lang";
+import Link from "@/components/Go";
+import { Resume } from "@/components/Resume";
 import { pieces } from "@/lib/pieces";
 import { site } from "@/lib/site";
 
@@ -28,7 +29,6 @@ const show = (t: number) => { const now = PARTS.filter(([, at]) => t >= at).map(
 
 export function Film() {
   const say = useSay(), lang = useLangNow(), gap = lang === "ja" || lang === "zh" ? "" : " ";
-  const router = useRouter();
   const film = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
@@ -50,7 +50,7 @@ export function Film() {
       const o = el.getBoundingClientRect(), box = (q: string) => root.querySelector(q)!.getBoundingClientRect();
       const lines = [...root.querySelectorAll("h1 button > span")].map((n) => { const r = n.getBoundingClientRect(); return { a: r.left - o.left, b: r.right - o.left, floor: r.bottom - o.top - r.height * 0.17 }; });
       const b = box(".film .button"), key = box(".film-key"), beside = matchMedia("(min-width: 961px), (max-height: 500px) and (min-width: 561px)").matches;
-      const left = beside ? Math.max(400, Math.max(...lines.map((l) => l.b))) : 0, top = beside ? 64 : b.bottom - o.top + 4, bottom = key.top - o.top - 4;
+      const left = beside ? Math.max(400, Math.max(...lines.map((l) => l.b))) : 0, top = beside ? 64 : box(".film-ways").bottom - o.top + 4, bottom = key.top - o.top - 4;
       root.style.setProperty("--cut", `${beside ? left - 20 : top}px`); root.dataset.side = String(beside);
       const size = Math.min(48, (lines[1].floor - lines[0].floor) * 0.6), lead = box(".film .lead"), acts = box(".film-actions"), end = box(".film-control:last-child").right - o.left;
       const row = (from: number, to: number, floor: number) => ({ from, to, floor });
@@ -108,8 +108,11 @@ export function Film() {
           if (again) { c.t = LEAP - 0.1; type.settle(); } else type.hide();
         }
         show(c.t);
+        let seenNow = true;
+        const eye = new IntersectionObserver((l) => { seenNow = l.at(-1)!.isIntersecting; }); eye.observe(root); off.push(() => eye.disconnect());
         const frame = (ms: number) => {
           raf = requestAnimationFrame(frame);
+          if (!seenNow) { before = ms; return; } // scrolled away: the film waits
           const dt = Math.min(0.05, (ms - (before || ms)) / 1000); before = ms;
           if (seen < 45 && dt) { seen++; if (dt > 0.036) slow++; if (seen === 45 && slow > 22) s.lighten(); }
           // Nothing is moving after the end except the slow idle, so half the frames are enough.
@@ -145,14 +148,8 @@ export function Film() {
     setSoundOn(!sound); setSound(!sound); if (!sound) setTimeout(() => play("join"), 60);
     try { localStorage.setItem("freeskills-sound", sound ? "off" : "on"); } catch {}
   };
-  const enter = (e: MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || quiet() || !stage.current) return;
-    e.preventDefault();
-    // Nobody has to wait for the opening to end.
-    if (clock.current.t < INTRO) { router.push(follow(lang, "/learn/")); return; }
-    wake(); play("merge"); stage.current.dive();
-    setTimeout(() => router.push(follow(lang, "/learn/")), 620);
-  };
+  // A new link moves the words, so the cube measures its way again.
+  const again = useCallback(() => { dispatchEvent(new Event("resize")); }, []);
   const press = () => { wake(); stage.current?.jump(); };
 
   return (
@@ -174,7 +171,7 @@ export function Film() {
           {pieces(say(inside < 0 ? rest : chapters[inside].text)).filter((x) => x !== " ").map((w, i) => <span key={i} style={{ animationDelay: `${i * 28}ms` }}>{w}{gap}</span>)}
         </p>
         <div className="film-actions">
-          <a className="button" href={`${site.basePath}${follow(lang, "/learn/")}`} onClick={enter}>{say("Start free")}</a>
+          <Link className="button" href="/learn/">{say("Start learning")}</Link>
           <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? say("Pause the animation") : say("Play the animation")}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{mode === "pause" ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}</svg>
           </button>
@@ -182,6 +179,7 @@ export function Film() {
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" /><path className="wave" d={sound ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M16.5 9.5l5 5M21.5 9.5l-5 5"} /></svg>
           </button>
         </div>
+        <p className="film-ways"><Link href="/build/">{say("Build a project")}</Link><Link href="/jobs/internships/">{say("Find internships")}</Link><Resume onShow={again} /></p>
       </div>
       <button type="button" className="film-key" data-down={down} onPointerDown={() => { setDown(true); press(); }} onPointerUp={() => setDown(false)} onPointerLeave={() => setDown(false)}
         onClick={(e) => { if (!e.detail) press(); else e.currentTarget.blur(); }} onKeyDown={(e) => { if (e.code === "Space") e.preventDefault(); }}>

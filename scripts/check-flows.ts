@@ -1,0 +1,91 @@
+/** Does in a real browser what a visitor does: finds a first step, a job and a repository. Uses only the built site, never the network. */
+import { readFileSync } from "node:fs";
+import { chromium, type Page } from "playwright";
+import { serveOut } from "./serve-out";
+
+const bad: string[] = [];
+const must = (ok: unknown, what: string, saw?: unknown) => { if (!ok) bad.push(saw === undefined ? what : `${what}. Saw: ${JSON.stringify(saw)}`); };
+
+async function main() {
+  const { server, at } = await serveOut();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  const open = async (width: number, height: number, path: string, more: Parameters<typeof browser.newContext>[0] = {}) => {
+    const c = await browser.newContext({ viewport: { width, height }, locale: "en-GB", reducedMotion: "reduce", ...more }); await c.route((u) => u.origin !== at, (r) => r.abort());
+    const p = await c.newPage(); p.on("pageerror", (e) => bad.push(`${path}: script error, ${e.message.slice(0, 160)}`)); await p.goto(at + path, { waitUntil: "load" }); await p.waitForTimeout(400); return p;
+  };
+  /** Compared with the real screen. A phone browser widens its own window when something hangs over the edge, so its width proves nothing. */
+  const wide = (p: Page, w: number) => p.evaluate((x) => document.documentElement.scrollWidth - x, w);
+  const inView = (p: Page, sel: string, h: number) => p.locator(sel).first().boundingBox().then((b) => !!b && b.y >= 0 && b.y + Math.min(b.height, 60) <= h);
+
+  // 1. Home: three ways in, on the first screen, also without scripts.
+  for (const [w, h] of [[320, 568], [390, 844]] as const) for (const js of [true, false]) {
+    const p = await open(w, h, "/", { javaScriptEnabled: js });
+    for (const href of ["/learn/", "/build/", "/jobs/internships/"]) must(await inView(p, `main a[href$="${href}"]`, h), `Home ${w}x${h}${js ? "" : ", no scripts"}: ${href} is not on the first screen`);
+    if (js) must((await wide(p, w)) <= 1, `Home ${w}: too wide`);
+    await p.context().close();
+  }
+
+  {
+    // On its side, the key of the film must not cover a link.
+    const p = await open(667, 375, "/", { reducedMotion: "no-preference" }); await p.waitForTimeout(500);
+    const key = await p.locator(".film-key").boundingBox(); for (const l of await p.locator("main .film-ways a, main .film-actions a").all()) { const b = await l.boundingBox(); must(b && key && (b.x + b.width <= key.x || key.x + key.width <= b.x || b.y + b.height <= key.y || key.y + key.height <= b.y), "Home on its side: the key covers a link"); must(b && b.y + b.height <= 375, "Home on its side: a link is below the screen", b); }
+    await p.context().close();
+  }
+
+  // 2. Every step of a path fits a narrow screen.
+  for (const path of ["/tech/frontend/", "/tech/backend/", "/fields/humanities/psychology/", "/fields/humanities/sociology/", "/de/tech/frontend/"]) {
+    const p = await open(320, 568, path), steps = await p.locator(".step-pick option").count(); must(steps >= 6, `${path}: no list of steps`);
+    for (let i = 0; i < steps; i++) { await p.locator(".step-pick select").selectOption(String(i)); await p.waitForTimeout(60); const over = await wide(p, 320); must(over <= 1, `${path}: step ${i + 1} is ${over} pixels too wide`); }
+    await p.context().close();
+  }
+
+  // 3. The reported case: tech, no code, a project, one hour a week.
+  {
+    const p = await open(390, 844, "/learn/"); await p.getByRole("button", { name: "Ask me" }).click();
+    for (const answer of ["Build a project", "Tech and science", "No", "An hour a week"]) await p.locator(".ask-options button", { has: p.locator(`strong:text-is("${answer}")`) }).click();
+    const go = p.locator(".plan-go a"); await go.waitFor(); must((await go.getAttribute("href"))?.endsWith("/build/first-ai-helper/"), "The plan does not start with the first AI helper", await go.getAttribute("href"));
+    must(await inView(p, ".plan-go a", 844), "The first button of the plan is not on the first screen");
+    await p.reload(); await go.waitFor(); must(await go.isVisible(), "The plan is gone after a refresh");
+    await p.getByRole("button", { name: "Change answers" }).click(); await p.locator(".ask-options").waitFor(); await p.goBack(); await go.waitFor();
+    await go.click(); await p.waitForURL("**/build/first-ai-helper/"); must((await p.locator("h1").innerText()).includes("AI helper"), "The project page has another title");
+    await p.getByRole("button", { name: /Mark step as done/ }).first().click(); await p.goto(`${at}/`); await p.getByRole("link", { name: "Continue where you left off" }).waitFor({ timeout: 5000 }).catch(() => bad.push("Home does not offer to continue"));
+    await p.context().close();
+    const c = await open(390, 844, "/learn/#q1"); await c.locator(".ask-options button", { hasText: "Find my first customer" }).click(); await c.locator(".ask-options button", { hasText: "Three hours" }).click(); must((await c.locator(".plan-go a").getAttribute("href"))?.endsWith("/build/first-customer/"), "A first customer does not lead to its own path"); await c.context().close();
+  }
+
+  // 4. Jobs: the first one on the first screen, and a list that lives in the address.
+  const data = JSON.parse(readFileSync("content/open-jobs.json", "utf8")).jobs.length > 0, page = data ? "/jobs/internships/" : "/jobs/";
+  {
+    const p = await open(360, 800, page), shown = () => p.locator(".pool-count b").innerText().then(Number), url = () => new URL(p.url()).search;
+    must(await inView(p, ".jobs16 li", 800), `${page}: no job on the first screen of a phone`); const all = await shown(); must(all > 20, `${page}: too few jobs`, all);
+    if (data) {
+      await p.locator("#job-word").fill("bangalore"); await p.waitForTimeout(900); const city = await shown(); must(city > 0 && city < all, "The search for Bengaluru does nothing", city); must(url() === "?q=bangalore", "The search is not in the address", url());
+      must((await p.locator(".jobs16 .job-needs").first().innerText()).match(/bengaluru|bangalore/i), "The first result is not in Bengaluru");
+    }
+    await p.locator(".job-filters summary").click(); await p.getByLabel("Field").selectOption("tech"); await p.waitForTimeout(500); must(url().includes("field=tech"), "A filter is not in the address", url()); const some = await shown(), link = p.url();
+    await p.goBack(); await p.waitForTimeout(400); must(!url().includes("field"), "Back does not undo a filter", url()); await p.goForward(); await p.waitForTimeout(400); must((await shown()) === some, "Forward does not bring the filter back", await shown());
+    await p.reload(); await p.waitForTimeout(900); must((await shown()) === some, "A refresh loses the filter", await shown());
+    const q = await open(390, 844, link.slice(at.length)); await q.waitForTimeout(900); must(Number(await q.locator(".pool-count b").innerText()) === some, "A copied link shows another list");
+    await q.locator("#job-word").fill("zzzz nothing"); await q.waitForTimeout(400); must(await q.locator(".job-none").isVisible(), "An impossible search shows no way out"); await q.locator(".job-none button").click(); await q.waitForTimeout(400); must(Number(await q.locator(".pool-count b").innerText()) === all && !new URL(q.url()).search, "Clear everything does not clear"); await q.context().close();
+    await p.goto(`${at}${page}?field=nonsense&skill=x&where=mars&note=private`); await p.waitForTimeout(500); must((await shown()) === all, "An unknown filter hides jobs", await shown());
+    must((await p.evaluate(() => getComputedStyle(document.querySelector(".site-footer")!).position)) !== "sticky", "The footer of the job page floats again"); await p.context().close();
+    // The big list does not load: the first jobs stay useful.
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } }); await c.route((u) => u.origin !== at || u.pathname.includes("/openings/"), (r) => r.abort()); const f = await c.newPage(); await f.goto(at + page); await f.locator("#job-word").fill("a"); await f.waitForTimeout(700); must(await f.locator(".job-trouble").isVisible(), "A failed list says nothing"); must((await f.locator(".jobs16 li").count()) > 0, "A failed list hides the first jobs"); await c.close();
+  }
+
+  // 5. Find a repo: results beside the search on a phone, one small file for a new topic, and a link to share.
+  {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), got: string[] = []; await c.route((u) => u.origin !== at, (r) => r.abort()); p.on("request", (r) => got.push(new URL(r.url()).pathname));
+    await p.goto(`${at}/github/`); must(await inView(p, ".magic-list li", 844), "Find a repo: no result on the first screen of a phone");
+    await p.locator("#magic-word").fill("agents"); const t = Date.now(); await p.locator(".magic button.button").click(); await p.waitForURL("**/github/agents/", { timeout: 4000 }).catch(() => bad.push("Find a repo: Agents has no address of its own")); must((await p.locator(".magic-list li").count()) >= 5 && Date.now() - t < 2500, "Find a repo: Agents waits for the telephone", Date.now() - t);
+    must(got.includes("/dial/agents.json") && !got.includes("/dial.json"), "Find a repo loads the whole book"); await c.close();
+    // A live search that GitHub stops in the middle keeps what it found.
+    const hit = (n: number) => ({ full_name: `someone/origami-${n}`, description: "Fold origami with code", topics: ["origami"], license: null, stargazers_count: 900 - n }); let trees = 0;
+    const d = await browser.newContext({ viewport: { width: 390, height: 844 } }); await d.route((u) => u.origin !== at, async (r) => { const u = new URL(r.request().url()); if (u.pathname === "/search/repositories") return r.fulfill({ json: { items: [1, 2, 3, 4, 5, 6].map(hit) } }); if (u.pathname.includes("/git/trees/")) { trees++; return trees > 3 ? r.fulfill({ status: 403, json: {} }) : r.fulfill({ json: { tree: [{ path: "README.md", type: "blob" }, { path: "examples/a.py", type: "blob" }] } }); } if (u.host.startsWith("raw.")) return r.fulfill({ body: "# Origami\norigami origami" }); return r.abort(); });
+    const l = await d.newPage(); await l.goto(`${at}/github/?q=origami`); await l.locator(".magic-part").waitFor({ timeout: 6000 }).catch(() => bad.push("Find a repo: a half-finished search does not say so")); must((await l.locator(".magic-list li").count()) === 6, "Find a repo: a limit throws away results", await l.locator(".magic-list li").count()); await d.close();
+  }
+  await browser.close(); server.close();
+  if (bad.length) { console.error([...new Set(bad)].join("\n")); process.exit(1); }
+  console.log(`Home, Learn, Jobs and Find a repo do what a visitor expects${data ? "" : ". The openings were empty, so the city search was not tested"}`);
+}
+main().catch((e) => { console.error(e); process.exit(1); });

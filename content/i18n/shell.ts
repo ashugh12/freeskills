@@ -3,6 +3,11 @@ import type { Lang } from "@/lib/lang";
 /** The words around every page, so that no page has to carry a whole dictionary for them. */
 export const shell: Partial<Record<Lang, Record<string, string>>> = {
   hi: {
+    "Build": "बनाएँ",
+    "More": "और",
+    "Main": "मुख्य",
+    "Skills for your AI": "आपके AI के लिए skills",
+    "Find a repo": "Repo खोजें",
     "Skill library": "Skill library",
     "All skills": "सारी skills",
     "What is wrong on this page?": "इस page पर क्या गड़बड़ है?",
@@ -20,6 +25,11 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
   Back: "पीछे", Next: "आगे", Forward: "आगे", "Back and forward": "पीछे और आगे", "Choose one first": "पहले एक चुनें", "Open on YouTube": "YouTube पर खोलें", "(opens in a new tab)": "(नए tab में खुलेगा)", Close: "बंद करें", "What do you want to remember?": "आप क्या याद रखना चाहते हैं?", "One idea, in your own words": "एक बात, अपने शब्दों में", "Your note stays in this browser. The video comes from YouTube.": "आपका note इसी browser में रहता है। Video YouTube से आता है।",
 },
   ja: {
+    "Build": "作る",
+    "More": "その他",
+    "Main": "メイン",
+    "Skills for your AI": "AIに渡すスキル",
+    "Find a repo": "リポジトリを探す",
     "Skill library": "スキルライブラリ",
     "All skills": "すべてのスキル",
     "What is wrong on this page?": "このページのどこに問題がありますか？",
@@ -56,6 +66,11 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "メモはこのブラウザに残ります。動画はYouTubeのものです。",
   },
   de: {
+    "Build": "Bauen",
+    "More": "Mehr",
+    "Main": "Hauptmenü",
+    "Skills for your AI": "Skills für deine KI",
+    "Find a repo": "Repo finden",
     "Skill library": "Skill-Bibliothek",
     "All skills": "Alle Skills",
     "What is wrong on this page?": "Was stimmt auf dieser Seite nicht?",
@@ -92,6 +107,11 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "Deine Notiz bleibt in diesem Browser. Das Video kommt von YouTube.",
   },
   fr: {
+    "Build": "Créer",
+    "More": "Plus",
+    "Main": "Principal",
+    "Skills for your AI": "Skills pour ton IA",
+    "Find a repo": "Trouver un repo",
     "Skill library": "Bibliothèque de skills",
     "All skills": "Toutes les compétences",
     "What is wrong on this page?": "Qu'est-ce qui ne va pas sur cette page ?",
@@ -128,6 +148,11 @@ export const shell: Partial<Record<Lang, Record<string, string>>> = {
     "Your note stays in this browser. The video comes from YouTube.": "Ta note reste dans ce navigateur. La vidéo vient de YouTube.",
   },
   zh: {
+    "Build": "动手做",
+    "More": "更多",
+    "Main": "主菜单",
+    "Skills for your AI": "给 AI 的技能",
+    "Find a repo": "找代码库",
     "Skill library": "技能库",
     "All skills": "所有技能",
     "What is wrong on this page?": "这个页面有什么问题？",

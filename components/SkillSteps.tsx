@@ -7,7 +7,7 @@ import { Burst } from "@/components/Burst";
 import { Qube } from "@/components/Qube";
 import { Row } from "@/components/Row";
 import { LearnCard } from "@/components/LearnCard";
-import type { Card } from "@/content/cards";
+import type { Card } from "@/content/plan";
 import { countEvent } from "@/lib/count";
 import { toggleDone, useDone } from "@/lib/progress";
 import { enter } from "@/lib/turn";
@@ -52,11 +52,16 @@ export function SkillSteps({ stages }: { stages: Stage[] }) {
     setTimeout(() => { setHop(false); if (next) go(at + 1); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620);
   };
   return (
-    <div className="steps" ref={top}>
+    <div className="steps" id="steps" ref={top}>
       <nav aria-label={say("Steps")}><ol className="walk">{stages.map((x, i) => {
         const been = done.includes(x.id), kind = i === at ? "now" : been ? "been" : i === at + 1 || i === at - 1 ? "next" : "far";
         return <li key={x.id} data-kind={kind}><button type="button" aria-current={i === at ? "step" : undefined} aria-label={`${x.title}${been ? say(", done") : ""}`} title={x.title} onClick={() => go(i)}>{kind !== "far" && <Sign id={x.key} />}{(kind === "now" || kind === "next") && <span>{x.title}</span>}{been && kind !== "now" && <svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11" /></svg>}</button></li>;
-      })}</ol></nav>
+      })}</ol>
+        <div className="step-pick">
+          <button type="button" disabled={!at} aria-label={say("Previous step")} onClick={() => go(at - 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5l-7 7 7 7" /></svg></button>
+          <label><span className="sr-only">{say("Steps")}</span><select value={at} onChange={(e) => go(Number(e.target.value))}>{stages.map((x, i) => <option key={x.id} value={i}>{`${i + 1}/${stages.length}  ${x.title}${done.includes(x.id) ? " \u2713" : ""}`}</option>)}</select></label>
+          <button type="button" disabled={!next} aria-label={say("Next step")} onClick={() => go(at + 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5l7 7-7 7" /></svg></button>
+        </div></nav>
       <div className="step-panel" ref={panel}>
         <p className="step-say" aria-hidden="true"><Qube size={64} mood={hop || is || all ? "happy" : "calm"} /><em key={s.key}>{say(s.line ?? says[s.key])}</em></p>
         {stages.map((x, i) => <section key={x.id} hidden={i !== at} aria-labelledby={`ask-${x.key}`}><h2 id={`ask-${x.key}`} data-ask tabIndex={-1}>{x.ask}</h2>{x.body}</section>)}

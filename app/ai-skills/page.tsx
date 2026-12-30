@@ -26,19 +26,16 @@ const items: Item[] = [
 export default function AiSkills() {
   return (
     <div className="choose aik wrap">
-      <Trail to={[["Skill library", "/ai-skills/"]]} />
+      <Trail to={[["Skills for your AI", "/ai-skills/"]]} />
       <SkillSwitch on="ai" />
-      <h1>Skill library</h1>
-      <p className="lead">Free skills for your AI app. <a href="#use">How do I use one?</a></p>
-      <Library items={items} />
-      <section className="lib-use" id="use">
-        <h2>How to use a skill</h2>
-        <ul>
-          <li><h3>In the Claude app</h3><ol><li>Press Download on a skill.</li><li>In Settings, Capabilities, turn on Create and edit files.</li><li>Open Plugins, press Add, then Upload plugin, and choose the file.</li></ol><p>Some people still see Customize there. Choose Skills in it, then the plus button.</p></li>
-          <li><h3>In Claude Code, Codex or Cursor</h3><ol><li>Press Copy install line.</li><li>Open a terminal in your project folder.</li><li>Paste the line, press Enter and choose your app.</li></ol><p>You need <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> 22.20 or newer.</p></li>
-          <li><h3>In any other chat</h3><ol><li>Open the page of a skill.</li><li>Press Copy this skill.</li><li>Paste it as your first message.</li></ol><p>For lessons and new jobs inside the chat, <Link href="/connect/">connect FreeSkills</Link>.</p></li>
-        </ul>
-      </section>
+      <h1>Skills for your AI</h1>
+      <p className="lead">Give one to your AI app, and it teaches you or does a job well. Free.</p>
+      <Library items={items} how={{
+        claude: <><ol><li>Press Download on a skill.</li><li>In Settings, Capabilities, turn on Create and edit files.</li><li>Open Plugins, press Add, then Upload plugin, and choose the file.</li></ol><p>Some people still see Customize there. Choose Skills in it, then the plus button. The skills made by other people have no download. They need Claude Code, Codex or Cursor.</p></>,
+        code: <><ol><li>Press Copy install line.</li><li>Open a terminal in your project folder.</li><li>Paste the line, press Enter and choose your app.</li></ol><p>You need <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> 22.20 or newer.</p></>,
+        chat: <><ol><li>Open the page of a skill.</li><li>Press Copy this skill.</li><li>Paste it as your first message.</li></ol><p>It works in every chat. Nothing is installed.</p></>,
+      }} />
+      <p className="lib-connect">For lessons and new jobs inside the chat, <Link href="/connect/">connect FreeSkills</Link>. That is for people who like to set things up.</p>
       <section className="about-more">
         <h2>Good to know</h2>
         <details name="aik"><summary>What is a skill?</summary><p>A folder with a text file that tells an AI how to do one job well. Claude Code, Codex, Cursor, Gemini CLI and many other apps can read it. You need no new account.</p></details>

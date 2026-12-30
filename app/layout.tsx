@@ -6,7 +6,7 @@ import "./globals.css";
 import { Count } from "@/components/Count";
 import { Keep } from "@/components/Keep";
 import { Grid } from "@/components/Grid";
-import { AskLang, Foot, Menu, Skip } from "@/components/Shell";
+import { Foot, Menu, Skip } from "@/components/Shell";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
 import { Mark } from "@/components/Mark";
@@ -31,14 +31,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Skip />
         <header className="site-header">
           <div className="wrap">
-            <Link className="brand" href="/"><Mark />FreeSkills</Link>
+            <Link className="brand" href="/"><Mark /><span>FreeSkills</span></Link>
             <Menu />
           </div>
         </header>
         <main id="main">{children}</main>
         <TurnButtons />
         <SideVideo />
-        <AskLang />
         <Foot />
       </body>
     </html>

@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { T } from "@/lib/say";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
@@ -7,17 +8,18 @@ import { areas, stageId, stages, type Skill, type Src } from "@/content/skills";
 import { notes, type Note } from "@/content/foundation-notes";
 import { tile } from "@/lib/branch-tiles";
 import { AiWork } from "@/components/AiWork";
-import { BackendHero, backendBody, OtherLang } from "@/components/BackendPage";
-import { bodyOf, DeepHero } from "@/components/DeepPage";
+import { BackendPlay, backendBody, OtherLang } from "@/components/BackendPage";
+import { bodyOf, DeepPlay } from "@/components/DeepPage";
 import { Icon as Picture } from "@/components/Icon";
 import { deeps } from "@/content/deep";
-import { deepBody, FrontendHero } from "@/components/FrontendPage";
+import { deepBody, FrontendPlay } from "@/components/FrontendPage";
 import { TakeSkill } from "@/components/TakeSkill";
 import { Words } from "@/components/Words";
 import { site } from "@/lib/site";
 import type { Lang } from "@/lib/lang";
 import { translate } from "@/lib/translate";
 import { wordsOf } from "@/lib/words";
+import { PathTop } from "@/components/PathTop";
 import { Reader } from "@/components/Reader";
 
 const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
@@ -25,6 +27,9 @@ const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; ta
   const rows = list.map((r, i) => <li key={r.url + r.title}><h3><Out url={r.url}>{r.title}</Out></h3><p>{r.line}</p>{take && <div className="take"><p className="take-days"><b>{take[i].days}</b> <T>{take[i].days === 1 ? "day" : "days"}</T></p><div><p><b><T>You must take</T></b></p><ul>{take[i].must.map((m) => <li key={m}>{m}</li>)}</ul>{take[i].skip && <p className="take-skip"><b><T>Leave for later.</T></b> {take[i].skip}</p>}</div></div>}{r.note && <p className="src-note">{r.note}</p>}<p className="src-by">{r.by}</p></li>);
   return numbered ? <ol className="srcs numbered">{rows}</ol> : <ul className="srcs">{rows}</ul>;
 };
+
+/** The first step of these builds on Python. The others begin at zero. */
+const python = new Set(["harness-engineer", "eval-engineer", "rl-engineer", "ai-inference", "ai-infra"]);
 
 export function SkillPage({ k: given, lang = "en" }: { k: Skill; lang?: Lang }) {
   const k = translate(lang, given);
@@ -67,17 +72,11 @@ export function SkillPage({ k: given, lang = "en" }: { k: Skill; lang?: Lang }) 
   if (deep) Object.assign(body, (more ? (x: { compete: React.ReactNode; certificates: React.ReactNode }) => bodyOf({ slug: k.slug, d: more, ...x }) : back ? backendBody : (x: { compete: React.ReactNode; certificates: React.ReactNode }) => deepBody({ k, lang, ...x }))({ compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => translate(lang, cards).find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
   return (
     <div className="skill wrap">
-      {deep ? <>{more ? <DeepHero slug={k.slug} name={k.name} d={more} area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : back ? <BackendHero area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} /> : <FrontendHero lang={lang} area={<p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>} />}<Reader skill={k.slug} /></> : <header>
-        <Picture slug={k.slug} big />
-        <div>
-          <p><Link href={`/tech/#${area.id}`}>{area.name}</Link></p>
-          <h1>{k.name}</h1>
-          <p className="lead">{k.line}</p>
-          <p className="day"><b><T>A normal day.</T></b> {k.day}</p>
-        </div>
-      </header>}
-      <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
+      <PathTop crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
+        make={k.build.title} time={translate(lang, "About {n} days for the basics, at two hours a day. Then one project.").replace("{n}", String(days))} need={translate(lang, python.has(k.slug) ? "A laptop and basic Python" : "A laptop. No experience")} start={{ href: "#steps", ids: stages.map(([key]) => stageId(k.slug, key)) }} />
       <SkillSteps stages={stages.map(([key, title]) => ({ key, title: translate(lang, title), id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
+      {deep && <section className="after-steps" aria-labelledby="play"><h2 id="play"><T>Play with it</T></h2>{more ? <DeepPlay d={more} /> : back ? <BackendPlay /> : <FrontendPlay lang={lang} />}<Reader skill={k.slug} /></section>}
+      <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
     </div>
   );
 }

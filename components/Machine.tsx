@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { Mini } from "@/components/Mini";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/FrontendParts";

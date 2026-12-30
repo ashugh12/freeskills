@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { useState } from "react";
 import { CopyBox } from "@/components/CopyBox";
 import { openRead } from "@/components/Reader";

@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mini } from "@/components/Mini";
 import { openRead } from "@/components/Reader";

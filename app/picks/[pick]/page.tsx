@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import type { Metadata } from "next";
 import { CommandLine } from "@/components/AiSkillCard";
 import { AiWork } from "@/components/AiWork";
@@ -9,7 +10,8 @@ import { Icon as Picture } from "@/components/Icon";
 import { formatDate } from "@/components/Lesson";
 import { Openings } from "@/components/Openings";
 import { PickMap } from "@/components/PickMap";
-import { Qube } from "@/components/Qube";
+import { PathTop } from "@/components/PathTop";
+import { readId } from "@/lib/read-id";
 import { QuickPick } from "@/components/Quick";
 import { Reader } from "@/components/Reader";
 import { TakeSkill } from "@/components/TakeSkill";
@@ -34,13 +36,11 @@ export default async function PickPage({ params }: Props) {
   return (
     <div className="hotmap wrap">
       <Trail to={[["Learn", "/learn/"], [p.name, `/picks/${p.id}/`]]} />
-      <header className="hotmap-top">
-        <div><p><Link href="/learn/">Learn</Link></p><p className="hotmap-kind">{p.kind === "hot" ? "Hot pick" : "Underdog skill"}</p><h1>{p.name}</h1><p className="lead">{p.lead}</p><p className="fine">Picked and checked {formatDate(p.picked)}. About {p.days} days at two hours a day, our estimate.</p></div>
-        <Qube size={170} mood="happy" />
-      </header>
+      <PathTop crumbs={[["Learn", "/learn/"]]} icon={<Picture slug={p.id} />} title={p.name} lead={p.lead} make={p.make.title} time={`About ${p.days} days at two hours a day, our estimate`} need={p.id === "forward-deployed-engineer" ? "Basic code, and the wish to talk to people" : "A laptop. No experience"} start={{ href: "#way", ids: p.stages.flatMap((x) => x.reads.map((r) => readId(r.slug))) }} />
+      <section className="hotmap-way" aria-labelledby="way"><h2 id="way">The map</h2><PickMap id={p.id} last={p.make.title} stages={p.stages.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /></section>
       <div className="hotmap-facts">
-        <section aria-labelledby="why"><h2 id="why">Why now</h2><ul>{p.why.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>
-        <section aria-labelledby="honest"><h2 id="honest">The honest part</h2><ul>{p.honest.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>
+        <section aria-labelledby="why"><h2 id="why">{p.kind === "hot" ? "Why it is a hot pick" : "Why it is an underdog skill"}</h2><ul>{p.why.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>
+        <section aria-labelledby="honest"><h2 id="honest">The honest part</h2><ul>{p.honest.map((f) => <Fact key={f[0]} f={f} />)}</ul><p className="fine">Picked and checked {formatDate(p.picked)}.</p></section>
       </div>
       {p.practice && <section className="hotmap-do" aria-labelledby="do">
         <h2 id="do">{p.practice.title}</h2><p>{p.practice.text}</p>
@@ -48,7 +48,6 @@ export default async function PickPage({ params }: Props) {
         {p.practice.skill && <><p className="hotmap-skill">{p.practice.skill.text}</p><CommandLine text={p.practice.skill.command} id={`${p.id}-skill`} /></>}
         <p className="hotmap-links"><a className="button" href={p.practice.url} target="_blank" rel="noopener noreferrer">Open the practice repo<span className="sr-only"> (opens in a new tab)</span></a> <Link className="button quiet" href={p.practice.more[1]}>{p.practice.more[0]}</Link></p>
       </section>}
-      <section className="hotmap-way" aria-labelledby="way"><h2 id="way">The map</h2><PickMap id={p.id} last={p.make.title} stages={p.stages.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /></section>
       {p.videos && <section className="hotmap-watch" aria-labelledby="watch"><h2 id="watch">Watch and learn</h2><p>Free public lessons, most of them from the people who make these tools. They play here, next to the page.</p><Videos videos={p.videos} /></section>}
       <section className="hotmap-make" id="make" aria-labelledby="make-title"><h2 id="make-title">{p.make.title}</h2><p className="lead">{p.make.text}</p><ol>{p.make.steps.map((x) => <li key={x}>{x}</li>)}</ol><p><b>Show this:</b> {p.make.show}</p></section>
       <section className="hotmap-more" aria-label="Keywords and work">

@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import Link from "@/components/Go";
 import { formatDate } from "@/components/Lesson";
 import { OpeningCard } from "@/components/OpeningCard";

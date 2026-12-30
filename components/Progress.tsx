@@ -86,14 +86,6 @@ export function Finish({ id, siblings, next, kind = "build" }: { id: string; kin
   );
 }
 
-export function RoleButton({ steps }: { steps: { id: string; href: string; title: string }[] }) {
-  const done = useDone();
-  const next = steps.find((s) => !done.includes(s.id));
-  const started = steps.some((s) => done.includes(s.id));
-  if (!next) return <a className="button" href="#project">Start the project</a>;
-  return started ? <Link className="button" href={next.href}>Continue: {next.title}</Link> : <a className="button" href="#first">Learn the 12 keywords</a>;
-}
-
 export function ProjectDone({ id }: { id: string }) {
   const isDone = useDone().includes(id);
   return <button type="button" className="button quiet" aria-pressed={isDone} onClick={() => toggleDone(id)}>{isDone ? "Project finished. Undo" : "I finished this project"}</button>;

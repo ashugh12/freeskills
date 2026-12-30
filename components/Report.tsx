@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { countEvent } from "@/lib/count";
 import { site } from "@/lib/site";
 
@@ -8,6 +8,8 @@ const kinds: [id: string, label: string][] = [["link", "A link does not work"], 
 /** One tap, no account. The counter only gets the kind of problem and the page. */
 export function Report({ say }: { say: (s: string) => string }) {
   const box = useRef<HTMLDialogElement>(null), path = usePathname(), [sent, setSent] = useState(false);
+  // The menu at the top opens the same box.
+  useEffect(() => { const open = () => { setSent(false); box.current?.showModal(); }; addEventListener("report-problem", open); return () => removeEventListener("report-problem", open); }, []);
   return (
     <>
       <button type="button" onClick={() => { setSent(false); box.current?.showModal(); }}>{say("Report a problem")}</button>

@@ -8,6 +8,9 @@ import { Mission } from "@/components/Mission";
 import { People } from "@/components/People";
 import { Accounts } from "@/components/Accounts";
 import { JobCard } from "@/components/JobCard";
+import { CopyBox } from "@/components/CopyBox";
+import { PathTop } from "@/components/PathTop";
+import { firsts } from "@/content/first-exercise";
 import { QuestMap } from "@/components/QuestMap";
 import { fields } from "@/content/fields";
 import { jobs } from "@/content/jobs";
@@ -34,11 +37,13 @@ export default async function FieldPage({ params }: Props) {
   const preview = platforms.flatMap((p) => mine.filter((j) => j.platform === p.id).slice(0, f.id === "humanities" ? 2 : 1));
   return (
     <div className="field-page wrap" style={{ "--accent": f.color } as CSSProperties}>
-      <header>
-        <FieldIcon id={f.id} />
-        <h1>{f.name}</h1>
-        <p className="lead">{f.line}</p>
-      </header>
+      <PathTop crumbs={[["Learn", "/learn/"], ["Your field", "/explore/field/"]]} icon={<FieldIcon id={f.id} />} title={f.name} lead={f.line} make={f.id === "humanities" ? "One small piece of work in your subject" : "A small, expert-level test set from your own field"} time={`First exercise ${firsts[f.id].time}. The map has ${fieldSteps(f).length} steps, about an hour each`} need="Any free AI chat, and what you already know" start={{ href: "#exercise", ids: [] }} />
+      <section id="exercise" aria-labelledby="exercise-title" className="first-exercise">
+        <h2 id="exercise-title">{firsts[f.id].title}</h2><p>{firsts[f.id].why}</p>
+        <CopyBox label={`Paste this into any AI chat, ${firsts[f.id].time}`} text={firsts[f.id].copy} />
+        <div className="build-example"><p>A good answer looks like this</p><p>{firsts[f.id].got}</p></div>
+        <p><b>Now check it.</b> {firsts[f.id].notice}</p>
+      </section>
 
       {f.id === "humanities" && <People />}
 

@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/skill.css";
 import { useSay } from "@/lib/say";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Qube } from "@/components/Qube";
@@ -21,6 +22,9 @@ export function Playground({ cards, children }: { cards: (Card & Tone)[]; childr
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let gone = false;
     const begin = async () => {
+      // The cards lie below the lesson now, so the physics loads when they come near.
+      await new Promise<void>((ok) => { const eye = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) { eye.disconnect(); ok(); } }, { rootMargin: "300px" }); eye.observe(root); });
+      if (gone) return;
       const M = (await import("matter-js")).default;
       if (gone) return;
       const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = M;

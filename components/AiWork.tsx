@@ -1,3 +1,4 @@
+import "@/app/styles/skill.css";
 import { T } from "@/lib/say";
 import Link from "@/components/Go";
 import { LogoNote } from "@/components/CompanyLogo";

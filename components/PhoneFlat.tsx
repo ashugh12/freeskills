@@ -1,4 +1,5 @@
 "use client";
+import "@/app/styles/magic.css";
 import { type CSSProperties, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
 import { type Dialler, digits, NUMBERS } from "@/lib/dial-number";

@@ -1,11 +1,11 @@
 "use client";
 import { useSay, type Say } from "@/lib/say";
-import { useEffect, useRef, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { Burst } from "@/components/Burst";
 import { Toy, toyOf } from "@/components/Toy";
 import { Row } from "@/components/Row";
 import { Today } from "@/components/SkillSteps";
-import type { Card, Kind } from "@/content/cards";
+import type { Card, Kind } from "@/content/plan";
 import { toggleDone, useDone } from "@/lib/progress";
 
 /** Four parts, each with its own word and its own ink. Above the words, each card has something to play with. */
@@ -43,9 +43,9 @@ const lean = (e: PointerEvent<HTMLElement>) => {
 };
 const rest = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.removeProperty("--p"); e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); };
 
-export function PlanBoard({ cards, daily, between, onDone, ref }: { between?: ReactNode; cards: Card[]; daily: { slug: string; tasks: readonly string[] }; onDone: () => void; ref: Ref<HTMLDivElement> }) {
+export function PlanBoard({ cards, first, needs, weeks, hours, daily, between, onDone }: { between?: ReactNode; cards: Card[]; first?: Card; /** Hours a week the first card was planned for, when that is more than this person has. */ needs?: number; weeks?: number; hours?: number; daily: { slug: string; tasks: readonly string[] }; onDone: () => void }) {
   const say = useSay();
-  const first = cards.find((c) => c.kind === "map"), others = parts.flatMap((p) => cards.filter((c) => c !== first && p.kinds.includes(c.kind)).map((c) => ({ c, p })));
+  const others = parts.flatMap((p) => cards.filter((c) => c !== first && p.kinds.includes(c.kind)).map((c) => ({ c, p })));
   const finished = useDone(), list = useRef<HTMLDivElement>(null);
   // Without a mouse, each toy plays once when its card comes into view.
   useEffect(() => {
@@ -56,13 +56,17 @@ export function PlanBoard({ cards, daily, between, onDone, ref }: { between?: Re
   }, [cards]);
   const second = (i: number) => others.slice(0, i).some((x) => x.c.kind === others[i].c.kind && toyOf(x.c) === toyOf(others[i].c));
   return (
-    <div className="plan" ref={ref}>
+    <div className="plan">
+      {!first && <p className="plan-none">{say("Nothing here fits these answers yet. Change one of them, or browse everything.")}</p>}
       {first && <article className="plan-first" data-card={first.id} data-part="learn" data-done={finished.includes(planId(first.id))} onPointerMove={lean} onPointerLeave={rest}>
-        <div><p className="plan-kind">{say("Start here")}</p><h2><Go card={first} /></h2><p>{first.line}</p><Tick card={first} onDone={onDone} /></div>
+        <div><p className="plan-kind">{say("Start here")}</p><h2><Go card={first} /></h2><p>{first.line}</p>
+          <p className="plan-why">{needs ? say(hours === 1 ? "The closest match. It is planned for about {n} hours a week, so with one hour take one step at a time." : "The closest match. It is planned for about {n} hours a week, so take it more slowly.", { n: needs }) : say("It fits your goal.")}{weeks && !needs ? ` ${weeks === 1 ? say("You can finish it in a week.") : say("At {n} hours a week it takes about {w} weeks.", { n: hours!, w: weeks }).replace("1 hours", "1 hour")}` : ""}</p>
+          <p className="plan-go"><a className="button" href={first.href.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${first.href}` : first.href} aria-label={`${say(finished.includes(planId(first.id)) ? "Open it again" : "Start")}: ${first.title}`}>{say(finished.includes(planId(first.id)) ? "Open it again" : "Start")}</a><Tick card={first} onDone={onDone} /></p></div>
         <Toy id={toyOf(first)} />
       </article>}
       <Today slug={daily.slug} tasks={daily.tasks} toy={<Toy id="timer" />} />
       {between}
+      {others.length > 0 && <h2 className="plan-also">{say("Then, if you want more")}</h2>}
       <div className="plan-line" ref={list}><Row className="plan-rest">{others.map(({ c, p }, i) => (
         <li key={c.id} data-card={c.id} data-part={p.id} data-look={i % 5} data-done={finished.includes(planId(c.id))} onPointerMove={lean} onPointerLeave={rest}>
           <Toy id={toyOf(c, second(i))} big={c.big} />

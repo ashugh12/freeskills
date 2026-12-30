@@ -44,19 +44,23 @@ export default async function RepoGuidePage({ params }: Props) {
       <aside aria-label="All repo guides">{list}</aside>
       <details className="mobile-list"><summary>All repo guides</summary>{list}</details>
       <article>
-        <p className="crumb"><Link href="/repos/">Repos</Link>, {group.title}</p>
+        <nav className="crumbs lesson-crumbs" aria-label="You are here"><Link href="/build/">Build</Link><Link href="/repos/">Repos</Link><span>{group.title}</span>{next && <Link className="crumb-next" href={`/repos/${next.guide.slug}/`}>Next: {next.guide.name}</Link>}</nav>
         <h1>{guide.name}</h1>
         <p className="lead">{repo.what}</p>
+
+        <section aria-labelledby="open-first" className="repo-first">
+          <h2 id="open-first">Open this file first</h2>
+          <p><a className="button" href={firstUrl(repo)} target="_blank" rel="noopener noreferrer">{repo.first}<span className="sr-only"> on GitHub (opens in a new tab)</span></a></p>
+          <h3>Then read in this order</h3>
+          <ol>{guide.map.map(([p, what]) => <li key={p}><code>{p}</code><span>{what}</span></li>)}</ol>
+          <h3>One small exercise</h3>
+          <p>{guide.tryIt}</p>
+          <p className="fine">Source: <a href={repoUrl(repo)} target="_blank" rel="noopener noreferrer">{repo.repo}<span className="sr-only"> (opens in a new tab)</span></a>. Licence: {repo.licence}. We read it on {formatDate(reposChecked)}. {repo.note}</p>
+        </section>
 
         <section aria-labelledby="why">
           <h2 id="why">Why it is worth your time</h2>
           <p>{guide.why}</p>
-        </section>
-
-        <section aria-labelledby="map">
-          <h2 id="map">What is inside</h2>
-          <dl className="file-map">{guide.map.map(([p, what]) => <div key={p}><dt>{p}</dt><dd>{what}</dd></div>)}</dl>
-          <p className="fine">These are the parts that matter first. The repository has more.</p>
         </section>
 
         <section aria-labelledby="ideas">
@@ -77,17 +81,7 @@ export default async function RepoGuidePage({ params }: Props) {
           <Answer key={slug} id={`repo-${slug}`} question={repo.find} answer={guide.answer} />
         </section>
 
-        <section aria-labelledby="try-it">
-          <h2 id="try-it">Try it</h2>
-          <p>{guide.tryIt}</p>
-        </section>
-
-        <section aria-labelledby="original">
-          <h2 id="original">Ready for the real thing?</h2>
-          <p>Now open <a href={firstUrl(repo)} target="_blank" rel="noopener noreferrer">{repo.first}<span className="sr-only"> (opens in a new tab)</span></a> in <a href={repoUrl(repo)} target="_blank" rel="noopener noreferrer">{repo.repo}<span className="sr-only"> (opens in a new tab)</span></a>. You will recognise what you see.</p>
-          {repo.note && <p>{repo.note}</p>}
-          <p className="fine">Licence: {repo.licence}. We read this repository on {formatDate(reposChecked)}. It may have changed since.</p>
-        </section>
+        <p className="repo-help"><Link className="button quiet" href="/roles/open-source/">Make your first contribution</Link></p>
 
         <Finish id={`repo/${slug}`} kind="read" siblings={all.map((x) => `repo/${x.guide.slug}`)} next={next ? { href: `/repos/${next.guide.slug}/`, label: next.guide.name } : { href: "/repos/", label: "the full list" }} />
       </article>

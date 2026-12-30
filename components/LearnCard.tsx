@@ -1,7 +1,7 @@
 "use client";
 import { useSay } from "@/lib/say";
 import type { CSSProperties } from "react";
-import type { Card, Kind } from "@/content/cards";
+import type { Card, Kind } from "@/content/plan";
 
 const names: Record<Kind, string> = { map: "Learn", certificate: "Certificate", hackathon: "Hackathon", repo: "Real code", join: "Join in", role: "Paid work", read: "Worth reading", advice: "From someone who did it" };
 const inside = (href: string) => href.startsWith("/");

@@ -44,7 +44,7 @@ export function Words({ slug, words }: { slug: string; words: Word[] }) {
           <p className="words-count"><span aria-hidden="true"><i style={{ width: `${(got / list.length) * 100}%` }} /></span>{say("{n} of {all} known", { n: got, all: list.length })}</p>
           <button type="button" className="words-test" aria-pressed={test} onClick={() => { setTest(!test); setOpen(false); }}>{test ? say("Show meanings") : say("Test me")}</button>
         </aside>
-      </div> : <p>{say("No word matches. Try a shorter one.")}</p>}
+      </div> : <p className="words-none">{say("No word matches. Try a shorter one.")} <button type="button" className="button quiet small" onClick={() => pick("all")}>{say("Show all words")}</button></p>}
       <p className="fine"><Link href={`${homeOf(slug)}words/`}>{say("All {n} words with meanings, on one page", { n: words.length })}</Link></p>
     </div>
   );

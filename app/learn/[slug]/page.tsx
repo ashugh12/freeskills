@@ -56,7 +56,7 @@ export default async function ModulePage({ params }: Props) {
       </details>
 
       <article>
-        <p className="crumb"><Link href="/foundations/">{m.stage}</Link>, module {m.number} of {modules.length}</p>
+        <nav className="crumbs lesson-crumbs" aria-label="You are here"><Link href="/foundations/">Foundations</Link><span>{m.stage}, module {m.number} of {modules.length}</span>{next && <Link className="crumb-next" href={`/learn/${next.slug}/`}>Next: {next.title}</Link>}</nav>
         <h1>{m.title}</h1>
         <p className="lead">{m.outcome}</p>
         <p className="muted">About {m.hours} hours with the project. The keywords take a few minutes.</p>
