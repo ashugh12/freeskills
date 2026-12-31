@@ -352,5 +352,7 @@
  "About {n} days for the basics, at two hours a day. Then one project.": "Environ {n} jours pour les bases, deux heures par jour. Puis un projet.",
  "Play with it": "Joue avec",
  "Show all words": "Voir tous les mots",
- "{n} of {all} words": "{n} mots sur {all}"
+ "{n} of {all} words": "{n} mots sur {all}",
+ "Learn the first word": "Apprendre le premier mot",
+ "Choose from all {n} words": "Choisir parmi les {n} mots"
 }

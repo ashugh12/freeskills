@@ -12,9 +12,7 @@ import { pieces } from "@/lib/pieces";
 import { site } from "@/lib/site";
 
 /** Parts of the page, and the moment each one arrives. */
-const PARTS: [string, number][] = [["words", LEAP - 0.05], ["logo", LEAP + 0.8], ["key", 8]];
-/** The opening plays on every visit and every refresh, but not when somebody comes back from another page. */
-let opened = false;
+const PARTS: [string, number][] = [["words", 0], ["logo", 0], ["key", 8]];
 const rest = "One website, hundreds of resources. All free, all in order. No login.";
 const chapters = [
   { line: "Learn a skill.", text: "Add one new skill to the one you already have. That mix is hard to copy." },
@@ -52,7 +50,7 @@ export function Film() {
       const b = box(".film .button"), key = box(".film-key"), beside = matchMedia("(min-width: 961px), (max-height: 500px) and (min-width: 561px)").matches;
       const left = beside ? Math.max(400, Math.max(...lines.map((l) => l.b))) : 0, top = beside ? 64 : box(".film-ways").bottom - o.top + 4, bottom = key.top - o.top - 4;
       root.style.setProperty("--cut", `${beside ? left - 20 : top}px`); root.dataset.side = String(beside);
-      const size = Math.min(48, (lines[1].floor - lines[0].floor) * 0.6), lead = box(".film .lead"), acts = box(".film-actions"), end = box(".film-control:last-child").right - o.left;
+      const size = Math.min(48, (lines[1].floor - lines[0].floor) * 0.6), lead = box(".film .lead"), acts = box(".film-actions"), end = box(".film-actions .button").right - o.left;
       const row = (from: number, to: number, floor: number) => ({ from, to, floor });
       return {
         rolls: [
@@ -97,16 +95,15 @@ export function Film() {
           if (e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey) return;
           // A focused button or link keeps its own Space.
           if (e.target instanceof Element && e.target.closest("a, button:not(.film-key), input, textarea")) return;
-          e.preventDefault(); setDown(true);
+          e.preventDefault(); setDown(true); root.dataset.toy = "";
           if (!e.repeat) { wake(); s.jump(); }
         }, false);
         on("keyup", (e) => { if (e.code === "Space") setDown(false); });
         on("blur", () => setDown(false));
 
         if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else {
-          // On a slow connection the words are already there when the cube arrives. They stay, and the film goes on from there.
-          const again = opened || Number(getComputedStyle(root.querySelector("h1")!).opacity) > 0; opened = true;
-          if (again) { c.t = LEAP - 0.1; type.settle(); } else type.hide();
+          // The words are there from the first moment, so nobody waits to read. The cube begins with its jump. It writes them only when somebody plays the film again.
+          c.t = LEAP - 0.1; type.settle();
         }
         show(c.t);
         let seenNow = true;
@@ -151,7 +148,7 @@ export function Film() {
   };
   // A new link moves the words, so the cube measures its way again.
   const again = useCallback(() => { dispatchEvent(new Event("resize")); }, []);
-  const press = () => { wake(); stage.current?.jump(); };
+  const press = () => { film.current!.dataset.toy = ""; wake(); stage.current?.jump(); };
 
   return (
     <section className="film" ref={film} data-inside={inside >= 0}>
@@ -159,7 +156,7 @@ export function Film() {
         <canvas ref={canvas} />
         {look === "still" && <img src={`${site.basePath}/front.webp`} alt="" />}
       </div>
-      <div className="film-touch" onPointerDown={press} aria-hidden="true" />
+      <div className="film-touch" onPointerDown={press} onPointerMove={(e) => { if (e.clientY > innerHeight * 0.55 || e.clientX > innerWidth * 0.55) film.current!.dataset.toy = ""; }} aria-hidden="true" />
       <div className="wrap film-words">
         <h1>
           {chapters.map((c, i) => (
@@ -173,14 +170,16 @@ export function Film() {
         </p>
         <div className="film-actions">
           <Link className="button" href="/learn/">{say("Start learning")}</Link>
-          <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? say("Pause the animation") : say("Play the animation")}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{mode === "pause" ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}</svg>
-          </button>
-          <button type="button" className="film-control" onClick={toggleSound} aria-pressed={sound} aria-label={say("Sound")}>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" /><path className="wave" d={sound ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M16.5 9.5l5 5M21.5 9.5l-5 5"} /></svg>
-          </button>
         </div>
         <p className="film-ways"><Link href="/build/">{say("Build a project")}</Link><Link href="/jobs/internships/">{say("Find internships")}</Link><Resume onShow={again} /></p>
+      </div>
+      <div className="film-controls">
+        <button type="button" className="film-control" onClick={control} aria-label={mode === "play" ? say("Pause the animation") : say("Play the animation")}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{mode === "pause" ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M6 5h4v14H6zM14 5h4v14h-4z" />}</svg>
+        </button>
+        <button type="button" className="film-control" onClick={toggleSound} aria-pressed={sound} aria-label={say("Sound")}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" /><path className="wave" d={sound ? "M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M16.5 9.5l5 5M21.5 9.5l-5 5"} /></svg>
+        </button>
       </div>
       <button type="button" className="film-key" data-down={down} onPointerDown={() => { setDown(true); press(); }} onPointerUp={() => setDown(false)} onPointerLeave={() => setDown(false)}
         onClick={(e) => { if (!e.detail) press(); else e.currentTarget.blur(); }} onKeyDown={(e) => { if (e.code === "Space") e.preventDefault(); }}>

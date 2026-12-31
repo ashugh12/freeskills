@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
 import { EffectFilm } from "@/components/EffectFilm";
 import type { Kind } from "@/content/effects";
+import { useFind } from "@/lib/use-find";
 import { flat } from "@/lib/job-filter";
 import { MOST } from "@/lib/prompt-build";
 
 type Card = { id: string; group: string; name: string; also?: string; means: string };
 /** The effects of one kind, with a film for each. What people add here waits in a bar at the bottom until they build the prompt. */
 export function EffectGrid({ kind, list, tries }: { kind: Kind; list: Card[]; /** Two words that find something. */ tries: string[] }) {
-  const KEY = `freeskills-effects-${kind}`, [find, setFind] = useState(""), [picked, setPicked] = useState<string[]>([]), q = flat(find.trim()), now = useRef<string[]>([]);
+  const KEY = `freeskills-effects-${kind}`, { find, setFind } = useFind(), [picked, setPicked] = useState<string[]>([]), q = flat(find.trim()), now = useRef<string[]>([]);
   useEffect(() => { const t = setTimeout(() => { try { const a = JSON.parse(sessionStorage.getItem(KEY) ?? "[]"); if (Array.isArray(a)) setPicked((now.current = a.filter((x) => list.some((e) => e.id === x)).slice(0, MOST))); } catch { /* no storage */ } }, 0); return () => clearTimeout(t); }, [KEY, list]);
   const keep = (a: string[]) => { now.current = a; setPicked(a); try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch { /* no storage */ } };
   const shown = q ? list.filter((e) => flat(`${e.name} ${e.also ?? ""} ${e.means} ${e.group}`).includes(q)) : list, groups = [...new Set(shown.map((e) => e.group))];

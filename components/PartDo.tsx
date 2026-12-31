@@ -13,7 +13,7 @@ export function PartDo({ id, name, moves, code: has = true }: { id: string; name
   };
   return (
     <div className="pt-do">
-      {has && <button type="button" className="button" aria-live="polite" onClick={() => { void code.copy(text()); countEvent(`part/${id}/code`); }}>{code.word === "Copy" ? "Copy code" : code.word}</button>}
+      {has && <button type="button" className="button quiet" aria-live="polite" onClick={() => { void code.copy(text()); countEvent(`part/${id}/code`); }}>{code.word === "Copy" ? "Copy code" : code.word}</button>}
       {!moves && <button type="button" className="button quiet" aria-live="polite" onClick={() => void draw()}>{figma.word === "Copy" ? (has ? "Copy for Figma" : "Copy the picture for Figma") : figma.word}</button>}
       {has && <button type="button" className="fx-act" aria-expanded={open} aria-controls="part-code" onClick={() => { setOpen(!open); document.getElementById("part-code")!.hidden = open; }}>{open ? "Hide the code" : "See the code"}</button>}
       <p role="status">{note}</p>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { CopyBox } from "@/components/CopyBox";
 import { EffectFilm } from "@/components/EffectFilm";
+import { NextStep } from "@/components/NextStep";
 import { PromptDesk } from "@/components/PromptDesk";
 import { effectOf, effects } from "@/content/effects";
 import { promptOf, prompts } from "@/content/prompts";
@@ -25,13 +26,15 @@ const Where = ({ film }: { film: boolean }) => <section aria-labelledby="where">
 
 export default async function PromptPage({ params }: Props) {
   const { id } = await params, p = promptOf(id), e = effectOf(id), name = (p ?? e)!.name, room = p ? "ready" : e!.kind, from = promptDoor(room);
-  const top = <><Trail to={[["Build", "/build/"], ["Prompts", "/prompts/"], [from.name, `/prompts/${room}/`], [name, `/prompts/${id}/`]]} /><nav className="crumbs" aria-label="You are here"><Link href="/prompts/">Prompts</Link><Link href={`/prompts/${room}/`}>{from.name}</Link></nav></>;
+  const top = <><Trail to={[["Build", "/build/"], ["Design and prompts", "/prompts/"], [from.name, `/prompts/${room}/`], [name, `/prompts/${id}/`]]} /><nav className="crumbs" aria-label="You are here"><Link href="/prompts/">Design and prompts</Link><Link href={`/prompts/${room}/`}>{from.name}</Link></nav></>;
+  const end = (p ?? e)!.kind === "video" ? <NextStep href="/video/" line="Or change a finished film." name="Make a short video" /> : <NextStep href="/build/internship-portfolio/" line="You have an effect. Now use it." name="Build one page you can show" />;
   if (p) return (
     <div className="pl wrap">{top}
       <h1>{p.name}</h1><p className="lead">{p.line}</p>
       <PromptDesk id={p.id} name={p.name} text={p.text} blanks={p.blanks} note="We drew this in code, following the prompt. It shows your words. The AI you use draws its own version." />
       <Where film={p.kind === "video"} />
       <section aria-labelledby="uses"><h2 id="uses">The effects in it</h2><Small list={p.uses} /></section>
+      {end}
     </div>
   );
   const x = e!, near = effects.filter((y) => y.kind === x.kind && y.group === x.group && y.id !== x.id).slice(0, 4), film = x.kind === "video";
@@ -39,11 +42,12 @@ export default async function PromptPage({ params }: Props) {
     <div className="pl wrap">{top}
       <h1>{x.name}</h1><p className="lead">{x.means}</p>
       <PromptDesk id={x.id} name={x.name} text={shotPrompt(x)} blanks={scenes[x.id].blanks} film note={"Our film shows the example words. Your words go into the prompt."}>
-        <dl className="pl-facts">{x.also && <div><dt>Also called</dt><dd>{x.also[0].toUpperCase() + x.also.slice(1)}</dd></div>}<div><dt>Good for</dt><dd>{x.use}</dd></div><div><dt>Not for</dt><dd>{x.not}</dd></div></dl>
+        <details className="pt-about"><summary>When to use it</summary><dl className="pl-facts">{x.also && <div><dt>Also called</dt><dd>{x.also[0].toUpperCase() + x.also.slice(1)}</dd></div>}<div><dt>Good for</dt><dd>{x.use}</dd></div><div><dt>Not for</dt><dd>{x.not}</dd></div></dl></details>
       </PromptDesk>
       <Where film={film} />
       <section aria-labelledby="line"><h2 id="line">You already have a prompt?</h2><CopyBox label="Then add only this" text={x.line} /></section>
       <section aria-labelledby="near"><h2 id="near">More for {x.group.toLowerCase()}</h2><Small list={near.map((y) => y.id)} /></section>
+      {end}
     </div>
   );
 }

@@ -12,8 +12,8 @@ export function PromptRoom({ id, children }: { id: string; children: React.React
   const d = promptDoor(id);
   return (
     <div className="pl wrap">
-      <Trail to={[["Build", "/build/"], ["Prompts", "/prompts/"], [d.name, `/prompts/${id}/`]]} />
-      <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link><Link href="/prompts/">Prompts</Link></nav>
+      <Trail to={[["Build", "/build/"], ["Design and prompts", "/prompts/"], [d.name, `/prompts/${id}/`]]} />
+      <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link><Link href="/prompts/">Design and prompts</Link></nav>
       <h1>{d.title}</h1><p className="lead">{d.lead}</p>
       {children}
       <nav className="pl-else" aria-label="More prompts"><Link href="/ux/">UX library</Link><Link href="/motion/">Motion library</Link>{promptDoors.filter((x) => x.id !== id).map((x) => <Link key={x.id} href={`/prompts/${x.id}/`}>{x.name}</Link>)}</nav>

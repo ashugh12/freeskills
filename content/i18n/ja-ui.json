@@ -352,5 +352,7 @@
  "About {n} days for the basics, at two hours a day. Then one project.": "基礎に約{n}日、1日2時間。そのあと作品を一つ。",
  "Play with it": "触ってみる",
  "Show all words": "すべての単語を表示",
- "{n} of {all} words": "{all}語中{n}語"
+ "{n} of {all} words": "{all}語中{n}語",
+ "Learn the first word": "最初の言葉を学ぶ",
+ "Choose from all {n} words": "{n}語すべてから選ぶ"
 }
