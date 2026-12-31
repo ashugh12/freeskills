@@ -14,7 +14,7 @@ export const wordId = (slug: string, w: string) => `word/${slug}/${w.toLowerCase
 /** The keywords of one skill, from A to Z. Tap a word to see what it means, or test yourself. */
 export function Words({ slug, words }: { slug: string; words: Word[] }) {
   const say = useSay();
-  const done = useDone(), [kind, setKind] = useState<Kind>("need"), [find, setFind] = useState(""), [on, setOn] = useState(""), [test, setTest] = useState(false), [open, setOpen] = useState(false);
+  const done = useDone(), [kind, setKind] = useState<Kind>("need"), [find, setFind] = useState(""), [on, setOn] = useState(""), [test, setTest] = useState(false), [open, setOpen] = useState(false), [all, setAll] = useState(false);
   const known = (x: Word) => done.includes(wordId(slug, x.w)), q = find.trim().toLowerCase();
   const list = useMemo(() => words.filter((x) => (q ? `${x.w} ${x.m}`.toLowerCase().includes(q) : fits(x, kind))), [words, kind, q]);
   const letters = [...new Set(list.map((x) => x.w[0].toUpperCase()))], got = list.filter(known).length;
@@ -24,15 +24,15 @@ export function Words({ slug, words }: { slug: string; words: Word[] }) {
   const after = () => { for (let i = 1; i <= list.length; i++) { const x = list[(at + i) % list.length]; if (x !== now && !known(x)) return go(list.indexOf(x)); } go(at + 1); };
   const pick = (k: Kind) => { setKind(k); setFind(""); setOn(""); setOpen(false); };
   return (
-    <div className="words">
-      <div className="words-top">
+    <div className="words" data-one={!all || undefined}>
+      {all && <div className="words-top">
         <div role="group" aria-label={say("Kind of word")}>{kinds.map(([id, name]) => <button key={id} type="button" className="pill" aria-pressed={!q && kind === id} onClick={() => pick(id)}>{say(name)} <small>{words.filter((x) => fits(x, id)).length}</small></button>)}</div>
         <label><span className="sr-only">{say("Find a word")}</span><input type="search" value={find} placeholder={say("Find a word")} onChange={(e) => { setFind(e.target.value); setOn(""); setOpen(false); }} /></label>
-      </div>
+      </div>}
       {now ? <div className="words-in">
-        <div className="words-list">{letters.map((l) => (
+        {all && <div className="words-list">{letters.map((l) => (
           <div key={l} role="group" aria-label={l}><b aria-hidden="true">{l}</b><p>{list.filter((x) => x.w[0].toUpperCase() === l).map((x) => <button key={x.w} type="button" aria-pressed={x === now} data-known={known(x)} onClick={() => { setOn(x.w); setOpen(false); }}>{x.w}</button>)}</p></div>
-        ))}</div>
+        ))}</div>}
         <aside className="words-card" aria-live="polite">
           <p className="words-group">{now.group}{now.ask && <span>{say("Asked in interviews")}</span>}</p>
           <h3>{now.w}</h3>
@@ -45,7 +45,8 @@ export function Words({ slug, words }: { slug: string; words: Word[] }) {
           <button type="button" className="words-test" aria-pressed={test} onClick={() => { setTest(!test); setOpen(false); }}>{test ? say("Show meanings") : say("Test me")}</button>
         </aside>
       </div> : <p className="words-none">{say("No word matches. Try a shorter one.")} <button type="button" className="button quiet small" onClick={() => pick("all")}>{say("Show all words")}</button></p>}
-      <p className="fine"><Link href={`${homeOf(slug)}words/`}>{say("All {n} words with meanings, on one page", { n: words.length })}</Link></p>
+      {!all && <button type="button" className="words-all" onClick={() => setAll(true)}>{say("Choose from all {n} words", { n: words.length })}</button>}
+      {all && <p className="fine"><Link href={`${homeOf(slug)}words/`}>{say("All {n} words with meanings, on one page", { n: words.length })}</Link></p>}
     </div>
   );
 }

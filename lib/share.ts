@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { aiJobs } from "@/content/ai-jobs";
 import { aiGroups } from "@/content/ai-skills";
 import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
@@ -18,10 +19,15 @@ export const cards: Record<string, Card> = {
   connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
   "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
   ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
+  ...Object.fromEntries(aiJobs.map((j) => [`for-${j.id}`, { name: `AI skills: ${j.name.replace(/^I /, "I ")}`, line: "Free and checked. Then learn, build, earn" }])),
   build: { name: "Build something to show", line: "Three projects, step by step" },
   "build-first-ai-helper": { name: "Your first AI helper", line: "One hour. No code" },
   "build-internship-portfolio": { name: "An internship portfolio", line: "One project, one clear page" },
   "build-first-customer": { name: "Your first customer", line: "Six steps, from idea to payment" },
+  video: { name: "Make a short video", line: "Watch it, change the words, save it" },
+  ux: { name: "UX library", line: "Parts for apps. Code, Figma, prompt" },
+  motion: { name: "Motion library", line: "See it move, copy the code" },
+  prompts: { name: "Prompts you can see", line: "See it move, change the words, copy" },
   github: { name: "Find a repo", line: "Say a word, get ten repos to learn from" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),

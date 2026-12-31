@@ -1,7 +1,7 @@
 {
   "name": "freeskills-mcp",
-  "version": "1.0.0",
-  "description": "FreeSkills inside your AI app: free learning paths, keywords in plain words, short lessons and open roles. No login, no keys.",
+  "version": "1.4.0",
+  "description": "FreeSkills inside your AI app: free learning paths, keywords in plain words, short lessons, prompts and open roles. No login, no keys.",
   "type": "module",
   "bin": { "freeskills-mcp": "index.mjs" },
   "files": ["index.mjs", "LICENSES.txt"],

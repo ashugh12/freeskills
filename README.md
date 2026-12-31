@@ -39,6 +39,8 @@ Open http://localhost:3000.
 | Folder | What it holds |
 |---|---|
 | `content/cards.ts` | Every card on the Learn page: maps, certificates, hackathons, roles and advice. Give a hackathon its last day and it leaves by itself |
+| `content/ux/` | The UX library and the motion library. One line per part: name, use, exact behaviour, HTML, CSS and script. `lib/ux.ts` makes the copied code and the prompt, `lib/figma.ts` the Figma copy |
+| `content/ideas/` | App parts and screens that are only a prompt and a picture. `draw.ts` is the small language for the pictures |
 | `content/skills.ts` | One skill per entry: foundations, ideas, tools, project, jobs, certificates, people, newsletters and daily practice |
 | `content/branches.ts` | Tech and engineering branches: five trusted sources each, in order |
 | `content/fields.ts` | The five fields: examples, sample prompts, rubrics and resources |

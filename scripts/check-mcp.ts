@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { recipes } from "../lib/studio/recipes";
 import { serveOut } from "./serve-out";
-import type { Index, JobRow, LessonRow } from "../mcp/types";
+import type { Index, JobRow, LessonRow, PartRow, PromptBook } from "../mcp/types";
 
 const file = <T,>(f: string) => JSON.parse(readFileSync(`out/data/${f}`, "utf8")) as T, bad: string[] = [];
 async function main() {
@@ -18,7 +19,7 @@ async function main() {
   const want = async (name: string, args: Record<string, unknown>, has: RegExp, wrong = false) => { const r = await ask(name, args); if (!has.test(r.text) || r.wrong !== wrong) bad.push(`${name} ${JSON.stringify(args)} gave: ${r.text.slice(0, 160)}`); if (process.env.SHOW) console.log(`\n=== ${name} ${JSON.stringify(args)} (${r.text.length})\n${r.text.slice(0, 700)}`); return r.text; };
 
   const { tools } = await client.listTools(), { prompts } = await client.listPrompts();
-  if (tools.length !== 6 || prompts.length !== 2) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
+  if (tools.length !== 12 || prompts.length !== 18) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
   const { skills } = file<Index>("index.json"), lessons = file<LessonRow[]>("lessons.json"), jobs = file<JobRow[]>("jobs.json");
   for (const s of skills) {
     for (const x of [s.id, s.name]) await want("get_skill", { skill: x }, new RegExp(`^# ${s.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n`));
@@ -33,8 +34,25 @@ async function main() {
   await want("find_jobs", { skill: "backend" }, /roles:/); const paid = await want("find_jobs", { type: "contract", count: 25 }, /referral link/); if (!/may earn money if they are hired/.test(paid)) bad.push("a referral link is shown without saying so");
   if (jobs.some((j) => j.type !== "contract")) await want("find_jobs", { type: "internship" }, /internship/);
   await want("find_jobs", { search: "zzzz" }, /No role/);
+  await want("find_prompt", {}, /opening-board[\s\S]*dolly-zoom/); await want("find_prompt", { search: "vertigo" }, /Dolly zoom/); await want("find_prompt", { search: "zzzz" }, /Nothing in the prompt library/);
+  const full = await want("find_prompt", { id: "product-teaser", fill: { Name: "NOVA", colour: "red" } }, /the name "NOVA"[\s\S]*do not exist: colour/); if (/\{[a-z]/.test(full)) bad.push("a prompt still has an empty blank"); await want("find_prompt", { id: "vertigo effect", fill: { subject: "a blue teapot" } }, /with one effect: dolly zoom[\s\S]*a blue teapot[\s\S]*Output: one HTML file/); await want("find_prompt", { id: "nope" }, /No prompt called/);
+  await want("build_prompt", { job: "A search box", words: ["Debounce", "dolly-zoom", "blorp"], skill: "frontend" }, /- Debounce: [\s\S]*Dolly zoom: the camera[\s\S]*no meaning for: blorp/);
+  await want("build_prompt", { job: "Teach me", does: "teach", words: [] }, /one question at a time/);
+  // The library as prompts and as things to read. Every text must work alone, without an open blank.
+  const book = file<PromptBook>("prompts.json"), say = async (name: string, args: Record<string, string>) => { const { messages } = await client.getPrompt({ name, arguments: args }); return (messages[0].content as { text: string }).text; };
+  for (const p of prompts.filter((x) => x.name.startsWith("make_"))) { const a = p.arguments![0].name, t = await say(p.name, { [a]: "Zebra crossing" }); if (!t.includes("Zebra crossing") || /\{[a-z]/.test(t)) bad.push(`prompt ${p.name} does not take ${a}`); }
+  for (const e of book.effects) { const t = await say(`${e.kind}_effect`, { effect: e.id, idea: "A film about bread" }); if (/\{[a-z]/.test(t) || !t.includes(e.line) || !/Output: one HTML file/.test(t) || !t.includes("A film about bread")) bad.push(`effect prompt ${e.id} is not complete`); }
+  await client.getPrompt({ name: "video_effect", arguments: { effect: "nope" } }).then(() => bad.push("a wrong effect gives a prompt"), () => {});
+  const { completions } = { completions: (await client.complete({ ref: { type: "ref/prompt", name: "video_effect" }, argument: { name: "effect", value: "zoom" } })).completion.values }; if (!completions.includes("dolly-zoom")) bad.push("no suggestions for an effect");
+  { const parts = file<PartRow[]>("parts.json"), ask = async (a: Record<string, unknown>) => ((await client.callTool({ name: "find_part", arguments: a })).content as { text: string }[])[0].text;
+    for (const p of parts) { const c = await ask({ id: p.id }), t = await ask({ id: p.id, give: "prompt" }); if ((p.code ? !c.includes("<!doctype html>") : !c.includes("no code for this one")) || !c.includes(p.url)) bad.push(`part ${p.id}: no code`); if (/\{[a-z]/.test(t)) bad.push(`part ${p.id}: open blank`); }
+    for (const [q, id] of [["date picker", "day-picker"], ["password", "password"], ["kanban", "board-screen"], ["sankey", "flow-chart"], ["command palette", "command"], ["calendar week", "week-screen"], ["loading squares", "nine-squares"]] as const) if (!(await ask({ search: q })).includes(id)) bad.push(`find_part: "${q}" does not find ${id}`);
+    if (!(await ask({})).includes("## Motion: Backgrounds") || !(await ask({ id: "nope" })).includes("No part")) bad.push("find_part: the list or the mistake is wrong"); }
+  const { resources } = await client.listResources(), { resourceTemplates } = await client.listResourceTemplates(), hope = 3 + 3 + recipes.length + book.effects.length + book.prompts.length + skills.length; if (resources.length !== hope || resourceTemplates.length !== 4) bad.push(`${resources.length} resources instead of ${hope}, ${resourceTemplates.length} templates`);
+  for (const r of resources.filter((x) => !x.uri.startsWith("ui:"))) { const c = (await client.readResource({ uri: r.uri })).contents[0] as { text: string; mimeType?: string }; if (!c.text?.startsWith("# ") || c.text.length < 300 || c.mimeType !== "text/markdown") bad.push(`resource ${r.uri} is empty or strange`); }
+  await client.readResource({ uri: "freeskills://effect/nope" }).then(() => bad.push("a wrong resource gives something"), () => {});
   await client.close(); site.close();
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
-  console.log(`${tools.length} tools answer for ${skills.length} skills and ${lessons.length} lessons`);
+  console.log(`${tools.length} tools, ${prompts.length} prompts and ${resources.length} resources answer for ${skills.length} skills and ${lessons.length} lessons`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

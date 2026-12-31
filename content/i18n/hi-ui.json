@@ -352,5 +352,7 @@
  "About {n} days for the basics, at two hours a day. Then one project.": "Basics के लिए लगभग {n} दिन, रोज़ दो घंटे। फिर एक project।",
  "Play with it": "इससे खेलें",
  "Show all words": "सारे शब्द दिखाएँ",
- "{n} of {all} words": "{all} में से {n} शब्द"
+ "{n} of {all} words": "{all} में से {n} शब्द",
+ "Learn the first word": "पहला शब्द सीखें",
+ "Choose from all {n} words": "सभी {n} शब्दों में से चुनें"
 }

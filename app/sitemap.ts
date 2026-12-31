@@ -1,5 +1,13 @@
+import { aiJobs } from "@/content/ai-jobs";
 import type { MetadataRoute } from "next";
 import { aiGroups } from "@/content/ai-skills";
+import { effects } from "@/content/effects";
+import { makers } from "@/content/makers";
+import { prompts } from "@/content/prompts";
+import { ideas } from "@/content/ideas";
+import { pieces } from "@/content/ux";
+import { motions } from "@/content/ux/motion";
+import { promptDoors } from "@/lib/prompt-doors";
 import { builds } from "@/content/build";
 import { doors } from "@/content/explore";
 import { modules } from "@/content";
@@ -18,6 +26,6 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const english = ["/", "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/build/", ...builds.map((b) => `/build/${b.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/fields/humanities/words/", ...subjects.flatMap((s) => [`/fields/humanities/${s.id}/`, `/fields/humanities/${s.id}/words/`]), ...people.map((r) => `/fields/humanities/${r.slug}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/connect/", "/ai-skills/", ...aiGroups.map((g) => `/ai-skills/${g.id}/`), ...picks.flatMap((p) => [`/picks/${p.id}/`, `/picks/${p.id}/words/`, ...pickReads(p).map((r) => `/picks/${p.id}/${r.slug}/`)]), "/platforms/", "/github/", ...listed.map((t) => `/github/${t.id}/`), "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)];
+  const english = ["/", "/learn/", "/explore/", ...doors.map((d) => `/explore/${d.id}/`), "/build/", "/video/", "/ux/", ...pieces.map((p) => `/ux/${p.id}/`), "/motion/", ...motions.map((p) => `/motion/${p.id}/`), "/prompts/", ...ideas.map((p) => `/prompts/app/${p.id}/`), ...promptDoors.map((d) => `/prompts/${d.id}/`), ...[...effects, ...prompts].map((x) => `/prompts/${x.id}/`), ...makers.map((m) => `/prompts/build/${m.slug}/`), ...builds.map((b) => `/build/${b.id}/`), "/earn/", "/jobs/", "/jobs/full-time/", "/jobs/internships/", ...fields.map((f) => `/fields/${f.id}/`), "/fields/humanities/words/", ...subjects.flatMap((s) => [`/fields/humanities/${s.id}/`, `/fields/humanities/${s.id}/words/`]), ...people.map((r) => `/fields/humanities/${r.slug}/`), "/tech/", ...[...skills, ...branches].map((b) => `/tech/${b.slug}/`), ...Object.entries(libraries).flatMap(([k, l]) => l.reads.map((x) => `/tech/${k}/${x.slug}/`)), ...[...skills, ...branches].map((k) => `/tech/${k.slug}/words/`), "/connect/", "/ai-skills/", ...aiJobs.map((j) => `/ai-skills/for/${j.id}/`), ...aiGroups.map((g) => `/ai-skills/${g.id}/`), ...picks.flatMap((p) => [`/picks/${p.id}/`, `/picks/${p.id}/words/`, ...pickReads(p).map((r) => `/picks/${p.id}/${r.slug}/`)]), "/platforms/", "/github/", ...listed.map((t) => `/github/${t.id}/`), "/repos/", "/foundations/", "/project/", "/about/", ...Object.values(repoGuides).map((g) => `/repos/${g.slug}/`), ...tracks.flatMap((t) => [`/roles/${t.slug}/`, ...t.lessons.map((l) => `/roles/${l.id}/`)]), ...modules.map((m) => `/learn/${m.slug}/`)];
   return [...english, ...langs.filter((l) => l.id !== "en").flatMap((l) => english.filter((p) => has(l.id, p)).map((p) => `/${l.id}${p}`))].map((p) => ({ url: site.url + p }));
 }

@@ -1,143 +1,703 @@
 {
- "on": "2026-12-30",
+ "on": "2026-12-31",
  "skills": {
   "seo-audit": {
    "files": 11,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/seo-audit"
+   "path": "skills/seo-audit",
+   "zip": 39538
   },
   "ai-seo": {
    "files": 20,
    "scripts": 1,
    "warnings": 0,
-   "path": "skills/ai-seo"
+   "path": "skills/ai-seo",
+   "zip": 101588
   },
   "schema": {
    "files": 3,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/schema"
+   "path": "skills/schema",
+   "zip": 10931
   },
   "copywriting": {
    "files": 5,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/copywriting"
+   "path": "skills/copywriting",
+   "zip": 33066
   },
   "copy-editing": {
    "files": 5,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/copy-editing"
+   "path": "skills/copy-editing",
+   "zip": 21668
   },
   "customer-research": {
    "files": 4,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/customer-research"
+   "path": "skills/customer-research",
+   "zip": 23190
   },
   "launch": {
    "files": 5,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/launch"
+   "path": "skills/launch",
+   "zip": 18484
+  },
+  "social": {
+   "files": 13,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/social",
+   "zip": 59253
+  },
+  "content-strategy": {
+   "files": 4,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/content-strategy",
+   "zip": 19723
+  },
+  "emails": {
+   "files": 6,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/emails",
+   "zip": 21553
+  },
+  "ads": {
+   "files": 19,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/ads",
+   "zip": 94537
+  },
+  "video": {
+   "files": 6,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/video",
+   "zip": 31300
+  },
+  "public-relations": {
+   "files": 11,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/public-relations",
+   "zip": 44213
+  },
+  "marketing-ideas": {
+   "files": 4,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/marketing-ideas",
+   "zip": 15486
+  },
+  "pricing": {
+   "files": 6,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/pricing",
+   "zip": 22728
+  },
+  "offers": {
+   "files": 10,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/offers",
+   "zip": 37535
   },
   "seo": {
    "files": 2,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/seo"
+   "path": "skills/seo",
+   "zip": 7882
   },
   "accessibility": {
    "files": 3,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/accessibility"
+   "path": "skills/accessibility",
+   "zip": 13331
   },
   "spec-driven-development": {
    "files": 1,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/spec-driven-development"
+   "path": "skills/spec-driven-development",
+   "zip": 8029
   },
   "code-review-and-quality": {
    "files": 4,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/code-review-and-quality"
+   "path": "skills/code-review-and-quality",
+   "zip": 25871
   },
   "git-workflow-and-versioning": {
    "files": 2,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/git-workflow-and-versioning"
+   "path": "skills/git-workflow-and-versioning",
+   "zip": 9685
+  },
+  "security-and-hardening": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/security-and-hardening",
+   "zip": 22446
+  },
+  "performance-optimization": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/performance-optimization",
+   "zip": 19525
+  },
+  "documentation-and-adrs": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/documentation-and-adrs",
+   "zip": 7092
+  },
+  "ci-cd-and-automation": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/ci-cd-and-automation",
+   "zip": 5566
   },
   "api-and-interface-design": {
    "files": 1,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/api-and-interface-design"
+   "path": "skills/api-and-interface-design",
+   "zip": 7341
+  },
+  "idea-refine": {
+   "files": 5,
+   "scripts": 1,
+   "warnings": 0,
+   "path": "skills/idea-refine",
+   "zip": 19276
   },
   "frontend-design": {
    "files": 2,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/frontend-design"
+   "path": "skills/frontend-design",
+   "zip": 8320
   },
   "canvas-design": {
    "files": 83,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/canvas-design"
+   "path": "skills/canvas-design",
+   "zip": 2719166
+  },
+  "theme-factory": {
+   "files": 13,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/theme-factory",
+   "zip": 123677
   },
   "webapp-testing": {
    "files": 6,
    "scripts": 4,
    "warnings": 0,
-   "path": "skills/webapp-testing"
+   "path": "skills/webapp-testing",
+   "zip": 9749
+  },
+  "doc-coauthoring": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/doc-coauthoring"
+  },
+  "internal-comms": {
+   "files": 6,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/internal-comms",
+   "zip": 10198
   },
   "skill-creator": {
    "files": 18,
    "scripts": 10,
    "warnings": 0,
-   "path": "skills/skill-creator"
+   "path": "skills/skill-creator",
+   "zip": 74474
   },
   "mcp-builder": {
    "files": 11,
    "scripts": 2,
    "warnings": 0,
-   "path": "skills/mcp-builder"
+   "path": "skills/mcp-builder",
+   "zip": 56402
+  },
+  "hallmark": {
+   "files": 187,
+   "scripts": 15,
+   "warnings": 0,
+   "path": "skills/hallmark"
+  },
+  "impeccable": {
+   "files": 62,
+   "scripts": 5,
+   "warnings": 0,
+   "path": ".claude/skills/impeccable",
+   "zip": 902969
+  },
+  "emil-design-eng": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/emil-design-eng",
+   "zip": 14898
+  },
+  "animation-vocabulary": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/animation-vocabulary",
+   "zip": 6670
+  },
+  "improve-animations": {
+   "files": 9,
+   "scripts": 0,
+   "warnings": 1,
+   "path": "skills/improve-animations",
+   "zip": 35715
+  },
+  "mobile-native": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/mobile-native",
+   "zip": 8216
+  },
+  "break-ui": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 1,
+   "path": "skills/break-ui",
+   "zip": 12081
+  },
+  "gsap-core": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/gsap-core",
+   "zip": 6751
+  },
+  "gsap-scrolltrigger": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/gsap-scrolltrigger",
+   "zip": 7548
+  },
+  "dimensional-drawing": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/dimensional-drawing",
+   "zip": 24327
+  },
+  "campaign-plan": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "marketing/skills/campaign-plan",
+   "zip": 10139
+  },
+  "ux-copy": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "design/skills/ux-copy",
+   "zip": 6161
+  },
+  "design-critique": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "design/skills/design-critique",
+   "zip": 6278
+  },
+  "user-research": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "design/skills/user-research",
+   "zip": 5319
+  },
+  "product-brainstorming": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "product-management/skills/product-brainstorming",
+   "zip": 11178
+  },
+  "explore-data": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/explore-data",
+   "zip": 9634
+  },
+  "statistical-analysis": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/statistical-analysis",
+   "zip": 9134
+  },
+  "data-visualization": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/data-visualization",
+   "zip": 9041
+  },
+  "sql-queries": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/sql-queries",
+   "zip": 8473
+  },
+  "validate-data": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/validate-data",
+   "zip": 10834
+  },
+  "build-dashboard": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "data/skills/build-dashboard",
+   "zip": 12385
+  },
+  "status-report": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "operations/skills/status-report",
+   "zip": 5715
+  },
+  "process-doc": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "operations/skills/process-doc",
+   "zip": 5681
+  },
+  "task-management": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "productivity/skills/task-management",
+   "zip": 5744
+  },
+  "vendor-review": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "operations/skills/vendor-review",
+   "zip": 5927
+  },
+  "write-spec": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "product-management/skills/write-spec",
+   "zip": 9667
+  },
+  "roadmap-update": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "product-management/skills/roadmap-update",
+   "zip": 9744
+  },
+  "sprint-planning": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "product-management/skills/sprint-planning",
+   "zip": 5989
+  },
+  "interview-prep": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "human-resources/skills/interview-prep",
+   "zip": 5127
+  },
+  "onboarding": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "human-resources/skills/onboarding",
+   "zip": 5951
+  },
+  "performance-review": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "human-resources/skills/performance-review",
+   "zip": 6519
+  },
+  "draft-offer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "human-resources/skills/draft-offer",
+   "zip": 5633
+  },
+  "reconciliation": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "finance/skills/reconciliation",
+   "zip": 7581
+  },
+  "variance-analysis": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "finance/skills/variance-analysis",
+   "zip": 9009
+  },
+  "financial-statements": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "finance/skills/financial-statements",
+   "zip": 9627
+  },
+  "review-contract": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "legal/skills/review-contract",
+   "zip": 10855
+  },
+  "triage-nda": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "legal/skills/triage-nda",
+   "zip": 9826
+  },
+  "legal-risk-assessment": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "legal/skills/legal-risk-assessment",
+   "zip": 9301
+  },
+  "draft-response": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "customer-support/skills/draft-response",
+   "zip": 10603
+  },
+  "ticket-triage": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "customer-support/skills/ticket-triage",
+   "zip": 9241
+  },
+  "kb-article": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "customer-support/skills/kb-article",
+   "zip": 9563
+  },
+  "customer-escalation": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "customer-support/skills/customer-escalation",
+   "zip": 9076
+  },
+  "call-summary": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "sales/skills/call-summary",
+   "zip": 9370
+  },
+  "job-description-analyzer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/job-description-analyzer",
+   "zip": 6993
+  },
+  "resume-tailor": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/resume-tailor",
+   "zip": 4809
+  },
+  "resume-bullet-writer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/resume-bullet-writer",
+   "zip": 6870
+  },
+  "cover-letter-generator": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/cover-letter-generator",
+   "zip": 5081
+  },
+  "linkedin-profile-optimizer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/linkedin-profile-optimizer",
+   "zip": 5661
+  },
+  "portfolio-case-study-writer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/portfolio-case-study-writer",
+   "zip": 4997
+  },
+  "interview-prep-generator": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/interview-prep-generator",
+   "zip": 5889
+  },
+  "salary-negotiation-prep": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/salary-negotiation-prep",
+   "zip": 5597
+  },
+  "offer-comparison-analyzer": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/offer-comparison-analyzer",
+   "zip": 4601
+  },
+  "career-changer-translator": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/career-changer-translator",
+   "zip": 5226
+  },
+  "academic-cv-builder": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/academic-cv-builder",
+   "zip": 5003
+  },
+  "humanizer": {
+   "files": 22,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "",
+   "zip": 269283
+  },
+  "research-paper-writing": {
+   "files": 39,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "research-paper-writing",
+   "zip": 51250
   },
   "tdd": {
    "files": 4,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/engineering/tdd"
+   "path": "skills/engineering/tdd",
+   "zip": 4913
+  },
+  "diagnosing-bugs": {
+   "files": 3,
+   "scripts": 1,
+   "warnings": 0,
+   "path": "skills/engineering/diagnosing-bugs",
+   "zip": 6092
   },
   "grilling": {
    "files": 2,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/productivity/grilling"
+   "path": "skills/productivity/grilling",
+   "zip": 2017
   },
   "teach": {
    "files": 5,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/productivity/teach"
+   "path": "skills/productivity/teach",
+   "zip": 8795
+  },
+  "research": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/engineering/research",
+   "zip": 1554
+  },
+  "to-questionnaire": {
+   "files": 2,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/productivity/to-questionnaire",
+   "zip": 2560
   },
   "systematic-debugging": {
    "files": 6,
    "scripts": 2,
    "warnings": 0,
-   "path": "skills/systematic-debugging"
+   "path": "skills/systematic-debugging",
+   "zip": 13818
+  },
+  "writing-plans": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/writing-plans",
+   "zip": 5363
   },
   "supabase-postgres-best-practices": {
    "files": 36,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/supabase-postgres-best-practices"
+   "path": "skills/supabase-postgres-best-practices",
+   "zip": 34984
   },
   "vercel-react-best-practices": {
    "files": 76,
@@ -149,19 +709,22 @@
    "files": 23,
    "scripts": 12,
    "warnings": 0,
-   "path": "skills/build-harbor-task"
+   "path": "skills/build-harbor-task",
+   "zip": 17350
   },
   "rewardkit": {
    "files": 1,
    "scripts": 0,
    "warnings": 0,
-   "path": "skills/rewardkit"
+   "path": "skills/rewardkit",
+   "zip": 9637
   },
   "differential-review": {
    "files": 7,
    "scripts": 0,
    "warnings": 0,
-   "path": "plugins/differential-review/skills/differential-review"
+   "path": "plugins/differential-review/skills/differential-review",
+   "zip": 23612
   }
  }
 }

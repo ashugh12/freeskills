@@ -1,9 +1,7 @@
-# The web address for apps that cannot run the helper themselves. Free on Cloudflare Workers.
-# From this folder: npx wrangler deploy
-name = "freeskills-mcp"
+# The address that people add to Claude as a connector. Free on Cloudflare Workers.
+# From the main folder: npx wrangler deploy -c mcp/wrangler.toml
+name = "freeskills"
 main = "worker.ts"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
-
-[define]
-VERSION = "\"1.0.0\""
+workers_dev = true

@@ -1,6 +1,7 @@
 // Opens every outside link and fails if a page is gone (404 or 410) or a YouTube video was removed.
 // Other errors are only printed, because many sites block automated visits.
 import book from "../content/dial.json";
+import { motionMore, uxMore } from "../content/ux/more";
 import { aiGroups, pins } from "../content/ai-skills";
 import { modules } from "../content/index";
 import { branches } from "../content/branches";
@@ -24,6 +25,7 @@ import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
 const named = new Map<string, string>([
+  ...[...uxMore, ...motionMore].map(([n, u]): [string, string] => [u, `library: ${n}`]),
   ...aiGroups.flatMap((g) => g.learn.map(([t, , u]): [string, string] => [u, `AI skills, ${g.id}: ${t}`])),
   ...Object.keys(pins).map((r): [string, string] => [`https://github.com/${r}`, `AI skills, repository: ${r}`]),
   ...branches.flatMap((b) => b.steps.map((s): [string, string] => [s.url, `${b.slug}/${s.kind}: ${s.title}`])),

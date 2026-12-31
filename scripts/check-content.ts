@@ -1,11 +1,30 @@
+import { slugs as taught } from "../lib/skill-list";
+import { aiJobs } from "../content/ai-jobs";
+import { aiSkills } from "../content/ai-skills";
 import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { totalHours, modules } from "../content/index";
 import { quick, skip, topics } from "../content/dial";
 import book from "../content/dial.json";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
+import { effects } from "../content/effects";
+import { makers } from "../content/makers";
+import { craft } from "../content/film-craft";
+import { prompts } from "../content/prompts";
+import { ideas } from "../content/ideas";
+import { names as usual } from "../content/ux/names";
+import { pieces } from "../content/ux";
+import { motions } from "../content/ux/motion";
+import { motionCount } from "../lib/prompt-doors";
+import { blanks as partBlanks, codeOf, motionBlanks, motionPrompt, promptOf } from "../lib/ux";
+import { check as checkFilm } from "../lib/studio/check";
+import { recipes } from "../lib/studio/recipes";
+import { modules as filmScenes } from "../lib/studio/scenes";
+import { scenes, shotPrompt } from "../content/scenes";
+import { shows } from "../lib/fx/prompts";
+import { listOf } from "../lib/list-of";
 import { cards, choices, plan, questionsFor } from "../content/cards";
 import { has, langs } from "../lib/lang";
 import { pickReads, picks } from "../content/picks";
@@ -79,6 +98,22 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
   else if (lasting[0].kind !== "map") problems.push(`plan ${f.id}/${code}/${goal}/${hours}: has no map to start with`);
 }
 if (cards.find((x) => x.id === "foundations")!.total !== totalHours) problems.push(`the foundations card must say ${totalHours} hours`);
+// The films: every storyboard and every scene passes its own editor, and every rule points to a scene that exists.
+for (const r of recipes) { const v = checkFilm(r.plan); for (const x of [...v.errors, ...v.advice]) problems.push(`storyboard ${r.id}: ${x}`); }
+for (const m of filmScenes) { const v = checkFilm({ title: m.name, scenes: [{ use: m.id, ...Object.fromEntries(Object.entries(m.fields).map(([k, f]) => [k, f.example])) }] }); for (const x of [...v.errors, ...v.advice]) problems.push(`scene ${m.id}: its own example fails: ${x}`); if (m.how.length < 3) problems.push(`scene ${m.id}: too little about how it is made`); }
+for (const c of craft) if (c.scene && !filmScenes.some((m) => m.id === c.scene)) problems.push(`film rule ${c.id}: no scene ${c.scene}`);
+// The prompt library: every word has its picture, and no blank stays empty.
+for (const e of effects) { for (const f of ["webp", "webm", "mp4"]) if (!existsSync(`public/films/${e.id}.${f}`)) problems.push(`effect ${e.id} has no ${f}`); else if (statSync(`public/films/${e.id}.${f}`).size > (f === "webp" ? 60_000 : 400_000)) problems.push(`effect ${e.id}: the ${f} is too heavy`);
+  const x = scenes[e.id]; if (!x) { problems.push(`effect ${e.id} has no scene`); continue; } const t = shotPrompt(e), used = [...t.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!x.blanks.some(([b]) => b === n)) problems.push(`effect ${e.id}: {${n}} has no example`); for (const [b] of x.blanks) if (!used.includes(b)) problems.push(`effect ${e.id}: "${b}" is not in the text`); if (/undefined|\n\n\n/.test(t)) problems.push(`effect ${e.id}: the prompt has a hole`); if (e.line.length < 90 || !e.line.toLowerCase().startsWith(e.name.toLowerCase())) problems.push(`effect ${e.id}: the line must begin with its name and be exact`); }
+for (const p of prompts) { if (!(p.id in shows)) problems.push(`prompt ${p.id} has no picture`); if (effects.some((e) => e.id === p.id)) problems.push(`${p.id} is used twice`); const used = [...p.text.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!p.blanks.some(([b]) => b === n)) problems.push(`prompt ${p.id}: {${n}} has no example`); for (const [b] of p.blanks) if (!used.includes(b)) problems.push(`prompt ${p.id}: "${b}" is not in the text`); for (const u of p.uses) if (!effects.some((e) => e.id === u)) problems.push(`prompt ${p.id}: no effect ${u}`); }
+for (const j of aiJobs) { if (j.skills.length < 5 || j.skills.length > 10) problems.push(`job ${j.id}: ${j.skills.length} skills`); for (const x of j.skills) if (!aiSkills.some((s) => s.name === x)) problems.push(`job ${j.id}: no skill ${x}`); for (const x of j.learn) if (!taught.includes(x)) problems.push(`job ${j.id}: we teach no ${x}`); }
+// The UX library and the motion library: whole code, whole prompts, and no word that people cannot read.
+{ const all = [...ideas.map((p) => ({ p, code: p.html, text: promptOf(p), blanks: partBlanks })), ...pieces.map((p) => ({ p, code: codeOf(p), text: promptOf(p), blanks: partBlanks })), ...motions.map((p) => ({ p, code: codeOf(p, true), text: motionPrompt(p), blanks: motionBlanks }))], seen = new Set<string>();
+  const taken = ["app/globals.css", ...readdirSync("app/styles").map((f) => `app/styles/${f}`)].flatMap((f) => [...readFileSync(f, "utf8").matchAll(/@property (--[\w-]+)/g)].map((m) => m[1])); for (const { p } of all) for (const v of taken) if (new RegExp(`${v}(?![\\w-])`).test(`${p.html}${p.css}${p.js}`)) problems.push(`part ${p.id}: ${v} is a name that our own pages use`);
+  for (const id of Object.keys(usual)) if (![...pieces, ...ideas].some((p) => p.id === id)) problems.push(`names: there is no part ${id}`); for (const p of ideas) if (!usual[p.id]) problems.push(`part ${p.id} has no usual name`);
+  if (pieces.length < 100 || motionCount < 100) problems.push(`libraries: ${pieces.length} parts and ${motionCount} movements`);
+  for (const { p, code, text, blanks: b } of all) { if (seen.has(p.id)) problems.push(`part ${p.id} is there twice`); seen.add(p.id); for (const [, n] of text.matchAll(/\{([^{}\n]+)\}/g)) if (!b.some(([x]) => x === n)) problems.push(`part ${p.id}: {${n}} has no example`); for (const [, v] of code.matchAll(/var\(--([a-z]+)\)/g)) if (!new RegExp(`--${v} ?:`).test(code)) ideas.includes(p) || problems.push(`part ${p.id}: --${v} has no value`); if (code.length > 9000) problems.push(`part ${p.id}: its code has ${code.length} letters`); if (/—|undefined|\bNaN\b/.test(code + text)) problems.push(`part ${p.id}: strange text`); if (/linear-gradient\([^)]*background-clip|transition: ?all/.test(code)) problems.push(`part ${p.id}: breaks our own design rules`); } }
+for (const m of makers) { const names = m.list ? listOf(m.list).map((w) => w.w) : effects.filter((e) => e.kind === m.slug).map((e) => e.id); for (const x of m.starters) if (!names.includes(x)) problems.push(`prompt builder ${m.slug}: no word ${x}`); }
 // Reported once by a visitor: tech, no code, a project, one hour a week gave the map for a first customer.
 const small = plan(cards, { field: "tech", code: "no", goal: "build", hours: 1 }).first;
 if (small?.href !== "/build/first-ai-helper/" || small.hours > 1 || small.code === "yes") problems.push(`plan: a project without code in one hour a week starts with ${small?.id}`);

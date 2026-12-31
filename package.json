@@ -10,7 +10,7 @@
     "left": "tsx scripts/left.ts",
     "check:browser": "tsx scripts/check-browser.ts && tsx scripts/check-flows.ts",
     "check:all": "npm run check && npm run check:site && npm run check:mcp && npm run check:browser",
-    "check:mcp": "tsx scripts/check-mcp.ts",
+    "check:mcp": "tsx scripts/check-mcp.ts && tsx scripts/check-connector.ts",
     "check:site": "tsx scripts/check-site.ts && tsx scripts/check-zips.ts",
     "openings": "tsx scripts/read-openings.ts",
     "openings:sample": "tsx scripts/sample-openings.ts",
@@ -23,6 +23,7 @@
     "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource-variable/caveat": "^6.0.0",
     "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.1",
     "@fontsource/kalam": "^6.0.0",
     "matter-js": "^0.20.0",
     "next": "^16.5.3",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
     "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "@types/matter-js": "^0.20.2",
     "@types/node": "^22.20.8",
@@ -42,11 +44,13 @@
     "@types/three": "^0.180.0",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
+    "mediabunny": "^1.66.8",
     "playwright": "^1.66.1",
     "skill-safety-lint": "^0.1.1",
     "sql.js": "^1.17.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
+    "wrangler": "^4.177.0",
     "zod": "^4.6.7"
   }
 }
