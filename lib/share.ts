@@ -22,6 +22,7 @@ export const cards: Record<string, Card> = {
   "build-first-ai-helper": { name: "Your first AI helper", line: "One hour. No code" },
   "build-internship-portfolio": { name: "An internship portfolio", line: "One project, one clear page" },
   "build-first-customer": { name: "Your first customer", line: "Six steps, from idea to payment" },
+  prompts: { name: "Prompts you can see", line: "See it move, change the words, copy" },
   github: { name: "Find a repo", line: "Say a word, get ten repos to learn from" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),

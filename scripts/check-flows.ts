@@ -84,8 +84,22 @@ async function main() {
     const d = await browser.newContext({ viewport: { width: 390, height: 844 } }); await d.route((u) => u.origin !== at, async (r) => { const u = new URL(r.request().url()); if (u.pathname === "/search/repositories") return r.fulfill({ json: { items: [1, 2, 3, 4, 5, 6].map(hit) } }); if (u.pathname.includes("/git/trees/")) { trees++; return trees > 3 ? r.fulfill({ status: 403, json: {} }) : r.fulfill({ json: { tree: [{ path: "README.md", type: "blob" }, { path: "examples/a.py", type: "blob" }] } }); } if (u.host.startsWith("raw.")) return r.fulfill({ body: "# Origami\norigami origami" }); return r.abort(); });
     const l = await d.newPage(); await l.goto(`${at}/github/?q=origami`); await l.locator(".magic-part").waitFor({ timeout: 6000 }).catch(() => bad.push("Find a repo: a half-finished search does not say so")); must((await l.locator(".magic-list li").count()) === 6, "Find a repo: a limit throws away results", await l.locator(".magic-list li").count()); await d.close();
   }
+  // 6. Prompts: a picture for each, own words that are gone after a refresh, a copy that stays, and a prompt from chosen words.
+  {
+    const p = await open(390, 844, "/prompts/opening-board/", { permissions: ["clipboard-read", "clipboard-write"] }), clip = () => p.evaluate(() => navigator.clipboard.readText());
+    await p.locator("canvas[data-ready]").first().waitFor({ timeout: 8000 }).catch(() => bad.push("Prompts: no picture"));
+    const ink = () => p.locator(".pd-see canvas").evaluate((c) => (c as HTMLCanvasElement).toDataURL().length), before = await ink();
+    await p.locator(".pd-blanks input").first().fill("LUNCH"); await p.waitForTimeout(300); must((await p.locator(".pd-text").innerText()).includes('"LUNCH"'), "Prompts: own words are not in the text"); must((await ink()) !== before, "Prompts: the picture does not show the own words");
+    await p.getByRole("button", { name: "Copy prompt" }).click(); must((await clip()).includes('"LUNCH"') && !(await clip()).includes("{"), "Prompts: the copied text is wrong");
+    await p.getByRole("button", { name: "Edit the text" }).click(); await p.locator(".pd-text textarea").fill("My own version"); await p.getByRole("button", { name: "Save my copy" }).click();
+    await p.reload(); must((await p.locator(".pd-text").innerText()).includes('"BRUNCH"'), "Prompts: a refresh does not bring the original back");
+    await p.goto(`${at}/prompts/`); await p.locator("#mine summary").click(); must((await p.locator("#mine textarea").inputValue()) === "My own version", "Prompts: the saved copy is gone"); await p.locator("#mine").getByRole("button", { name: "Delete" }).click(); await p.getByRole("button", { name: "Undo" }).click(); must((await p.locator("#mine summary").count()) === 1, "Prompts: undo does not work");
+    for (const n of ["Dolly zoom", "Match cut"]) await p.getByRole("button", { name: `Add ${n}` }).click(); await p.getByRole("link", { name: "Build the prompt" }).click(); await p.waitForURL("**/prompts/build/video/**");
+    await p.waitForTimeout(500); must(/Dolly zoom: the camera moves back[\s\S]*Match cut: end the first shot/.test(await p.locator(".pb-out pre").innerText()), "Prompts: the chosen effects are not in the built prompt"); must((await wide(p, 390)) <= 1, "Prompts: the builder is too wide"); await p.context().close();
+    const q = await open(1280, 860, "/prompts/build/psychology/"); await q.locator(".pb-field textarea").first().fill("Why we forget names"); for (const w of ["Attention", "Working memory"]) await q.locator(".pb-words .pill", { hasText: w }).first().click(); const made = await q.locator(".pb-out pre").innerText(); must(/Explain this to me: Why we forget names\.[\s\S]*- Attention: /.test(made), "Prompts: the psychology builder does not work", made.slice(0, 200)); await q.context().close();
+  }
   await browser.close(); server.close();
   if (bad.length) { console.error([...new Set(bad)].join("\n")); process.exit(1); }
-  console.log(`Home, Learn, Jobs and Find a repo do what a visitor expects${data ? "" : ". The openings were empty, so the city search was not tested"}`);
+  console.log(`Home, Learn, Jobs, Find a repo and Prompts do what a visitor expects${data ? "" : ". The openings were empty, so the city search was not tested"}`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

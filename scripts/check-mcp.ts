@@ -18,7 +18,7 @@ async function main() {
   const want = async (name: string, args: Record<string, unknown>, has: RegExp, wrong = false) => { const r = await ask(name, args); if (!has.test(r.text) || r.wrong !== wrong) bad.push(`${name} ${JSON.stringify(args)} gave: ${r.text.slice(0, 160)}`); if (process.env.SHOW) console.log(`\n=== ${name} ${JSON.stringify(args)} (${r.text.length})\n${r.text.slice(0, 700)}`); return r.text; };
 
   const { tools } = await client.listTools(), { prompts } = await client.listPrompts();
-  if (tools.length !== 6 || prompts.length !== 2) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
+  if (tools.length !== 8 || prompts.length !== 2) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
   const { skills } = file<Index>("index.json"), lessons = file<LessonRow[]>("lessons.json"), jobs = file<JobRow[]>("jobs.json");
   for (const s of skills) {
     for (const x of [s.id, s.name]) await want("get_skill", { skill: x }, new RegExp(`^# ${s.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n`));
@@ -33,6 +33,10 @@ async function main() {
   await want("find_jobs", { skill: "backend" }, /roles:/); const paid = await want("find_jobs", { type: "contract", count: 25 }, /referral link/); if (!/may earn money if they are hired/.test(paid)) bad.push("a referral link is shown without saying so");
   if (jobs.some((j) => j.type !== "contract")) await want("find_jobs", { type: "internship" }, /internship/);
   await want("find_jobs", { search: "zzzz" }, /No role/);
+  await want("find_prompt", {}, /opening-board[\s\S]*dolly-zoom/); await want("find_prompt", { search: "vertigo" }, /Dolly zoom/); await want("find_prompt", { search: "zzzz" }, /Nothing in the prompt library/);
+  const full = await want("find_prompt", { id: "product-teaser", fill: { Name: "NOVA", colour: "red" } }, /the name "NOVA"[\s\S]*do not exist: colour/); if (/\{[a-z]/.test(full)) bad.push("a prompt still has an empty blank"); await want("find_prompt", { id: "nope" }, /No prompt called/);
+  await want("build_prompt", { job: "A search box", words: ["Debounce", "dolly-zoom", "blorp"], skill: "frontend" }, /- Debounce: [\s\S]*Dolly zoom: the camera[\s\S]*no meaning for: blorp/);
+  await want("build_prompt", { job: "Teach me", does: "teach", words: [] }, /one question at a time/);
   await client.close(); site.close();
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
   console.log(`${tools.length} tools answer for ${skills.length} skills and ${lessons.length} lessons`);

@@ -6,6 +6,12 @@ import { quick, skip, topics } from "../content/dial";
 import book from "../content/dial.json";
 import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
+import { effects } from "../content/effects";
+import { makers } from "../content/makers";
+import { prompts } from "../content/prompts";
+import { fx } from "../lib/fx/effects";
+import { shows } from "../lib/fx/prompts";
+import { listOf } from "../lib/list-of";
 import { cards, choices, plan, questionsFor } from "../content/cards";
 import { has, langs } from "../lib/lang";
 import { pickReads, picks } from "../content/picks";
@@ -79,6 +85,10 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
   else if (lasting[0].kind !== "map") problems.push(`plan ${f.id}/${code}/${goal}/${hours}: has no map to start with`);
 }
 if (cards.find((x) => x.id === "foundations")!.total !== totalHours) problems.push(`the foundations card must say ${totalHours} hours`);
+// The prompt library: every word has its picture, and no blank stays empty.
+for (const e of effects) { if (!(e.id in fx)) problems.push(`effect ${e.id} has no picture`); if (e.line.length < 90 || !e.line.toLowerCase().startsWith(e.name.toLowerCase())) problems.push(`effect ${e.id}: the line must begin with its name and be exact`); }
+for (const p of prompts) { if (!(p.id in shows)) problems.push(`prompt ${p.id} has no picture`); if (effects.some((e) => e.id === p.id)) problems.push(`${p.id} is used twice`); const used = [...p.text.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!p.blanks.some(([b]) => b === n)) problems.push(`prompt ${p.id}: {${n}} has no example`); for (const [b] of p.blanks) if (!used.includes(b)) problems.push(`prompt ${p.id}: "${b}" is not in the text`); for (const u of p.uses) if (!effects.some((e) => e.id === u)) problems.push(`prompt ${p.id}: no effect ${u}`); }
+for (const m of makers) { const names = m.list ? listOf(m.list).map((w) => w.w) : effects.filter((e) => e.kind === m.slug).map((e) => e.id); for (const x of m.starters) if (!names.includes(x)) problems.push(`prompt builder ${m.slug}: no word ${x}`); }
 // Reported once by a visitor: tech, no code, a project, one hour a week gave the map for a first customer.
 const small = plan(cards, { field: "tech", code: "no", goal: "build", hours: 1 }).first;
 if (small?.href !== "/build/first-ai-helper/" || small.hours > 1 || small.code === "yes") problems.push(`plan: a project without code in one hour a week starts with ${small?.id}`);
