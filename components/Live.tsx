@@ -14,7 +14,7 @@ export function Live({ html, css = "", js, name, big = false, moves = false }: {
       if (!kit) { kit = new CSSStyleSheet(); kit.replaceSync(kitCss); }
       const own = new CSSStyleSheet(); own.replaceSync(`:host{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;align-content:center}${css}@media (prefers-reduced-motion:reduce){.ux:not(.on) *{animation:none!important;transition:none!important}}`);
       const root = el.shadowRoot ?? el.attachShadow({ mode: "open" }), ux = document.createElement("div"); root.adoptedStyleSheets = [kit, own]; ux.className = "ux"; if (!big) ux.style.cssText = "width:max-content;max-width:340px"; ux.innerHTML = html; root.replaceChildren(ux);
-      if (big && js) undo = new Function("root", js)(ux); el.dataset.ready = "";
+      if (js) undo = new Function("root", js)(ux); el.dataset.ready = "";
       const fit = () => { if (big) return; el.style.zoom = "1"; const w = ux.scrollWidth, h = ux.scrollHeight, p = el.parentElement!; el.style.zoom = String(Math.min(0.9, (p.clientWidth - 24) / w, (p.clientHeight - 22) / h)); }; fit();
     };
     const eye = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { eye.disconnect(); build(); } }, { rootMargin: "500px" }); eye.observe(el);

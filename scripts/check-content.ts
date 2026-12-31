@@ -1,6 +1,6 @@
 import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { totalHours, modules } from "../content/index";
 import { quick, skip, topics } from "../content/dial";
 import book from "../content/dial.json";
@@ -103,6 +103,7 @@ for (const e of effects) { for (const f of ["webp", "webm", "mp4"]) if (!existsS
 for (const p of prompts) { if (!(p.id in shows)) problems.push(`prompt ${p.id} has no picture`); if (effects.some((e) => e.id === p.id)) problems.push(`${p.id} is used twice`); const used = [...p.text.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!p.blanks.some(([b]) => b === n)) problems.push(`prompt ${p.id}: {${n}} has no example`); for (const [b] of p.blanks) if (!used.includes(b)) problems.push(`prompt ${p.id}: "${b}" is not in the text`); for (const u of p.uses) if (!effects.some((e) => e.id === u)) problems.push(`prompt ${p.id}: no effect ${u}`); }
 // The UX library and the motion library: whole code, whole prompts, and no word that people cannot read.
 { const all = [...pieces.map((p) => ({ p, code: codeOf(p), text: promptOf(p), blanks: partBlanks })), ...motions.map((p) => ({ p, code: codeOf(p, true), text: motionPrompt(p), blanks: motionBlanks }))], seen = new Set<string>();
+  const taken = ["app/globals.css", ...readdirSync("app/styles").map((f) => `app/styles/${f}`)].flatMap((f) => [...readFileSync(f, "utf8").matchAll(/@property (--[\w-]+)/g)].map((m) => m[1])); for (const { p } of all) for (const v of taken) if (new RegExp(`${v}(?![\\w-])`).test(`${p.html}${p.css}${p.js}`)) problems.push(`part ${p.id}: ${v} is a name that our own pages use`);
   if (pieces.length < 100 || motionCount < 100) problems.push(`libraries: ${pieces.length} parts and ${motionCount} movements`);
   for (const { p, code, text, blanks: b } of all) { if (seen.has(p.id)) problems.push(`part ${p.id} is there twice`); seen.add(p.id); for (const [, n] of text.matchAll(/\{([^{}\n]+)\}/g)) if (!b.some(([x]) => x === n)) problems.push(`part ${p.id}: {${n}} has no example`); for (const [, v] of code.matchAll(/var\(--([a-z]+)\)/g)) if (!new RegExp(`--${v} ?:`).test(code)) problems.push(`part ${p.id}: --${v} has no value`); if (code.length > 9000) problems.push(`part ${p.id}: its code has ${code.length} letters`); if (/—|undefined|\bNaN\b/.test(code + text)) problems.push(`part ${p.id}: strange text`); if (/linear-gradient\([^)]*background-clip|transition: ?all/.test(code)) problems.push(`part ${p.id}: breaks our own design rules`); } }
 for (const m of makers) { const names = m.list ? listOf(m.list).map((w) => w.w) : effects.filter((e) => e.kind === m.slug).map((e) => e.id); for (const x of m.starters) if (!names.includes(x)) problems.push(`prompt builder ${m.slug}: no word ${x}`); }
