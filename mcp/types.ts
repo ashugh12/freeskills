@@ -8,4 +8,4 @@ export type EffectRow = { id: string; kind: "website" | "video"; group: string; 
 export type PromptRow = { id: string; kind: "website" | "video"; name: string; line: string; uses: string[]; blanks: [name: string, example: string][]; text: string; url: string };
 export type PromptBook = { effects: EffectRow[]; prompts: PromptRow[] };
 /** One part of the UX library or the motion library, with code that runs alone. */
-export type PartRow = { id: string; kind: "ux" | "motion" | /** Only a picture and a prompt. */ "idea"; group: string; name: string; line: string; use: string; does: string; url: string; code: string; text: string; blanks: [name: string, example: string][] };
+export type PartRow = { id: string; kind: "ux" | "motion" | /** Only a picture and a prompt. */ "idea"; group: string; name: string; /** Other names for it. */ also?: string; line: string; use: string; does: string; url: string; code: string; text: string; blanks: [name: string, example: string][] };

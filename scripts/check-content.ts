@@ -11,6 +11,7 @@ import { makers } from "../content/makers";
 import { craft } from "../content/film-craft";
 import { prompts } from "../content/prompts";
 import { ideas } from "../content/ideas";
+import { names as usual } from "../content/ux/names";
 import { pieces } from "../content/ux";
 import { motions } from "../content/ux/motion";
 import { motionCount } from "../lib/prompt-doors";
@@ -105,6 +106,7 @@ for (const p of prompts) { if (!(p.id in shows)) problems.push(`prompt ${p.id} h
 // The UX library and the motion library: whole code, whole prompts, and no word that people cannot read.
 { const all = [...ideas.map((p) => ({ p, code: p.html, text: promptOf(p), blanks: partBlanks })), ...pieces.map((p) => ({ p, code: codeOf(p), text: promptOf(p), blanks: partBlanks })), ...motions.map((p) => ({ p, code: codeOf(p, true), text: motionPrompt(p), blanks: motionBlanks }))], seen = new Set<string>();
   const taken = ["app/globals.css", ...readdirSync("app/styles").map((f) => `app/styles/${f}`)].flatMap((f) => [...readFileSync(f, "utf8").matchAll(/@property (--[\w-]+)/g)].map((m) => m[1])); for (const { p } of all) for (const v of taken) if (new RegExp(`${v}(?![\\w-])`).test(`${p.html}${p.css}${p.js}`)) problems.push(`part ${p.id}: ${v} is a name that our own pages use`);
+  for (const id of Object.keys(usual)) if (![...pieces, ...ideas].some((p) => p.id === id)) problems.push(`names: there is no part ${id}`); for (const p of ideas) if (!usual[p.id]) problems.push(`part ${p.id} has no usual name`);
   if (pieces.length < 100 || motionCount < 100) problems.push(`libraries: ${pieces.length} parts and ${motionCount} movements`);
   for (const { p, code, text, blanks: b } of all) { if (seen.has(p.id)) problems.push(`part ${p.id} is there twice`); seen.add(p.id); for (const [, n] of text.matchAll(/\{([^{}\n]+)\}/g)) if (!b.some(([x]) => x === n)) problems.push(`part ${p.id}: {${n}} has no example`); for (const [, v] of code.matchAll(/var\(--([a-z]+)\)/g)) if (!new RegExp(`--${v} ?:`).test(code)) ideas.includes(p) || problems.push(`part ${p.id}: --${v} has no value`); if (code.length > 9000) problems.push(`part ${p.id}: its code has ${code.length} letters`); if (/—|undefined|\bNaN\b/.test(code + text)) problems.push(`part ${p.id}: strange text`); if (/linear-gradient\([^)]*background-clip|transition: ?all/.test(code)) problems.push(`part ${p.id}: breaks our own design rules`); } }
 for (const m of makers) { const names = m.list ? listOf(m.list).map((w) => w.w) : effects.filter((e) => e.kind === m.slug).map((e) => e.id); for (const x of m.starters) if (!names.includes(x)) problems.push(`prompt builder ${m.slug}: no word ${x}`); }

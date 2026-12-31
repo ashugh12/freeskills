@@ -108,13 +108,13 @@ export function freeskills(site: string, version: string) {
   const parts = async ({ search, id, give, kind, fill = {} }: { search?: string; id?: string; give: "code" | "prompt"; kind?: PartRow["kind"]; fill?: Record<string, string> }) => {
     const every = await json<PartRow[]>("/data/parts.json"), rows = every.filter((p) => !kind || p.kind === kind);
     if (id) {
-      const q = flat(id), same = rows.filter((x) => x.id === id || flat(x.name) === q), p = (give === "code" && same.find((x) => x.code)) || same[0]; if (!p) return `No part called "${id}". Call find_part with a search, or without anything to see the groups.`;
+      const q = flat(id), same = rows.filter((x) => x.id === id || flat(x.name) === q || (x.also ?? "").split(", ").some((n) => flat(n) === q)), p = (give === "code" && same.find((x) => x.code)) || same[0]; if (!p) return `No part called "${id}". Call find_part with a search, or without anything to see the groups.`;
       if (give === "code" && p.code) return `# ${p.name}\n\nA whole page that runs alone. For a project, move the styles and the part into its own framework and keep the names for screen readers.\n\n\`\`\`html\n${p.code}\`\`\`\n\nTry it, or copy it for Figma: ${p.url}`;
       return `# ${p.name}\n\n${give === "code" ? "FreeSkills has no code for this one. Build it from this prompt:\n\n" : ""}${filled(p, Object.fromEntries(Object.entries(fill).map(([k, v]) => [flat(k), v.trim()])))}\n\n---\nBlanks: ${p.blanks.map(([n]) => n).join("; ")}.\nTry it: ${p.url}`;
     }
     const q = search ? flat(search).split(" ").filter((w) => w.length > 2 || flat(search).length < 4).join(" ") : "";
     if (!q) return [...new Set(rows.map((p) => `${kinds[p.kind]}: ${p.group}`))].map((g) => `## ${g}\n${rows.filter((p) => `${kinds[p.kind]}: ${p.group}` === g).map((p) => `${p.name} (${p.id})`).join(", ")}`).join("\n\n");
-    const found = rows.map((p) => ({ p, n: hit(q, `${p.name} ${p.id}`) * 3 + hit(q, `${p.line} ${p.use}`) * 2 + hit(q, `${p.group} ${p.does}`) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 10);
+    const found = rows.map((p) => ({ p, n: hit(q, `${p.name} ${p.id} ${p.also ?? ""}`) * 3 + hit(q, `${p.line} ${p.use}`) * 2 + hit(q, `${p.group} ${p.does}`) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 10);
     return found.length ? `${found.map(({ p }) => `- ${p.name} (id: ${p.id}, ${p.kind}): ${p.line} Good for: ${p.use}. ${p.url}`).join("\n")}\n\nCall find_part again with an id for the code or the prompt.` : `Nothing matches "${search}". Call find_part without a search to see all groups.`;
   };
   const compose = async ({ job, does, words, about, skill, limits = [], check = [] }: { job: string; does: JobId; words: string[]; about?: string; skill?: string; limits?: string[]; check?: string[] }) => {
