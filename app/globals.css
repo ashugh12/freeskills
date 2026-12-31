@@ -560,7 +560,7 @@ article a { overflow-wrap: anywhere; }
   html[data-shown~="key"] .site-footer { opacity: 1 !important; }
   html:not([data-shown]) .film h1 { opacity: 0; }
   /* If the scripts never arrive, the page shows itself. */
-  html:not([data-shown]) body:has(.film) :is(.brand, .film h1, .site-footer) { animation: appear .4s 6s forwards; }
+  html:not([data-shown]) body:has(.film) :is(.brand, .film h1, .site-footer) { animation: appear .4s 1.2s forwards; }
   html[data-shown~="logo"] .brand, html[data-shown~="key"] .film-key { opacity: 1 !important; }
   html:not([data-shown~="words"]) .film .lead span { animation: none; }
   html[data-shown~="words"] .film .lead:not([data-new]) span { animation: none; }
