@@ -104,7 +104,8 @@ export function Film() {
         on("blur", () => setDown(false));
 
         if (still) { c.t = END; c.idle = 2; c.playing = false; setMode("pause"); type.settle(); } else {
-          const again = opened; opened = true;
+          // On a slow connection the words are already there when the cube arrives. They stay, and the film goes on from there.
+          const again = opened || Number(getComputedStyle(root.querySelector("h1")!).opacity) > 0; opened = true;
           if (again) { c.t = LEAP - 0.1; type.settle(); } else type.hide();
         }
         show(c.t);
