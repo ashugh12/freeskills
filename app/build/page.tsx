@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 const more = [
   { href: "/video/", name: "Make a short video", line: "A film with sound. Change the words and save it", icon: "advice" },
+  { href: "/ux/", name: "UX library", line: "Buttons, forms, cards and whole page parts, with code, Figma and a prompt", icon: "frontend" },
+  { href: "/motion/", name: "Motion library", line: "Moving words, backgrounds, page effects and film scenes", icon: "hackathon" },
   { href: "/prompts/", name: "Prompts you can see", line: "Effects and finished prompts with a moving picture. Change the words and copy", icon: "advice" },
   { href: "/roles/open-source/", name: "Contribute to open source", line: "Four lessons, from reading a big project to your first merged pull request", icon: "hackathon" },
   { href: "/repos/", name: "Repos, explained", line: `${Object.keys(repoGuides).length} guides: which file to open first, and one small thing to try`, icon: "repo" },

@@ -29,7 +29,7 @@ export default function ConnectPage() {
       <Connect url={`${site.url}/freeskills-mcp.tgz`} file={`${site.basePath}/freeskills.mcpb`} />
       <section><h2>Then ask</h2><div className="connect-asks">{asks.map(([a, b]) => <CopyBox key={a} label={a} text={b} />)}</div></section>
       <section id="prompts" className="about-more"><h2>The prompt library, in three ways</h2>
-        <details name="library" open><summary>Ask for it</summary><p>Describe what you want to see, such as &ldquo;the background stretches, but the person stays the same&rdquo;. Your AI app finds the effect and writes the whole prompt. <Link href="/prompts/">See the library</Link></p></details>
+        <details name="library" open><summary>Ask for it</summary><p>Describe what you want to see, such as &ldquo;the background stretches, but the person stays the same&rdquo;. Your AI app finds the effect and writes the whole prompt. Ask for a price card or a moving headline, and it gets tested code. <Link href="/prompts/">See the library</Link></p></details>
         <details name="library"><summary>Choose it from the menu</summary><p>In Claude and many other apps, FreeSkills adds prompts with blanks to fill: one for each finished piece, one for video effects and one for website effects. In Claude Code, type a slash and the word freeskills.</p></details>
         <details name="library"><summary>Attach it to a chat</summary><p>Every effect, prompt and skill is also a text that you can attach, if your app supports MCP resources. In Claude Code, type @ and choose one from FreeSkills.</p></details>
       </section>

@@ -7,3 +7,5 @@ export type JobRow = { title: string; at: string; type: "contract" | "full-time"
 export type EffectRow = { id: string; kind: "website" | "video"; group: string; name: string; also?: string; means: string; line: string; use: string; not: string; /** The whole prompt, with {blanks}. */ text: string; blanks: [name: string, example: string][]; url: string; film: string };
 export type PromptRow = { id: string; kind: "website" | "video"; name: string; line: string; uses: string[]; blanks: [name: string, example: string][]; text: string; url: string };
 export type PromptBook = { effects: EffectRow[]; prompts: PromptRow[] };
+/** One part of the UX library or the motion library, with code that runs alone. */
+export type PartRow = { id: string; kind: "ux" | "motion"; group: string; name: string; line: string; use: string; does: string; url: string; code: string; text: string; blanks: [name: string, example: string][] };

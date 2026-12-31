@@ -5,14 +5,14 @@ import { Preview } from "@/components/Preview";
 import { PromptDo } from "@/components/PromptBits";
 import { fill } from "@/lib/fill";
 
-type Props = { id: string; name: string; text: string; blanks: [name: string, example: string][]; /** Effects have a film with our example words. Finished prompts draw the visitor's words. */ film?: boolean; note: string; children?: React.ReactNode };
+type Props = { id: string; name: string; text: string; blanks: [name: string, example: string][]; /** Effects have a film with our example words. Finished prompts draw the visitor's words. */ film?: boolean; /** Something else to look at, in place of a film. */ see?: React.ReactNode; note?: string; children?: React.ReactNode };
 /** One whole prompt. What people type here is theirs alone. After a refresh, the original is back. */
-export function PromptDesk({ id, name, text: base, blanks, film, note, children }: Props) {
+export function PromptDesk({ id, name, text: base, blanks, film, see, note, children }: Props) {
   const [own, setOwn] = useState<Record<string, string>>({}), [text, setText] = useState<string | null>(null);
   const made = useMemo(() => fill({ text: base, blanks }, own), [base, blanks, own]), now = text ?? made, changed = text !== null || Object.values(own).some(Boolean);
   return (
     <div className="pd">
-      <div className="pd-see">{film ? <EffectFilm id={id} name={name} big now /> : <Preview id={id} name={name} own={own} big />}<p className="fine">{note}</p>{children}</div>
+      <div className="pd-see">{see ?? (film ? <EffectFilm id={id} name={name} big now /> : <Preview id={id} name={name} own={own} big />)}{note && <p className="fine">{note}</p>}{children}</div>
       <div className="pd-write">
         {text === null ? <>
           <h2>Put in your words</h2>

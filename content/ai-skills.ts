@@ -1,6 +1,6 @@
 /** Skills that other people made for AI apps. Before one comes here, its purpose, scripts and downloads are looked at with AI help, and the folder is scanned.
  *  `npm run ai-skills` fetches the exact version named below and scans it again. */
-export type AiSkill = { name: string; repo: string; title: string; card: string; what: string; ask: string; note?: string };
+export type AiSkill = { name: string; repo: string; title: string; card: string; what: string; ask: string; note?: string; /** The folder, when a repository has the same skill several times. */ at?: string };
 export type AiGroup = { id: string; name: string; line: string; icon: string; title: string; lead: string; skills: AiSkill[]; learn: [title: string, by: string, url: string][] };
 
 /** The version of each repository that was checked. A command installs this one, not whatever the repository holds later. */
@@ -9,6 +9,11 @@ export const pins: Record<string, { commit: string; by: string; licence: string 
   "addyosmani/web-quality-skills": { commit: "afa8da942115f2961fdbfa80807ea0b232ff6c00", by: "Addy Osmani", licence: "MIT" },
   "addyosmani/agent-skills": { commit: "702dac3bb2282d8c88c003acb15070e21331cd08", by: "Addy Osmani", licence: "MIT" },
   "anthropics/skills": { commit: "719bc4d770751e89b8937629f83a2f87bcdef070", by: "Anthropic", licence: "Apache 2.0" },
+  "Nutlope/hallmark": { commit: "04977e15f3dfd6ee4b74c887dac3eb52665d6c92", by: "Hassan El Mghari", licence: "MIT" },
+  "pbakaus/impeccable": { commit: "98b3a9d307d5e2477bac5fba66b557c8728bf3ad", by: "Paul Bakaus", licence: "Apache 2.0" },
+  "emilkowalski/skills": { commit: "3ee2f065beba5b627beba0217d79d17b9c2a8423", by: "Emil Kowalski", licence: "MIT" },
+  "greensock/gsap-skills": { commit: "aed9cfd3277740755f6bfc1155c7aa645403b760", by: "GSAP", licence: "MIT" },
+  "enesozturk/dimensional-drawing": { commit: "5c457437c8c83524308aad3b7443e81adcc13153", by: "Enes Öztürk", licence: "MIT" },
   "mattpocock/skills": { commit: "558baad362af1352fb24c7998d758ba15ed8d581", by: "Matt Pocock", licence: "MIT" },
   "obra/superpowers": { commit: "522986dabe61efd8bee711a6ffe30df679cf6195", by: "Jesse Vincent", licence: "MIT" },
   "supabase/agent-skills": { commit: "c9be0e931b7930f7d02126d04774d904c381e7d7", by: "Supabase", licence: "MIT" },
@@ -39,6 +44,12 @@ export const aiGroups: AiGroup[] = [
   { id: "design", name: "Design", line: "Screens, posters and access for all", icon: "frontend", title: "Free design skills for Claude, Codex and Cursor", lead: "Screens that do not look like every other AI page.",
     skills: [
       { name: "frontend-design", repo: anthropic, title: "A look of its own", card: "Screens that do not look like a template.", what: "Makes your AI choose colours, type and layout on purpose, not by habit.", ask: "Design the home page for a small bakery. No template look." },
+      { name: "hallmark", repo: "Nutlope/hallmark", title: "Pages that look designed", card: "New pages without the AI look.", what: "Finds a direction for a new page, builds it, and then checks it against a list of typical AI habits.", ask: "Use Hallmark. A page for a bicycle repair shop in Indore." },
+      { name: "impeccable", repo: "pbakaus/impeccable", at: ".claude/skills/impeccable", title: "Find and repair AI look", card: "Checks a page you already have.", what: "Reads a page, names what looks generated, and repairs it: spacing, type, colour, words and movement.", ask: "Audit this page and polish what looks generated." },
+      { name: "emil-design-eng", repo: "emilkowalski/skills", title: "The last ten percent", card: "Buttons, menus and movement that feel right.", what: "Decides if something should move at all, and then how fast, from where and how it ends.", ask: "Make this menu open and close better." },
+      { name: "animation-vocabulary", repo: "emilkowalski/skills", title: "What is it called?", card: "Finds the word for a movement.", what: "You describe a movement, and it gives you the exact word to use in a prompt.", ask: "What is it called when a menu grows out of its button?" },
+      { name: "gsap-core", repo: "greensock/gsap-skills", title: "Movement with GSAP", card: "From the makers of the library.", what: "Teaches your AI to use GSAP correctly, also for people who want less motion.", ask: "Let these three cards come in one after another with GSAP." },
+      { name: "dimensional-drawing", repo: "enesozturk/dimensional-drawing", title: "A plan with measures", card: "Draws a part with all its sizes.", what: "Turns a button, a card or a product into one clean drawing with every measure.", ask: "Make a dimensional drawing of this dialog." },
       { name: "canvas-design", repo: anthropic, title: "Posters and art", card: "Makes a poster as a picture or PDF.", what: "Finds a visual idea first, then makes a poster as a picture or a PDF.", ask: "Make a poster for our college open source evening." },
       { name: "accessibility", repo: web, title: "Works for everybody", card: "Repairs what blocks some people.", what: "Finds what blocks people who use a keyboard or a screen reader, and repairs it.", ask: "Check this page for accessibility and fix what you find." },
     ],

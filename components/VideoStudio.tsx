@@ -9,11 +9,11 @@ import { pack, unpack } from "@/lib/studio/link";
 import { createPlayer, type Player } from "@/lib/studio/player";
 import { recipes } from "@/lib/studio/recipes";
 import { moduleOf, modules } from "@/lib/studio/scenes";
+import { singles } from "@/lib/studio/singles";
 import type { Colour, FilmPlan, Music, Shape, Value } from "@/lib/studio/types";
 import { calm } from "@/lib/use-watch";
 
-const example = (id: string): FilmPlan => { const m = moduleOf(id)!; return check({ title: m.name, shape: "wide", colour: "violet", music: "pulse", scenes: [{ use: id, ...Object.fromEntries(Object.entries(m.fields).map(([k, f]) => [k, f.example])) }] }).plan!; };
-const singles = modules.map((m) => ({ m, plan: example(m.id) })), films = recipes.map((r) => ({ r, plan: check(r.plan).plan! }));
+const films = recipes.map((r) => ({ r, plan: check(r.plan).plan! }));
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const names = { colour: { violet: "Violet", coral: "Coral", blue: "Blue", green: "Green", ink: "Black" }, shape: { wide: "Wide", tall: "Tall", square: "Square" }, music: { pulse: "Steady", soft: "Soft", drive: "Fast", none: "None" } } as const;
 
@@ -23,7 +23,7 @@ export function VideoStudio() {
   const canvas = useRef<HTMLCanvasElement>(null), player = useRef<Player | null>(null), first = useRef(plan), stop = useRef<AbortController | null>(null), top = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const p = (player.current = createPlayer(canvas.current!, first.current, (s, x) => { setSec(s); setOn(x); })); let gone = false;
-    const show = async () => { await Promise.allSettled([document.fonts.load('700 40px "Instrument Sans Variable"'), document.fonts.load('italic 400 40px "Instrument Serif"')]); if (gone) return; const code = /[#&]p=([\w-]+)/.exec(location.hash)?.[1]; if (code) { try { const v = check(await unpack(code)); if (gone) return; if (!v.plan) throw new Error(); setPlan(v.plan); p.load(v.plan, 0); setNote(""); } catch { if (!gone) setNote("This link is not complete. Copy the whole link again, or start with one of the films below."); } } p.seek(Math.min(1.6, p.film.seconds / 3)); };
+    const show = async () => { await Promise.allSettled([document.fonts.load('700 40px "Instrument Sans Variable"'), document.fonts.load('italic 400 40px "Instrument Serif"')]); if (gone) return; const code = /[#&]p=([\w-]+)/.exec(location.hash)?.[1]; const one = singles.find((x) => x.m.id === /[#&]scene=([\w-]+)/.exec(location.hash)?.[1]); if (one) { setPlan(one.plan); p.load(one.plan, 0); setNote(""); } if (code) { try { const v = check(await unpack(code)); if (gone) return; if (!v.plan) throw new Error(); setPlan(v.plan); p.load(v.plan, 0); setNote(""); } catch { if (!gone) setNote("This link is not complete. Copy the whole link again, or start with one of the films below."); } } p.seek(Math.min(1.6, p.film.seconds / 3)); };
     void show(); addEventListener("hashchange", show); return () => { gone = true; removeEventListener("hashchange", show); p.close(); stop.current?.abort(); };
   }, []);
   const use = useCallback((p: FilmPlan, at = 0, go = false) => { setPlan(p); player.current?.load(p, at); setNote(""); if (go) { top.current?.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" }); if (!calm()) player.current?.play(); } }, []);
@@ -55,7 +55,7 @@ export function VideoStudio() {
         </div>
       </div>
       <section aria-labelledby="films"><h2 id="films">Start with one of these</h2><p className="muted">Whole films with sound. Choose one and put in your own words.</p><ul className="vs-films">{films.map(({ r, plan: p }) => <li key={r.id} data-card data-shape={p.shape}><button type="button" onClick={() => use(p, 0, true)}><FilmThumb plan={p} still={{ launch: 9, "from-zero": 2, "find-it": 4, "what-it-does": 8, "one-point": 6, "made-by-hand": 2 }[r.id] ?? 2} name={r.name} /><strong>{r.name}</strong><span>{r.use}</span></button></li>)}</ul></section>
-      <section aria-labelledby="scenes"><h2 id="scenes">Every scene, taken apart</h2><p className="muted">{modules.length} building blocks. Choose one to see how it is made.</p><ul className="vs-films vs-small">{singles.map(({ m: x, plan: p }) => <li key={x.id} data-card><button type="button" onClick={() => use(p, 0, true)}><FilmThumb plan={p} still={x.id === "still-mark" ? 3.6 : x.id === "arc-word" ? 1.4 : x.beats[1] * 0.5 * 0.88} name={x.name} /><strong>{x.name}</strong></button></li>)}</ul></section>
+      <section aria-labelledby="scenes"><h2 id="scenes">Every scene, taken apart</h2><p className="muted">{modules.length} building blocks. Choose one to see how it is made.</p><ul className="vs-films vs-small">{singles.map(({ m: x, plan: p, still }) => <li key={x.id} data-card><button type="button" onClick={() => use(p, 0, true)}><FilmThumb plan={p} still={still} name={x.name} /><strong>{x.name}</strong></button></li>)}</ul></section>
     </>
   );
 }

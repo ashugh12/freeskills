@@ -20,7 +20,7 @@ const outside = (box: React.RefObject<HTMLDetailsElement | null>) => {
 /** The three places of the site, and what belongs to each. The menu is the same at every width. */
 const places: [name: string, href: string, owns: RegExp][] = [
   ["Learn", "/learn/", /^\/(learn|explore|tech|fields|foundations|picks|roles\/(?!open-source))/],
-  ["Build", "/build/", /^\/(build|repos|github|project|prompts|video|earn|roles\/open-source)/],
+  ["Build", "/build/", /^\/(build|repos|github|project|prompts|ux|motion|video|earn|roles\/open-source)/],
   ["Jobs", "/jobs/internships/", /^\/(jobs|platforms)/],
 ];
 
@@ -49,7 +49,7 @@ function More() {
   return (
     <details className="lang-swap more-menu" ref={box}><summary aria-label={say("More")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
       <ul>
-        {([["Skills for your AI", "/ai-skills/"], ["Find a repo", "/github/"], ["Make a video", "/video/"], ["Prompts", "/prompts/"], ["About", "/about/"]] as const).map(([name, href]) => <li key={href}><Link href={href} onClick={close}>{say(name)}</Link></li>)}
+        {([["Skills for your AI", "/ai-skills/"], ["Find a repo", "/github/"], ["UX library", "/ux/"], ["Motion library", "/motion/"], ["Make a video", "/video/"], ["Prompts", "/prompts/"], ["About", "/about/"]] as const).map(([name, href]) => <li key={href}><Link href={href} onClick={close}>{say(name)}</Link></li>)}
         <li><button type="button" onClick={() => { close(); dispatchEvent(new Event("report-problem")); }}>{say("Report a problem")}</button></li>
       </ul></details>
   );

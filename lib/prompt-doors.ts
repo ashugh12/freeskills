@@ -1,8 +1,17 @@
 import { effects } from "@/content/effects";
 import { makers } from "@/content/makers";
 import { prompts } from "@/content/prompts";
+import { pieces } from "@/content/ux";
+import { motions } from "@/content/ux/motion";
+import { modules } from "@/lib/studio/scenes";
 
 const count = (k: string) => effects.filter((e) => e.kind === k).length;
+export const motionCount = motions.length + effects.length + modules.length;
+/** The two libraries have rooms of their own. Each thing in them has code and a prompt. */
+export const libraries = [
+  { href: "/ux/", name: "UX library", line: `${pieces.length} parts for apps and websites. Code, Figma and a prompt for each.`, show: pieces.find((p) => p.id === "side-menu") ?? pieces[0] },
+  { href: "/motion/", name: "Motion library", line: `${motionCount} ways to make a page or a film move. Code or a prompt for each.`, show: motions.find((p) => p.name === "Hills that drift")! },
+];
 /** The four rooms of the library. Each has one kind of thing in it. */
 export const promptDoors = [
   { id: "video", name: "Video effects", title: "Video effects", line: `${count("video")} camera moves, cuts, titles and graphics.`, lead: "Each one is a short 3D film. Open it to get a whole prompt for that shot.", film: "dolly-zoom" },

@@ -1,5 +1,5 @@
 {
- "on": "2026-12-30",
+ "on": "2026-12-31",
  "skills": {
   "seo-audit": {
    "files": 11,
@@ -108,6 +108,42 @@
    "scripts": 2,
    "warnings": 0,
    "path": "skills/mcp-builder"
+  },
+  "hallmark": {
+   "files": 187,
+   "scripts": 15,
+   "warnings": 0,
+   "path": "skills/hallmark"
+  },
+  "impeccable": {
+   "files": 62,
+   "scripts": 5,
+   "warnings": 0,
+   "path": ".claude/skills/impeccable"
+  },
+  "emil-design-eng": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/emil-design-eng"
+  },
+  "animation-vocabulary": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/animation-vocabulary"
+  },
+  "gsap-core": {
+   "files": 1,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/gsap-core"
+  },
+  "dimensional-drawing": {
+   "files": 3,
+   "scripts": 0,
+   "warnings": 0,
+   "path": "skills/dimensional-drawing"
   },
   "tdd": {
    "files": 4,
