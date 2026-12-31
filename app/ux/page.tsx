@@ -19,7 +19,7 @@ export default function Ux() {
       <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link></nav>
       <h1>UX library</h1><p className="lead">{pieces.length} parts for apps and websites. Open one, try it, then copy the code, the Figma layers or a prompt.</p>
       <Finder groups={groups.map((g) => [slug(g), g])} count={pieces.length} tries={["password", "price"]}>{groups.map((g) => <section key={g} id={slug(g)} aria-label={g}><h2>{g}</h2><Cards list={pieces.filter((p) => p.group === g)} room="ux" /></section>)}</Finder>
-      <section aria-labelledby="more"><h2 id="more">Whole libraries to go further</h2><More list={uxMore} /><p className="pl-also"><Link href="/ai-skills/design/">Design skills for your AI</Link><Link href="/motion/">Motion library</Link><Link href="/prompts/">Prompts</Link></p></section>
+      <section aria-labelledby="more"><h2 id="more">Whole libraries to go further</h2><More list={uxMore} /><p className="pl-also"><Link href="/ai-skills/design/">Design skills for your AI</Link><Link href="/motion/">Motion library</Link><Link href="/prompts/app/">App parts and screens, as prompts</Link></p></section>
     </div>
   );
 }

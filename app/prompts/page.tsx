@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { EffectFilm } from "@/components/EffectFilm";
 import Link from "@/components/Go";
 import { MyCopies } from "@/components/PromptBits";
+import { ideaOf } from "@/content/ideas";
 import { effects } from "@/content/effects";
 import { prompts } from "@/content/prompts";
 import { Live } from "@/components/Live";
@@ -26,7 +27,7 @@ export default function Prompts() {
       <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link></nav>
       <h1>See it first. Then copy the prompt</h1>
       <p className="lead">You know how it should look, but not what it is called. What do you want to make?</p>
-      <ul className="pl-doors">{libraries.map((l) => <li key={l.href} data-card><Link href={l.href}><Live html={l.show.html} css={l.show.css} name={l.show.name} /><strong>{l.name}</strong><span>{l.line}</span></Link></li>)}{promptDoors.map((d, i) => <li key={d.id} data-card><Link href={`/prompts/${d.id}/`}><EffectFilm id={d.film} name={d.name} now={i < 0} /><strong>{d.name}</strong><span>{d.line}</span></Link></li>)}</ul>
+      <ul className="pl-doors">{libraries.map((l) => <li key={l.href} data-card><Link href={l.href}><Live html={l.show.html} css={l.show.css} name={l.show.name} /><strong>{l.name}</strong><span>{l.line}</span></Link></li>)}{promptDoors.map((d, i) => <li key={d.id} data-card><Link href={`/prompts/${d.id}/`}>{d.id === "app" ? <Live html={ideaOf("overview-screen")!.html} name={d.name} /> : <EffectFilm id={d.film} name={d.name} now={i < 0} />}<strong>{d.name}</strong><span>{d.line}</span></Link></li>)}</ul>
       <MyCopies />
       <p className="pl-also"><Link href="/connect/#prompts">Use the library inside Claude, Codex or Gemini</Link></p>
     </div>

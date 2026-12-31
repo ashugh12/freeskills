@@ -1,7 +1,8 @@
+import { sketchCss } from "@/content/ideas/draw";
 import { base, calm, rules, tokens, type Piece } from "@/content/ux/kit";
 
 /** The kit as one style sheet, for our own pages. */
-export const kitCss = `.ux{${tokens.map(([k, v]) => `--${k}:${v}`).join(";")}}${base}${rules.map(([c, r]) => r.replace(/&/g, `:where(.ux) .${c}`)).join("")}`;
+export const kitCss = `.ux{${tokens.map(([k, v]) => `--${k}:${v}`).join(";")}}${base}${rules.map(([c, r]) => r.replace(/&/g, `:where(.ux) .${c}`)).join("")}${sketchCss}`;
 /** The rules that one piece needs, and nothing else. */
 const used = (p: Piece) => { const all = `${p.html} ${p.js ?? ""}`, names = new Set([...all.matchAll(/class(?:Name)?\s*=\s*\\?["']([^"'\\]+)/g)].flatMap((m) => m[1].split(/\s+/)).concat([...all.matchAll(/(?:toggle|add)\("([\w-]+)"/g)].map((m) => m[1]))); return rules.filter(([c]) => names.has(c)).map(([c, r]) => r.replace(/&/g, `.${c}`)); };
 /** One rule in each line, so that people can read and change it. */
@@ -10,7 +11,7 @@ export const cssOf = (p: Piece) => { const body = [...used(p), p.css ?? ""].join
 /** A whole page that runs alone. */
 export const codeOf = (p: Piece, moves = false) => `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${p.name}</title>\n<style>\nbody { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box }\n#piece { width: 100%; display: grid; grid-template-columns: minmax(0, max-content); justify-content: center }\n${cssOf(p)}\n</style>\n\n${moves ? "<!-- The class \"on\" starts the movement. It repeats so that you can study it. To see it once, change \"infinite\" to \"1\" in the styles. -->\n" : ""}<div class="ux${moves ? " on" : ""}" id="piece">\n${p.html.replace(/></g, ">\n<").replace(/\n(<\/(?:b|span|a|button|i|p|h\d|label|li|path|circle|rect|svg|summary|legend|option|td|th|kbd|sup|text)>)/g, "$1")}\n</div>\n${p.js ? `\n<script>\nconst root = document.getElementById("piece");\n${p.js}\n</script>\n` : ""}</html>\n`;
 /** The whole prompt. It needs neither the code nor this page. */
-export const promptOf = (p: Piece) => `Build one interface part: ${p.name.toLowerCase()}. ${p.line}
+export const promptOf = (p: Piece) => `Build ${p.group === "Whole screens" ? "one whole screen" : p.group === "Parts of a page" ? "one part of a web page" : "one interface part"}: ${p.name.toLowerCase()}. ${p.line}
 
 Where I use it: {where you use it}
 What it is about: {what it is about}
