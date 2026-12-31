@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { aiJobs } from "@/content/ai-jobs";
 import { aiGroups } from "@/content/ai-skills";
 import { branches } from "@/content/branches";
 import { fields } from "@/content/fields";
@@ -18,6 +19,7 @@ export const cards: Record<string, Card> = {
   connect: { name: "FreeSkills in your AI app", line: "Claude, Codex and Gemini" },
   "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
   ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
+  ...Object.fromEntries(aiJobs.map((j) => [`for-${j.id}`, { name: `AI skills: ${j.name.replace(/^I /, "I ")}`, line: "Free and checked. Then learn, build, earn" }])),
   build: { name: "Build something to show", line: "Three projects, step by step" },
   "build-first-ai-helper": { name: "Your first AI helper", line: "One hour. No code" },
   "build-internship-portfolio": { name: "An internship portfolio", line: "One project, one clear page" },

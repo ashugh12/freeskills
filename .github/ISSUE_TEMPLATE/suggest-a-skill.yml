@@ -1,0 +1,34 @@
+name: Suggest a skill
+description: A free AI skill that helps people do a job well
+title: "Skill: "
+labels: ["skill"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the skill on GitHub
+      placeholder: https://github.com/somebody/skills/tree/main/skills/name
+    validations:
+      required: true
+  - type: dropdown
+    id: job
+    attributes:
+      label: Who is it for?
+      options: [People who look for work, Students, Teachers, People who sell online, Founders, Freelancers, Writers, Marketing, Designers, Developers, Data, Support, People who lead a team, Researchers, People who build with AI, Somebody else]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What did it do for you?
+      description: One real example is enough.
+    validations:
+      required: true
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: Before we look at it
+      options:
+        - label: It has a licence that lets everybody use it for free.
+          required: true
+        - label: I made this skill myself. (That is fine. Just tell us.)
