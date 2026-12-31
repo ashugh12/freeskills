@@ -37,3 +37,4 @@
 @media (max-width: 360px) { .site-header ~ main .film-ways a { padding: 0 11px; font-size: 16px; } } .film-actions .button { white-space: nowrap; }
 @media (max-width: 360px) { .site-header ~ main .film-ways a { padding: 0 9px; font-size: 15.5px; } .film-ways { gap: 7px; } }
 @media (max-width: 960px) { .film-controls { right: 8px; bottom: 96px; } }
+@media (min-width: 961px) { .film-ways { max-width: calc(var(--cut, 100vw) - max(28px, (100vw - 1240px) / 2) - 14px); } }
