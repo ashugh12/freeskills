@@ -43,7 +43,8 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_ORIGIN: ${{ steps.pages.outputs.origin }}
       - run: npm run check
-      # The helper for AI apps must answer for every skill.
+      # The helper for AI apps must answer for every skill, and its film must play in a real browser.
+      - run: npx playwright install --with-deps chromium
       - run: npm run check:mcp
       # Every page in the sitemap, and every link inside the site, must have been built.
       - run: npm run check:site
