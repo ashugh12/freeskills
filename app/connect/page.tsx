@@ -16,6 +16,7 @@ const asks: [string, string][] = [
   ["Start a skill", "Teach me agentic engineering with FreeSkills. I am a beginner."],
   ["Get ready for an interview", "Practise five backend interview words with me, using FreeSkills."],
   ["Understand a word", "What is a context window? Use FreeSkills."],
+  ["Make a video or a page", "Show me the FreeSkills effects that make a product look important, then write the prompt for the best one."],
   ["Look for work", "Find internships on FreeSkills that fit a data engineer."],
 ];
 
@@ -25,6 +26,11 @@ export default function ConnectPage() {
       <header><Qube size={110} mood="happy" /><h1>FreeSkills in your AI app</h1><p className="lead">Add it once. Then learn any skill in the chat.</p></header>
       <Connect url={`${site.url}/freeskills-mcp.tgz`} file={`${site.basePath}/freeskills.mcpb`} />
       <section><h2>Then ask</h2><div className="connect-asks">{asks.map(([a, b]) => <CopyBox key={a} label={a} text={b} />)}</div></section>
+      <section id="prompts" className="about-more"><h2>The prompt library, in three ways</h2>
+        <details name="library" open><summary>Ask for it</summary><p>Describe what you want to see, such as &ldquo;the background stretches, but the person stays the same&rdquo;. Your AI app finds the effect and writes the whole prompt. <Link href="/prompts/">See the library</Link></p></details>
+        <details name="library"><summary>Choose it from the menu</summary><p>In Claude and many other apps, FreeSkills adds prompts with blanks to fill: one for each finished piece, one for video effects and one for website effects. In Claude Code, type a slash and the word freeskills.</p></details>
+        <details name="library"><summary>Attach it to a chat</summary><p>Every effect, prompt and skill is also a text that you can attach, if your app supports MCP resources. In Claude Code, type @ and choose one from FreeSkills.</p></details>
+      </section>
       <section className="about-more">
         <h2>Good to know</h2>
         <details name="connect"><summary>I use a phone, or ChatGPT in the browser</summary><p>These apps cannot run the helper yet. Open <Link href="/tech/">a skill</Link>, press Copy this skill and paste it in your chat. It works in every app.</p></details>

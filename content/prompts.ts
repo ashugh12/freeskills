@@ -197,5 +197,3 @@ ${film(9)}
 ${check}` },
 ];
 export const promptOf = (id: string) => prompts.find((p) => p.id === id);
-/** Fills the blanks. Without an answer, the example stays. */
-export const fill = (p: Prompt, own: Record<string, string> = {}) => p.text.replace(/\{([^{}\n]+)\}/g, (all, name: string) => { const b = p.blanks.find(([n]) => n === name); return b ? own[name]?.trim() || b[1] : all; });

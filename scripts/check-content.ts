@@ -1,6 +1,6 @@
 import { subjects } from "../content/people/subjects";
 // Fails when a module is incomplete, so mistakes never reach the site.
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { totalHours, modules } from "../content/index";
 import { quick, skip, topics } from "../content/dial";
 import book from "../content/dial.json";
@@ -9,7 +9,7 @@ import { repoGroups } from "../content/repos";
 import { effects } from "../content/effects";
 import { makers } from "../content/makers";
 import { prompts } from "../content/prompts";
-import { fx } from "../lib/fx/effects";
+import { scenes, shotPrompt } from "../content/scenes";
 import { shows } from "../lib/fx/prompts";
 import { listOf } from "../lib/list-of";
 import { cards, choices, plan, questionsFor } from "../content/cards";
@@ -86,7 +86,8 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
 }
 if (cards.find((x) => x.id === "foundations")!.total !== totalHours) problems.push(`the foundations card must say ${totalHours} hours`);
 // The prompt library: every word has its picture, and no blank stays empty.
-for (const e of effects) { if (!(e.id in fx)) problems.push(`effect ${e.id} has no picture`); if (e.line.length < 90 || !e.line.toLowerCase().startsWith(e.name.toLowerCase())) problems.push(`effect ${e.id}: the line must begin with its name and be exact`); }
+for (const e of effects) { for (const f of ["webp", "webm", "mp4"]) if (!existsSync(`public/films/${e.id}.${f}`)) problems.push(`effect ${e.id} has no ${f}`); else if (statSync(`public/films/${e.id}.${f}`).size > (f === "webp" ? 60_000 : 400_000)) problems.push(`effect ${e.id}: the ${f} is too heavy`);
+  const x = scenes[e.id]; if (!x) { problems.push(`effect ${e.id} has no scene`); continue; } const t = shotPrompt(e), used = [...t.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!x.blanks.some(([b]) => b === n)) problems.push(`effect ${e.id}: {${n}} has no example`); for (const [b] of x.blanks) if (!used.includes(b)) problems.push(`effect ${e.id}: "${b}" is not in the text`); if (/undefined|\n\n\n/.test(t)) problems.push(`effect ${e.id}: the prompt has a hole`); if (e.line.length < 90 || !e.line.toLowerCase().startsWith(e.name.toLowerCase())) problems.push(`effect ${e.id}: the line must begin with its name and be exact`); }
 for (const p of prompts) { if (!(p.id in shows)) problems.push(`prompt ${p.id} has no picture`); if (effects.some((e) => e.id === p.id)) problems.push(`${p.id} is used twice`); const used = [...p.text.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!p.blanks.some(([b]) => b === n)) problems.push(`prompt ${p.id}: {${n}} has no example`); for (const [b] of p.blanks) if (!used.includes(b)) problems.push(`prompt ${p.id}: "${b}" is not in the text`); for (const u of p.uses) if (!effects.some((e) => e.id === u)) problems.push(`prompt ${p.id}: no effect ${u}`); }
 for (const m of makers) { const names = m.list ? listOf(m.list).map((w) => w.w) : effects.filter((e) => e.kind === m.slug).map((e) => e.id); for (const x of m.starters) if (!names.includes(x)) problems.push(`prompt builder ${m.slug}: no word ${x}`); }
 // Reported once by a visitor: tech, no code, a project, one hour a week gave the map for a first customer.

@@ -1,6 +1,6 @@
 import { promptOf } from "@/content/prompts";
 import { at, back, bg, blocks, box, type C, clip, dot, fade, flap, grey, H, ink, io, mist, mix, out, page, paper, pen, person, put, rect, ring, rnd, say, shade, soft, tick, torn, v1, v2, v3, v4, W, wide, wrap } from "./kit";
-import { flying, type Scene } from "./effects";
+import { flying, type Scene } from "./lamp";
 
 /** The words of the visitor, or the example. */
 const of = (id: string, own: Record<string, string>) => (name: string) => own[name]?.trim() || promptOf(id)!.blanks.find(([n]) => n === name)![1];

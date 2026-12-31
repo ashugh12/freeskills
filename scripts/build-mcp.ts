@@ -21,10 +21,10 @@ async function main() {
   cpSync(join(npm, "index.mjs"), join(app, "server/index.mjs")); cpSync(join(npm, "LICENSES.txt"), join(app, "LICENSES.txt")); cpSync("assets/mcp/icon.png", join(app, "icon.png"));
   writeFileSync(join(app, "manifest.json"), JSON.stringify({
     manifest_version: "0.3", name: "freeskills", display_name: "FreeSkills", version: pkg.version, description: pkg.description,
-    long_description: "Learn a skill inside Claude, step by step. FreeSkills gives Claude the keywords, the trusted free sources in order, short lessons and open roles from thefreeskills.com. It only reads public pages. It needs no login and sends nothing about you.",
+    long_description: "Learn a skill inside Claude, step by step. FreeSkills gives Claude the keywords, the trusted free sources in order, short lessons, open roles and a prompt library with films from thefreeskills.com. It only reads public pages. It needs no login and sends nothing about you.",
     author: { name: "FreeSkills", url: "https://thefreeskills.com/" }, repository: { type: "git", url: "https://github.com/ashugh12/freeskills" }, homepage: pkg.homepage, icon: "icon.png",
     server: { type: "node", entry_point: "server/index.mjs", mcp_config: { command: "node", args: ["${__dirname}/server/index.mjs"], env: {} } },
-    tools: [["list_skills", "All skills and subjects"], ["get_skill", "The path, the keywords or the project of one skill"], ["explain_word", "A word in plain language"], ["practise_words", "Random keywords to quiz you"], ["find_prompt", "Finished prompts and effects, with previews"], ["build_prompt", "One clear prompt from exact words"], ["get_lesson", "One short lesson"], ["find_jobs", "Open roles, with links"]].map(([name, description]) => ({ name, description })),
+    tools: [["list_skills", "All skills and subjects"], ["get_skill", "The path, the keywords or the project of one skill"], ["explain_word", "A word in plain language"], ["practise_words", "Random keywords to quiz you"], ["find_prompt", "Whole prompts for effects and finished pieces, with films"], ["build_prompt", "One clear prompt from exact words"], ["get_lesson", "One short lesson"], ["find_jobs", "Open roles, with links"]].map(([name, description]) => ({ name, description })), prompts_generated: true,
     keywords: ["learning", "free", "skills", "roadmap"], compatibility: { platforms: ["darwin", "win32", "linux"], runtimes: { node: ">=20" } },
   }, null, 2));
   run("npx", ["--no-install", "mcpb", "pack", app, join(process.cwd(), "out/freeskills.mcpb")]);

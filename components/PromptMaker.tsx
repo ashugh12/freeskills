@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Preview } from "@/components/Preview";
+import { EffectFilm } from "@/components/EffectFilm";
 import { PromptDo } from "@/components/PromptBits";
 import { flat } from "@/lib/job-filter";
 import { buildPrompt, jobs, MOST, type JobId, type Picked } from "@/lib/prompt-build";
@@ -28,7 +28,7 @@ export function PromptMaker({ slug, name, role, job, about, words, starters, lim
           <label className="pb-find"><span className="sr-only">Find a word</span><input type="search" value={find} placeholder={`Find one of ${words.length} words`} autoComplete="off" onChange={(e) => setFind(e.target.value)} /></label>
           <div className="pb-groups"><button type="button" className="pb-group" aria-pressed={!q && !group} onClick={() => { setGroup(""); setFind(""); }}>Good to begin with</button>{groups.map((g) => <button key={g} type="button" className="pb-group" aria-pressed={!q && group === g} onClick={() => { setGroup(g); setFind(""); }}>{g}</button>)}</div>
           <div className="pb-pills pb-words">{shown.map((w) => <button key={w.id} type="button" className="pill" aria-pressed={on.includes(w.id)} aria-disabled={(!on.includes(w.id) && on.length >= MOST) || undefined} onClick={() => pick(w.id)}>{w.name}</button>)}{!shown.length && <p>No word matches. Try a shorter one.</p>}</div>
-          {seen && <div className="pb-look" data-fx={seen.fx || undefined} role="status">{seen.fx && <Preview key={seen.id} id={seen.id} name={seen.name} big />}<p><b>{seen.name}</b> {seen.means}</p></div>}
+          {seen && <div className="pb-look" data-fx={seen.fx || undefined} role="status">{seen.fx && <EffectFilm key={seen.id} id={seen.id} name={seen.name} big />}<p><b>{seen.name}</b> {seen.means}</p></div>}
           {on.length > 0 && <ul className="pb-on" aria-label="Your words">{on.map((id) => <li key={id}><button type="button" onClick={() => setOn(on.filter((x) => x !== id))}>{byId.get(id)!.name}<span className="sr-only">, take it out</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg></button></li>)}</ul>}
         </fieldset>
         <fieldset><legend>Limits</legend><div className="pb-checks">{limits.map((x) => <label key={x}><input type="checkbox" checked={lim.includes(x)} onChange={() => flip(lim, setLim, x)} />{x}</label>)}</div><label className="pb-field pb-own"><span className="sr-only">Your own limit</span><input value={mine} placeholder="Your own limit" maxLength={200} onChange={(e) => setMine(e.target.value)} /></label></fieldset>

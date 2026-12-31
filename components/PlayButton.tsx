@@ -1,0 +1,1 @@
+export const PlayButton = ({ on, set }: { on: boolean; set: (on: boolean) => void }) => <button type="button" onClick={() => set(!on)} aria-label={on ? "Pause the picture" : "Play the picture"}><svg viewBox="0 0 24 24" aria-hidden="true">{on ? <path d="M8 5v14M16 5v14" /> : <path d="M8 5l11 7-11 7z" />}</svg></button>;
