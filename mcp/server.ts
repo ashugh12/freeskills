@@ -108,7 +108,7 @@ export function freeskills(site: string, version: string) {
   const parts = async ({ search, id, give, kind, fill = {} }: { search?: string; id?: string; give: "code" | "prompt"; kind?: PartRow["kind"]; fill?: Record<string, string> }) => {
     const every = await json<PartRow[]>("/data/parts.json"), rows = every.filter((p) => !kind || p.kind === kind);
     if (id) {
-      const q = flat(id), same = rows.filter((x) => x.id === id || flat(x.name) === q || (x.also ?? "").split(", ").some((n) => flat(n) === q)), p = (give === "code" && same.find((x) => x.code)) || same[0]; if (!p) return `No part called "${id}". Call find_part with a search, or without anything to see the groups.`;
+      const q = flat(id), also = (x: PartRow) => (x.also ?? "").split(", ").some((n) => flat(n) === q), p = rows.find((x) => x.id === id) ?? rows.find((x) => flat(x.name) === q) ?? rows.find((x) => also(x) && (give === "prompt" || x.code)) ?? rows.find(also); if (!p) return `No part called "${id}". Call find_part with a search, or without anything to see the groups.`;
       if (give === "code" && p.code) return `# ${p.name}\n\nA whole page that runs alone. For a project, move the styles and the part into its own framework and keep the names for screen readers.\n\n\`\`\`html\n${p.code}\`\`\`\n\nTry it, or copy it for Figma: ${p.url}`;
       return `# ${p.name}\n\n${give === "code" ? "FreeSkills has no code for this one. Build it from this prompt:\n\n" : ""}${filled(p, Object.fromEntries(Object.entries(fill).map(([k, v]) => [flat(k), v.trim()])))}\n\n---\nBlanks: ${p.blanks.map(([n]) => n).join("; ")}.\nTry it: ${p.url}`;
     }
