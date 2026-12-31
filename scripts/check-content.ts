@@ -8,7 +8,11 @@ import { repoGuides } from "../content/repo-guides";
 import { repoGroups } from "../content/repos";
 import { effects } from "../content/effects";
 import { makers } from "../content/makers";
+import { craft } from "../content/film-craft";
 import { prompts } from "../content/prompts";
+import { check as checkFilm } from "../lib/studio/check";
+import { recipes } from "../lib/studio/recipes";
+import { modules as filmScenes } from "../lib/studio/scenes";
 import { scenes, shotPrompt } from "../content/scenes";
 import { shows } from "../lib/fx/prompts";
 import { listOf } from "../lib/list-of";
@@ -85,6 +89,10 @@ for (const f of fields) for (const code of ["yes", "no"] as const) for (const go
   else if (lasting[0].kind !== "map") problems.push(`plan ${f.id}/${code}/${goal}/${hours}: has no map to start with`);
 }
 if (cards.find((x) => x.id === "foundations")!.total !== totalHours) problems.push(`the foundations card must say ${totalHours} hours`);
+// The films: every storyboard and every scene passes its own editor, and every rule points to a scene that exists.
+for (const r of recipes) { const v = checkFilm(r.plan); for (const x of [...v.errors, ...v.advice]) problems.push(`storyboard ${r.id}: ${x}`); }
+for (const m of filmScenes) { const v = checkFilm({ title: m.name, scenes: [{ use: m.id, ...Object.fromEntries(Object.entries(m.fields).map(([k, f]) => [k, f.example])) }] }); for (const x of [...v.errors, ...v.advice]) problems.push(`scene ${m.id}: its own example fails: ${x}`); if (m.how.length < 3) problems.push(`scene ${m.id}: too little about how it is made`); }
+for (const c of craft) if (c.scene && !filmScenes.some((m) => m.id === c.scene)) problems.push(`film rule ${c.id}: no scene ${c.scene}`);
 // The prompt library: every word has its picture, and no blank stays empty.
 for (const e of effects) { for (const f of ["webp", "webm", "mp4"]) if (!existsSync(`public/films/${e.id}.${f}`)) problems.push(`effect ${e.id} has no ${f}`); else if (statSync(`public/films/${e.id}.${f}`).size > (f === "webp" ? 60_000 : 400_000)) problems.push(`effect ${e.id}: the ${f} is too heavy`);
   const x = scenes[e.id]; if (!x) { problems.push(`effect ${e.id} has no scene`); continue; } const t = shotPrompt(e), used = [...t.matchAll(/\{([^{}\n]+)\}/g)].map((m) => m[1]); for (const n of used) if (!x.blanks.some(([b]) => b === n)) problems.push(`effect ${e.id}: {${n}} has no example`); for (const [b] of x.blanks) if (!used.includes(b)) problems.push(`effect ${e.id}: "${b}" is not in the text`); if (/undefined|\n\n\n/.test(t)) problems.push(`effect ${e.id}: the prompt has a hole`); if (e.line.length < 90 || !e.line.toLowerCase().startsWith(e.name.toLowerCase())) problems.push(`effect ${e.id}: the line must begin with its name and be exact`); }

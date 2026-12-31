@@ -6,6 +6,8 @@ export const site = {
   origin,
   basePath,
   url: origin + basePath,
+  /** The address of the online connector for Claude. Empty until it is online, and the Connect page then says nothing about it. */
+  connector: "",
   repo: "https://github.com/ashugh12/freeskills",
   maker: { name: "Ashutosh Mishra", x: "ashu_agentic_07", linkedin: "https://www.linkedin.com/in/ashutosh-mishra97/" },
   description:

@@ -1,0 +1,14 @@
+/** What good short films have in common. We took five of them apart, frame by frame, and measured. No brand, no picture and no sound comes from them. */
+export type Craft = { id: string; name: string; seen: string; rule: string; scene?: string };
+export const craft: Craft[] = [
+  { id: "beat", name: "Every cut is on the beat", seen: "A film with 120 beats a minute changed its picture at 2, 4, 14.5, 15, 15.5, 16 and 18 seconds: always exactly on a beat.", rule: "Count in beats, not in seconds. At 120 beats a minute, one beat is half a second.", scene: "words" },
+  { id: "slowing", name: "Fast first, then slower", seen: "One film showed about 20 pictures in its first two seconds, and then held each one a little longer, until the last stood for two seconds.", rule: "Make each picture 10 to 16 percent longer than the one before it. Never flash between dark and light.", scene: "still-mark" },
+  { id: "anchor", name: "One thing never moves", seen: "In more than 30 different scenes, the mark in the centre did not move by one pixel.", rule: "Keep one thing in the same place and size while the rest changes.", scene: "still-mark" },
+  { id: "sound", name: "Every action has a sound", seen: "Each cut, letter, press and landing had its own short sound, within a few hundredths of a second.", rule: "Give each action one quiet sound. Loud ones are only for the two or three great moments.", scene: "typing" },
+  { id: "number", name: "A number that comes back", seen: "One film began with a big 0 and came back to the same picture near the end, with a 1.", rule: "Show the problem as a number. At the end, show the same picture and change only the number.", scene: "big-number" },
+  { id: "empty", name: "Full, then empty", seen: "After a picture with twelve windows or thirty photos, there was always an almost empty one.", rule: "Follow each full scene with one that has a single thing in it.", scene: "windows" },
+  { id: "letters", name: "Two kinds of letters", seen: "A strong upright style said the sentence. A leaning one showed the point.", rule: "One strong style, and one leaning style for the words that matter.", scene: "words" },
+  { id: "hand", name: "A hand that decides", seen: "A pointer or a large hand travelled, slowed down, pressed, and the thing answered.", rule: "Move on a slight curve, slow down before the goal, and let the button get smaller by 6 percent.", scene: "pick-one" },
+  { id: "changes", name: "Few special changes", seen: "Most changes were plain cuts. Only the change to a new part used squares, dots or a circle.", rule: "Use a special change two or three times in a film, when a new part begins.", scene: "tunnel" },
+  { id: "ending", name: "One quiet ending", seen: "The last picture stood for two to four seconds, with a name, one link, and sometimes a circle drawn by hand.", rule: "Hold the last scene for at least two seconds after everything stands still. Show one link.", scene: "end" },
+];

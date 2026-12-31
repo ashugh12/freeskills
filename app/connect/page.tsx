@@ -16,7 +16,8 @@ const asks: [string, string][] = [
   ["Start a skill", "Teach me agentic engineering with FreeSkills. I am a beginner."],
   ["Get ready for an interview", "Practise five backend interview words with me, using FreeSkills."],
   ["Understand a word", "What is a context window? Use FreeSkills."],
-  ["Make a video or a page", "Show me the FreeSkills effects that make a product look important, then write the prompt for the best one."],
+  ["Make a video", "Make a 20 second video about my cycling club with FreeSkills."],
+  ["Find an effect", "Show me the FreeSkills effects that make a product look important, then write the prompt for the best one."],
   ["Look for work", "Find internships on FreeSkills that fit a data engineer."],
 ];
 
@@ -24,6 +25,7 @@ export default function ConnectPage() {
   return (
     <div className="connect wrap">
       <header><Qube size={110} mood="happy" /><h1>FreeSkills in your AI app</h1><p className="lead">Add it once. Then learn any skill in the chat.</p></header>
+      {site.connector && <section className="about-more"><h2>In Claude, on any device</h2><p>This works on the web, on your computer and on your phone. No key and no login.</p><CopyBox label="The address of the connector" text={site.connector} /><ol><li>In Claude, open Settings, then Connectors.</li><li>Choose Add, then Custom, then Web. Paste the address.</li><li>If Claude asks how to sign in, choose No sign in.</li></ol></section>}
       <Connect url={`${site.url}/freeskills-mcp.tgz`} file={`${site.basePath}/freeskills.mcpb`} />
       <section><h2>Then ask</h2><div className="connect-asks">{asks.map(([a, b]) => <CopyBox key={a} label={a} text={b} />)}</div></section>
       <section id="prompts" className="about-more"><h2>The prompt library, in three ways</h2>

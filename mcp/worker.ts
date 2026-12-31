@@ -1,8 +1,8 @@
 import { createMcpHandler } from "@modelcontextprotocol/server";
+import { version as VERSION } from "./package.json";
 import { freeskills } from "./server";
 
 /** The same server at a web address, for apps that cannot run anything themselves. It keeps no data and asks for no login. */
-declare const VERSION: string;
 const open = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, DELETE, OPTIONS", "access-control-expose-headers": "mcp-session-id, mcp-protocol-version" };
 let handler: ReturnType<typeof createMcpHandler> | undefined;
 export default {

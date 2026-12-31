@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { recipes } from "../lib/studio/recipes";
 import { serveOut } from "./serve-out";
 import type { Index, JobRow, LessonRow, PromptBook } from "../mcp/types";
 
@@ -18,7 +19,7 @@ async function main() {
   const want = async (name: string, args: Record<string, unknown>, has: RegExp, wrong = false) => { const r = await ask(name, args); if (!has.test(r.text) || r.wrong !== wrong) bad.push(`${name} ${JSON.stringify(args)} gave: ${r.text.slice(0, 160)}`); if (process.env.SHOW) console.log(`\n=== ${name} ${JSON.stringify(args)} (${r.text.length})\n${r.text.slice(0, 700)}`); return r.text; };
 
   const { tools } = await client.listTools(), { prompts } = await client.listPrompts();
-  if (tools.length !== 8 || prompts.length !== 16) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
+  if (tools.length !== 11 || prompts.length !== 18) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
   const { skills } = file<Index>("index.json"), lessons = file<LessonRow[]>("lessons.json"), jobs = file<JobRow[]>("jobs.json");
   for (const s of skills) {
     for (const x of [s.id, s.name]) await want("get_skill", { skill: x }, new RegExp(`^# ${s.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n`));
@@ -43,8 +44,8 @@ async function main() {
   for (const e of book.effects) { const t = await say(`${e.kind}_effect`, { effect: e.id, idea: "A film about bread" }); if (/\{[a-z]/.test(t) || !t.includes(e.line) || !/Output: one HTML file/.test(t) || !t.includes("A film about bread")) bad.push(`effect prompt ${e.id} is not complete`); }
   await client.getPrompt({ name: "video_effect", arguments: { effect: "nope" } }).then(() => bad.push("a wrong effect gives a prompt"), () => {});
   const { completions } = { completions: (await client.complete({ ref: { type: "ref/prompt", name: "video_effect" }, argument: { name: "effect", value: "zoom" } })).completion.values }; if (!completions.includes("dolly-zoom")) bad.push("no suggestions for an effect");
-  const { resources } = await client.listResources(), { resourceTemplates } = await client.listResourceTemplates(), hope = 3 + book.effects.length + book.prompts.length + skills.length; if (resources.length !== hope || resourceTemplates.length !== 3) bad.push(`${resources.length} resources instead of ${hope}, ${resourceTemplates.length} templates`);
-  for (const r of resources) { const c = (await client.readResource({ uri: r.uri })).contents[0] as { text: string; mimeType?: string }; if (!c.text?.startsWith("# ") || c.text.length < 300 || c.mimeType !== "text/markdown") bad.push(`resource ${r.uri} is empty or strange`); }
+  const { resources } = await client.listResources(), { resourceTemplates } = await client.listResourceTemplates(), hope = 3 + 3 + recipes.length + book.effects.length + book.prompts.length + skills.length; if (resources.length !== hope || resourceTemplates.length !== 4) bad.push(`${resources.length} resources instead of ${hope}, ${resourceTemplates.length} templates`);
+  for (const r of resources.filter((x) => !x.uri.startsWith("ui:"))) { const c = (await client.readResource({ uri: r.uri })).contents[0] as { text: string; mimeType?: string }; if (!c.text?.startsWith("# ") || c.text.length < 300 || c.mimeType !== "text/markdown") bad.push(`resource ${r.uri} is empty or strange`); }
   await client.readResource({ uri: "freeskills://effect/nope" }).then(() => bad.push("a wrong resource gives something"), () => {});
   await client.close(); site.close();
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }

@@ -3,22 +3,24 @@ import { z } from "zod";
 import { effects as words } from "../content/effects";
 import { prompts as ready } from "../content/prompts";
 import { buildPrompt, jobs as doing, MOST, type JobId } from "../lib/prompt-build";
+import { films } from "./film";
 import type { Index, JobRow, LessonRow, PromptBook, SkillRow, WordRow } from "./types";
 
 /** FreeSkills inside an AI app. It only reads public files from the site: no login, no keys, and nothing about the person is sent. */
 const HOUR = 3_600_000;
-type Kept = { at: number; body: Promise<string> };
+type Kept = { at: number; body: string };
 
 export function freeskills(site: string, version: string) {
   const kept = new Map<string, Kept>(), made = new Map<string, { from: string; data: unknown }>();
+  // Only finished texts are kept. An unfinished one must never be shared, because an online server may not wait for the request of somebody else.
   const read = async (path: string) => {
-    const old = kept.get(path);
-    if (old && Date.now() - old.at < HOUR) return old.body;
-    const body = fetch(`${site}${path}`, { signal: AbortSignal.timeout(20_000) }).then((r) => { if (!r.ok) throw new Error(`${path} answered ${r.status}`); return r.text(); });
-    kept.set(path, { at: Date.now(), body });
-    try { return await body; } catch (e) {
+    const old = kept.get(path); if (old && Date.now() - old.at < HOUR) return old.body;
+    try {
+      const r = await fetch(`${site}${path}`, { signal: AbortSignal.timeout(20_000) }); if (!r.ok) throw new Error(`${path} answered ${r.status}`);
+      const body = await r.text(); kept.set(path, { at: Date.now(), body }); return body;
+    } catch (e) {
       if (old) { kept.set(path, { at: Date.now() - HOUR + 60_000, body: old.body }); return old.body; }
-      kept.delete(path); throw new Error(`FreeSkills could not be reached (${e instanceof Error ? e.message : e}). Try again, or open ${site}/`);
+      throw new Error(`FreeSkills could not be reached (${e instanceof Error ? e.message : e}). Try again, or open ${site}/`);
     }
   };
   const json = async <T,>(path: string): Promise<T> => { const from = await read(path), old = made.get(path); if (old?.from === from) return old.data as T; const data = JSON.parse(from) as T; made.set(path, { from, data }); return data; };
@@ -109,7 +111,7 @@ export function freeskills(site: string, version: string) {
   };
 
   return () => {
-    const server = new McpServer({ name: "freeskills", title: "FreeSkills", version, websiteUrl: `${site}/` }, { instructions: "FreeSkills has free learning paths for tech, engineering and the humanities: keywords in plain words, trusted free sources in order, short lessons, projects and open roles. When somebody wants to learn a skill, call get_skill first and follow its 'How to help' part: ask what they know, go one idea at a time, and let them do the work. Give the links it returns, and never invent one. When somebody wants to make a video or a web page, or describes a movement without knowing its name, use find_prompt: it returns a whole prompt for one effect or one piece." });
+    const server = new McpServer({ name: "freeskills", title: "FreeSkills", version, websiteUrl: `${site}/` }, { instructions: "FreeSkills has free learning paths for tech, engineering and the humanities: keywords in plain words, trusted free sources in order, short lessons, projects and open roles. When somebody wants to learn a skill, call get_skill first and follow its 'How to help' part: ask what they know, go one idea at a time, and let them do the work. Give the links it returns, and never invent one. When somebody wants to make a video or a web page, or describes a movement without knowing its name, use find_prompt: it returns a whole prompt for one effect or one piece. When they want the finished video itself, call plan_video and then make_video." });
     server.registerTool("list_skills", { title: "List skills", description: "All skills and subjects on FreeSkills, with ids. Use it when somebody asks what they can learn, or to find the right id.", inputSchema: z.object({ search: z.string().max(80).optional().describe("A word to filter by, such as robot or language") }), annotations: hints }, safe(list));
     server.registerTool("get_skill", { title: "Open a skill", description: "The learning path of one skill: how to teach it, free sources in order with days, and daily practice. Other parts: its keywords, or its project steps. Use it when somebody wants to learn a skill or plan their study.", inputSchema: z.object({ skill: skillArg, part: z.enum(["path", "keywords", "build", "all"]).default("path").describe("path is the best start. all is long.") }), annotations: hints }, safe(get));
     server.registerTool("explain_word", { title: "Explain a word", description: "The plain meaning of a technical or academic word, from over 3,000 FreeSkills keywords, and the skills that use it.", inputSchema: z.object({ word: z.string().max(80), skill: skillArg.optional() }), annotations: hints }, safe(explain));
@@ -137,6 +139,7 @@ export function freeskills(site: string, version: string) {
     server.registerResource("effect", new ResourceTemplate("freeskills://effect/{id}", { list: async () => ({ resources: (await book()).effects.map((e) => ({ uri: `freeskills://effect/${e.id}`, name: e.id, title: e.name, description: e.means, mimeType: md })) }), complete: { id: near(words.map((e) => e.id)) } }), { title: "One effect", description: "The whole prompt for one effect", mimeType: md }, async (uri, { id }) => { const e = (await book()).effects.find((x) => x.id === one(id)); if (!e) throw new Error(`There is no effect "${one(id)}".`); return doc(uri.href, `# ${e.name}\n\n${e.means}\n\nSee it: ${e.url}\n\n## Prompt\n\n${e.text}\n\n## Blanks\n\n${e.blanks.map(([n, x]) => `- {${n}}: such as "${x}"`).join("\n")}`); });
     server.registerResource("prompt", new ResourceTemplate("freeskills://prompt/{id}", { list: async () => ({ resources: (await book()).prompts.map((p) => ({ uri: `freeskills://prompt/${p.id}`, name: p.id, title: p.name, description: p.line, mimeType: md })) }), complete: { id: near(ready.map((p) => p.id)) } }), { title: "One finished prompt", description: "The whole text, with its blanks", mimeType: md }, async (uri, { id }) => { const p = (await book()).prompts.find((x) => x.id === one(id)); if (!p) throw new Error(`There is no prompt "${one(id)}".`); return doc(uri.href, `# ${p.name}\n\n${p.line}\n\nSee it: ${p.url}\n\n## Prompt\n\n${p.text}\n\n## Blanks\n\n${p.blanks.map(([n, x]) => `- {${n}}: such as "${x}"`).join("\n")}`); });
     server.registerResource("skill", new ResourceTemplate("freeskills://skill/{id}", { list: async () => ({ resources: (await all()).map((k) => ({ uri: `freeskills://skill/${k.id}`, name: k.id, title: k.name, description: k.line, mimeType: md })) }), complete: { id: async (v) => near((await all()).map((k) => k.id))(v) } }), { title: "One skill", description: "The whole learning path, keywords and projects of one skill", mimeType: md }, async (uri, { id }) => { const k = (await all()).find((x) => x.id === one(id)); if (!k) throw new Error(`There is no skill "${one(id)}".`); return doc(uri.href, await get({ skill: k.id, part: "all" })); });
+    films(server, site, read);
     return server;
   };
 }
