@@ -150,7 +150,7 @@ export function Film() {
   const again = useCallback(() => { dispatchEvent(new Event("resize")); }, []);
   const press = () => { film.current!.dataset.toy = ""; wake(); stage.current?.jump(); };
 
-  return (
+  return (<>
     <section className="film" ref={film} data-inside={inside >= 0}>
       <div className="film-stage" data-look={look} aria-hidden="true">
         <canvas ref={canvas} />
@@ -186,5 +186,7 @@ export function Film() {
         <span className="on-keys">{say("Space")}</span><span className="on-touch">{say("Jump")}</span>
       </button>
     </section>
-  );
+    {/* On a phone the first screen has one button. The other two ways wait here, right under it. */}
+    <nav className="film-also wrap" aria-label={say("More")}><Link href="/build/">{say("Build a project")}</Link><Link href="/jobs/internships/">{say("Find internships")}</Link></nav>
+  </>);
 }

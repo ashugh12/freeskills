@@ -25,7 +25,7 @@ export function RepoAsk() {
       <input id="ra-link" type="text" inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false} value={text} placeholder="https://github.com/owner/name" aria-describedby="ra-say" onChange={(e) => setText(e.target.value)} />
       <p id="ra-say" className="ra-say" role="status">{wrong ? "That is not a repo link. It looks like github.com/owner/name." : now === "none" ? "GitHub does not show this repo. It may be private, or the name has a mistake." : now === "busy" ? "GitHub does not answer right now. The message below still works." : ""}</p>
       {!text && <p className="ra-try">Or try {["pallets/itsdangerous", "karpathy/micrograd"].map((r) => <button key={r} type="button" className="pill" onClick={() => setText(`https://github.com/${r}`)}>{r}</button>)}</p>}
-      <fieldset><legend>What do you want?</legend><div className="ra-goals">{(Object.keys(goals) as Goal[]).map((g) => <button key={g} type="button" className="pill" aria-pressed={goal === g} onClick={() => setGoal(g)}>{goals[g][0]}</button>)}</div></fieldset>
+      {repo && <fieldset><legend>What do you want?</legend><div className="ra-goals">{(Object.keys(goals) as Goal[]).map((g) => <button key={g} type="button" className="pill" aria-pressed={goal === g} onClick={() => setGoal(g)}>{goals[g][0]}</button>)}</div></fieldset>}
       {known && <div className="ra-facts"><p>{known.description ?? "It has no description."}</p><dl>
         <div><dt>Written in</dt><dd>{known.language ?? "Not code"}</dd></div>
         <div><dt>Last change</dt><dd>{ago(days(known.pushed_at))}</dd></div>

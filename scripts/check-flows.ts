@@ -21,7 +21,7 @@ async function main() {
   // 1. Home: three ways in, on the first screen, also without scripts.
   for (const [w, h] of [[320, 568], [390, 844]] as const) for (const js of [true, false]) {
     const p = await open(w, h, "/", { javaScriptEnabled: js });
-    for (const href of ["/learn/", "/build/", "/jobs/internships/"]) must(await inView(p, `main a[href$="${href}"]`, h), `Home ${w}x${h}${js ? "" : ", no scripts"}: ${href} is not on the first screen`);
+    for (const href of w <= 560 ? ["/learn/"] : ["/learn/", "/build/", "/jobs/internships/"]) must(await inView(p, `main a[href$="${href}"]`, h), `Home ${w}x${h}${js ? "" : ", no scripts"}: ${href} is not on the first screen`);
     if (js) must((await wide(p, w)) <= 1, `Home ${w}: too wide`);
     await p.context().close();
   }
@@ -31,6 +31,13 @@ async function main() {
     const p = await open(667, 375, "/", { reducedMotion: "no-preference" }); await p.waitForTimeout(500);
     const key = await p.locator(".film-key").boundingBox(); for (const l of await p.locator("main .film-ways a, main .film-actions a").all()) { const b = await l.boundingBox(); must(b && key && (b.x + b.width <= key.x || key.x + key.width <= b.x || b.y + b.height <= key.y || key.y + key.height <= b.y), "Home on its side: the key covers a link"); must(b && b.y + b.height <= 375, "Home on its side: a link is below the screen", b); }
     await p.context().close();
+  }
+
+  {
+    // The open menu lies above the picture on Home. The picture lets clicks through, so only the order of the layers shows it.
+    const p = await open(1280, 800, "/"); await p.locator(".more-menu summary").first().click(); const [head, stage] = await p.evaluate(() => [".site-header", ".film-stage"].map((q) => Number(getComputedStyle(document.querySelector(q)!).zIndex))); must(head > stage, "Home: the picture covers the open menu"); await p.context().close();
+    // On a phone, one clear thing fills the screen: its button is on the first screen, and nothing else asks for a tap next to it.
+    for (const h of [620, 700, 844]) for (const [path, button] of [["/", ".film-actions .button"], ["/learn/", ".doors-two [data-main] .button"], ["/tech/backend/", ".path-go .button"], ["/picks/ai-training/", ".path-go .button"], ["/fields/humanities/psychology/", ".path-go .button"], ["/tech/backend/#words", ".focus:not([hidden]) .swipe-act .button"]] as const) { const m = await open(390, h, path); await m.waitForTimeout(350); must(await inView(m, button, h), `${path} at 390x${h}: the main button is not on the first screen`); must((await wide(m, 390)) <= 1, `${path} at 390x${h}: too wide`); await m.context().close(); }
   }
 
   // 2. Every step of a path fits a narrow screen.
