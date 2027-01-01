@@ -76,3 +76,5 @@
 @media (max-width: 620px) { .hotmap-do { padding: 24px 20px 20px; } } .branch-path { margin: 0 0 56px; scroll-margin-top: 80px; }
 .after-steps { margin-top: 72px; } .after-steps > h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.035em; margin: 0 0 18px; }
 .find-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; } .find-words label { flex: 1 1 260px; max-width: 460px; } .find-words input { width: 100%; height: 50px; padding: 0 16px; border: 1px solid #8b8d98; border-radius: 13px; background: #fff; color: var(--ink); font: inherit; font-size: 18px; } .find-words p { margin: 0; color: #45464f; } .find-words p:empty { display: none; } .glossary nav a[data-off] { opacity: .3; pointer-events: none; } @keyframes dealt { from { transform: translate(-90px, 70px) rotate(-16deg); opacity: 0; } } @keyframes led { 50% { background: #4b4c56; } }
+
+.connect .connect-web{margin-bottom:48px}
