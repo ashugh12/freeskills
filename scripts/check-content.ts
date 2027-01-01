@@ -1,4 +1,5 @@
 import { slugs as taught } from "../lib/skill-list";
+import { repoOf } from "../lib/repo-link";
 import { aiJobs } from "../content/ai-jobs";
 import { aiSkills } from "../content/ai-skills";
 import { subjects } from "../content/people/subjects";
@@ -155,6 +156,8 @@ for (const p of picks) {
   for (const r of reads) if (!r.tryIt || r.points.length !== 3 || !r.links?.length) problems.push(`${p.id}/${r.slug}: needs a task, three points and a source`);
   for (const r of reads) for (const [, u] of r.links ?? []) if (!u.startsWith("https://")) problems.push(`${p.id}/${r.slug}: ${u}`);
 }
+// Read a repo: only a clean owner/name may become a link.
+for (const [text, want] of [["https://github.com/a/b?x=<script>", "a/b"], ["github.com/pallets/itsdangerous/tree/main", "pallets/itsdangerous"], ["javascript:alert(1)/x", null], ['a/b" onclick=x', null], ["a/<img src=x>", null], ["//evil.com/x", null], ["a/..", null], ["https://github.com@evil.com/a/b", null], ["https://evil.com/github.com/a/b", null]] as const) if (repoOf(text) !== want) throw new Error(`Read a repo: ${text} became ${repoOf(text)}`);
 for (const { id } of langs) if (id !== "en") for (const k of [...skills, ...branches]) if (has(id, `/tech/${k.slug}/words/`)) wordsOf(k.slug).forEach((x, i) => { if (wordsOf(k.slug, id)[i].m === x.m) problems.push(`${id}, ${k.slug}: "${x.w}" has no meaning yet`); });
 for (const k of [...skills, ...branches]) { const w = wordsOf(k.slug), seen = new Set<string>(); if (w.length < 90) problems.push(`${k.slug}: only ${w.length} keywords`); for (const x of w) { const key = x.w.toLowerCase(); if (seen.has(key)) problems.push(`${k.slug}: "${x.w}" is there twice`); seen.add(key); } }
 for (const j of jobs) if ((j.skills?.length ?? 0) > 4) problems.push(`role ${j.title}: on ${j.skills!.length} skill pages, so it is not specific to any`);

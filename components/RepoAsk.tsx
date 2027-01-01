@@ -33,7 +33,7 @@ export function RepoAsk() {
         <div data-warn={known.archived || undefined}><dt>State</dt><dd>{known.archived ? "Archived. It takes no fixes" : "Open"}</dd></div>
       </dl></div>}
       {repo && <><pre className="ra-text" tabIndex={0}>{askFor(repo, goal)}</pre>
-        <p className="ra-go"><button type="button" className="button" aria-live="polite" onClick={() => { void copy(askFor(repo, goal)); countEvent(`repo-ask/${goal}`); }}>{word === "Copied" ? "Copied. Paste it in Claude" : word === "Copy" ? "Copy the message" : word}</button><a className="button quiet" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude<span className="sr-only"> (opens in a new tab)</span></a>{goal === "fix" && <a className="button quiet" href={`https://github.com/${repo}/contribute`} target="_blank" rel="noopener noreferrer">Good first issues<span className="sr-only"> (opens in a new tab)</span></a>}</p></>}
+        <p className="ra-go"><button type="button" className="button" aria-live="polite" onClick={() => { void copy(askFor(repo, goal)); countEvent(`repo-ask/${goal}`); }}>{word === "Copied" ? "Copied. Paste it in Claude" : word === "Copy" ? "Copy the message" : word}</button><a className="button quiet" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude<span className="sr-only"> (opens in a new tab)</span></a>{goal === "fix" && <a className="button quiet" href={`https://github.com/${repo.split("/").map(encodeURIComponent).join("/")}/contribute`} target="_blank" rel="noopener noreferrer">Good first issues<span className="sr-only"> (opens in a new tab)</span></a>}</p></>}
       <p className="fine">Your browser asks GitHub for these facts. We do not see the link.</p>
     </div>
   );
