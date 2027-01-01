@@ -362,5 +362,17 @@
  "Five more": "पाँच और",
  "Not yet": "अभी नहीं",
  "You know all of them": "आपको सभी शब्द आते हैं",
- "Now go on and build something with them.": "अब आगे बढ़ें और इनसे कुछ बनाएँ।"
+ "Now go on and build something with them.": "अब आगे बढ़ें और इनसे कुछ बनाएँ।",
+ "Tap to see what it means": "मतलब देखने के लिए tap करें",
+ "Go on": "आगे बढ़ें",
+ "First, a short warm-up": "पहले, थोड़ा अभ्यास",
+ "Skip today": "आज छोड़ें",
+ "Together so far:": "अब तक हम सबने मिलकर:",
+ "{n} visits": "{n} visits",
+ "{n} sets of five words learned": "पाँच शब्दों के {n} सेट सीखे",
+ "{n} courses finished": "{n} courses पूरे",
+ "You finished {name}": "आपने {name} पूरा किया",
+ "{n} courses finished here so far. Yours is one of them.": "यहाँ अब तक {n} courses पूरे हुए। आपका भी उनमें है।",
+ "Your first course. Well done.": "आपका पहला course। बहुत अच्छे।",
+ "That is {n} courses. Well done.": "यह {n} courses हुए। बहुत अच्छे।"
 }

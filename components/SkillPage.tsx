@@ -14,7 +14,7 @@ import { Icon as Picture } from "@/components/Icon";
 import { deeps } from "@/content/deep";
 import { deepBody, FrontendPlay } from "@/components/FrontendPage";
 import { TakeSkill } from "@/components/TakeSkill";
-import { Words } from "@/components/Words";
+import { Recap, Words } from "@/components/Words";
 import { site } from "@/lib/site";
 import type { Lang } from "@/lib/lang";
 import { translate } from "@/lib/translate";
@@ -74,6 +74,7 @@ export function SkillPage({ k: given, lang = "en" }: { k: Skill; lang?: Lang }) 
     <div className="skill wrap">
       <PathTop crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
         make={k.build.title} time={translate(lang, "About {n} days for the basics, at two hours a day. Then one project.").replace("{n}", String(days))} need={translate(lang, python.has(k.slug) ? "A laptop and basic Python" : "A laptop. No experience")} start={{ href: "#steps", ids: stages.map(([key]) => stageId(k.slug, key)) }} />
+      <Recap slug={k.slug} words={words} after={stageId(k.slug, "words")} />
       <SkillSteps stages={stages.map(([key, title]) => ({ key, title: translate(lang, title), id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
       {deep && <section className="after-steps" aria-labelledby="play"><h2 id="play"><T>Play with it</T></h2>{more ? <DeepPlay d={more} /> : back ? <BackendPlay /> : <FrontendPlay lang={lang} />}<Reader skill={k.slug} /></section>}
       <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />

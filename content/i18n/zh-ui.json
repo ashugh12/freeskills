@@ -362,5 +362,17 @@
  "Five more": "再来五个",
  "Not yet": "还没有",
  "You know all of them": "你已经全部掌握",
- "Now go on and build something with them.": "接下来用它们做点东西吧。"
+ "Now go on and build something with them.": "接下来用它们做点东西吧。",
+ "Tap to see what it means": "点一下看意思",
+ "Go on": "继续",
+ "First, a short warm-up": "先来个小热身",
+ "Skip today": "今天跳过",
+ "Together so far:": "到目前为止，大家一起：",
+ "{n} visits": "{n} 次访问",
+ "{n} sets of five words learned": "学完 {n} 组五个词",
+ "{n} courses finished": "完成 {n} 门课程",
+ "You finished {name}": "你完成了{name}",
+ "{n} courses finished here so far. Yours is one of them.": "这里已完成 {n} 门课程，你的也在其中。",
+ "Your first course. Well done.": "你的第一门课程，做得好。",
+ "That is {n} courses. Well done.": "已完成 {n} 门课程，做得好。"
 }

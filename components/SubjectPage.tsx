@@ -9,7 +9,7 @@ import { SkillSteps, Today } from "@/components/SkillSteps";
 import { ReadWay } from "@/components/Subjects";
 import { TakeSkill } from "@/components/TakeSkill";
 import { Tutor } from "@/components/Tutor";
-import { Words } from "@/components/Words";
+import { Recap, Words } from "@/components/Words";
 import { packs } from "@/content/people/humanities";
 import { subject, type Subject } from "@/content/people/subjects";
 import { site } from "@/lib/site";
@@ -52,6 +52,7 @@ export function SubjectPage({ s }: { s: Subject }) {
   return (
     <div className="skill wrap">
       <PathTop crumbs={[["Humanities", "/fields/humanities/"]]} icon={<Picture slug={s.id} />} title={s.name} lead={s.lead} make={s.make.title} time={`About ${days} days to begin, at two hours a day. Each lesson takes one sitting.`} need="Any free AI chat. No experience" start={{ href: "#steps", ids: steps.map(([key]) => `skill/${slug}/${key}`) }} />
+      <Recap slug={slug} words={words} after={`skill/${slug}/words`} />
       <SkillSteps stages={steps.map(([key, title, ask, line, body]) => ({ key, title, ask, line, body, id: `skill/${slug}/${key}` }))} />
       <section className="after-steps" aria-labelledby="play"><h2 id="play">Play with it</h2><Tutor t={s.tutor} /><p className="day"><b>A normal day.</b> {s.day}</p></section>
       <TakeSkill url={`${site.basePath}/skills/${slug}.md`} name={s.name} words={words.length} what="the path, the lessons and the prompts" />

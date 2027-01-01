@@ -1,4 +1,5 @@
 "use client";
+import { TogetherLine } from "@/components/Together";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/Go";
@@ -66,6 +67,7 @@ export function Foot() {
   return (
     <footer className="site-footer"><div className="wrap">
       <p>{say("FreeSkills is free and open source. Your progress stays in this browser.")}</p>
+      <TogetherLine />
       <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("Skills for your AI")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/earn/">{say("Earn")}</Link><Link href="/roles/open-source/">{say("Open source")}</Link><Link href="/github/">{say("Find a repo")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
     </div></footer>
   );

@@ -362,5 +362,17 @@
  "Five more": "あと5つ",
  "Not yet": "まだ",
  "You know all of them": "すべて覚えました",
- "Now go on and build something with them.": "次は、これを使って何か作りましょう。"
+ "Now go on and build something with them.": "次は、これを使って何か作りましょう。",
+ "Tap to see what it means": "タップして意味を見る",
+ "Go on": "続ける",
+ "First, a short warm-up": "まずは短い復習から",
+ "Skip today": "今日はスキップ",
+ "Together so far:": "これまでみんなで：",
+ "{n} visits": "{n}回の訪問",
+ "{n} sets of five words learned": "5語セットを{n}回学習",
+ "{n} courses finished": "{n}コース修了",
+ "You finished {name}": "{name}を修了しました",
+ "{n} courses finished here so far. Yours is one of them.": "ここで{n}コースが修了しました。あなたのもその一つです。",
+ "Your first course. Well done.": "最初のコースです。おめでとうございます。",
+ "That is {n} courses. Well done.": "これで{n}コース目です。おめでとうございます。"
 }

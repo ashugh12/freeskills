@@ -15,7 +15,7 @@ import { readId } from "@/lib/read-id";
 import { QuickPick } from "@/components/Quick";
 import { Reader } from "@/components/Reader";
 import { TakeSkill } from "@/components/TakeSkill";
-import { Words } from "@/components/Words";
+import { Recap, Words } from "@/components/Words";
 import { pickOf, picks } from "@/content/picks";
 import { an, plain, short, Trail } from "@/lib/seo";
 import { shareCard } from "@/lib/share";
@@ -37,6 +37,7 @@ export default async function PickPage({ params }: Props) {
     <div className="hotmap wrap">
       <Trail to={[["Learn", "/learn/"], [p.name, `/picks/${p.id}/`]]} />
       <PathTop crumbs={[["Learn", "/learn/"]]} icon={<Picture slug={p.id} />} title={p.name} lead={p.lead} make={p.make.title} time={`About ${p.days} days at two hours a day, our estimate`} need={p.id === "forward-deployed-engineer" ? "Basic code, and the wish to talk to people" : "A laptop. No experience"} start={{ href: "#way", ids: p.stages.flatMap((x) => x.reads.map((r) => readId(r.slug))) }} />
+      <Recap slug={p.id} words={words} />
       <section className="hotmap-way" aria-labelledby="way"><h2 id="way">The map</h2><PickMap id={p.id} last={p.make.title} stages={p.stages.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /></section>
       <div className="hotmap-facts">
         <section aria-labelledby="why"><h2 id="why">{p.kind === "hot" ? "Why it is a hot pick" : "Why it is an underdog skill"}</h2><ul>{p.why.map((f) => <Fact key={f[0]} f={f} />)}</ul></section>

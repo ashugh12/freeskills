@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
+import { CourseDone } from "@/components/Together";
 import { StartPath } from "@/components/StartPath";
 import { T } from "@/lib/say";
 
@@ -15,6 +16,7 @@ export function PathTop({ crumbs, icon, title, lead, make, time, need, start, ch
       <nav className="crumbs" aria-label="You are here">{crumbs.map(([name, href]) => <Link key={href} href={href}>{name}</Link>)}</nav>
       <div className="path-name">{icon}<div><h1>{title}</h1><p className="lead">{lead}</p></div></div>
       <dl className="path-facts"><div><dt><T>You make</T></dt><dd>{make}</dd></div><div><dt><T>Time</T></dt><dd>{time}</dd></div><div><dt><T>You need</T></dt><dd>{need}</dd></div></dl>
+      <CourseDone name={title} ids={start.ids} />
       <p className="path-go"><StartPath {...start} />{children}</p>
     </header>
   );

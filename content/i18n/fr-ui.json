@@ -362,5 +362,17 @@
  "Five more": "Cinq de plus",
  "Not yet": "Pas encore",
  "You know all of them": "Vous les connaissez tous",
- "Now go on and build something with them.": "Continuez et construisez quelque chose avec."
+ "Now go on and build something with them.": "Continuez et construisez quelque chose avec.",
+ "Tap to see what it means": "Touchez pour voir le sens",
+ "Go on": "Continuer",
+ "First, a short warm-up": "D'abord, un petit échauffement",
+ "Skip today": "Passer aujourd'hui",
+ "Together so far:": "Ensemble jusqu'ici :",
+ "{n} visits": "{n} visites",
+ "{n} sets of five words learned": "{n} séries de cinq mots apprises",
+ "{n} courses finished": "{n} parcours terminés",
+ "You finished {name}": "Vous avez terminé {name}",
+ "{n} courses finished here so far. Yours is one of them.": "{n} parcours terminés ici. Le vôtre en fait partie.",
+ "Your first course. Well done.": "Votre premier parcours. Bravo.",
+ "That is {n} courses. Well done.": "Cela fait {n} parcours. Bravo."
 }

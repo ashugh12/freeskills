@@ -5,7 +5,7 @@ import { Rooms } from "@/components/FrontendParts";
 import { Videos } from "@/components/BackendParts";
 import { QuickBranch, QuickSkill } from "@/components/Quick";
 import { TakeSkill } from "@/components/TakeSkill";
-import { Words } from "@/components/Words";
+import { Recap, Words } from "@/components/Words";
 import { branchVideos } from "@/content/branch-videos";
 import { jobs } from "@/content/jobs";
 import { wordsOf } from "@/lib/words";
@@ -41,6 +41,7 @@ export default async function BranchPage({ params }: Props) {
     <div className="branch wrap">
       <Trail to={[["Skills", "/tech/"], [b.name, `/tech/${slug}/`]]} />
       <PathTop crumbs={[["Skills", "/tech/"]]} icon={<Picture slug={b.slug} />} title={b.name} lead={b.line} make={`Practice work from ${b.steps.find((s) => s.kind === "practise")?.title ?? b.steps[3].title}`} time={`${b.steps.length} free sources, in order. Take one at a time`} need="A laptop. The first source begins simply" start={{ href: "#path", ids: b.steps.map((s) => stepId(b, s)) }} />
+      <Recap slug={b.slug} words={words} />
       <section className="branch-path" id="path" aria-label="Learn it, in order"><Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} /></section>
       <Rooms rooms={[
         { id: "words", name: "Keywords", body: <Words slug={b.slug} words={words} /> },
