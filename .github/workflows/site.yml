@@ -17,27 +17,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       # Open roles from companies' own public job boards. If they do not answer, the last good list is used again.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: openings-last
           key: openings-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: openings-
       - run: npm run openings -- openings-last/open-jobs.json
       - run: rm -rf openings-last && mkdir openings-last && cp content/open-jobs.json openings-last/
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         with:
           path: openings-last
           key: openings-${{ github.run_id }}-${{ github.run_attempt }}
       # Gives the right address with or without the custom domain.
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -54,7 +54,7 @@ jobs:
       # GitHub can serve a new page a moment before the new files it needs, and then remembers "not found".
       # So the new files go out first, beside the old pages. The new pages follow.
       - name: Get the last published site
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: last
           # A site built for another address would open without its files, so each address remembers its own.
@@ -84,25 +84,25 @@ jobs:
         run: |
           sleep 20 && npx tsx scripts/check-site.ts live https://freeskills.thefreeskills.workers.dev
           curl -fsS --retry 3 https://freeskills.thefreeskills.workers.dev/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' | grep -q serverInfo
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.two.outputs.ready == 'yes'
         with:
           name: files-first
           path: first
       - name: Deploy the new files
         if: steps.two.outputs.ready == 'yes'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: files-first
       - name: Let them reach every server
         if: steps.two.outputs.ready == 'yes'
         run: sleep 45
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       # Then open every page on the live site, as a visitor would.
       - name: Open every page on the live site
         id: live
@@ -112,13 +112,13 @@ jobs:
       # If the new site does not open properly, the one from before goes back. The run still ends in red, so it is noticed.
       - name: Pack the last good site
         if: failure() && steps.deployment.outcome == 'success' && steps.two.outputs.ready == 'yes'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           name: last-good
           path: last/out
       - name: Put the last good site back
         if: failure() && steps.deployment.outcome == 'success' && steps.two.outputs.ready == 'yes'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: last-good
       - name: Put the last good version back on Cloudflare
@@ -129,7 +129,7 @@ jobs:
         run: npx wrangler rollback --yes --message "The new version did not open properly"
       - run: rm -rf last && mv keep last
       - name: Remember this site for next time
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: last
           key: site${{ steps.pages.outputs.base_path }}-${{ steps.pages.outputs.host }}-${{ github.run_id }}-${{ github.run_attempt }}
