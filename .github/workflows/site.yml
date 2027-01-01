@@ -82,7 +82,7 @@ jobs:
       - name: Open every page on Cloudflare
         if: steps.cloud.outputs.sent == 'yes'
         run: |
-          sleep 20 && npm run check:site -- live https://freeskills.thefreeskills.workers.dev
+          sleep 20 && npx tsx scripts/check-site.ts live https://freeskills.thefreeskills.workers.dev
           curl -fsS --retry 3 https://freeskills.thefreeskills.workers.dev/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' | grep -q serverInfo
       - uses: actions/upload-pages-artifact@v3
         if: steps.two.outputs.ready == 'yes'
@@ -106,7 +106,7 @@ jobs:
       # Then open every page on the live site, as a visitor would.
       - name: Open every page on the live site
         id: live
-        run: sleep 20 && npm run check:site -- live "${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
+        run: sleep 20 && npx tsx scripts/check-site.ts live "${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       # If the new site does not open properly, the one from before goes back. The run still ends in red, so it is noticed.
