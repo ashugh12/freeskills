@@ -8,8 +8,8 @@ export const metadata: Metadata = { alternates: languages(site.url, "/") };
 const about = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", name: site.name, url: `${site.url}/`, description: site.description },
-    { "@type": "EducationalOrganization", name: site.name, url: `${site.url}/`, sameAs: [site.repo] },
+    { "@type": "WebSite", name: site.name, alternateName: ["Free Skills", "The Free Skills", "thefreeskills.com"], url: `${site.url}/`, description: site.description },
+    { "@type": "EducationalOrganization", name: site.name, url: `${site.url}/`, logo: `${site.url}/icon-512.png`, sameAs: [site.repo] },
   ],
 };
 

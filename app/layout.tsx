@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: { default: "FreeSkills: learn AI and tech skills free, step by step", template: "%s | FreeSkills" },
   description: site.description,
   ...shareCard("home"),
+  // Fixed addresses, so that Google can find the icon again and show it in a search. Made by scripts/write-icons.ts.
+  icons: {
+    icon: [{ url: `${site.basePath}/favicon.ico`, sizes: "48x48" }, { url: `${site.basePath}/icon.svg`, type: "image/svg+xml", sizes: "any" }, { url: `${site.basePath}/icon-96.png`, type: "image/png", sizes: "96x96" }, { url: `${site.basePath}/icon-192.png`, type: "image/png", sizes: "192x192" }],
+    apple: [{ url: `${site.basePath}/apple-touch-icon.png`, sizes: "180x180" }],
+  },
 };
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
