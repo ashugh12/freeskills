@@ -1,0 +1,7 @@
+# Cloudflare looks for this file when it builds a preview of a branch.
+# It is the same connector as mcp/wrangler.toml. Change both together.
+name = "freeskills"
+main = "mcp/worker.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
