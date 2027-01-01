@@ -1,13 +1,14 @@
 /** Languages of the site. English lives at the root, the others under their own address. */
 export type Lang = "en" | "hi" | "ja" | "de" | "fr" | "zh";
 type Info = { id: Lang; name: string; ask: string; yes: string; no: string; zones: string[] };
+/** Languages are off for now: the site is in English only. To switch one on again, take away the // here and follow app/_languages/README.md. */
 export const langs: Info[] = [
   { id: "en", name: "English", ask: "Read this in English?", yes: "Yes, in English", no: "No, thanks", zones: [] },
-  { id: "hi", name: "हिन्दी", ask: "यह page हिन्दी में भी है। हिन्दी में पढ़ें?", yes: "हिन्दी में पढ़ें", no: "नहीं, English ठीक है", zones: ["Asia/Kolkata", "Asia/Calcutta"] },
-  { id: "ja", name: "日本語", ask: "このページは日本語でも読めます。日本語で読みますか？", yes: "日本語で読む", no: "英語のままでよい", zones: ["Asia/Tokyo"] },
-  { id: "de", name: "Deutsch", ask: "Diese Seite gibt es auch auf Deutsch. Auf Deutsch lesen?", yes: "Auf Deutsch lesen", no: "Nein, Englisch passt", zones: ["Europe/Berlin", "Europe/Vienna"] },
-  { id: "fr", name: "Français", ask: "Cette page existe aussi en français. La lire en français ?", yes: "Lire en français", no: "Non, l'anglais me va", zones: ["Europe/Paris"] },
-  { id: "zh", name: "中文", ask: "这个页面也有中文版。用中文阅读吗？", yes: "用中文阅读", no: "不用，英文就好", zones: ["Asia/Shanghai"] },
+  // { id: "hi", name: "हिन्दी", ask: "यह page हिन्दी में भी है। हिन्दी में पढ़ें?", yes: "हिन्दी में पढ़ें", no: "नहीं, English ठीक है", zones: ["Asia/Kolkata", "Asia/Calcutta"] },
+  // { id: "ja", name: "日本語", ask: "このページは日本語でも読めます。日本語で読みますか？", yes: "日本語で読む", no: "英語のままでよい", zones: ["Asia/Tokyo"] },
+  // { id: "de", name: "Deutsch", ask: "Diese Seite gibt es auch auf Deutsch. Auf Deutsch lesen?", yes: "Auf Deutsch lesen", no: "Nein, Englisch passt", zones: ["Europe/Berlin", "Europe/Vienna"] },
+  // { id: "fr", name: "Français", ask: "Cette page existe aussi en français. La lire en français ?", yes: "Lire en français", no: "Non, l'anglais me va", zones: ["Europe/Paris"] },
+  // { id: "zh", name: "中文", ask: "这个页面也有中文版。用中文阅读吗？", yes: "用中文阅读", no: "不用，英文就好", zones: ["Asia/Shanghai"] },
 ];
 /** The pages every language has, and the languages that have the keywords of every skill. */
 export const shared = ["/", "/learn/", "/tech/", "/tech/frontend/", "/tech/frontend/words/"];

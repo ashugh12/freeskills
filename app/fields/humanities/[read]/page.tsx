@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HumanitiesRead({ params }: Props) {
   const { read } = await params, s = subject(read);
-  if (s) return <><Trail to={[["Humanities", home], [s.name, `${home}${s.id}/`]]} /><SubjectPage s={s} /><div className="wrap"><QuickSubject s={s} /></div></>;
+  if (s) return <><Trail to={[["Humanities", home], [s.name, `${home}${s.id}/`]]} /><SubjectPage s={s} quick={<QuickSubject s={s} />} /></>;
   const { r, next, pack } = find(read);
   return (
     <article className="read-page wrap">

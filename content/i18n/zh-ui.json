@@ -374,5 +374,12 @@
  "You finished {name}": "你完成了{name}",
  "{n} courses finished here so far. Yours is one of them.": "这里已完成 {n} 门课程，你的也在其中。",
  "Your first course. Well done.": "你的第一门课程，做得好。",
- "That is {n} courses. Well done.": "已完成 {n} 门课程，做得好。"
+ "That is {n} courses. Well done.": "已完成 {n} 门课程，做得好。",
+ "Next: {name}": "下一步：{name}",
+ "{n} short steps": "{n} 个小步骤",
+ "Skip": "跳过",
+ "See all {n} words": "查看全部 {n} 个词",
+ "Play": "玩一玩",
+ "Five at a time": "每次五个",
+ "Try it, and get quick answers": "试一试，快速找到答案"
 }

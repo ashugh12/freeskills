@@ -374,5 +374,12 @@
  "You finished {name}": "Vous avez terminé {name}",
  "{n} courses finished here so far. Yours is one of them.": "{n} parcours terminés ici. Le vôtre en fait partie.",
  "Your first course. Well done.": "Votre premier parcours. Bravo.",
- "That is {n} courses. Well done.": "Cela fait {n} parcours. Bravo."
+ "That is {n} courses. Well done.": "Cela fait {n} parcours. Bravo.",
+ "Next: {name}": "Suivant : {name}",
+ "{n} short steps": "{n} petites étapes",
+ "Skip": "Passer",
+ "See all {n} words": "Voir les {n} mots",
+ "Play": "Jouer",
+ "Five at a time": "Cinq à la fois",
+ "Try it, and get quick answers": "Essayez, et trouvez des réponses rapides"
 }

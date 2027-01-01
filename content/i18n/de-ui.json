@@ -374,5 +374,12 @@
  "You finished {name}": "{name} abgeschlossen",
  "{n} courses finished here so far. Yours is one of them.": "Hier wurden schon {n} Kurse abgeschlossen. Ihrer ist einer davon.",
  "Your first course. Well done.": "Ihr erster Kurs. Gut gemacht.",
- "That is {n} courses. Well done.": "Das sind {n} Kurse. Gut gemacht."
+ "That is {n} courses. Well done.": "Das sind {n} Kurse. Gut gemacht.",
+ "Next: {name}": "Weiter: {name}",
+ "{n} short steps": "{n} kurze Schritte",
+ "Skip": "Überspringen",
+ "See all {n} words": "Alle {n} Wörter ansehen",
+ "Play": "Ausprobieren",
+ "Five at a time": "Immer fünf auf einmal",
+ "Try it, and get quick answers": "Ausprobieren und schnelle Antworten"
 }

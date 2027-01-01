@@ -374,5 +374,12 @@
  "You finished {name}": "{name}を修了しました",
  "{n} courses finished here so far. Yours is one of them.": "ここで{n}コースが修了しました。あなたのもその一つです。",
  "Your first course. Well done.": "最初のコースです。おめでとうございます。",
- "That is {n} courses. Well done.": "これで{n}コース目です。おめでとうございます。"
+ "That is {n} courses. Well done.": "これで{n}コース目です。おめでとうございます。",
+ "Next: {name}": "次へ：{name}",
+ "{n} short steps": "{n}つの短いステップ",
+ "Skip": "スキップ",
+ "See all {n} words": "{n}語をすべて見る",
+ "Play": "試す",
+ "Five at a time": "一度に5つ",
+ "Try it, and get quick answers": "試して、すぐに答えを"
 }

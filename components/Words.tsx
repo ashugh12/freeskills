@@ -1,8 +1,11 @@
 "use client";
 import { useSay } from "@/lib/say";
 import Link from "@/components/Go";
-import { useEffect, useMemo, useRef, useState, type PointerEvent, type RefObject } from "react";
+import { useContext, useMemo, useRef, useState, type PointerEvent, type RefObject } from "react";
 import { didToday, markToday, setAgain, useAgain } from "@/lib/again";
+
+export { markToday };
+import { Flow } from "@/components/flow";
 import { Burst } from "@/components/Burst";
 import { countEvent } from "@/lib/count";
 import { homeOf } from "@/lib/home-of";
@@ -43,7 +46,7 @@ function Swipe({ word, on, behind, head }: { word: Word; on: (got: boolean) => v
 
 /** Five words, then a clear end. Most people who met the whole list at once left without finishing anything. */
 function Five({ slug, words, onTest, recap, onEnd }: { slug: string; words: Word[]; onTest?: () => void; recap?: boolean; onEnd?: () => void }) {
-  const say = useSay(), done = useDone(), again = useAgain(), id = (x: Word) => wordId(slug, x.w), known = (x: Word) => done.includes(id(x)), hard = (x: Word) => again.includes(id(x));
+  const flow = useContext(Flow), say = useSay(), done = useDone(), again = useAgain(), id = (x: Word) => wordId(slug, x.w), known = (x: Word) => done.includes(id(x)), hard = (x: Word) => again.includes(id(x));
   const [held, setHeld] = useState<Word[] | null>(null), [at, setAt] = useState(0), [seen, setSeen] = useState<string[]>([]), head = useRef<HTMLHeadingElement>(null);
   // Words that were hard come first, then the ones everybody needs. A warm-up also asks for old ones again, other ones each day.
   const fresh = (skip: string[]) => {
@@ -61,7 +64,7 @@ function Five({ slug, words, onTest, recap, onEnd }: { slug: string; words: Word
     setSeen([...seen, now.w]); setAt(at + 1); focus();
   };
   const more = () => { setHeld(fresh(seen)); setAt(0); focus(); };
-  if (!five.length) return <aside className="words-card words-end"><h3>{say("You know all of them")}</h3><p>{say("Now go on and build something with them.")}</p></aside>;
+  if (!five.length) return <aside className="words-card words-end"><h3>{say("You know all of them")}</h3><p>{say("Now go on and build something with them.")}</p>{flow && <div className="words-act"><button type="button" className="button" onClick={flow.go}>{say("Next: {name}", { name: flow.name })}</button></div>}</aside>;
   const not = five.filter((x) => !known(x)), got = five.filter(known);
   return (
     <aside className="words-card words-five" data-end={end || undefined}>
@@ -72,27 +75,22 @@ function Five({ slug, words, onTest, recap, onEnd }: { slug: string; words: Word
         {not.length > 0 && <dl className="words-not">{not.map((x) => <div key={x.w}><dt>{x.w}</dt><dd>{x.m}</dd></div>)}</dl>}
         {got.length > 0 && <ul className="words-got">{got.map((x) => <li key={x.w}>{x.w}</li>)}</ul>}
         {recap ? <div className="words-act"><button type="button" className="button" onClick={onEnd}>{say("Go on")}</button></div>
+          : flow ? <><div className="words-act words-on"><button type="button" className="button" onClick={flow.go}>{say("Next: {name}", { name: flow.name })}</button><button type="button" className="button quiet" onClick={more}>{say("Five more")}</button></div><p className="words-see"><Link href={`${homeOf(slug)}words/`}>{say("See all {n} words", { n: words.length })}</Link></p></>
           : <><p>{say("You can stop here. This browser remembers your place.")}</p><div className="words-act"><button type="button" className="button" onClick={more}>{say("Five more")}</button><button type="button" className="button quiet" onClick={onTest}>{say("Test me")}</button></div></>}
       </> : <Swipe key={`${seen.length}${now.w}`} word={now} on={on} behind={five.length - at - 1} head={head} />}
     </aside>
   );
 }
 
-/** Words first, then the content. Shown once a day to somebody who met words of this skill before. It decides when the page opens, never in the middle of a visit.
- *  `after` is the step with all the words: while that one is not done, the page already opens with words. */
-export function Recap({ slug, words, after }: { slug: string; words: Word[]; after?: string }) {
-  const say = useSay(), [show, setShow] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => {
-      const get = (k: string): string[] => { try { const v = JSON.parse(localStorage.getItem(k) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
-      const done = get("freeskills-path-v1"), met = [...done, ...get("freeskills-again-v1")].filter((x) => String(x).startsWith(`word/${slug}/`)).length;
-      if (met >= 3 && (!after || done.includes(after)) && !didToday(slug)) setShow(true);
-    }, 0);
-    return () => clearTimeout(t);
-  }, [slug, after]);
-  if (!show) return null;
-  return <section className="recap words" data-one aria-labelledby="recap"><div className="recap-top"><h2 id="recap">{say("First, a short warm-up")}</h2><button type="button" className="mini" onClick={() => { markToday(slug); setShow(false); }}>{say("Skip today")}</button></div><Five slug={slug} words={words} recap onEnd={() => setShow(false)} /></section>;
+/** Is a warm-up due? Only for somebody who met words of this skill before, finished the step with the words, and has not done one today. */
+export function warmDue(slug: string, after: string) {
+  const get = (k: string): string[] => { try { const v = JSON.parse(localStorage.getItem(k) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const done = get("freeskills-path-v1");
+  return done.includes(after) && [...done, ...get("freeskills-again-v1")].filter((x) => String(x).startsWith(`word/${slug}/`)).length >= 3 && !didToday(slug);
 }
+export const Warm = ({ slug, words, onEnd }: { slug: string; words: Word[]; onEnd: () => void }) => <div className="words" data-one><Five slug={slug} words={words} recap onEnd={onEnd} /></div>;
+/** The step of a course where the words are met: the cards and nothing else. */
+export const WordCards = ({ slug, words }: { slug: string; words: Word[] }) => <div className="words" data-one><Five slug={slug} words={words} /></div>;
 
 /** The keywords of one skill, from A to Z. Tap a word to see what it means, or test yourself. */
 export function Words({ slug, words }: { slug: string; words: Word[] }) {

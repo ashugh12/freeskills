@@ -374,5 +374,12 @@
  "You finished {name}": "आपने {name} पूरा किया",
  "{n} courses finished here so far. Yours is one of them.": "यहाँ अब तक {n} courses पूरे हुए। आपका भी उनमें है।",
  "Your first course. Well done.": "आपका पहला course। बहुत अच्छे।",
- "That is {n} courses. Well done.": "यह {n} courses हुए। बहुत अच्छे।"
+ "That is {n} courses. Well done.": "यह {n} courses हुए। बहुत अच्छे।",
+ "Next: {name}": "आगे: {name}",
+ "{n} short steps": "{n} छोटे कदम",
+ "Skip": "छोड़ें",
+ "See all {n} words": "सभी {n} शब्द देखें",
+ "Play": "खेलें",
+ "Five at a time": "एक बार में पाँच",
+ "Try it, and get quick answers": "आज़माएँ, और झट से जवाब पाएँ"
 }

@@ -2,7 +2,8 @@ import "@/app/styles/skill.css";
 import { T } from "@/lib/say";
 import { Away } from "@/components/Away";
 import Link from "@/components/Go";
-import { SkillSteps, Today, Upcoming } from "@/components/SkillSteps";
+import { Course, type Screen } from "@/components/Course";
+import { Today, Upcoming } from "@/components/SkillSteps";
 import { cards } from "@/content/cards";
 import { areas, stageId, stages, type Skill, type Src } from "@/content/skills";
 import { notes, type Note } from "@/content/foundation-notes";
@@ -14,7 +15,7 @@ import { Icon as Picture } from "@/components/Icon";
 import { deeps } from "@/content/deep";
 import { deepBody, FrontendPlay } from "@/components/FrontendPage";
 import { TakeSkill } from "@/components/TakeSkill";
-import { Recap, Words } from "@/components/Words";
+import { WordCards } from "@/components/Words";
 import { site } from "@/lib/site";
 import type { Lang } from "@/lib/lang";
 import { translate } from "@/lib/translate";
@@ -31,13 +32,13 @@ const Sources = ({ list, numbered, take }: { list: Src[]; numbered?: boolean; ta
 /** The first step of these builds on Python. The others begin at zero. */
 const python = new Set(["harness-engineer", "eval-engineer", "rl-engineer", "ai-inference", "ai-infra"]);
 
-export function SkillPage({ k: given, lang = "en" }: { k: Skill; lang?: Lang }) {
+export function SkillPage({ k: given, lang = "en", quick }: { k: Skill; lang?: Lang; quick?: React.ReactNode }) {
   const k = translate(lang, given);
   const area = translate(lang, areas).find((a) => a.items.includes(k.slug))!;
   const search = (title: string) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(title)}`;
   const words = wordsOf(k.slug, lang), take = translate(lang, notes)[k.slug], days = take.reduce((n, t) => n + t.days, 0), back = k.slug === "backend", more = deeps[k.slug], deep = k.slug === "frontend" || back || !!more;
   const body: Record<(typeof stages)[number][0], [ask: string, body: React.ReactNode]> = {
-    words: [translate(lang, "Learn the words. Then everything is easier"), <Words key="w" slug={k.slug} words={words} />],
+    words: [translate(lang, "Learn the words. Then everything is easier"), <WordCards key="w" slug={k.slug} words={words} />],
     foundations: [translate(lang, "Done in {n} days, not months").replace("{n}", String(days)), <div key="f"><p className="lead days"><T>Two hours a day. Take only what is listed, then move on. You will learn the rest while you build.</T></p><Sources list={k.foundations} numbered take={take} />{back && <OtherLang />}<p className="fine"><T>The days are our estimate for a beginner. Yours may differ.</T>{deep && <>{" "}<T>AI can write the code for you, but you need this much to know when it is wrong.</T></>}</p></div>],
     ideas: ["Six ideas that explain most of it", <dl key="i" className="ideas">{k.ideas.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>],
     tools: ["The tools, and how they work", <ul key="t" className="kit">{k.tools.map((t) => <li key={t.name}><h3><Out url={t.url}>{t.name}</Out></h3><p>{t.use}</p><p className="kit-how"><b><T>How it works.</T></b> {t.how}</p></li>)}</ul>],
@@ -70,14 +71,16 @@ export function SkillPage({ k: given, lang = "en" }: { k: Skill; lang?: Lang }) 
     </div>],
   };
   if (deep) Object.assign(body, (more ? (x: { compete: React.ReactNode; certificates: React.ReactNode }) => bodyOf({ slug: k.slug, d: more, ...x }) : back ? backendBody : (x: { compete: React.ReactNode; certificates: React.ReactNode }) => deepBody({ k, lang, ...x }))({ compete: <><Sources list={[k.compete]} /><Upcoming cards={(k.hackathons ?? []).map((id) => translate(lang, cards).find((c) => c.id === id)!)} /></>, certificates: <Sources list={k.certificates} /> }));
+  const made = stages.map(([key, title]): Screen => ({ key, title: translate(lang, title), id: stageId(k.slug, key), ask: body[key][0], hint: key === "words" ? translate(lang, "Five at a time") : undefined, body: body[key][1] }));
+  const play: Screen = { key: "play", title: translate(lang, "Play"), id: `step/${k.slug}/play`, ask: translate(lang, "Play with it"), hint: translate(lang, "Try it, and get quick answers"), body: null, lazy: deep ? more ? <DeepPlay d={more} /> : back ? <BackendPlay /> : <FrontendPlay lang={lang} /> : undefined, more: quick };
+  const screens = deep || quick ? [made[0], play, ...made.slice(1)] : made;
   return (
     <div className="skill wrap">
-      <PathTop crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
-        make={k.build.title} time={translate(lang, "About {n} days for the basics, at two hours a day. Then one project.").replace("{n}", String(days))} need={translate(lang, python.has(k.slug) ? "A laptop and basic Python" : "A laptop. No experience")} start={{ href: "#steps", ids: stages.map(([key]) => stageId(k.slug, key)) }} />
-      <Recap slug={k.slug} words={words} after={stageId(k.slug, "words")} />
-      <SkillSteps stages={stages.map(([key, title]) => ({ key, title: translate(lang, title), id: stageId(k.slug, key), ask: body[key][0], body: body[key][1] }))} />
-      {deep && <section className="after-steps" aria-labelledby="play"><h2 id="play"><T>Play with it</T></h2>{more ? <DeepPlay d={more} /> : back ? <BackendPlay /> : <FrontendPlay lang={lang} />}<Reader skill={k.slug} /></section>}
-      <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
+      <Course slug={k.slug} words={words} screens={screens} top={<PathTop crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
+        make={k.build.title} time={translate(lang, "About {n} days for the basics, at two hours a day. Then one project.").replace("{n}", String(days))} need={translate(lang, python.has(k.slug) ? "A laptop and basic Python" : "A laptop. No experience")} start={{ href: "#words", ids: stages.map(([key]) => stageId(k.slug, key)), steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
+        <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
+      </Course>
+      {deep && <Reader skill={k.slug} />}
     </div>
   );
 }
