@@ -109,6 +109,11 @@ jobs:
         run: sleep 20 && npx tsx scripts/check-site.ts live "${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Bing and others hear about new and changed pages at once. Nothing depends on it.
+      - name: Tell search engines what changed
+        if: steps.pages.outputs.host == 'thefreeskills.com'
+        continue-on-error: true
+        run: npx tsx scripts/tell-search.ts out last/out https://thefreeskills.com
       # If the new site does not open properly, the one from before goes back. The run still ends in red, so it is noticed.
       - name: Pack the last good site
         if: failure() && steps.deployment.outcome == 'success' && steps.two.outputs.ready == 'yes'
