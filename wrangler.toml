@@ -1,7 +1,15 @@
-# Cloudflare looks for this file when it builds a preview of a branch.
-# It is the same connector as mcp/wrangler.toml. Change both together.
+# The website and the connector for AI apps, together on Cloudflare Workers.
+# Pages and files are served directly, free and without a limit. Only /mcp runs code.
+# The workflow "Publish website" sends it, after all tests. To try it here: npm run build && npx wrangler dev
 name = "freeskills"
 main = "mcp/worker.ts"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/mcp"]

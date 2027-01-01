@@ -14,11 +14,11 @@ The film engine itself is in `lib/studio`: `scenes.ts` (the building blocks), `f
 
 ## Put the connector online
 
-It is free on Cloudflare Workers.
+It runs on Cloudflare Workers, together with the website. `wrangler.toml` in the main folder holds the settings.
 
 1. Make a free account at Cloudflare.
-2. Open Workers and Pages, choose Create, then Import a repository, and choose this one.
-3. Build command: `npm ci`. Deploy command: `npx wrangler deploy -c mcp/wrangler.toml`.
-4. Put the address it gives you, with `/mcp` at the end, into `connector` in `lib/site.ts`.
+2. Create an API token there with "Edit Cloudflare Workers".
+3. In the GitHub repository, open Settings, Secrets and variables, Actions. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. The workflow "Publish website" now sends each tested version to Cloudflare too. Do not also connect the repository inside Cloudflare.
 
 `npm run check:mcp` tests all of it: the program on the computer, and then the online one with the server of Cloudflare, the official client, the official chat host, the link and the saved file.

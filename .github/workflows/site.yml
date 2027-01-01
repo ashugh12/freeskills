@@ -41,7 +41,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_ORIGIN: ${{ steps.pages.outputs.origin }}
+          # The domain may point to Cloudflare, and GitHub then no longer knows that it is secure.
+          NEXT_PUBLIC_ORIGIN: ${{ steps.pages.outputs.host == 'thefreeskills.com' && 'https://thefreeskills.com' || steps.pages.outputs.origin }}
       - run: npm run check
       # The helper for AI apps must answer for every skill, and its film must play in a real browser.
       - run: npx playwright install --with-deps chromium
@@ -68,6 +69,21 @@ jobs:
             cp -rn last/out/_next/static/. out/_next/static/ || true
             echo "ready=yes" >> "$GITHUB_OUTPUT"
           fi
+      # The same tested site, with the connector, on Cloudflare. Skipped until the two keys are in the settings of the repository.
+      - name: Publish on Cloudflare
+        id: cloud
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "The keys for Cloudflare are not set, so only GitHub Pages is published." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          npx wrangler deploy
+          echo "sent=yes" >> "$GITHUB_OUTPUT"
+      - name: Open every page on Cloudflare
+        if: steps.cloud.outputs.sent == 'yes'
+        run: |
+          sleep 20 && npm run check:site -- live https://freeskills.thefreeskills.workers.dev
+          curl -fsS --retry 3 https://freeskills.thefreeskills.workers.dev/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' | grep -q serverInfo
       - uses: actions/upload-pages-artifact@v3
         if: steps.two.outputs.ready == 'yes'
         with:
@@ -105,6 +121,12 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: last-good
+      - name: Put the last good version back on Cloudflare
+        if: failure() && steps.cloud.outputs.sent == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler rollback --yes --message "The new version did not open properly"
       - run: rm -rf last && mv keep last
       - name: Remember this site for next time
         uses: actions/cache/save@v4
