@@ -68,7 +68,7 @@ pip install -r requirements.txt
 python3 content/code/01-introduction-to-deep-learning.py
 ```
 
-Pushing to `main` publishes the site to GitHub Pages. See [CONTRIBUTING.md](CONTRIBUTING.md) to suggest a fix or a better source.
+Pushing to `main` publishes the site to GitHub Pages and, when its keys are set, to Cloudflare. See [CONTRIBUTING.md](CONTRIBUTING.md) to suggest a fix or a better source.
 
 ## Skills for your AI app
 

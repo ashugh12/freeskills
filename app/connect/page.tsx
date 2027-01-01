@@ -25,7 +25,7 @@ export default function ConnectPage() {
   return (
     <div className="connect wrap">
       <header><Qube size={110} mood="happy" /><h1>FreeSkills in your AI app</h1><p className="lead">Add it once. Then learn any skill in the chat.</p></header>
-      {site.connector && <section className="about-more"><h2>In Claude, on any device</h2><p>This works on the web, on your computer and on your phone. No key and no login.</p><CopyBox label="The address of the connector" text={site.connector} /><ol><li>In Claude, open Settings, then Connectors.</li><li>Choose Add, then Custom, then Web. Paste the address.</li><li>If Claude asks how to sign in, choose No sign in.</li></ol></section>}
+      {site.connector && <section className="about-more connect-web"><h2>In Claude, without a download</h2><p>Copy the address and add it to your Claude account once. No key and no login.</p><CopyBox label="The address of the connector" text={site.connector} /><ol><li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer">Connectors in Claude</a>.</li><li>Choose Add, then Add custom connector.</li><li>Write FreeSkills as the name, paste the address and press Add.</li><li>In a chat, say: use FreeSkills.</li></ol><p className="fine">The free plan of Claude allows one custom connector. In a team, the owner adds it.</p></section>}
       <Connect url={`${site.url}/freeskills-mcp.tgz`} file={`${site.basePath}/freeskills.mcpb`} />
       <section><h2>Then ask</h2><div className="connect-asks">{asks.map(([a, b]) => <CopyBox key={a} label={a} text={b} />)}</div></section>
       <section id="prompts" className="about-more"><h2>The prompt library, in three ways</h2>
@@ -35,7 +35,7 @@ export default function ConnectPage() {
       </section>
       <section className="about-more">
         <h2>Good to know</h2>
-        <details name="connect"><summary>I use a phone, or ChatGPT in the browser</summary><p>These apps cannot run the helper yet. Open <Link href="/tech/">a skill</Link>, press Copy this skill and paste it in your chat. It works in every app.</p></details>
+        <details name="connect"><summary>I use ChatGPT or another chat in the browser</summary><p>Open <Link href="/tech/">a skill</Link>, press Copy this skill and paste it in your chat. It works in every app.</p></details>
         <details name="connect"><summary>What does it do on my computer?</summary><p>It is a small open source program. It reads public pages from this site and gives them to your AI app. It does not open your files, and it sends nothing about you. The question itself goes to the AI app you use, as always. <a href={`${site.repo}/tree/main/mcp`} target="_blank" rel="noopener noreferrer">Read the code</a></p></details>
         <details name="connect"><summary>Do I have to update it?</summary><p>No. It reads the site each time, so new skills and roles appear by themselves.</p></details>
         <details name="connect"><summary>Does it show referral links?</summary><p>Only when you ask for contract roles, and each one is marked. If you are hired, I may earn some money. You pay nothing.</p></details>
