@@ -1289,3 +1289,4 @@ html[data-focus] :is(.site-header, .site-footer, .turn) { display: none; } html[
 .focus:has(.words-five[data-end]) .focus-skip, .focus:has(.words-end) .focus-skip { display: none; }
 html[data-focus] .grid-bg { visibility: hidden; }
 .wrap .course .focus { margin-block: 0; } .focus .quick { max-width: none; margin-inline: 0; } .focus .day { margin-top: 26px; } .focus .mix .sub { margin: 34px 0 14px; } .branch .path-go .button { min-height: 52px; } @media (max-width: 700px) { .branch .path-go .button { width: 100%; text-align: center; } }
+@media (max-width: 860px) { .pit .pit-words { padding: 4px 62px 0 0; } }
