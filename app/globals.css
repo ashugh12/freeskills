@@ -1242,3 +1242,9 @@ header.path-top .path-go { margin: 20px 0 0; } .site-header ~ main .crumbs a { t
 @media (max-width: 700px) { .lib-jobs:not(:has(h2)) ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 6px; scrollbar-width: none; } .job-way ol { gap: 8px; } .site-header ~ main .job-way a { min-height: 112px; padding: 14px 16px; border-radius: 16px; } .job-way strong { font-size: 17px; } }
 .aik nav.lib-jobs { display: block; }
 .connect .connect-web { margin-bottom: 48px; }
+/* Five words at a time */
+.words-enough { margin: 0 0 16px; color: var(--soft); font-size: 18px; } .words .words-five { position: relative; }
+.words-dots { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 16px; color: var(--soft); } .words-dots > span:first-child { display: flex; gap: 7px; } .words-dots i { width: 26px; height: 7px; border-radius: 9px; background: #e4e2ec; transition: background .25s; } .words-dots i[data-now] { background: #a89de0; } .words-dots i[data-on] { background: var(--ink); }
+.words .words-five h3 { margin: 14px 0 12px; } .words-five h3:focus { outline: none; } .words-five[data-end] { background: #dfdaf4; } .words-five[data-end] .words-dots { color: var(--ink); } .words-five .burst { position: absolute; left: 50%; top: 60px; }
+.words-got { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; } .words-got li { padding: 7px 13px; border-radius: 11px; background: rgba(255, 255, 255, .55); font-size: 16.5px; } .words-got li[data-got] { background: #fff; font-weight: 600; } .words-got li[data-got]::before { content: "\2713"; margin-right: 7px; }
+@media (min-width: 961px) { .words-five:not([data-end]) .words-mean { min-height: 3.2em; } }

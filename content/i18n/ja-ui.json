@@ -354,5 +354,13 @@
  "Show all words": "すべての単語を表示",
  "{n} of {all} words": "{all}語中{n}語",
  "Learn the first word": "最初の言葉を学ぶ",
- "Choose from all {n} words": "{n}語すべてから選ぶ"
+ "Choose from all {n} words": "{n}語すべてから選ぶ",
+ "Five a day is enough. You do not need all {n} to go on.": "1日5つで十分です。{n}語すべてを覚えなくても先に進めます。",
+ "Word {n} of {all}": "{all}語中 {n}語目",
+ "{n} words. A good start.": "{n}語。よいスタートです。",
+ "You can stop here. This browser remembers your place.": "ここで終わっても大丈夫です。このブラウザーが続きの場所を覚えています。",
+ "Five more": "あと5つ",
+ "Not yet": "まだ",
+ "You know all of them": "すべて覚えました",
+ "Now go on and build something with them.": "次は、これを使って何か作りましょう。"
 }

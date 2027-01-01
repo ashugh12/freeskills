@@ -354,5 +354,13 @@
  "Show all words": "Voir tous les mots",
  "{n} of {all} words": "{n} mots sur {all}",
  "Learn the first word": "Apprendre le premier mot",
- "Choose from all {n} words": "Choisir parmi les {n} mots"
+ "Choose from all {n} words": "Choisir parmi les {n} mots",
+ "Five a day is enough. You do not need all {n} to go on.": "Cinq par jour suffisent. Pas besoin des {n} pour continuer.",
+ "Word {n} of {all}": "Mot {n} sur {all}",
+ "{n} words. A good start.": "{n} mots. Un bon début.",
+ "You can stop here. This browser remembers your place.": "Vous pouvez vous arrêter ici. Ce navigateur retient votre place.",
+ "Five more": "Cinq de plus",
+ "Not yet": "Pas encore",
+ "You know all of them": "Vous les connaissez tous",
+ "Now go on and build something with them.": "Continuez et construisez quelque chose avec."
 }

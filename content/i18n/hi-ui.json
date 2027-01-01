@@ -354,5 +354,13 @@
  "Show all words": "सारे शब्द दिखाएँ",
  "{n} of {all} words": "{all} में से {n} शब्द",
  "Learn the first word": "पहला शब्द सीखें",
- "Choose from all {n} words": "सभी {n} शब्दों में से चुनें"
+ "Choose from all {n} words": "सभी {n} शब्दों में से चुनें",
+ "Five a day is enough. You do not need all {n} to go on.": "रोज़ पाँच काफ़ी हैं। आगे बढ़ने के लिए सभी {n} ज़रूरी नहीं।",
+ "Word {n} of {all}": "शब्द {n}, कुल {all}",
+ "{n} words. A good start.": "{n} शब्द। अच्छी शुरुआत।",
+ "You can stop here. This browser remembers your place.": "आप यहाँ रुक सकते हैं। यह ब्राउज़र आपकी जगह याद रखता है।",
+ "Five more": "पाँच और",
+ "Not yet": "अभी नहीं",
+ "You know all of them": "आपको सभी शब्द आते हैं",
+ "Now go on and build something with them.": "अब आगे बढ़ें और इनसे कुछ बनाएँ।"
 }

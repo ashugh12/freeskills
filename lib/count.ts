@@ -4,11 +4,13 @@ import { site } from "@/lib/site";
 const code = "thefreeskills";
 type Goat = { no_onload?: boolean; count?: (v: { path: string; event?: boolean; title?: string }) => void };
 const goat = () => (window as unknown as { goatcounter?: Goat }).goatcounter;
+/** Only the real site is counted, not a copy for testing. */
+const real = () => /(^|\.)thefreeskills\.com$/.test(location.hostname);
 const waiting: Parameters<NonNullable<Goat["count"]>>[0][] = [];
 
 /** Loads the counter once the page is ready, so that it never slows one down. */
 export function startCounting() {
-  if (goat()) return;
+  if (goat() || !real()) return;
   (window as unknown as { goatcounter: Goat }).goatcounter = { no_onload: true };
   const s = document.createElement("script");
   s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;

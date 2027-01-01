@@ -354,5 +354,13 @@
  "Show all words": "显示所有词",
  "{n} of {all} words": "{all} 个词中的 {n} 个",
  "Learn the first word": "学习第一个词",
- "Choose from all {n} words": "从全部{n}个词中选择"
+ "Choose from all {n} words": "从全部{n}个词中选择",
+ "Five a day is enough. You do not need all {n} to go on.": "每天五个就够了。不必学完全部 {n} 个再继续。",
+ "Word {n} of {all}": "第 {n} 个，共 {all} 个",
+ "{n} words. A good start.": "{n} 个词。好的开始。",
+ "You can stop here. This browser remembers your place.": "可以先到这里。这个浏览器会记住你的位置。",
+ "Five more": "再来五个",
+ "Not yet": "还没有",
+ "You know all of them": "你已经全部掌握",
+ "Now go on and build something with them.": "接下来用它们做点东西吧。"
 }
