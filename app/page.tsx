@@ -3,7 +3,8 @@ import { Film } from "@/components/Film";
 import { languages } from "@/lib/lang";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { alternates: languages(site.url, "/") };
+// The second part shows Google Search Console who owns the site. It is public, and it has to stay here.
+export const metadata: Metadata = { alternates: languages(site.url, "/"), verification: { google: "Ml7ZJdHh25NMHy80jinYjxIXdUaHoZ41HYkEXmaCEKU" } };
 
 const about = {
   "@context": "https://schema.org",
