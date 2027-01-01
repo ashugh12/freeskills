@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { lintSkills, loadSkills } from "skill-safety-lint";
 import { installName } from "../lib/install";
 import { skillFile } from "../lib/skill-file";
-import { slugs } from "../lib/skill-list";
+import { ownSkills, slugs } from "../lib/skill-list";
 
 const MOST = 900; // words in one SKILL.md
 type Part = { file: string; when: string };
@@ -41,6 +41,7 @@ for (const slug of slugs) {
   const have = new Set([...want].filter(([p]) => p.startsWith(`${dir}/`)).flatMap(([, t]) => t.split("\n")));
   for (const l of sections.join("\n").split("\n")) if (l.trim() && !have.has(l) && !/^\d\. (Use the keywords|Send them)/.test(l)) bad.push(`${name}: lost the line ${l.slice(0, 80)}`);
 }
+for (const name of ownSkills) for (const f of readdirSync(`content/own-skills/${name}`, { recursive: true, encoding: "utf8" })) if (f.endsWith(".md")) want.set(`skills/${name}/${f.replace(/\\/g, "/")}`, readFileSync(`content/own-skills/${name}/${f}`, "utf8"));
 if (check) for (const [p, t] of want) { if (!existsSync(p) || readFileSync(p, "utf8") !== t) bad.push(`${p} is old. Run: npm run skills`); }
 else { rmSync("skills", { recursive: true, force: true }); for (const [p, t] of want) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, t); } }
 if (existsSync("skills")) {
@@ -48,4 +49,4 @@ if (existsSync("skills")) {
   for (const r of lintSkills(loadSkills(join(process.cwd(), "skills"))).results) for (const f of r.findings) if (f.severity !== "info") bad.push(`${r.name}: ${f.severity} ${f.ruleId} ${f.message} (${f.file}:${f.line ?? ""})`);
 }
 if (bad.length) { console.error(bad.slice(0, 30).join("\n")); process.exit(1); }
-console.log(`${slugs.length} own skills are ready to install, ${Math.round(sizes.reduce((a, b) => a + b) / sizes.length)} words on average and ${Math.max(...sizes)} at most, and the safety scan found nothing`);
+console.log(`${slugs.length + ownSkills.length} own skills are ready to install, ${Math.round(sizes.reduce((a, b) => a + b) / sizes.length)} words on average and ${Math.max(...sizes)} at most, and the safety scan found nothing`);

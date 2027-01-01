@@ -9,6 +9,7 @@ import { Grid } from "@/components/Grid";
 import { Foot, Menu, Skip } from "@/components/Shell";
 import { SideVideo } from "@/components/SideVideo";
 import { TurnButtons } from "@/components/Turn";
+import { Soft } from "@/components/Soft";
 import { Mark } from "@/components/Mark";
 import { shareCard } from "@/lib/share";
 import { site } from "@/lib/site";
@@ -32,6 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <Keep />
         <Count />
+        <Soft />
         <Grid />
         <Skip />
         <header className="site-header">

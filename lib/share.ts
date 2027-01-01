@@ -28,6 +28,7 @@ export const cards: Record<string, Card> = {
   ux: { name: "UX library", line: "Parts for apps. Code, Figma, prompt" },
   motion: { name: "Motion library", line: "See it move, copy the code" },
   prompts: { name: "Prompts you can see", line: "See it move, change the words, copy" },
+  "read-a-repo": { name: "Read any repo", line: "Twenty minutes, from first principles" },
   github: { name: "Find a repo", line: "Say a word, get ten repos to learn from" },
   jobs: { name: "Paid work in AI", line: "Real roles, with the pay shown" },
   ...Object.fromEntries([...skills, ...branches].map((k) => [k.slug, { name: k.name, line: k.slug === "quant" ? "Maths and code for markets" : first(k.line) }])),

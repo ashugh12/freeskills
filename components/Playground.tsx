@@ -117,21 +117,23 @@ export function Playground({ cards, children }: { cards: (Card & Tone)[]; childr
     onPointerMove: (e: React.PointerEvent) => { if (!e.buttons) return; if (Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > 6) press.current.moved = true; api.current?.drag(e.clientX, e.clientY); },
     onPointerUp: () => api.current?.drop(), onPointerCancel: () => api.current?.drop(),
   };
+  /** A tap anywhere between the cards shakes them. An iPhone asks once before it lets the cards feel the phone. */
+  const touch = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest("[data-body]")) return;
+    api.current?.shake();
+    if (ask) { setAsk(false); (DeviceMotionEvent as Motion).requestPermission!().then((x) => { if (x === "granted") api.current?.tilt(); }, () => {}); }
+  };
   const hop = () => { if (press.current.moved) { press.current.moved = false; return; } setHappy(true); setTimeout(() => setHappy(false), 1400); api.current?.shake(); };
   return (
     <div className="pit" ref={pit}>
       <div className="pit-words">{children}</div>
-      <div className="pit-cards" role="group" aria-label={say("Design kit")}>
+      <div className="pit-cards" role="group" aria-label={say("Design kit")} onClick={touch}>
         <button type="button" className="pit-qube" data-body {...hold} onClick={hop} aria-label={say("Shake the cards")}><Qube mood={happy ? "happy" : "calm"} size={78} /></button>
         {cards.map((c) => (
           <button key={c.slug} type="button" className="pit-card" data-body data-tone={c.tone} {...hold} onClick={() => { if (press.current.moved) { press.current.moved = false; return; } openRead(c.slug, list); }}><strong>{c.title}</strong><span>{c.hook}</span></button>
         ))}
       </div>
-      {live && <p className="pit-tools">
-        <button type="button" onClick={() => { api.current?.float(!floating); setFloating(!floating); }} aria-pressed={floating}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={floating ? "M12 4v15M6 13l6 6 6-6" : "M4 9c3-4 5-4 8 0s5 4 8 0M4 16c3-4 5-4 8 0s5 4 8 0"} /></svg>{floating ? say("Drop them") : say("Let them float")}</button>
-        <button type="button" onClick={() => api.current?.shake()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6v14H9zM5 8v8M19 8v8M2 10v4M22 10v4" /></svg>{say("Shake")}</button>
-        {ask && <button type="button" onClick={async () => { try { if ((await (DeviceMotionEvent as Motion).requestPermission!()) === "granted") api.current?.tilt(); } catch {} setAsk(false); }}>{say("Feel my phone")}</button>}
-      </p>}
+      {live && <button type="button" className="pit-float" onClick={() => { api.current?.float(!floating); setFloating(!floating); }} aria-pressed={floating} aria-label={floating ? say("Drop them") : say("Let them float")} title={floating ? say("Drop them") : say("Let them float")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={floating ? "M12 4v15M6 13l6 6 6-6" : "M4 9c3-4 5-4 8 0s5 4 8 0M4 16c3-4 5-4 8 0s5 4 8 0"} /></svg></button>}
     </div>
   );
 }

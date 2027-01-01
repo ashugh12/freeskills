@@ -2,6 +2,7 @@
 import { useSay } from "@/lib/say";
 import { Mini } from "@/components/Mini";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Qube } from "@/components/Qube";
 import Link from "@/components/Go";
 import { Buddies } from "@/components/Buddies";
 import { Icon as Picture } from "@/components/Icon";
@@ -39,7 +40,7 @@ const Doors = ({ onHelp }: { onHelp: () => void }) => {
     <div className="doors-two">
       <section aria-labelledby="browse"><h2 id="browse"><Link href="/explore/">{say("Browse learning paths")}</Link></h2><p>{say("See everything, sorted by subject.")}</p>
         <p className="doors-quick">{([["Tech skills", "/tech/"], ["AI without code", "/roles/everyday-ai/"], ["My field", "/explore/field/"], ["How AI works", "/foundations/"]] as const).map(([name, href]) => <Link key={href} href={href}>{say(name)}</Link>)}</p></section>
-      <section aria-labelledby="help" data-main><h2 id="help">{say("Help me choose")}</h2><p>{say("At most four short questions. Then one first step that fits your time.")}</p><button type="button" className="button" onClick={onHelp}>{say("Ask me")}</button></section>
+      <section aria-labelledby="help" data-main><span className="doors-face"><Qube size={92} mood="happy" /></span><h2 id="help">{say("Help me choose")}</h2><p>{say("At most four short questions. Then one first step that fits your time.")}</p><button type="button" className="button" onClick={onHelp}>{say("Ask me")}</button></section>
     </div>
   );
 };

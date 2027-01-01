@@ -4,6 +4,7 @@ import Link from "@/components/Go";
 import { useState } from "react";
 import { Burst } from "@/components/Burst";
 import type { Outline } from "@/content";
+import { countEvent } from "@/lib/count";
 import { toggleDone, useDone } from "@/lib/progress";
 
 const flat = (outline: Outline) => outline.flatMap((stage) => stage.modules);
@@ -78,7 +79,7 @@ export function Finish({ id, siblings, next, kind = "build" }: { id: string; kin
       </div>
       <div className="finish-actions">
         {isDone ? <Link className="button invert" href={next.href}>Continue</Link>
-                : <button className="button" type="button" onClick={() => { toggleDone(id); setJustDone(true); }}>Mark as finished</button>}
+                : <button className="button" type="button" onClick={() => { toggleDone(id); setJustDone(true); countEvent(`done/${id}`); }}>Mark as finished</button>}
         {isDone ? <Mini icon="undo" onClick={() => { toggleDone(id); setJustDone(false); }}>Undo</Mini>
                 : <Link href={next.href}>Skip to {next.label}</Link>}
       </div>
