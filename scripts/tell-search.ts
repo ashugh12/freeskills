@@ -1,6 +1,6 @@
 /** After a publish, tells Bing and the other search engines of IndexNow which pages are new, changed or gone. Google does not take part: it reads the sitemap.
  *  npx tsx scripts/tell-search.ts out last/out https://thefreeskills.com [--dry]. A problem here never stops a publish. */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [now, before, origin, dry] = process.argv.slice(2), host = new URL(origin).host;
@@ -24,11 +24,18 @@ const pages = (root: string) => new Map(existsSync(root) ? readdirSync(root, { r
 
 async function main() {
   if (!key) throw new Error("the file with the key is missing");
-  // The first time, nobody has heard of any page yet.
-  const a = pages(now), b = existsSync(join(before, `${key}.txt`)) ? pages(before) : new Map<string, string>();
+  // Only after a yes does the next publish send less. The note lies beside the site that is kept for next time.
+  const told = "told-search.txt", a = pages(now), b = existsSync(join(before, "..", told)) ? pages(before) : new Map<string, string>();
   const list = [...[...a].filter(([p, f]) => !b.has(p) || text(readFileSync(f, "utf8")) !== text(readFileSync(b.get(p)!, "utf8"))).map(([p]) => p), ...[...b.keys()].filter((p) => !a.has(p))].map((p) => origin + p);
-  if (dry || !list.length) return console.log(`${list.length} of ${a.size} pages to tell search engines about`, list.slice(0, 5));
-  const r = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify({ host, key, keyLocation: `${origin}/${key}.txt`, urlList: list.slice(0, 10000) }), signal: AbortSignal.timeout(20000) });
-  console.log(`IndexNow: ${r.status} for ${list.length} pages`, r.ok ? "" : (await r.text()).slice(0, 300));
+  if (dry) return console.log(`${list.length} of ${a.size} pages to tell search engines about`, list.slice(0, 5));
+  const note = () => { if (existsSync("keep")) writeFileSync(join("keep", told), new Date().toISOString()); };
+  if (!list.length) { note(); return console.log("IndexNow: no page changed"); }
+  // A new key has to be read by them first, and that can take a few minutes.
+  for (let turn = 1; turn <= 4; turn++) {
+    const r = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify({ host, key, keyLocation: `${origin}/${key}.txt`, urlList: list.slice(0, 10000) }), signal: AbortSignal.timeout(20000) });
+    console.log(`IndexNow: ${r.status} for ${list.length} pages`, r.ok ? "" : (await r.text()).slice(0, 300));
+    if (r.ok) return note();
+    if (turn < 4) await new Promise((f) => setTimeout(f, 45000));
+  }
 }
 main().catch((e) => console.log("IndexNow was not told:", String(e)));
