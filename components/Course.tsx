@@ -53,7 +53,10 @@ export function Course({ slug, words, top, screens, children }: { slug: string; 
       </div>
       {s && <div className="focus-bar">
         <button type="button" aria-label={say(at ? "Previous step" : "Back")} onClick={() => (warm ? setWarm(false) : go(at - 1))}><Arrow back /></button>
-        <p role="img" aria-label={`${s.title}. ${say("{n} of {all}", { n: at + 1, all: screens.length })}`}>{screens.map((x, i) => <i key={x.key} data-on={i < at || undefined} data-now={i === at || undefined} />)}</p>
+        <nav aria-label={say("Steps")}>
+          <ol>{screens.map((x, i) => <li key={x.key}><button type="button" aria-label={`${i + 1}. ${x.title}`} aria-current={i === at ? "step" : undefined} data-on={i < at || undefined} onClick={() => { if (i !== at) go(i); }}><i aria-hidden="true" /><span aria-hidden="true">{x.title}</span></button></li>)}</ol>
+          <p aria-hidden="true"><strong>{warm ? say("Warm-up") : s.title}</strong> {say("{n} of {all}", { n: at + 1, all: screens.length })}</p>
+        </nav>
         <button type="button" aria-label={say("Close")} onClick={() => go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
       </div>}
       {s && warm && <section className="focus" data-key="words"><h2 data-ask tabIndex={-1}>{say("First, a short warm-up")}</h2><Warm slug={slug} words={words} onEnd={() => setWarm(false)} /><p className="focus-skip"><button type="button" onClick={() => { markToday(slug); setWarm(false); }}>{say("Skip today")}</button></p></section>}
