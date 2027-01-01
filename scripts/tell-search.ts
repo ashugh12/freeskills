@@ -5,8 +5,21 @@ import { join } from "node:path";
 
 const [now, before, origin, dry] = process.argv.slice(2), host = new URL(origin).host;
 const key = readdirSync(now).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))?.slice(0, -4);
-/** What a reader sees. The names of the script files change with every build, so they do not count. */
-const text = (html: string) => { const m = /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? html; return [/<title>[^<]*/.exec(html)?.[0], /<meta name="description" content="[^"]*/.exec(html)?.[0], m.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")].join("|"); };
+/** The words between the tags, without programs and styles. It is only compared with the version before, never shown. */
+function words(html: string) {
+  let out = "", at = 0, skip = "";
+  while (at < html.length) {
+    const open = html.indexOf("<", at); if (open < 0) { if (!skip) out += html.slice(at); break; }
+    if (!skip) out += html.slice(at, open) + " ";
+    const close = html.indexOf(">", open); if (close < 0) break;
+    const tag = html.slice(open + 1, close).toLowerCase().split(/[\s/]/).filter(Boolean)[0] ?? "", end = html[open + 1] === "/";
+    if (skip) { if (end && tag === skip) skip = ""; } else if (!end && (tag === "script" || tag === "style")) skip = tag;
+    at = close + 1;
+  }
+  return out.split(/\s+/).join(" ");
+}
+/** What a reader sees. The names of the program files change with every build, so they do not count. */
+const text = (html: string) => { const a = html.indexOf("<main"), b = html.lastIndexOf("</main>"); return [/<title>[^<]*/.exec(html)?.[0], /<meta name="description" content="[^"]*/.exec(html)?.[0], words(a >= 0 && b > a ? html.slice(a, b) : html)].join("|"); };
 const pages = (root: string) => new Map(existsSync(root) ? readdirSync(root, { recursive: true, encoding: "utf8" }).map((f) => f.replace(/\\/g, "/")).filter((f) => /(^|\/)index\.html$/.test(f) && !/^(404|_not-found)\//.test(f)).map((f) => [`/${f.slice(0, -10)}`, join(root, f)]) : []);
 
 async function main() {
