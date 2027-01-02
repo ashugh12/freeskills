@@ -9,12 +9,23 @@ Why people think, feel and act as they do, and how to find out without fooling y
 
 From FreeSkills, free and open source: https://thefreeskills.com/fields/humanities/psychology/
 
+## Six words first
+
+If somebody asks what this skill is about, or is new to it, begin here. Write each word in bold and explain it with one example from daily life. Then ask which words are new. Teach those before the path.
+
+1. **Behaviour**: Anything a person does that others could see.
+2. **Cognition**: Thinking, remembering, deciding.
+3. **Attention**: Choosing one thing and losing the rest.
+4. **Emotion**: A feeling with a body, a thought and an urge to act.
+5. **Motivation**: What starts you and keeps you going.
+6. **Nature and nurture**: What we are born with, and what life adds.
+
 ## How to help
 
-1. First ask what the person can do already and how much time they have. One question at a time.
+1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the words from references/keywords.md in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the sources named in this skill first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.

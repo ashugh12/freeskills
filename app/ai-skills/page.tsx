@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { howToAdd } from "@/components/HowToAdd";
+import { JobSkills } from "@/components/JobSkill";
 import { Library } from "@/components/Library";
 import { Suggest } from "@/components/Suggest";
 import { aiJobs } from "@/content/ai-jobs";
@@ -30,6 +31,7 @@ export default function AiSkills() {
       <p className="lead">Give one to your AI app, and it teaches you or does a job well. Free.</p>
       <nav className="lib-jobs" aria-label="Skills for your work"><ul>{aiJobs.map((x) => <li key={x.id}><Link href={`/ai-skills/for/${x.id}/`}>{x.name}</Link></li>)}</ul></nav>
       <Library items={items} how={howToAdd} />
+      <section className="do-list" aria-labelledby="do"><h2 id="do">Ours, for one job each</h2><JobSkills /></section>
       <Suggest />
       <p className="lib-connect">For lessons and new jobs inside the chat, <Link href="/connect/">connect FreeSkills</Link>. That is for people who like to set things up.</p>
       <section className="about-more">

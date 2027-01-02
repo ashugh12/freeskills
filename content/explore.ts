@@ -1,3 +1,4 @@
+import { basics } from "@/content/basics";
 import { fields } from "@/content/fields";
 import { modules } from "@/content";
 import { repoGroups } from "@/content/repos";
@@ -14,6 +15,8 @@ export const doors: Door[] = [
     ways: fields.map((f) => ({ href: `/fields/${f.id}/`, name: f.name, line: f.examples, icon: f.id === "tech" ? "software" : f.id })) },
   { id: "roles", name: "Become an AI engineer", line: "For people who code", icon: "ai", ask: "Which role sounds like you?",
     ways: tracks.filter((t) => isEngineering(t.slug)).map((t) => ({ href: `/roles/${t.slug}/`, name: t.title, line: t.job, icon: roleIcons[t.slug] ?? "ai" })) },
+  { id: "basics", name: "Prepare for interviews", line: "DSA, SQL, system design and more", icon: "software", ask: "What do you want to practise?",
+    ways: basics.map((b) => ({ href: `/basics/${b.id}/`, name: b.name, line: b.line, icon: b.icon })) },
   { id: "read", name: "Learn from open source", line: "Read real code, then add to it", icon: "repo", ask: "How far do you want to go?",
     ways: [
       { href: "/foundations/", name: "Foundations", line: `${modules.length} modules, from a first neuron to agents`, icon: "path" },

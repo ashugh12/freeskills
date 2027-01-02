@@ -1,5 +1,7 @@
 /** The files under /data/ on the site. The helper reads them, so it needs no update when the content changes. */
 export type SkillRow = { id: string; name: string; line: string; group: string; url: string; words: number; lessons: number };
+/** A skill that does a job, with all its files. */
+export type DoRow = { name: string; title: string; line: string; page: string; ask: string; files: Record<string, string> };
 export type Index = { skills: SkillRow[] };
 export type WordRow = [skill: string, word: string, meaning: string, level: 0 | 1 | 2, interview: 0 | 1];
 export type LessonRow = { skill: string; id: string; title: string; hook: string; url: string; text: string };

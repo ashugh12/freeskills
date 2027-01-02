@@ -114,6 +114,24 @@ The axis starts at zero and all bars use the same scale. Write "{source}" in the
 
 ${film(8)}
 ${check}` },
+  { id: "talking-reel", kind: "video", name: "A talking reel with effects", line: "You talk to the camera. Titles, a card and a ring join in.", uses: ["blur-title", "word-captions", "picture-card", "ring-draw", "stacked-words"],
+    blanks: [["title", "start small"], ["what I show", "my first app"], ["pointing words", "this is the trick"], ["last words", "make one thing well"], ["colour", "violet"]],
+    text: `I give you a vertical video in which I talk to the camera. Put graphics on it, made with code. Do not change my face, my voice or my words.
+
+First listen to the sound and write down what I say, with the time of each word. Show me that list, and wait until I say it is right.
+
+Then build these five moments. Each one starts exactly on the word it belongs to:
+1. Start: "{title}" comes out of a blur above my head, letter by letter.
+2. All the time: captions in the lower third, 3 to 5 words, with a {colour} box on the word that I am saying.
+3. When I talk about {what I show}: a card with round corners flies in beside me and shows it. Ask me for the picture or the clip.
+4. At the most important point: a pen draws a ring around the thing, with "{pointing words}" beside it.
+5. End: "{last words}", one huge word at a time. Each new word pushes the others up.
+
+Rules: only one effect at a time, apart from the captions. Nothing covers my eyes or my mouth. At least two seconds of quiet between two effects. White, black and {colour}, one bold font. For text behind me, cut me out first, and tell me if the edge is not clean.
+
+Size: 1080 by 1920. Keep text away from the top 250 and the bottom 340 pixels, where the app puts its own buttons. Render to MP4 with my original sound.
+
+${check}` },
   { id: "tips-reel", kind: "video", name: "Tips reel with a checklist", line: "Grey points turn dark and get a tick, one after another.", uses: ["checklist", "word-captions"],
     blanks: [["title", "Before you send your CV"], ["tip 1", "One page only"], ["tip 2", "Job title at the top"], ["tip 3", "A link that opens"], ["tip 4", "One real number"], ["last words", "Save this for later"]],
     text: `Make a vertical reel with four tips.

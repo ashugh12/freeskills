@@ -9,12 +9,23 @@ Bring clean data to the people who decide. A normal day: Build a pipeline, catch
 
 From FreeSkills, free and open source: https://thefreeskills.com/tech/data-engineer/
 
+## Six words first
+
+If somebody asks what this skill is about, or is new to it, begin here. Write each word in bold and explain it with one example from daily life. Then ask which words are new. Teach those before the path.
+
+1. **Database**: Keeps data safe and finds it quickly.
+2. **Table**: Rows and columns about one kind of thing.
+3. **SELECT**: Choose columns.
+4. **Inner join**: Only rows that match on both sides.
+5. **Pipeline**: Steps that move and change data.
+6. **ETL**: Extract, transform, then load.
+
 ## How to help
 
-1. First ask what the person can do already and how much time they have. One question at a time.
+1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the words from references/keywords.md in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the exact page named in this skill, not to a whole documentation site.
 7. If you are not sure about a fact, a version or a name, say so. Never invent. Never ask for passwords or keys.

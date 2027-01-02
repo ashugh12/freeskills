@@ -6,6 +6,7 @@ import { fields } from "@/content/fields";
 import { packs } from "@/content/people/humanities";
 import { subjects } from "@/content/people/subjects";
 import { picks } from "@/content/picks";
+import { basics } from "@/content/basics";
 import { skills } from "@/content/skills";
 import { site } from "@/lib/site";
 
@@ -20,13 +21,17 @@ export const cards: Record<string, Card> = {
   "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
   ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
   ...Object.fromEntries(aiJobs.map((j) => [`for-${j.id}`, { name: `AI skills: ${j.name.replace(/^I /, "I ")}`, line: "Free and checked. Then learn, build, earn" }])),
+  basics: { name: "Interview basics", line: "Seven topics. 140 ideas in plain words" },
+  ...Object.fromEntries(basics.map((b) => [`basics-${b.id}`, { name: b.full, line: "20 ideas, 20 questions, short answers" }])),
   build: { name: "Build something to show", line: "Three projects, step by step" },
   "build-first-ai-helper": { name: "Your first AI helper", line: "One hour. No code" },
   "build-internship-portfolio": { name: "An internship portfolio", line: "One project, one clear page" },
   "build-first-customer": { name: "Your first customer", line: "Six steps, from idea to payment" },
   video: { name: "Make a short video", line: "Watch it, change the words, save it" },
+  "ux-laws": { name: "20 UX laws you can see", line: "With a mark for how well each is proven" },
   ux: { name: "UX library", line: "Parts for apps. Code, Figma, prompt" },
   motion: { name: "Motion library", line: "See it move, copy the code" },
+  production: { name: "Ready for real users", line: "34 prompts. Each one says how to prove it" },
   prompts: { name: "Prompts you can see", line: "See it move, change the words, copy" },
   "read-a-repo": { name: "Read any repo", line: "Twenty minutes, from first principles" },
   github: { name: "Find a repo", line: "Say a word, get ten repos to learn from" },

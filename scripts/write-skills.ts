@@ -4,10 +4,12 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { lintSkills, loadSkills } from "skill-safety-lint";
 import { installName } from "../lib/install";
+import { firstTitle } from "../lib/first-words";
+import { doSkills } from "../lib/do-skills";
 import { skillFile } from "../lib/skill-file";
 import { ownSkills, slugs } from "../lib/skill-list";
 
-const MOST = 900; // words in one SKILL.md
+const MOST = 1050; // words in one SKILL.md
 type Part = { file: string; when: string };
 /** Where a section goes. No answer means that it stays in SKILL.md. */
 function place(title: string, slug: string): Part | undefined {
@@ -16,8 +18,8 @@ function place(title: string, slug: string): Part | undefined {
   if (["What to read in the documentation", "Free videos", "Tools"].includes(title)) return { file: "reading", when: "When they need a page, a video or a tool for one topic" };
   if (title === "Interview questions") return { file: "interview", when: "When they prepare for an interview. Questions, good answers and what to ask next" };
   if (["Building something", "Small projects first", "Open source to add to"].includes(title) || title.startsWith("First project")) return { file: "build", when: "When they want to make something, step by step" };
-  if (slug === "humanities" && title !== "How to help") return { file: title.toLowerCase().replace(/[^a-z]+/g, "-"), when: title === "Be fluent with AI" ? "First, for everybody: how to use AI and still think" : `When the subject is ${title.toLowerCase()}` };
-  if (slug.startsWith("hu-") && !["How to help", "Six ideas", "Where to start"].includes(title) && !title.startsWith("Practice")) return { file: "lessons", when: "For one lesson at a time, with a prompt they can use" };
+  if (slug === "humanities" && !["How to help", firstTitle].includes(title)) return { file: title.toLowerCase().replace(/[^a-z]+/g, "-"), when: title === "Be fluent with AI" ? "First, for everybody: how to use AI and still think" : `When the subject is ${title.toLowerCase()}` };
+  if (slug.startsWith("hu-") && !["How to help", firstTitle, "Six ideas", "Where to start"].includes(title) && !title.startsWith("Practice")) return { file: "lessons", when: "For one lesson at a time, with a prompt they can use" };
 }
 const check = process.argv.includes("--check"), bad: string[] = [], want = new Map<string, string>(), sizes: number[] = [];
 for (const slug of slugs) {
@@ -32,7 +34,7 @@ for (const slug of slugs) {
   }
   if (!away.has("keywords")) bad.push(`${slug}: has no keywords`);
   const list = `## Open a file only when you need it\n\n${[...away].map(([f, x]) => `- [references/${f}.md](references/${f}.md): ${x.when}.`).join("\n")}`;
-  const main = `${[head.trimEnd(), stay[0], list, ...stay.slice(1)].join("\n\n")}\n`.replace(/^name: .*$/m, `name: ${name}`).replace("Use the keywords below in the right place", "Use the words from references/keywords.md in the right place").replace("the exact page listed below", "the exact page named in this skill").replace("the sources listed below first", "the sources named in this skill first");
+  const main = `${[head.trimEnd(), stay[0], stay[1], list, ...stay.slice(2)].join("\n\n")}\n`.replace(/^name: .*$/m, `name: ${name}`).replace("Use the keywords below in the right place", "Use the words from references/keywords.md in the right place").replace("the exact page listed below", "the exact page named in this skill").replace("the sources listed below first", "the sources named in this skill first");
   const count = main.split(/\s+/).length; sizes.push(count);
   if (count > MOST) bad.push(`${name}: SKILL.md has ${count} words. Move a part into references/`);
   want.set(`${dir}/SKILL.md`, main);
@@ -41,7 +43,7 @@ for (const slug of slugs) {
   const have = new Set([...want].filter(([p]) => p.startsWith(`${dir}/`)).flatMap(([, t]) => t.split("\n")));
   for (const l of sections.join("\n").split("\n")) if (l.trim() && !have.has(l) && !/^\d\. (Use the keywords|Send them)/.test(l)) bad.push(`${name}: lost the line ${l.slice(0, 80)}`);
 }
-for (const name of ownSkills) for (const f of readdirSync(`content/own-skills/${name}`, { recursive: true, encoding: "utf8" })) if (f.endsWith(".md")) want.set(`skills/${name}/${f.replace(/\\/g, "/")}`, readFileSync(`content/own-skills/${name}/${f}`, "utf8"));
+for (const k of doSkills()) { const n = k.files["SKILL.md"].split(/\s+/).length; if (n > MOST) bad.push(`${k.name}: SKILL.md has ${n} words`); for (const [f, t] of Object.entries(k.files)) want.set(`skills/${k.name}/${f}`, t); }
 if (check) for (const [p, t] of want) { if (!existsSync(p) || readFileSync(p, "utf8") !== t) bad.push(`${p} is old. Run: npm run skills`); }
 else { rmSync("skills", { recursive: true, force: true }); for (const [p, t] of want) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, t); } }
 if (existsSync("skills")) {

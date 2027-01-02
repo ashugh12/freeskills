@@ -1,5 +1,6 @@
 /** Reads open roles from the public job boards that companies run themselves (Greenhouse, Lever and Ashby) and writes content/open-jobs.json.
  *  Usage: read-openings.ts [old file]. If one board does not answer, its jobs from the old file stay for a week. If too little can be read, the whole old file is kept, so the page never goes empty. */
+import { countriesOf } from "../lib/country";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import type { Board, Opening } from "../content/openings";
@@ -63,10 +64,11 @@ export async function build(all: [kind: keyof typeof boards, slug: string, name:
       made.set(key, { title, company, url: r.url, type: intern ? "intern" : "full", field, skills: field === "tech" ? skillMap.filter(([, x]) => x.test(title)).map(([k]) => k).slice(0, 4) : [], place, more: 0, india, remote: r.remote || /\bremote\b/i.test(r.place), posted: "", stamp: stamp || 0, ...(r.pay ? { pay: tidy(r.pay).slice(0, 48) } : {}) });
     }
   }));
-  // India first within a company, then the newest. A few from each company, so that no company fills the page.
+  // India, the UK and Canada are read first, or the many US roles would leave them no room. Then the newest. A few from each company, so that no company fills the page.
+  const few = (j: Opening) => countriesOf(j.place).some((c) => c === "uk" || c === "canada"), first = (j: Opening) => +(j.india || few(j));
   const count = new Map<string, number>(), full = new Map<string, number>(), limit = { full: 6, intern: 14 }, total = { full: 560, intern: 360 }, share: Record<string, number> = { "full|business": 190, "intern|business": 110 };
-  const jobs = [...made.values()].filter((j) => j.stamp > now - 200 * 864e5 || !j.stamp).sort((a, b) => +b.india - +a.india || b.stamp - a.stamp).filter((j) => {
-    const k = `${j.company}|${j.type}|${j.india}|${j.field === "business"}`, n = count.get(k) ?? 0, t = full.get(j.type) ?? 0, f = `${j.type}|${j.field}`, u = full.get(f) ?? 0;
+  const jobs = [...made.values()].filter((j) => j.stamp > now - 200 * 864e5 || !j.stamp).sort((a, b) => first(b) - first(a) || b.stamp - a.stamp).filter((j) => {
+    const k = `${j.company}|${j.type}|${j.india}|${few(j)}|${j.field === "business"}`, n = count.get(k) ?? 0, t = full.get(j.type) ?? 0, f = `${j.type}|${j.field}`, u = full.get(f) ?? 0;
     if (n >= limit[j.type] * (j.india ? 2 : 1) || t >= total[j.type] || u >= (share[f] ?? 999)) return false; full.set(f, u + 1); count.set(k, n + 1); full.set(j.type, t + 1); return true;
   }).sort((a, b) => b.stamp - a.stamp).map(({ stamp, ...j }): Opening => ({ ...j, posted: stamp ? new Date(stamp).toISOString().slice(0, 10) : "" }));
   return { read: day, jobs, boards: report.sort((a, b) => a.name.localeCompare(b.name)) };

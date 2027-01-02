@@ -1,0 +1,130 @@
+# AI system design: keywords
+
+## Keywords
+
+A star marks a word that is often asked in interviews.
+
+### Need to know
+- Agent *: A model that chooses its next step by itself.
+- API: A door through which one program uses another.
+- Back-of-the-envelope: A rough sum on paper before you build.
+- Baseline: The simple version that a better one has to beat.
+- Budget: The most you will spend, in money, time or tokens.
+- Build or buy: Make it yourself, or pay for a ready one.
+- Client: The app on the person's side.
+- Component: One box in the drawing, with one job.
+- Concurrency: How many requests are open at the same time.
+- Constraint: A limit that you cannot move, such as money, time or law.
+- Context window *: How much text a model can see at once.
+- Cost for a request: What one answer costs you.
+- Endpoint: One address behind that door.
+- Human in the loop: A person decides at an important point.
+- Interface: What one box may ask of another.
+- Latency *: How long one answer takes.
+- Model: The part that turns input into an answer.
+- P95 *: 95 of 100 requests are quicker than this.
+- Peak load: The busiest moment.
+- Prompt: The text that a model gets.
+- Prototype: A quick version, made to learn something.
+- Request: One question to a system.
+- Requirement *: Something that the system must do.
+- Response: What comes back.
+- Scope: What is in, and what is out.
+- SLO *: The goal you set for speed or uptime.
+- System *: All the parts together, and not only the model.
+- Throughput *: How many answers in a second, for everybody together.
+- Time to first token *: How long a person waits for the first word.
+- Token *: A piece of a word. Models read, write and cost by tokens.
+- Trade-off *: You get more of one thing and less of another.
+- Workflow *: Fixed steps in a fixed order.
+
+### Technical
+- Access control: Who may see which document.
+- Autoscaling: More machines when it is busy, fewer when it is calm.
+- Batch job: Work that can wait, often at a lower price.
+- BM25: A classic way to sort results of a keyword search.
+- Cache invalidation: Knowing when a stored answer is too old.
+- Cascade: Ask a small model first, and a big one if it is unsure.
+- Checkpoint: A saved point to go on from.
+- Chunk *: One piece of a longer document.
+- Citation: A pointer to the place an answer comes from.
+- Cold start: The first request is slow, because something must wake up.
+- Continuous batching *: New requests join while others are still being answered.
+- Decode: The part where it writes, word by word.
+- Distillation: A small model learns from a big one.
+- Embedding *: The meaning of a text, as a list of numbers.
+- Fallback *: The second choice when the first one fails.
+- Fine-tuning: More training with your own examples.
+- Freshness: How old the stored text may be.
+- Function calling: The model asks your code to do something.
+- GPU memory: Often the first thing that runs out.
+- Grounding: Tying each fact to a source.
+- Hybrid search *: Words and meaning together.
+- Ingestion: Bringing documents into the system.
+- Keyword search: Finds the same words.
+- KV cache *: The notes a model keeps, so that it need not read everything again.
+- Long-term memory: Facts that stay after the talk.
+- MCP: A common plug between AI apps and tools.
+- Metadata filter: Search only where a fact fits, such as the year.
+- Model gateway *: One door to all models, with keys, limits and costs.
+- Open weights: A model that you can run on your own machines.
+- Overlap: Text that two neighbouring chunks share.
+- Prefill: The part where a model reads.
+- Prompt caching *: Keeping the same beginning ready, so that it costs less.
+- Quantization: Smaller numbers inside a model, to save memory.
+- RAG *: Find fitting text first, then let the model answer with it.
+- Reranker *: A second look that puts the best results on top.
+- Retention: How long you keep data.
+- Router *: Chooses which model or way fits a question.
+- Semantic cache *: Using a stored answer for a question with the same meaning.
+- Session: One visit or one talk.
+- State: What the system remembers between two requests.
+- Streaming *: Showing words while they are written.
+- Structured output: An answer in a fixed form, such as JSON.
+- Summary memory: A short version of a long talk.
+- Temperature: How much a model varies its words.
+- Time to live: The end date of a stored answer.
+- Tool *: Something that a model may use, such as a search.
+- Top-k: How many results you keep.
+- Vector database *: A store that finds texts with a close meaning.
+
+### For building
+- A/B test *: Two groups of people get two versions.
+- Audit log: A record of who did what.
+- Backoff *: Waiting longer before each new try.
+- Canary release: A few people get the new version first.
+- Circuit breaker: Stops asking a service that keeps failing.
+- Data leak: Private data reaches somebody who must not see it.
+- Dead letter queue: A place for work that failed again and again.
+- Design document: The plan in writing, with reasons.
+- Drift: The world changes and the system does not.
+- Eval *: A test for an AI system.
+- Faithfulness: The answer says only what the text says.
+- Feedback loop: What people do with an answer teaches the next version.
+- Golden set *: Questions with answers that people checked.
+- Graceful degradation: Showing less, instead of nothing.
+- Guardrail *: A check before or after the model.
+- Idempotent *: Doing it twice has the same effect as once.
+- Jailbreak: Talking a model out of its rules.
+- Jitter: A little chance in the wait, so that not all try at once.
+- Least privilege: Giving only the rights that the task needs.
+- LLM judge: A model that grades answers.
+- Load shedding: Saying no to some, so that the rest still works.
+- Observability: Seeing from outside what happens inside.
+- PII: Facts that point to one person.
+- Prompt injection *: Hidden orders inside text that the model reads.
+- Queue *: A line where work waits its turn.
+- Rate limit *: How many requests somebody may send.
+- Recall@k *: Was the right text among the first k results?
+- Redaction: Blacking out private facts.
+- Regression: Something that worked before and now fails.
+- Retry *: Trying again after an error.
+- Rollback: Going back to the version before.
+- Runbook: What to do at night when it breaks.
+- Sandbox: A closed box where mistakes do no harm.
+- Shadow mode: The new version answers quietly, and nobody sees it.
+- Single point of failure: One box that takes everything down with it.
+- Span: One step inside that path.
+- Tenant: One customer, whose data must stay apart.
+- Timeout *: The moment when you stop waiting.
+- Trace *: The whole path of one request.

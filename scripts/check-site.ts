@@ -28,7 +28,7 @@ async function main() {
       if (!/name="description" content="[^"]/.test(h)) wrong.set(p, "has no description");
       if (!own || new URL(own).pathname.slice(base.length) !== p) wrong.set(p, "does not name its own address as the main one");
     }
-    for (const f of files(root).filter((x) => x.endsWith(".html"))) for (const m of readFileSync(f, "utf8").matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g)) { const p = m[1].slice(base.length) || "/"; if (!m[1].startsWith("//") && !there(p)) wrong.set(p, `linked from ${f}`); }
+    for (const f of files(root).filter((x) => x.endsWith(".html"))) for (const m of readFileSync(f, "utf8").matchAll(/<a\b[^>]*\bhref="(?:https:\/\/thefreeskills\.com(?=\/))?(\/[^"#?]*)/g)) { const p = m[1].slice(base.length) || "/"; if (!m[1].startsWith("//") && !there(p)) wrong.set(p, `linked from ${f}`); }
   }
   if (wrong.size) { console.error([...wrong].map(([p, why]) => `${p}: ${why}`).join("\n")); process.exit(1); }
   console.log(`${paths.length} pages, ${mode === "live" ? "all open on the live site" : "and every link inside the site has its page"}`);

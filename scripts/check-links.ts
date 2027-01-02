@@ -4,12 +4,15 @@ import book from "../content/dial.json";
 import { motionMore, uxMore } from "../content/ux/more";
 import { aiGroups, pins } from "../content/ai-skills";
 import { modules } from "../content/index";
+import { basics } from "../content/basics";
+import { laws } from "../content/laws";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
 import { aiTools, libs, repos, videos as frontVideos, videosIn } from "../content/frontend/tools";
 import { branchVideos } from "../content/branch-videos";
 import { docs, give } from "../content/guide";
 import { libraries } from "../lib/reads";
+import { site } from "../lib/site";
 import { langs } from "../content/backend/build";
 import { pickReads, picks } from "../content/picks";
 import { ladder } from "../content/backend/practice";
@@ -25,6 +28,8 @@ import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
 const named = new Map<string, string>([
+  ...laws.map((l): [string, string] => [l.source[1], `UX law: ${l.name}`]),
+  ...basics.flatMap((b) => [...b.sources.map(([t, , u]): [string, string] => [u, `basics/${b.id}: ${t}`]), ...b.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `basics/${b.id}, video: ${v.title}`]))]),
   ...[...uxMore, ...motionMore].map(([n, u]): [string, string] => [u, `library: ${n}`]),
   ...aiGroups.flatMap((g) => g.learn.map(([t, , u]): [string, string] => [u, `AI skills, ${g.id}: ${t}`])),
   ...Object.keys(pins).map((r): [string, string] => [`https://github.com/${r}`, `AI skills, repository: ${r}`]),
@@ -73,7 +78,7 @@ const urls = [...new Set([
   ...cards.filter((x) => x.href.startsWith("https:")).map((x) => x.href),
   ...platforms.flatMap((p) => [p.url, p.source]),
   ...repoGroups.flatMap((g) => g.repos.flatMap((r) => [repoUrl(r), firstUrl(r)])),
-])];
+])].filter((u) => !u.startsWith(`${site.url}/`)); // Our own new pages are not online yet. scripts/check-site.ts looks for them in the built site.
 const video = (url: string) => /youtube\.com\/(watch|playlist)|youtu\.be\//.test(url);
 
 const gone: string[] = [], unsure: string[] = [], titles: string[] = [];

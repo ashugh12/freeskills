@@ -1,6 +1,7 @@
 /** Tests the job reader without the network: an open board, an empty one, and one that does not answer. */
 import { build, type Reader } from "./read-openings";
 import { hits, readLooking, toSearch } from "../lib/job-filter";
+import { countriesOf, mixed } from "../lib/country";
 import { pack, unpack } from "../lib/openings-file";
 
 const now = Date.parse("2027-01-10T12:00:00Z"), bad: string[] = [], must = (ok: boolean, what: string) => { if (!ok) bad.push(what); };
@@ -20,6 +21,8 @@ async function main() {
   must(hits("Designer Example Bangalore", "design bengaluru") && hits("Intern Gurugram", "gurgaon internship") && !hits("Nurse London", "bengaluru"), "words match in any order, with old and new city names");
   must(toSearch(readLooking("?q=design%20&field=tech&skill=ai&where=mars&note=secret&platform=x", ok)) === "?q=design&field=tech&skill=ai", "an address keeps only what is known");
   must(readLooking("?skill=ai", ok).skill === "", "a skill needs its field");
+  for (const [place, want] of [["Foster City, CA", "us"], ["Toronto, ON, CA", "canada"], ["Vancouver, BC", "canada"], ["Vancouver, WA", "us"], ["Bengaluru, IN", "india"], ["Gary, IN", "us"], ["Berlin, DE", ""], ["Tel Aviv, IL", ""], ["London, England, UK", "uk"], ["London - UK2", "uk"], ["London office", "uk"], ["Sydney, New South Wales", ""], ["Mexico City, Mexico", ""], ["Paris, France", ""], ["In-Office", ""], ["Remote - USA", "us"], ["Remote, US", "us"], ["Join us in Madrid", ""], ["UNITED STATES - Remote, EMEA - Remote, CANADA - Remote", "us,canada"], ["San Francisco, CA | London, UK", "us,uk"], ["Washington, D.C.", "us"], ["California - LA", "us"], ["hyderabad", "india"], ["Mohali, IND", "india"], ["Toronto, CAN", "canada"], ["Dublin, Ireland", ""], ["North America", ""], ["Albuquerque, NM", "us"], ["Cary,North Carolina,United States", "us"], ["Hybrid (UK)", "uk"]] as const) must(countriesOf(place).join() === want, `"${place}" is read as ${countriesOf(place).join() || "no country"}`);
+  must(mixed([{ place: "Pune, India" }, { place: "Delhi" }, { place: "London" }, { place: "Austin, TX" }]).map((x) => x.place).join("|") === "Austin, TX|London|Pune, India|Delhi", "countries take turns in a list");
   if (bad.length) { console.error(`Openings: ${bad.join("; ")}`); process.exit(1); }
   console.log("The job reader keeps, drops and dates lists as it should");
 }

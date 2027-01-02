@@ -15,6 +15,7 @@ import { packs as humanities } from "@/content/people/humanities";
 import { skill } from "@/content/skills";
 import { fill, type Blank, type Step } from "@/lib/full-prompt";
 import { site } from "@/lib/site";
+import { firstPart } from "@/lib/first-words";
 import { wordsOf } from "@/lib/words";
 
 function making(slug: string): { blanks: Blank[]; steps: Step[]; stack?: string } {
@@ -26,10 +27,10 @@ function making(slug: string): { blanks: Blank[]; steps: Step[]; stack?: string 
 const small = (name: string) => name.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase());
 const levels = ["Need to know", "Technical", "For building"];
 const wordList = (slug: string) => levels.map((n, l) => `### ${n}\n${wordsOf(slug).filter((x) => x.level === l).map((x) => `- ${x.w}${x.ask ? " *" : ""}: ${x.m}`).join("\n")}`).join("\n\n");
-const help = `1. First ask what the person can do already and how much time they have. One question at a time.
+const help = `1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the keywords below in the right place, and explain each one the first time.
+4. Use the keywords below in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the sources listed below first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.`;
@@ -46,6 +47,8 @@ description: Teaches ${small(b.name)}. Use it when somebody wants to learn this 
 ${b.line}
 
 From FreeSkills, free and open source: ${site.url}/tech/${slug}/
+
+${firstPart(slug)}
 
 ## How to help
 
@@ -82,6 +85,8 @@ description: Helps somebody study ${s.name.toLowerCase()} with AI, and stay the 
 ${s.lead} A normal day: ${s.day}
 
 From FreeSkills, free and open source: ${site.url}/fields/humanities/${id}/
+
+${firstPart(`hu-${id}`)}
 
 ## How to help
 
@@ -129,6 +134,8 @@ description: Helps somebody study psychology, sociology, philosophy, history, la
 
 From FreeSkills, free and open source: ${site.url}/fields/humanities/
 
+${firstPart("humanities")}
+
 ## How to help
 
 ${help}
@@ -152,6 +159,8 @@ description: Teaches ${/engineer$/.test(p.name) ? `the skills of the job "${smal
 ${p.lead}
 
 From FreeSkills, free and open source: ${site.url}/picks/${p.id}/
+
+${firstPart(p.id)}
 
 ## How to help
 
@@ -200,12 +209,14 @@ ${k.line} A normal day: ${k.day}
 
 From FreeSkills, free and open source: ${site.url}/tech/${slug}/
 
+${firstPart(slug)}
+
 ## How to help
 
-1. First ask what the person can do already and how much time they have. One question at a time.
+1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the keywords below in the right place, and explain each one the first time.
+4. Use the keywords below in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the exact page listed below, not to a whole documentation site.
 7. If you are not sure about a fact, a version or a name, say so. Never invent. Never ask for passwords or keys.
