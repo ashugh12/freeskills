@@ -58,7 +58,7 @@ export default async function PickPage({ params }: Props) {
   return (
     <div className="hotmap wrap">
       <Trail to={[["Learn", "/learn/"], [p.name, `/picks/${p.id}/`]]} />
-      <Course slug={p.id} words={words} screens={screens} top={<PathTop crumbs={[["Learn", "/learn/"]]} icon={<Picture slug={p.id} />} title={p.name} lead={p.lead} make={p.make.title} time={`About ${p.days} days at two hours a day, our estimate`} need={p.id === "forward-deployed-engineer" ? "Basic code, and the wish to talk to people" : "A laptop. No experience"} start={{ href: "#words", ids: p.stages.flatMap((x) => x.reads.map((r) => readId(r.slug))) , steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
+      <Course slug={p.id} words={words} screens={screens} top={<PathTop crumbs={[["Learn", "/learn/"]]} icon={<Picture slug={p.id} />} title={p.name} lead={p.lead} make={p.make.title} time={`About ${p.days} days at two hours a day, our estimate`} need={p.id === "ai-system-design" ? "Basic code, and one small AI app that you built" : p.id === "forward-deployed-engineer" ? "Basic code, and the wish to talk to people" : "A laptop. No experience"} start={{ href: "#words", ids: p.stages.flatMap((x) => x.reads.map((r) => readId(r.slug))) , steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
         <TakeSkill url={`${site.basePath}/skills/${p.id}.md`} name={p.name} words={words.length} what="the map, the tasks and the sources" />
         {others.map((other) => <p className="hotmap-other" key={other.id}><Link href={`/picks/${other.id}/`}><Picture slug={other.id} /><span><small>{other.kind === "hot" ? "Hot pick" : "Underdog skill"}</small><strong>{other.name}</strong>{other.card}</span></Link></p>)}
       </Course>

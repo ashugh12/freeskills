@@ -1320,3 +1320,9 @@ html[data-focus] .grid-bg { visibility: hidden; }
 .job-places a, .country-skills a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 18px; border-radius: 14px; background: #f2f0fa; color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none; }
 .job-places a:hover, .country-skills a:hover { background: #e6e2f5; } .country-skills small { font-size: 15px; font-weight: 400; color: #55565f; }
 .country section { margin-top: 40px; } .country section > h2 { font-size: 30px; letter-spacing: -.03em; margin: 0 0 14px; } .country section > p { margin: 0 0 14px; }
+.methods-page { padding-block: 46px 80px; } .methods-page h1 { margin: 0 0 14px; } .methods-page .lead { max-width: 680px; margin: 0 0 26px; } .methods-count { margin: 18px 0 12px; color: #55565f; font-size: 16px; }
+.methods { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.methods li { display: flex; flex-direction: column; padding: 22px 24px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px #cfcfd6; scroll-margin-top: 90px; }
+.methods h2 { margin: 0; font-size: 23px; line-height: 1.2; letter-spacing: -.02em; } .methods-also { margin: 4px 0 0; font-size: 15.5px; color: #55565f; } .methods-ask { margin: 14px 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.methods dl { margin: 0; display: grid; gap: 12px; } .methods dt { font-size: 15.5px; color: #55565f; } .methods dd { margin: 2px 0 0; font-size: 17px; line-height: 1.45; }
+.methods-end { margin: auto 0 0; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; font-size: 16px; } .methods-end span { color: #55565f; } .methods-end a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

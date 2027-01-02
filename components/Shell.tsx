@@ -20,7 +20,7 @@ const outside = (box: React.RefObject<HTMLDetailsElement | null>) => {
 };
 /** The three places of the site, and what belongs to each. The menu is the same at every width. */
 const places: [name: string, href: string, owns: RegExp][] = [
-  ["Learn", "/learn/", /^\/(learn|explore|tech|fields|foundations|picks|roles\/(?!open-source))/],
+  ["Learn", "/learn/", /^\/(learn|explore|evaluation-methods|tech|fields|foundations|picks|roles\/(?!open-source))/],
   ["Build", "/build/", /^\/(build|repos|github|project|prompts|ux|motion|video|earn|roles\/open-source)/],
   ["Jobs", "/jobs/internships/", /^\/(jobs|platforms)/],
 ];

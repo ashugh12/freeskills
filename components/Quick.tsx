@@ -14,19 +14,20 @@ const cost: Ask = ["Is it really free?", "FreeSkills is free, with no login. The
 const order = (list: { title: string; by: string }[]) => list.map((x, i) => `${i + 1}. ${x.title} (${x.by})`).join(" ");
 
 /** The questions people type into a search box, answered in two lines each, from what the page already says. */
-function Quick({ asks, lessons, root, open = 0 }: { asks: Ask[]; lessons: Lesson[]; root: string; /** How many of the first answers are open. */ open?: number }) {
+function Quick({ asks, lessons, root, open = 0, also }: { also?: [title: string, href: string]; asks: Ask[]; lessons: Lesson[]; root: string; /** How many of the first answers are open. */ open?: number }) {
   return (
     <section className="about-more quick">
       <h2>Quick answers</h2>
       {[...asks, cost].map(([q, a], i) => <details key={q} open={i < open}><summary>{q}</summary><p>{a}</p></details>)}
       {lessons.length > 0 && <details><summary>All {lessons.length} short lessons</summary><ul>{lessons.map((l) => <li key={l.slug}><Link href={`${root}${l.slug}/`}>{l.title}</Link></li>)}</ul></details>}
+      {also && <p><Link href={also[1]}>{also[0]}</Link></p>}
     </section>
   );
 }
 
 export function QuickSkill({ k }: { k: Skill }) {
   const days = notes[k.slug].reduce((n, t) => n + t.days, 0);
-  return <Quick root={`/tech/${k.slug}/`} lessons={libraries[k.slug]?.reads ?? []} asks={[
+  return <Quick root={`/tech/${k.slug}/`} lessons={libraries[k.slug]?.reads ?? []} also={["eval-engineer", "agentic-engineer", "ai"].includes(k.slug) ? ["Compare 17 evaluation methods", "/evaluation-methods/"] : undefined} asks={[
     [`What does ${an(k.name)} do?`, `${k.line} On a normal day: ${k.day[0].toLowerCase()}${k.day.slice(1)}`],
     [`How do I become ${an(k.name)} for free?`, `Learn the keywords, then take these in order. ${order(k.foundations)}. Then build one thing: ${plain(k.build.title)}.`],
     ["How long does the start take?", `About ${days} days at two hours a day, if you take only the parts we list. This is our estimate for a beginner. Getting good takes longer, and it comes from building.`],

@@ -17,6 +17,9 @@ import { SkillPage } from "@/components/SkillPage";
 import { branches, branchesTested, stepId, stepNames } from "@/content/branches";
 import { skill, skills } from "@/content/skills";
 import { tile } from "@/lib/branch-tiles";
+import { PickMap } from "@/components/PickMap";
+import { Reader } from "@/components/Reader";
+import { robotics } from "@/content/robotics";
 import { languages } from "@/lib/lang";
 import { shareCard } from "@/lib/share";
 import { an, plain, short, Trail } from "@/lib/seo";
@@ -41,6 +44,7 @@ export default async function BranchPage({ params }: Props) {
   const screens: Screen[] = [
     { id: id("words"), key: "words", title: "Keywords", ask: "Learn the words. Then everything is easier", hint: "Five at a time", body: <WordCards slug={b.slug} words={words} /> },
     { id: id("about"), key: "about", title: "Quick answers", ask: "What this is about", body: null, more: <QuickBranch b={b} /> },
+    ...(b.slug === "robotics" ? [{ id: id("way"), key: "way", title: "Lessons", ask: "One small lesson a day", body: <PickMap id={b.slug} last="The path" then="path" stages={robotics.map(({ id, name, line, reads }) => ({ id, name, line, stops: reads.map(({ slug, title, hook }) => ({ slug, title, hook })) }))} /> }] : []),
     { id: id("path"), key: "path", title: "The path", ask: "Five free sources, in order", body: <><div className="branch-path"><Route steps={b.steps.map((s) => ({ ...s, id: stepId(b, s), kind: stepNames[s.kind] }))} /></div><p className="fine">Links tested {branchesTested}. Found a better source? <a href={`${site.repo}/issues`} target="_blank" rel="noopener noreferrer">Tell us<span className="sr-only"> (opens in a new tab)</span></a>.</p></> },
     { id: id("watch"), key: "watch", title: "Watch", ask: "Free courses to watch", body: <Videos videos={branchVideos[b.slug]} /> },
     ...(paid ? [{ id: id("hired"), key: "hired", title: "Get paid", ask: "Turn it into work", body: <AiWork slug={b.slug} most={8} /> }] : []),
@@ -52,6 +56,7 @@ export default async function BranchPage({ params }: Props) {
       <Course slug={b.slug} words={words} screens={screens} top={<PathTop crumbs={[["Skills", "/tech/"]]} icon={<Picture slug={b.slug} />} title={b.name} lead={b.line} make={`Practice work from ${b.steps.find((s) => s.kind === "practise")?.title ?? b.steps[3].title}`} time={`${b.steps.length} free sources, in order. Take one at a time`} need="A laptop. The first source begins simply" start={{ href: "#words", ids: b.steps.map((s) => stepId(b, s)) , steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
         <TakeSkill url={`${site.basePath}/skills/${b.slug}.md`} name={b.name} words={words.length} what="the path and the free courses" />
       </Course>
+      {b.slug === "robotics" && <Reader skill={b.slug} />}
     </div>
   );
 }

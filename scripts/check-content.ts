@@ -42,6 +42,7 @@ import { simulate } from "../lib/server-model";
 import { runScene } from "../lib/scene";
 import * as people from "../content/people/humanities";
 import { deeps } from "../content/deep";
+import { methods } from "../content/evaluation";
 const reads = [...Object.values(libraries).flatMap((l) => l.reads), ...people.reads];
 import { areas, skills } from "../content/skills";
 import { fields } from "../content/fields";
@@ -130,6 +131,7 @@ for (const b of branches) {
   if (b.mix.length !== 2 || b.mix.some(([m]) => m === b.slug || !known.has(m))) problems.push(`${b.slug}: needs two others to mix with`);
 }
 if (known.size !== branches.length + skills.length) problems.push("two skills or branches share a slug");
+for (const m of methods) { const s = m.read[1].split("/").at(-2); if (![...reads, ...picks.flatMap(pickReads)].some((r) => r.slug === s)) problems.push(`evaluation method ${m.id}: no lesson ${s}`); }
 if (new Set(reads.map((r) => r.slug)).size !== reads.length) problems.push("two reading cards share a slug");
 for (const r of reads) { if (r.points.length < 3 || !r.hook || !r.what) problems.push(`${r.slug}: is incomplete`); for (const [, u] of r.links ?? []) if (!u.startsWith("https://")) problems.push(`${r.slug}: not https ${u}`); }
 for (const s of back.steps) for (const m of `${s.prompt} ${s.check}`.matchAll(/\{(\w+)\}/g)) if (m[1] !== "stack" && !back.blanks.some((b) => b.id === m[1])) problems.push(`backend prompt ${s.id}: unknown blank ${m[1]}`);

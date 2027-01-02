@@ -1,0 +1,129 @@
+# need | The system
+*System: All the parts together, and not only the model.
+*Requirement: Something that the system must do.
+Constraint: A limit that you cannot move, such as money, time or law.
+*Trade-off: You get more of one thing and less of another.
+Component: One box in the drawing, with one job.
+Interface: What one box may ask of another.
+Model: The part that turns input into an answer.
+*Token: A piece of a word. Models read, write and cost by tokens.
+Prompt: The text that a model gets.
+*Context window: How much text a model can see at once.
+API: A door through which one program uses another.
+Endpoint: One address behind that door.
+Client: The app on the person's side.
+Request: One question to a system.
+Response: What comes back.
+# need | The numbers
+*Latency: How long one answer takes.
+*Time to first token: How long a person waits for the first word.
+*Throughput: How many answers in a second, for everybody together.
+*P95: 95 of 100 requests are quicker than this.
+Peak load: The busiest moment.
+Back-of-the-envelope: A rough sum on paper before you build.
+Cost for a request: What one answer costs you.
+*SLO: The goal you set for speed or uptime.
+Budget: The most you will spend, in money, time or tokens.
+Concurrency: How many requests are open at the same time.
+# need | First choices
+Baseline: The simple version that a better one has to beat.
+Build or buy: Make it yourself, or pay for a ready one.
+*Workflow: Fixed steps in a fixed order.
+*Agent: A model that chooses its next step by itself.
+Human in the loop: A person decides at an important point.
+Prototype: A quick version, made to learn something.
+Scope: What is in, and what is out.
+# tech | Finding the right text
+*RAG: Find fitting text first, then let the model answer with it.
+*Chunk: One piece of a longer document.
+Overlap: Text that two neighbouring chunks share.
+*Embedding: The meaning of a text, as a list of numbers.
+*Vector database: A store that finds texts with a close meaning.
+Keyword search: Finds the same words.
+BM25: A classic way to sort results of a keyword search.
+*Hybrid search: Words and meaning together.
+*Reranker: A second look that puts the best results on top.
+Top-k: How many results you keep.
+Metadata filter: Search only where a fact fits, such as the year.
+Ingestion: Bringing documents into the system.
+Freshness: How old the stored text may be.
+Citation: A pointer to the place an answer comes from.
+Grounding: Tying each fact to a source.
+Access control: Who may see which document.
+# tech | Models at work
+*Model gateway: One door to all models, with keys, limits and costs.
+*Router: Chooses which model or way fits a question.
+*Fallback: The second choice when the first one fails.
+Cascade: Ask a small model first, and a big one if it is unsure.
+Structured output: An answer in a fixed form, such as JSON.
+Function calling: The model asks your code to do something.
+*Tool: Something that a model may use, such as a search.
+MCP: A common plug between AI apps and tools.
+Fine-tuning: More training with your own examples.
+Distillation: A small model learns from a big one.
+Quantization: Smaller numbers inside a model, to save memory.
+Open weights: A model that you can run on your own machines.
+Temperature: How much a model varies its words.
+# tech | Speed and money
+*Streaming: Showing words while they are written.
+*Prompt caching: Keeping the same beginning ready, so that it costs less.
+*Semantic cache: Using a stored answer for a question with the same meaning.
+Cache invalidation: Knowing when a stored answer is too old.
+Time to live: The end date of a stored answer.
+*KV cache: The notes a model keeps, so that it need not read everything again.
+*Continuous batching: New requests join while others are still being answered.
+Prefill: The part where a model reads.
+Decode: The part where it writes, word by word.
+Batch job: Work that can wait, often at a lower price.
+Cold start: The first request is slow, because something must wake up.
+Autoscaling: More machines when it is busy, fewer when it is calm.
+GPU memory: Often the first thing that runs out.
+# tech | Memory and state
+State: What the system remembers between two requests.
+Session: One visit or one talk.
+Long-term memory: Facts that stay after the talk.
+Checkpoint: A saved point to go on from.
+Summary memory: A short version of a long talk.
+Retention: How long you keep data.
+# build | When things break
+*Timeout: The moment when you stop waiting.
+*Retry: Trying again after an error.
+*Backoff: Waiting longer before each new try.
+Jitter: A little chance in the wait, so that not all try at once.
+*Rate limit: How many requests somebody may send.
+Circuit breaker: Stops asking a service that keeps failing.
+*Idempotent: Doing it twice has the same effect as once.
+*Queue: A line where work waits its turn.
+Dead letter queue: A place for work that failed again and again.
+Load shedding: Saying no to some, so that the rest still works.
+Graceful degradation: Showing less, instead of nothing.
+Single point of failure: One box that takes everything down with it.
+# build | Safety
+*Prompt injection: Hidden orders inside text that the model reads.
+Jailbreak: Talking a model out of its rules.
+*Guardrail: A check before or after the model.
+Least privilege: Giving only the rights that the task needs.
+Sandbox: A closed box where mistakes do no harm.
+PII: Facts that point to one person.
+Redaction: Blacking out private facts.
+Data leak: Private data reaches somebody who must not see it.
+Audit log: A record of who did what.
+Tenant: One customer, whose data must stay apart.
+# build | Proof and daily life
+*Eval: A test for an AI system.
+*Golden set: Questions with answers that people checked.
+*Recall@k: Was the right text among the first k results?
+Faithfulness: The answer says only what the text says.
+LLM judge: A model that grades answers.
+Regression: Something that worked before and now fails.
+*Trace: The whole path of one request.
+Span: One step inside that path.
+Observability: Seeing from outside what happens inside.
+*A/B test: Two groups of people get two versions.
+Canary release: A few people get the new version first.
+Shadow mode: The new version answers quietly, and nobody sees it.
+Rollback: Going back to the version before.
+Drift: The world changes and the system does not.
+Feedback loop: What people do with an answer teaches the next version.
+Runbook: What to do at night when it breaks.
+Design document: The plan in writing, with reasons.

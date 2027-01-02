@@ -112,6 +112,7 @@ export const branches: Branch[] = [
       ["Which skills does robotics need?", "Python first, then C++ when speed matters. Linux, because most ROS 2 guides use it. Some linear algebra for positions and turns. Basic electronics if you want to build the machine yourself. Nobody starts with all of them."],
     ],
     mix: [["ai", "Perception and planning"], ["mechanical", "Good robots start with good parts"]],
+    ours: [["/evaluation-methods/", "How to test a robot, an agent or an answer"]],
   },
   {
     slug: "aerospace", name: "Aerospace engineering", short: "Aerospace", group: "Engineering", line: "Things that fly, and things that leave.",
