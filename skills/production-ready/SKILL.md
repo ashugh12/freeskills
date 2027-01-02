@@ -5,6 +5,19 @@ description: Finds out what an app still needs before real users come, from secr
 
 # Production ready
 
+## Six words first
+
+If somebody asks what this skill is about, begin here. Write each word in bold and explain it. If they come with a job, start the job, and explain each word the first time you use it.
+
+1. **Production**: The live app that real people use. A mistake there costs somebody something.
+2. **Secret**: A password or key that the app needs. It never belongs in the code.
+3. **Authorization**: The check of what this person may see and change. A login alone does not do that.
+4. **Backup**: A copy of the data in another place. It only counts once you have restored it.
+5. **Rollback**: Going back to the last version that worked, within minutes.
+6. **Monitoring**: The app tells you that it is broken, before your users do.
+
+## How to do it
+
 "Make it production ready" is a wish. Turn it into five points that matter for this app, and leave the rest.
 
 ## First, look

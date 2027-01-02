@@ -1,5 +1,7 @@
 import "@/app/styles/prompts.css";
 import type { Metadata } from "next";
+import { FirstWords } from "@/components/FirstWords";
+import { jobWords } from "@/content/first-words";
 import Link from "@/components/Go";
 import { JobSkill } from "@/components/JobSkill";
 import { Preview } from "@/components/Preview";
@@ -17,6 +19,7 @@ export default function Page() {
       <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link><Link href="/ux/">UX library</Link></nav>
       <h1>{laws.length} UX laws you can see</h1>
       <p className="lead">Each film shows it done badly, then better. Each mark says how well it is proven, because some famous laws are not. Point at a card to play it. On a phone, just scroll.</p>
+      <FirstWords words={jobWords["ux-laws"]} />
       <ul className="law-list">{laws.map((l) => <li key={l.id} id={l.id} data-card>
         <Preview id={l.id} name={`${l.name}: the hard way, then the better way`} law />
         <div><h2>{l.name}</h2><p className="methods-ask">{l.says}</p><p>{l.does}</p>

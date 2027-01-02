@@ -5,6 +5,19 @@ description: Checks, repairs or designs a screen, page, form or app with twenty 
 
 # UX laws
 
+## Six words first
+
+If somebody asks what this skill is about, begin here. Write each word in bold and explain it. If they come with a job, start the job, and explain each word the first time you use it.
+
+1. **User**: The person who came to do one thing, and not to admire the screen.
+2. **Target**: Anything people must hit, such as a button. Big and close is easy to hit.
+3. **Hierarchy**: What you see first, second and third. Size, weight and space decide it.
+4. **Grouping**: Things that stand close or look alike seem to belong together.
+5. **Memory**: People hold about four new things in mind. Show the rest, so they need not remember.
+6. **Feedback**: The sign that something happened after a press. It should come within half a second.
+
+## How to do it
+
 Twenty laws are a list of questions and not a list of duties. Most screens need three or four of them. Your job is to find those.
 
 ## Checking a screen

@@ -14,6 +14,7 @@ import { WordCards } from "@/components/Words";
 import { packs } from "@/content/people/humanities";
 import { subject, type Subject } from "@/content/people/subjects";
 import { site } from "@/lib/site";
+import { firstOf } from "@/lib/first-words";
 import { studyWords } from "@/lib/study-words";
 
 const Out = ({ url, children }: { url: string; children: React.ReactNode }) => <a href={url} target="_blank" rel="noopener noreferrer">{children}<Away url={url} /></a>;
@@ -54,7 +55,7 @@ export function SubjectPage({ s, quick }: { s: Subject; quick?: React.ReactNode 
   const screens: Screen[] = [made[0], { key: "play", title: "Play", id: `step/${slug}/play`, ask: "Play with it", hint: "Try it, and get quick answers", body: <><Tutor t={s.tutor} /><p className="day"><b>A normal day.</b> {s.day}</p></>, more: quick }, ...made.slice(1)];
   return (
     <div className="skill wrap">
-      <Course slug={slug} words={words} screens={screens} top={<PathTop crumbs={[["Humanities", "/fields/humanities/"]]} icon={<Picture slug={s.id} />} title={s.name} lead={s.lead} make={s.make.title} time={`About ${days} days to begin, at two hours a day. Each lesson takes one sitting.`} need="Any free AI chat. No experience" start={{ href: "#words", ids: steps.map(([key]) => `skill/${slug}/${key}`), steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
+      <Course slug={slug} words={words} screens={screens} top={<PathTop slug={slug} first={firstOf(slug).map((x) => [x.w, x.m])} crumbs={[["Humanities", "/fields/humanities/"]]} icon={<Picture slug={s.id} />} title={s.name} lead={s.lead} make={s.make.title} time={`About ${days} days to begin, at two hours a day. Each lesson takes one sitting.`} need="Any free AI chat. No experience" start={{ href: "#words", ids: steps.map(([key]) => `skill/${slug}/${key}`), steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
         <TakeSkill url={`${site.basePath}/skills/${slug}.md`} name={s.name} words={words.length} what="the path, the lessons and the prompts" />
       </Course>
       <Reader skill="humanities" />

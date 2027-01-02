@@ -7,6 +7,17 @@ description: Explains a GitHub repository from first principles in about twenty 
 
 The goal is 20 to 30 percent of the picture, not all of it. That is enough to choose one of four things: use it, fix something in it, learn from it, or leave it. Stop there, and let the person choose.
 
+## Six words first
+
+If somebody asks what this skill is about, begin here. Write each word in bold and explain it. If they come with a job, start the job, and explain each word the first time you use it.
+
+1. **Repository**: The folder of a project, with its code and its whole history.
+2. **README**: The first page of a project. It says what it is for and how to start.
+3. **Entry point**: The file where the work begins. Start reading there.
+4. **Dependency**: Code from other people that this project needs in order to run.
+5. **Issue**: A note about a problem or a wish. A good place to find a small first fix.
+6. **Pull request**: Your change, offered to the project so that somebody can review it.
+
 From FreeSkills, free and open source: https://thefreeskills.com/read-a-repo/
 
 ## Rules

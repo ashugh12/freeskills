@@ -20,6 +20,7 @@ import { site } from "@/lib/site";
 import type { Lang } from "@/lib/lang";
 import { translate } from "@/lib/translate";
 import { wordsOf } from "@/lib/words";
+import { firstOf } from "@/lib/first-words";
 import { PathTop } from "@/components/PathTop";
 import { Reader } from "@/components/Reader";
 
@@ -76,7 +77,7 @@ export function SkillPage({ k: given, lang = "en", quick }: { k: Skill; lang?: L
   const screens = deep || quick ? [made[0], play, ...made.slice(1)] : made;
   return (
     <div className="skill wrap">
-      <Course slug={k.slug} words={words} screens={screens} top={<PathTop crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
+      <Course slug={k.slug} words={words} screens={screens} top={<PathTop slug={k.slug} first={lang === "en" ? firstOf(k.slug).map((x) => [x.w, x.m]) : undefined} crumbs={[[translate(lang, "Skills"), "/tech/"], [area.name, `/tech/#${area.id}`]]} icon={<Picture slug={k.slug} />} title={translate(lang, k.name)} lead={more ? more.lead : k.slug === "backend" ? "AI writes the code. You decide what must never go wrong, and find out why it did." : k.slug === "frontend" ? <T>AI writes most of the code now. Your work is to understand people, know what good design is, and ask for it clearly.</T> : k.line}
         make={k.build.title} time={translate(lang, "About {n} days for the basics, at two hours a day. Then one project.").replace("{n}", String(days))} need={translate(lang, python.has(k.slug) ? "A laptop and basic Python" : "A laptop. No experience")} start={{ href: "#words", ids: stages.map(([key]) => stageId(k.slug, key)), steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
         <TakeSkill url={`${site.basePath}/skills/${k.slug}.md`} name={k.name} words={words.length} />
       </Course>

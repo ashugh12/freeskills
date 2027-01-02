@@ -8,6 +8,7 @@ import { Course, type Screen } from "@/components/Course";
 import { WordCards } from "@/components/Words";
 import { branchVideos } from "@/content/branch-videos";
 import { jobs } from "@/content/jobs";
+import { firstOf } from "@/lib/first-words";
 import { wordsOf } from "@/lib/words";
 import Link from "@/components/Go";
 import { Icon as Picture } from "@/components/Icon";
@@ -53,7 +54,7 @@ export default async function BranchPage({ params }: Props) {
   return (
     <div className="branch wrap">
       <Trail to={[["Skills", "/tech/"], [b.name, `/tech/${slug}/`]]} />
-      <Course slug={b.slug} words={words} screens={screens} top={<PathTop crumbs={[["Skills", "/tech/"]]} icon={<Picture slug={b.slug} />} title={b.name} lead={b.line} make={`Practice work from ${b.steps.find((s) => s.kind === "practise")?.title ?? b.steps[3].title}`} time={`${b.steps.length} free sources, in order. Take one at a time`} need="A laptop. The first source begins simply" start={{ href: "#words", ids: b.steps.map((s) => stepId(b, s)) , steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
+      <Course slug={b.slug} words={words} screens={screens} top={<PathTop slug={b.slug} first={firstOf(b.slug).map((x) => [x.w, x.m])} crumbs={[["Skills", "/tech/"]]} icon={<Picture slug={b.slug} />} title={b.name} lead={b.line} make={`Practice work from ${b.steps.find((s) => s.kind === "practise")?.title ?? b.steps[3].title}`} time={`${b.steps.length} free sources, in order. Take one at a time`} need="A laptop. The first source begins simply" start={{ href: "#words", ids: b.steps.map((s) => stepId(b, s)) , steps: screens.map((x) => ({ id: x.id, href: `#${x.key}` })) }} />}>
         <TakeSkill url={`${site.basePath}/skills/${b.slug}.md`} name={b.name} words={words.length} what="the path and the free courses" />
       </Course>
       {b.slug === "robotics" && <Reader skill={b.slug} />}

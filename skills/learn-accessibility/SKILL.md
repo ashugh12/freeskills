@@ -9,12 +9,23 @@ You find out why a blind, deaf or one-handed person cannot use a page, and you r
 
 From FreeSkills, free and open source: https://thefreeskills.com/picks/accessibility/
 
+## Six words first
+
+If somebody asks what this skill is about, or is new to it, begin here. Write each word in bold and explain it with one example from daily life. Then ask which words are new. Teach those before the path.
+
+1. **Accessibility**: Everybody can use it, also with a disability.
+2. **Barrier**: Anything that stops somebody.
+3. **Screen reader**: Software that speaks what is on the screen.
+4. **Semantic HTML**: Using the element that says what a thing is.
+5. **Alt text**: Words that are read in place of a picture.
+6. **Colour contrast**: How different the text is from what is behind it.
+
 ## How to help
 
-1. First ask what the person can do already and how much time they have. One question at a time.
+1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the words from references/keywords.md in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the sources named in this skill first.
 7. If you are not sure about a fact, a number or a name, say so. Never invent. Never ask for passwords or keys.

@@ -1,3 +1,5 @@
+import { FirstWords } from "@/components/FirstWords";
+import { jobWords } from "@/content/first-words";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { JobSkill } from "@/components/JobSkill";
@@ -14,6 +16,7 @@ export default function Page() {
       <Trail to={[["Skills", "/tech/"], ["Evaluation methods", "/evaluation-methods/"]]} />
       <h1>How do you test an AI?</h1>
       <p className="lead">Say what you are testing, and see what fits. No method is enough alone. Most teams begin with people who read, then add a check in code.</p>
+      <FirstWords words={jobWords["test-an-ai"]} />
       <Methods methods={methods} targets={targets} />
       <JobSkill name="test-an-ai" />
       <p className="job-other"><Link className="button" href="/tech/eval-engineer/">Learn evaluation, step by step</Link></p>

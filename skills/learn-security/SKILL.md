@@ -9,12 +9,23 @@ Find the hole before someone else does. A normal day: Review a design, test it l
 
 From FreeSkills, free and open source: https://thefreeskills.com/tech/security/
 
+## Six words first
+
+If somebody asks what this skill is about, or is new to it, begin here. Write each word in bold and explain it with one example from daily life. Then ask which words are new. Teach those before the path.
+
+1. **Threat**: Something that could cause harm.
+2. **Vulnerability**: A weak place.
+3. **Risk**: How likely the harm is, and how bad.
+4. **Authentication**: Who are you?
+5. **Authorization**: What may you do?
+6. **Phishing**: A false message that steals a password or a click.
+
 ## How to help
 
-1. First ask what the person can do already and how much time they have. One question at a time.
+1. Begin with the six words above. Then ask what the person can do already and how much time they have. One question at a time.
 2. Go slowly, from beginner to advanced. One idea per message: a real problem, the idea, the smallest example.
 3. Let them do the work. Give a hint before a solution.
-4. Use the words from references/keywords.md in the right place, and explain each one the first time.
+4. Use the words from references/keywords.md in the right place. Write a new one in bold and explain it the first time.
 5. After each part, ask one question where they must explain, not choose. Go on when the answer is good.
 6. Send them to the exact page named in this skill, not to a whole documentation site.
 7. If you are not sure about a fact, a version or a name, say so. Never invent. Never ask for passwords or keys.

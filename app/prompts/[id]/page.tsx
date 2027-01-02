@@ -1,4 +1,6 @@
 import "@/app/styles/prompts.css";
+import { FirstWords } from "@/components/FirstWords";
+import { jobWords } from "@/content/first-words";
 import type { Metadata } from "next";
 import Link from "@/components/Go";
 import { CopyBox } from "@/components/CopyBox";
@@ -30,7 +32,7 @@ export default async function PromptPage({ params }: Props) {
   const end = (p ?? e)!.kind === "video" ? <NextStep href="/video/" line="Or change a finished film." name="Make a short video" /> : <NextStep href="/build/internship-portfolio/" line="You have an effect. Now use it." name="Build one page you can show" />;
   if (p) return (
     <div className="pl wrap">{top}
-      <h1>{p.name}</h1><p className="lead">{p.line}</p>
+      <h1>{p.name}</h1><p className="lead">{p.line}</p>{p.id === "talking-reel" && <FirstWords words={jobWords["talking-video"]} />}
       <PromptDesk id={p.id} name={p.name} text={p.text} blanks={p.blanks} note="We drew this in code, following the prompt. It shows your words. The AI you use draws its own version." />
       <Where film={p.kind === "video"} />
       <section aria-labelledby="uses"><h2 id="uses">The effects in it</h2><Small list={p.uses} /></section>

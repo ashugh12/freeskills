@@ -5,14 +5,15 @@ import { methods, targets } from "@/content/evaluation";
 import { laws, proofs } from "@/content/laws";
 import { promptOf } from "@/content/prompts";
 import { checks, readyGroups } from "@/content/ready";
+import { jobPart } from "@/lib/first-words";
 import { site } from "@/lib/site";
 import { ownSkills } from "@/lib/skill-list";
 
 /** Skills that do a job. Most are written from the same texts as the pages, so they can never say something else. */
 export type DoSkill = { name: string; title: string; line: string; page: string; ask: string; files: Record<string, string> };
-const head = (name: string, description: string, title: string, page: string, body: string) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${title}\n\n${body.trim()}\n\nFrom FreeSkills, free and open source: ${site.url}${page}\n`;
+const head = (name: string, description: string, title: string, page: string, body: string) => `---\nname: ${name}\ndescription: ${description}\n---\n\n# ${title}\n\n${jobPart(name)}\n\n## How to do it\n\n${body.trim()}\n\nFrom FreeSkills, free and open source: ${site.url}${page}\n`;
 const open = (list: [file: string, when: string][]) => `## Open a file only when you need it\n\n${list.map(([f, w]) => `- [references/${f}.md](references/${f}.md): ${w}.`).join("\n")}`;
-const hand = (name: string): Record<string, string> => Object.fromEntries(readdirSync(`content/own-skills/${name}`, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md")).map((f) => [f.replace(/\\/g, "/"), readFileSync(`content/own-skills/${name}/${f}`, "utf8")]));
+const hand = (name: string): Record<string, string> => Object.fromEntries(readdirSync(`content/own-skills/${name}`, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md")).map((f) => [f.replace(/\\/g, "/"), readFileSync(`content/own-skills/${name}/${f}`, "utf8").replace(/\nFrom FreeSkills, /, (x) => (f.endsWith("SKILL.md") ? `\n${jobPart(name)}\n${x}` : x))]));
 const talk = effects.filter((e) => e.group === "Around a speaker" || ["text-behind", "word-captions", "lower-third", "punch-in", "jump-cut"].includes(e.id));
 
 const made: Record<string, () => DoSkill> = {

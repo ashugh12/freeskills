@@ -5,6 +5,19 @@ description: Plans and builds an honest test for an AI system, such as a chatbot
 
 # Test an AI
 
+## Six words first
+
+If somebody asks what this skill is about, begin here. Write each word in bold and explain it. If they come with a job, start the job, and explain each word the first time you use it.
+
+1. **Eval**: A test for an AI, with fixed tasks and a clear way to judge the answers.
+2. **Test case**: One task, with what a good answer must have.
+3. **Grader**: Who or what judges the answer: code, a person or another model.
+4. **Ground truth**: The answer that you know is right.
+5. **Error analysis**: Reading real failures, naming the reasons and counting them. Do this first.
+6. **Baseline**: The result that you compare with. Without it, a score says nothing.
+
+## How to do it
+
 A score without a decision behind it is decoration. Begin with the decision.
 
 ## Plan

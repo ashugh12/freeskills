@@ -1,3 +1,5 @@
+import { FirstWords } from "@/components/FirstWords";
+import { jobWords } from "@/content/first-words";
 import type { Metadata } from "next";
 import { CommandLine } from "@/components/AiSkillCard";
 import { howToAdd } from "@/components/HowToAdd";
@@ -37,6 +39,7 @@ export default function ReadARepo() {
       <Trail to={[["Build", "/build/"], ["Read a repo", "/read-a-repo/"]]} />
       <h1>Read any repo in twenty minutes</h1>
       <p className="lead">Not all of it. About 20 to 30 percent, from first principles. That is enough to decide what you want next.</p>
+      <FirstWords words={jobWords["read-a-repo"]} />
       <RepoAsk />
       <section className="ra-skill" aria-labelledby="skill">
         <h2 id="skill">Add the skill once</h2>

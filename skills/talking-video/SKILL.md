@@ -5,6 +5,19 @@ description: Plans and builds titles, captions and graphic effects for a video w
 
 # Talking video
 
+## Six words first
+
+If somebody asks what this skill is about, begin here. Write each word in bold and explain it. If they come with a job, start the job, and explain each word the first time you use it.
+
+1. **Hook**: The first two seconds. They give people a reason to stay.
+2. **Caption**: The spoken words as text on the picture. Many people watch without sound.
+3. **Beat**: The moment in the voice when a word lands. An effect starts there.
+4. **Overlay**: A picture, a title or a shape that lies on top of the video.
+5. **Easing**: How a movement starts and stops. Without it, things move like a machine.
+6. **Safe area**: The part of the picture that no button of the app covers.
+
+## How to do it
+
 The person and the words are the video. Every effect serves a word, or it goes.
 
 ## Before you build
