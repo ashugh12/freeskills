@@ -68,7 +68,7 @@ From FreeSkills, free and open source: https://thefreeskills.com/picks/ai-system
 - AI agent design patterns, Stanford Online, 77 min. Ways to put a loop together. https://www.youtube.com/watch?v=JC_pLC5EX_w
 - Multi-agent systems: when more agents help or hurt, Stanford Online, 79 min. Watch it before you draw a second agent. https://www.youtube.com/watch?v=TlX_ft_PQIM
 - How to evaluate AI agents: benchmark design, Stanford Online, 81 min. How a fair test is made. https://www.youtube.com/watch?v=_iVIugwpiUI
-- Continuous batching, DataMListic, 4 min. How one machine serves many people at once. https://www.youtube.com/watch?v=X8CwAqYxH1E
+- How to scale LLM applications with continuous batching, The ML Tech Lead!, 7 min. How one machine serves many people at once. https://www.youtube.com/watch?v=PqHVpvvHLpE
 - How KV cache speeds up LLMs, IBM Technology and Red Hat, 11 min. Why the first word is slow and the rest is quick. https://www.youtube.com/watch?v=o0gkdZBtwEg
 - What is a semantic cache?, Redis, 3 min. Two questions, one answer. https://www.youtube.com/watch?v=AtVTT_s8AGc
 - What is a prompt injection attack?, IBM Technology, 11 min. The hole in every system that reads text from strangers. https://www.youtube.com/watch?v=jrHRe9lSqqA

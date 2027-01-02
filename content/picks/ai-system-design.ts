@@ -30,7 +30,7 @@ export const aiSystemDesign: Pick = {
       ["How to evaluate AI agents: benchmark design", "Stanford Online", "81 min", "How a fair test is made.", yt("_iVIugwpiUI")],
     ]],
     ["run", "Make it fast and safe", "The parts that people forget", [
-      ["Continuous batching", "DataMListic", "4 min", "How one machine serves many people at once.", yt("X8CwAqYxH1E")],
+      ["How to scale LLM applications with continuous batching", "The ML Tech Lead!", "7 min", "How one machine serves many people at once.", yt("PqHVpvvHLpE")],
       ["How KV cache speeds up LLMs", "IBM Technology and Red Hat", "11 min", "Why the first word is slow and the rest is quick.", yt("o0gkdZBtwEg")],
       ["What is a semantic cache?", "Redis", "3 min", "Two questions, one answer.", yt("AtVTT_s8AGc")],
       ["What is a prompt injection attack?", "IBM Technology", "11 min", "The hole in every system that reads text from strangers.", yt("jrHRe9lSqqA")],
