@@ -86,6 +86,22 @@ export const jobWords: Record<string, [word: string, means: string][]> = {
     ["Error analysis", "Reading real failures, naming the reasons and counting them. Do this first."],
     ["Baseline", "The result that you compare with. Without it, a score says nothing."],
   ],
+  "pick-colours": [
+    ["Hue", "Which colour it is: red, green or blue. It stays the same in the whole family."],
+    ["Lightness", "How near it is to white or black. This decides if people can read it."],
+    ["Strength", "How much colour is in it. Little is calm, much is loud. Designers say chroma."],
+    ["Contrast", "How different text and background are. Normal text needs 4.5 to 1."],
+    ["Accent", "The one colour that says: look here. Use it for about a tenth of the page."],
+    ["Neutral", "The quiet tones around it, such as white, grey and ink. They do most of the work."],
+  ],
+  "post-ideas": [
+    ["Hook", "The first line. It decides if somebody reads the second one."],
+    ["Angle", "The side from which you tell it. One topic has twenty of them."],
+    ["Audience", "The people you write for. One real person in your mind is enough."],
+    ["Proof", "Something they can check: a number, a picture, a name you may use."],
+    ["Objection", "The doubt that keeps them from saying yes. Answer it openly."],
+    ["Call to action", "The one thing that you ask for at the end."],
+  ],
   "read-a-repo": [
     ["Repository", "The folder of a project, with its code and its whole history."],
     ["README", "The first page of a project. It says what it is for and how to start."],

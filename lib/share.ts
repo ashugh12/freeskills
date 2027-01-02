@@ -31,6 +31,8 @@ export const cards: Record<string, Card> = {
   "ux-laws": { name: "20 UX laws you can see", line: "With a mark for how well each is proven" },
   ux: { name: "UX library", line: "Parts for apps. Code, Figma, prompt" },
   motion: { name: "Motion library", line: "See it move, copy the code" },
+  colours: { name: "Pick a colour", line: "The whole site changes. 16 themes to copy" },
+  posts: { name: "What to post today", line: "23 ideas with your own words in them" },
   production: { name: "Ready for real users", line: "34 prompts. Each one says how to prove it" },
   prompts: { name: "Prompts you can see", line: "See it move, change the words, copy" },
   "read-a-repo": { name: "Read any repo", line: "Twenty minutes, from first principles" },

@@ -6,7 +6,7 @@
     "dev": "tsx scripts/copy-sql.ts && next dev",
     "build": "tsx scripts/copy-sql.ts && next build && tsx scripts/lang-tag.ts && tsx scripts/build-mcp.ts",
     "links": "tsx scripts/check-links.ts",
-    "check": "tsc --noEmit && tsx scripts/check-content.ts && tsx scripts/check-openings.ts && tsx scripts/check-sql.ts && tsx scripts/write-skills.ts --check",
+    "check": "tsc --noEmit && tsx scripts/check-content.ts && tsx scripts/check-openings.ts && tsx scripts/check-sql.ts && tsx scripts/write-skills.ts --check && tsx scripts/write-palette.ts --check",
     "left": "tsx scripts/left.ts",
     "check:browser": "tsx scripts/check-browser.ts && tsx scripts/check-flows.ts",
     "check:all": "npm run check && npm run check:site && npm run check:mcp && npm run check:browser",
@@ -15,6 +15,7 @@
     "openings": "tsx scripts/read-openings.ts",
     "openings:sample": "tsx scripts/sample-openings.ts",
     "skills": "tsx scripts/write-skills.ts",
+    "colours": "tsx scripts/write-palette.ts",
     "ai-skills": "tsx scripts/check-ai-skills.ts",
     "dial": "tsx scripts/dial.ts",
     "dial:lists": "tsx scripts/dial-lists.ts"

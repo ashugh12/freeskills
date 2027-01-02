@@ -21,7 +21,7 @@ const outside = (box: React.RefObject<HTMLDetailsElement | null>) => {
 /** The three places of the site, and what belongs to each. The menu is the same at every width. */
 const places: [name: string, href: string, owns: RegExp][] = [
   ["Learn", "/learn/", /^\/(learn|explore|evaluation-methods|basics|tech|fields|foundations|picks|roles\/(?!open-source))/],
-  ["Build", "/build/", /^\/(build|repos|github|project|prompts|ux|motion|video|earn|roles\/open-source)/],
+  ["Build", "/build/", /^\/(build|repos|github|project|prompts|colours|ux|motion|video|earn|roles\/open-source)/],
   ["Jobs", "/jobs/internships/", /^\/(jobs|platforms)/],
 ];
 
@@ -50,7 +50,7 @@ function More() {
   return (
     <details className="lang-swap more-menu" ref={box}><summary aria-label={say("More")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
       <ul>
-        {([["Skills for your AI", "/ai-skills/"], ["Find a repo", "/github/"], ["Design and prompts", "/prompts/"], ["About", "/about/"]] as const).map(([name, href]) => <li key={href}><Link href={href} onClick={close}>{say(name)}</Link></li>)}
+        {([["Skills for your AI", "/ai-skills/"], ["Find a repo", "/github/"], ["Design and prompts", "/prompts/"], ["Change the colours", "/colours/"], ["About", "/about/"]] as const).map(([name, href]) => <li key={href}><Link href={href} onClick={close}>{say(name)}</Link></li>)}
         <li><button type="button" onClick={() => { close(); dispatchEvent(new Event("report-problem")); }}>{say("Report a problem")}</button></li>
       </ul></details>
   );
@@ -68,7 +68,7 @@ export function Foot() {
     <footer className="site-footer"><div className="wrap">
       <p>{say("FreeSkills is free and open source. Your progress stays in this browser.")}</p>
       <TogetherLine />
-      <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("Skills for your AI")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/earn/">{say("Earn")}</Link><Link href="/roles/open-source/">{say("Open source")}</Link><Link href="/github/">{say("Find a repo")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
+      <div className="foot-links"><Link href="/tech/">{say("All skills")}</Link><Link href="/ai-skills/">{say("Skills for your AI")}</Link><Link href="/jobs/internships/">{say("All jobs")}</Link><Link href="/earn/">{say("Earn")}</Link><Link href="/roles/open-source/">{say("Open source")}</Link><Link href="/github/">{say("Find a repo")}</Link><Link href="/repos/">{say("Repos")}</Link><Link href="/platforms/">{say("Platforms")}</Link><Link href="/colours/">{say("Colours")}</Link><Link href="/about/">{say("About")}</Link><a href={site.repo}>GitHub</a><Report say={say} /></div>
     </div></footer>
   );
 }

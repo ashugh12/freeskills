@@ -3,8 +3,11 @@ import { basics } from "@/content/basics";
 import { effects } from "@/content/effects";
 import { methods, targets } from "@/content/evaluation";
 import { laws, proofs } from "@/content/laws";
+import { goals, posts } from "@/content/posts";
 import { promptOf } from "@/content/prompts";
 import { checks, readyGroups } from "@/content/ready";
+import { themes } from "@/content/themes";
+import { rolesOf } from "@/lib/tint";
 import { jobPart } from "@/lib/first-words";
 import { site } from "@/lib/site";
 import { ownSkills } from "@/lib/skill-list";
@@ -17,6 +20,68 @@ const hand = (name: string): Record<string, string> => Object.fromEntries(readdi
 const talk = effects.filter((e) => e.group === "Around a speaker" || ["text-behind", "word-captions", "lower-third", "punch-in", "jump-cut"].includes(e.id));
 
 const made: Record<string, () => DoSkill> = {
+  "pick-colours": () => ({ name: "pick-colours", title: "Pick colours", line: "Finds a colour theme that fits, checks that it is easy to read, and puts it into your project.", page: "/colours/", ask: "Find three colour themes for my bakery website and put the best one in.", files: {
+    "SKILL.md": head("pick-colours", "Picks a colour theme for a website, app, poster or slides, checks its contrast, and puts it into the project. Use it when somebody asks which colours to use, wants a new look, has a logo colour and needs the rest, or finds their page hard to read.", "Pick colours", "/colours/", `
+One main colour, used little, and text that everybody can read. That is most of it.
+
+## Choosing
+
+1. Ask what it is for, who uses it, and the feeling in one word. Ask for a logo colour if they have one. If you can see the project, look first and ask less.
+2. Open references/themes.md. Suggest three that fit, and make them really different. For each: the feeling, one reason and one risk.
+3. Show them on their own page or words. Never show only squares of colour.
+4. Wait for a choice. If they have a colour already, keep its hue and build the family from it.
+
+## Building the family
+
+1. Keep the hue. Change how light it is: page, soft, line, middle, main, deep, ink. In CSS, oklch() makes this easy.
+2. Put the seven in one place as variables. Use the variables everywhere.
+3. About 60 percent page, 30 percent quiet tones, 10 percent main. It is a rule of thumb.
+4. Main marks one thing on a screen: the next step.
+5. Errors stay red, and always have a word and an icon.
+
+## Checking
+
+1. Calculate the contrast of each pair of text and background. Do not guess it. Normal text needs 4.5 to 1, large text and icons need 3 to 1.
+2. Show a table: the pair, the number, fine or not.
+3. Look at the real page: links, buttons, a field with an error, a disabled button, and on a phone.
+4. Look at it in grey. If something is no longer clear, add a word, an icon or a line.
+
+## Be honest
+
+What a colour feels like is habit and culture, not a law. Never say that a colour sells more. If they want to know, suggest a test with five of their own people. Do not copy the whole look of a known brand.
+
+${open([["themes", `${themes.length} themes with seven tones each, what they feel like, where they fit and what to be careful with`]])}`),
+    "references/themes.md": `# ${themes.length} colour themes\n\nTry each one on a real website: ${site.url}/colours/\n\n${themes.map((t) => `## ${t.name}\n\n${t.feels}. Fits ${t.fits.toLowerCase()}. Feeling: ${t.needs.join(", ").toLowerCase()}.\n\n- Tones: ${Object.entries(rolesOf(t)).map(([k, v]) => `${k} ${v}`).join(", ")}\n- Be careful: ${t.careful}`).join("\n\n")}\n` } }),
+  "post-ideas": () => ({ name: "post-ideas", title: "Post ideas", line: "Turns what really happened to you into posts for X, LinkedIn or Instagram.", page: "/prompts/posts/", ask: "Give me six post ideas about learning guitar for beginners.", files: {
+    "SKILL.md": head("post-ideas", "Finds and writes posts for X, LinkedIn or Instagram from the real experience of a person, sorted by goal, such as getting noticed, earning trust or getting a yes. Use it when somebody does not know what to post, wants a content plan, or needs a better first line.", "Post ideas", "/prompts/posts/", `
+The best post is something that really happened to them. Your job is to find it.
+
+## Finding ideas
+
+1. Ask three things, one at a time: what happened lately with their topic, what people ask them most, and what readers should do in the end.
+2. Choose the goal. Unknown people first need to be noticed. Mix about three to get noticed, two to earn trust and one to get a yes.
+3. Open references/ideas.md. Suggest six ideas. For each: the kind, the real thing from their answers, and a first line.
+4. Let them choose one.
+
+## Writing one
+
+1. Write three first lines, each under 12 words, from different sides. They pick.
+2. Write the post with their own words and sentences. Look at two old posts if they have some, and sound like those.
+3. One idea in a post. Short sentences. A line break where somebody would breathe.
+4. End with one question or one thing to do, and not both.
+5. Cut a quarter of it. Then show it.
+
+## Rules
+
+- Never invent a story, a number, a customer, a review or a quote. Leave a gap in [brackets] and ask.
+- No false hurry, and no "only today" if it is not true.
+- If something is paid for, or a link earns them money, it must say so.
+- Nothing private or confidential about other people.
+- Do not promise that it will go viral. Nobody can know that. Suggest that they post for a month and look at which kind gets answers.
+- You write, they post. Do not publish anything yourself unless they ask for exactly that.
+
+${open([["ideas", `${posts.length} kinds of posts, each with an example line and a warning`]])}`),
+    "references/ideas.md": `# ${posts.length} kinds of posts\n\n${goals.map(([n, l], i) => `## ${n}\n\n${l}\n\n${posts.filter((p) => p.goal === i).map((p) => `### ${p.name}\n\n${p.what}\n\n- Example: ${p.line.replace("{thing}", "learning guitar").replace("{person}", "beginners")}\n- Be careful: ${p.care}`).join("\n\n")}`).join("\n\n")}\n` } }),
   "read-a-repo": () => ({ name: "read-a-repo", title: "Read a repo", line: "Explains a GitHub repository in twenty minutes, and finds a fix worth making.", page: "/read-a-repo/", ask: "Read this repo with me: https://github.com/pallets/itsdangerous", files: hand("read-a-repo") }),
   "ux-laws": () => ({ name: "ux-laws", title: "UX laws", line: "Checks or builds a screen with 20 design laws, and knows which ones are proven.", page: "/ux/laws/", ask: "Check this screen with the UX laws, and show me the three repairs that matter most.", files: {
     "SKILL.md": head("ux-laws", "Checks, repairs or designs a screen, page, form or app with twenty laws of user experience, and says how well each law is proven. Use it when somebody builds or reviews an interface, asks why a page feels hard, or wants a design to be easier to use.", "UX laws", "/ux/laws/", `

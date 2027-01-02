@@ -4,6 +4,7 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/caveat";
 import "./globals.css";
 import { Count } from "@/components/Count";
+import { Look } from "@/components/Look";
 import { Keep } from "@/components/Keep";
 import { Grid } from "@/components/Grid";
 import { Foot, Menu, Skip } from "@/components/Shell";
@@ -29,8 +30,9 @@ export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" 
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
+        <Look />
         <Keep />
         <Count />
         <Soft />

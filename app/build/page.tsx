@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 const more = [
   { href: "/read-a-repo/", name: "Read any repo", line: "Paste a link. Your AI explains it from first principles, and finds a fix worth making", icon: "repo" },
+  { href: "/colours/", name: "Pick your colours", line: "16 themes. Tap one and this whole website changes. Then copy it", icon: "arts" },
+  { href: "/prompts/posts/", name: "What to post today", line: "Type your topic and get 23 first lines, sorted by what you want", icon: "media" },
   { href: "/prompts/production/", name: "Make your app ready for real users", line: "One prompt finds what is missing. Then repair it, one point at a time", icon: "security" },
   { href: "/prompts/", name: "Design and prompts", line: "Parts, movements and films that you can see, with code or a prompt to copy", icon: "frontend" },
   { href: "/roles/open-source/", name: "Contribute to open source", line: "Four lessons, from reading a big project to your first merged pull request", icon: "hackathon" },

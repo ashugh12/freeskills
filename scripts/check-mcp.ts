@@ -19,7 +19,7 @@ async function main() {
   const want = async (name: string, args: Record<string, unknown>, has: RegExp, wrong = false) => { const r = await ask(name, args); if (!has.test(r.text) || r.wrong !== wrong) bad.push(`${name} ${JSON.stringify(args)} gave: ${r.text.slice(0, 160)}`); if (process.env.SHOW) console.log(`\n=== ${name} ${JSON.stringify(args)} (${r.text.length})\n${r.text.slice(0, 700)}`); return r.text; };
 
   const { tools } = await client.listTools(), { prompts } = await client.listPrompts();
-  if (tools.length !== 13 || prompts.length !== 25) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
+  if (tools.length !== 13 || prompts.length !== 27) bad.push(`${tools.length} tools and ${prompts.length} prompts`);
   const { skills } = file<Index>("index.json"), lessons = file<LessonRow[]>("lessons.json"), jobs = file<JobRow[]>("jobs.json");
   for (const s of skills) {
     for (const x of [s.id, s.name]) await want("get_skill", { skill: x }, new RegExp(`^# ${s.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n`));

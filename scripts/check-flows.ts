@@ -83,6 +83,14 @@ async function main() {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 } }); await c.route((u) => u.origin !== at || u.pathname.includes("/openings/"), (r) => r.abort()); const f = await c.newPage(); await f.goto(at + page); await f.locator("#job-word").fill("a"); await f.waitForTimeout(700); must(await f.locator(".job-trouble").isVisible(), "A failed list says nothing"); must((await f.locator(".jobs16 li").count()) > 0, "A failed list hides the first jobs"); await c.close();
   }
 
+  // A colour theme changes every page, is there before the page is painted, and goes away with Undo.
+  {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); await c.route((u) => u.origin !== at, (r) => r.abort()); const ink = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor + getComputedStyle(document.body).color);
+    await p.goto(`${at}/colours/`); const before = await ink(); must((await p.locator(".th-list li").count()) === 16, "Colours: not all themes are there"); await p.getByRole("button", { name: /^Forest/ }).click(); const after = await ink(); must(after !== before, "Colours: a tap on a theme changes nothing");
+    await p.goto(`${at}/learn/`, { waitUntil: "commit" }); await p.waitForFunction(() => !!document.querySelector("#main")); must((await ink()) === after, "Colours: the theme is not there on the next page");
+    await p.goto(`${at}/colours/`); await p.getByRole("button", { name: /^Ocean/ }).click(); await p.getByRole("button", { name: "Undo" }).click(); must((await ink()) === before, "Colours: Undo does not bring back the lavender"); await p.goto(`${at}/learn/`); must((await ink()) === before, "Colours: after Undo the next page still has the theme"); await c.close();
+  }
+
   // 5. Find a repo: results beside the search on a phone, one small file for a new topic, and a link to share.
   {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), got: string[] = []; await c.route((u) => u.origin !== at, (r) => r.abort()); p.on("request", (r) => got.push(new URL(r.url()).pathname));
