@@ -23,13 +23,16 @@ const ai = { href: "/tech/ai/", name: "Learn AI and machine learning, step by st
   "agent-harness-engineer": { href: "/tech/harness-engineer/", name: "Learn to build agent harnesses, five words first" }, "open-source": { href: "/roles/open-source/", name: "Make your first open source contribution" },
 };
 
+/** Google shows about 155 letters. Whole sentences that fit, never a cut one. */
+const brief = (t: string) => { let out = ""; for (const x of t.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [t]) { if (out && (out + x).length > 158) break; out += x; } return out.trim(); };
+
 export const dynamicParams = false;
 export const generateStaticParams = () => all.map(({ guide }) => ({ slug: guide.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { guide } = all.find((x) => x.guide.slug === slug)!;
-  return { title: `${guide.name} explained`, description: guide.why, alternates: { canonical: `${site.url}/repos/${slug}/` } };
+  return { title: `${guide.name} explained`, description: brief(guide.why), alternates: { canonical: `${site.url}/repos/${slug}/` } };
 }
 
 export default async function RepoGuidePage({ params }: Props) {
