@@ -25,7 +25,7 @@ async function main() {
 
   // 2. The official client: everything there is, for many people at once.
   const open = async () => { const c = new Client({ name: "check", version: "1" }); await c.connect(new StreamableHTTPClientTransport(url)); return c; }, client = await open();
-  const { tools } = await client.listTools(), { prompts } = await client.listPrompts(), { resources } = await client.listResources(); must(tools.length === 12 && prompts.length === 18, `${tools.length} tools and ${prompts.length} prompts`); for (const t of ["plan_video", "list_scenes", "make_video"]) must(tools.some((x) => x.name === t), `no tool ${t}`);
+  const { tools } = await client.listTools(), { prompts } = await client.listPrompts(), { resources } = await client.listResources(); must(tools.length === 13 && prompts.length === 25, `${tools.length} tools and ${prompts.length} prompts`); for (const t of ["plan_video", "list_scenes", "make_video"]) must(tools.some((x) => x.name === t), `no tool ${t}`);
   type Answer = { content: { text: string }[]; structuredContent?: { plan?: unknown; link?: string; errors?: string[]; advice?: string[] }; isError?: boolean }; const call = async (c: Client, name: string, args: Record<string, unknown>) => (await c.callTool({ name, arguments: args })) as unknown as Answer;
   await Promise.all(Array.from({ length: 12 }, async (_, i) => { const c = await open(); const a = await call(c, ["get_skill", "find_prompt", "list_skills", "explain_word"][i % 4], [{ skill: "backend" }, { id: "dolly-zoom" }, {}, { word: "closure" }][i % 4]); must(!a.isError && a.content[0].text.length > 60, `person ${i + 1} of 12 at the same moment gets no answer`); await c.close(); }));
 

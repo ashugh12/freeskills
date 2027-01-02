@@ -5,6 +5,7 @@ import { motionMore, uxMore } from "../content/ux/more";
 import { aiGroups, pins } from "../content/ai-skills";
 import { modules } from "../content/index";
 import { basics } from "../content/basics";
+import { laws } from "../content/laws";
 import { branches } from "../content/branches";
 import { skills } from "../content/skills";
 import { aiTools, libs, repos, videos as frontVideos, videosIn } from "../content/frontend/tools";
@@ -26,6 +27,7 @@ import { firstUrl, repoGroups, repoUrl } from "../content/repos";
 import { tracks } from "../content/tracks/index";
 
 const named = new Map<string, string>([
+  ...laws.map((l): [string, string] => [l.source[1], `UX law: ${l.name}`]),
   ...basics.flatMap((b) => [...b.sources.map(([t, , u]): [string, string] => [u, `basics/${b.id}: ${t}`]), ...b.videos.flatMap((g) => g.list.map((v): [string, string] => [v.url, `basics/${b.id}, video: ${v.title}`]))]),
   ...[...uxMore, ...motionMore].map(([n, u]): [string, string] => [u, `library: ${n}`]),
   ...aiGroups.flatMap((g) => g.learn.map(([t, , u]): [string, string] => [u, `AI skills, ${g.id}: ${t}`])),

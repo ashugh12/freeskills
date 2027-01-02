@@ -17,9 +17,9 @@ export default function Ux() {
     <div className="pl wrap">
       <Trail to={[["Build", "/build/"], ["Design and prompts", "/prompts/"], ["UX library", "/ux/"]]} />
       <nav className="crumbs" aria-label="You are here"><Link href="/build/">Build</Link><Link href="/prompts/">Design and prompts</Link></nav>
-      <h1>UX library</h1><p className="lead">{pieces.length} parts for apps and websites. Open one, try it, then copy the code, the Figma layers or a prompt.</p>
+      <h1>UX library</h1><p className="lead">{pieces.length} parts for apps and websites. Open one, try it, then copy the code, the Figma layers or a prompt. New: <Link href="/ux/laws/">20 UX laws you can see</Link>.</p>
       <Finder groups={groups.map((g) => [slug(g), g])} count={pieces.length} tries={["password", "price"]}>{groups.map((g) => { const list = pieces.filter((p) => p.group === g); return <Group key={g} id={slug(g)} name={g} count={list.length}><Cards list={list} room="ux" /></Group>; })}</Finder>
-      <section aria-labelledby="more"><h2 id="more">Whole libraries to go further</h2><More list={uxMore} /><p className="pl-also"><Link href="/ai-skills/design/">Design skills for your AI</Link><Link href="/motion/">Motion library</Link><Link href="/prompts/app/">App parts and screens, as prompts</Link></p></section>
+      <section aria-labelledby="more"><h2 id="more">Whole libraries to go further</h2><More list={uxMore} /><p className="pl-also"><Link href="/ux/laws/">UX laws you can see</Link><Link href="/ai-skills/design/">Design skills for your AI</Link><Link href="/motion/">Motion library</Link><Link href="/prompts/app/">App parts and screens, as prompts</Link></p></section>
     </div>
   );
 }

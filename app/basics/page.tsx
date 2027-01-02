@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Go";
+import { JobSkill } from "@/components/JobSkill";
 import { Icon } from "@/components/Icon";
 import { basics } from "@/content/basics";
 import { Trail } from "@/lib/seo";
@@ -14,6 +15,7 @@ export default function Page() {
       <h1>The basics every interview asks</h1>
       <p className="lead">Seven topics, twenty ideas each. Not sure? Begin with DSA if you write code, and with SQL if you do not.</p>
       <ul>{basics.map((b) => <li key={b.id}><Link href={`/basics/${b.id}/`}><Icon slug={b.icon} /><span><strong>{b.name}</strong>{b.line}</span></Link></li>)}</ul>
+      <JobSkill name="interview-basics" />
     </div>
   );
 }

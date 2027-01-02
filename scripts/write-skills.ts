@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { lintSkills, loadSkills } from "skill-safety-lint";
 import { installName } from "../lib/install";
+import { doSkills } from "../lib/do-skills";
 import { skillFile } from "../lib/skill-file";
 import { ownSkills, slugs } from "../lib/skill-list";
 
@@ -41,7 +42,7 @@ for (const slug of slugs) {
   const have = new Set([...want].filter(([p]) => p.startsWith(`${dir}/`)).flatMap(([, t]) => t.split("\n")));
   for (const l of sections.join("\n").split("\n")) if (l.trim() && !have.has(l) && !/^\d\. (Use the keywords|Send them)/.test(l)) bad.push(`${name}: lost the line ${l.slice(0, 80)}`);
 }
-for (const name of ownSkills) for (const f of readdirSync(`content/own-skills/${name}`, { recursive: true, encoding: "utf8" })) if (f.endsWith(".md")) want.set(`skills/${name}/${f.replace(/\\/g, "/")}`, readFileSync(`content/own-skills/${name}/${f}`, "utf8"));
+for (const k of doSkills()) { const n = k.files["SKILL.md"].split(/\s+/).length; if (n > MOST) bad.push(`${k.name}: SKILL.md has ${n} words`); for (const [f, t] of Object.entries(k.files)) want.set(`skills/${k.name}/${f}`, t); }
 if (check) for (const [p, t] of want) { if (!existsSync(p) || readFileSync(p, "utf8") !== t) bad.push(`${p} is old. Run: npm run skills`); }
 else { rmSync("skills", { recursive: true, force: true }); for (const [p, t] of want) { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, t); } }
 if (existsSync("skills")) {

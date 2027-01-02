@@ -3,8 +3,8 @@ import { subjects } from "@/content/people/subjects";
 import { picks } from "@/content/picks";
 import { skills } from "@/content/skills";
 
-/** Skills that do a job instead of teaching a subject. They are written by hand, in content/own-skills. */
-export const ownSkills = ["read-a-repo"];
+/** Skills that do a job instead of teaching a subject. Their texts are in lib/do-skills.ts. */
+export { ownSkills } from "@/lib/own-skills";
 /** Everything that can be taken away as one text or installed in an AI app. */
 export const slugs = [...picks.map((p) => p.id), ...skills.map((s) => s.slug), ...branches.map((b) => b.slug), "humanities", ...subjects.map((s) => `hu-${s.id}`)];
 
