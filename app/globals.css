@@ -677,7 +677,7 @@ article a { overflow-wrap: anywhere; }
 .bt a:hover { background: #f2f0fa; }
 .your-branch { margin-top: 48px; } .your-branch h2 { font-size: 28px; margin-bottom: 6px; } .your-branch > p { color: var(--soft); }
 .branch { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; padding-block: 52px 90px; align-items: start; }
-.branch header { position: sticky; top: 110px; } .branch h1 { font-size: clamp(40px, 4.6vw, 60px); } .branch h2 { font-size: 26px; }
+.branch header:not(.path-top) { position: sticky; top: 110px; } .branch h1 { font-size: clamp(40px, 4.6vw, 60px); } .branch h2 { font-size: 26px; }
 .route { list-style: none; margin: 0; padding: 0; } .route li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding-bottom: 16px; }
 .route li:not(:last-child)::before { content: ""; position: absolute; left: 26px; top: 40px; bottom: -14px; width: 4px; background: var(--line); } .route li.is-done::before { background: var(--ink); }
 .route-tick { position: relative; width: 56px; height: 56px; margin-top: 18px; border-radius: 17px; border: 1.5px solid #d3cfdf; background: #fff; color: var(--ink); font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; transition: transform .15s; } .route-tick:hover { background: #f8f7fc; } .route-tick:active { transform: scale(.92); }
@@ -689,7 +689,7 @@ article a { overflow-wrap: anywhere; }
 .branch section { margin-top: 52px; } .mix > p { color: var(--soft); margin: 8px 0 16px; } .mix ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .mix a { height: 100%; display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; background: #f2f0fa; color: var(--ink); text-decoration: none; line-height: 1.4; font-size: 17px; } .mix a:hover { background: #e0dbf4; } .mix strong { display: block; font-size: 18px; line-height: 1.25; }
 .ours { margin: 14px 0 0; padding-left: 20px; } .ours li { margin-bottom: 6px; } .branch .fine { margin-top: 44px; }
-@media (max-width: 960px) { .bt { grid-template-columns: 1fr 1fr; } .branch { grid-template-columns: 1fr; gap: 36px; } .branch header { position: static; } }
+@media (max-width: 960px) { .bt { grid-template-columns: 1fr 1fr; } .branch { grid-template-columns: 1fr; gap: 36px; } .branch header:not(.path-top) { position: static; } }
 @media (max-width: 620px) {
  .bt { grid-template-columns: 1fr; gap: 10px; } .bt a { padding: 16px 18px; }
   .branch { padding-top: 32px; } .route li { grid-template-columns: 44px 1fr; gap: 12px; } .route-tick { width: 44px; height: 44px; border-radius: 14px; } .route li:not(:last-child)::before { left: 20px; } .route-card { padding: 17px 18px; } .route-card h2 { font-size: 22px; } .route-status { margin-left: 56px; } .mix ul { grid-template-columns: 1fr; }
@@ -935,8 +935,8 @@ html { background: #fff; } .grid-bg { position: fixed; inset: 0; z-index: -1; wi
 @media (prefers-reduced-motion: reduce) { .role-cards * { transition: none !important; } }
 
 /* The shorter skill pages: one part at a time */
-.branch { display: block; padding-block: 46px 90px; } .branch header { position: static; display: flex; align-items: center; gap: 28px; } .branch header p { margin: 0 0 8px; } .branch h1 { margin-bottom: 10px; } .branch .take-skill { margin: 30px 0 34px; } .branch .room section { margin-top: 0; } .branch .route { max-width: 860px; } .branch .jobs16 { grid-template-columns: 1fr 1fr; } .branch .mix > ul:first-of-type { max-width: 860px; }
-@media (max-width: 860px) { .branch .jobs16 { grid-template-columns: 1fr; } } @media (max-width: 560px) { .branch header { align-items: flex-start; flex-direction: column; gap: 12px; } }
+.branch { display: block; padding-block: 46px 90px; } .branch header:not(.path-top) { position: static; display: flex; align-items: center; gap: 28px; } .branch header:not(.path-top) p { margin: 0 0 8px; } .branch h1 { margin-bottom: 10px; } .branch .take-skill { margin: 30px 0 34px; } .branch .room section { margin-top: 0; } .branch .route { max-width: 860px; } .branch .jobs16 { grid-template-columns: 1fr 1fr; } .branch .mix > ul:first-of-type { max-width: 860px; }
+@media (max-width: 860px) { .branch .jobs16 { grid-template-columns: 1fr; } } @media (max-width: 560px) { .branch header:not(.path-top) { align-items: flex-start; flex-direction: column; gap: 12px; } }
 
 /* The footer is always at the bottom of the screen, also when a page is short */
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; } body > main { flex: 1 0 auto; width: 100%; } body > .site-footer { flex: none; }
