@@ -12,6 +12,7 @@ import { aiTools, libs, repos, videos as frontVideos, videosIn } from "../conten
 import { branchVideos } from "../content/branch-videos";
 import { docs, give } from "../content/guide";
 import { libraries } from "../lib/reads";
+import { site } from "../lib/site";
 import { langs } from "../content/backend/build";
 import { pickReads, picks } from "../content/picks";
 import { ladder } from "../content/backend/practice";
@@ -77,7 +78,7 @@ const urls = [...new Set([
   ...cards.filter((x) => x.href.startsWith("https:")).map((x) => x.href),
   ...platforms.flatMap((p) => [p.url, p.source]),
   ...repoGroups.flatMap((g) => g.repos.flatMap((r) => [repoUrl(r), firstUrl(r)])),
-])];
+])].filter((u) => !u.startsWith(`${site.url}/`)); // Our own new pages are not online yet. scripts/check-site.ts looks for them in the built site.
 const video = (url: string) => /youtube\.com\/(watch|playlist)|youtu\.be\//.test(url);
 
 const gone: string[] = [], unsure: string[] = [], titles: string[] = [];
