@@ -31,4 +31,4 @@ From FreeSkills, free and open source: https://thefreeskills.com/tech/robotics/
 2. Learn: ROS 2 tutorials, Open Robotics (https://docs.ros.org/en/jazzy/Tutorials.html). The official start for the software most robots use.
 3. Go deeper: Modern Robotics, Northwestern University (https://modernrobotics.northwestern.edu/). A free book with videos on motion and control.
 4. Practise: Webots, Cyberbotics (https://cyberbotics.com/). A free simulator. No robot needed.
-5. Prove it: e-Yantra Robotics Competition, IIT Bombay (https://portal.e-yantra.org/). A six-month project contest for college students in India.
+5. Prove it: Robotics Course, Hugging Face (https://huggingface.co/learn/robotics-course). How robots learn from examples, with real data. Basic Python is enough, and no robot is needed.

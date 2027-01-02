@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { branch: slug } = await params, k = skill(slug), b = branches.find((x) => x.slug === slug)!;
   const alternates = languages(site.url, `/tech/${slug}/`);
   if (k) return { title: `${k.name} roadmap: free, step by step`, description: short(`How to become ${an(k.name)}, free. ${k.line} ${wordsOf(slug).length} keywords, free courses in order, a project and real jobs.`), ...shareCard(slug), alternates };
-  return { title: `Learn ${plain(b.name)} free, step by step`, description: short(`${b.line} ${wordsOf(slug).length} keywords and five trusted free sources, in order: ${b.steps.map((s) => s.title).join(", ")}.`), ...shareCard(slug), alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
+  return { title: `How to learn ${plain(b.name)}, free and step by step`, description: short(`A free path for beginners: ${wordsOf(slug).length} keywords in plain words, then five trusted sources in order: ${b.steps.map((s) => s.title).join(", ")}.`), ...shareCard(slug), alternates: { canonical: `${site.url}/tech/${b.slug}/` } };
 }
 
 export default async function BranchPage({ params }: Props) {

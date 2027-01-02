@@ -14,11 +14,11 @@ const cost: Ask = ["Is it really free?", "FreeSkills is free, with no login. The
 const order = (list: { title: string; by: string }[]) => list.map((x, i) => `${i + 1}. ${x.title} (${x.by})`).join(" ");
 
 /** The questions people type into a search box, answered in two lines each, from what the page already says. */
-function Quick({ asks, lessons, root }: { asks: Ask[]; lessons: Lesson[]; root: string }) {
+function Quick({ asks, lessons, root, open = 0 }: { asks: Ask[]; lessons: Lesson[]; root: string; /** How many of the first answers are open. */ open?: number }) {
   return (
     <section className="about-more quick">
       <h2>Quick answers</h2>
-      {[...asks, cost].map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+      {[...asks, cost].map(([q, a], i) => <details key={q} open={i < open}><summary>{q}</summary><p>{a}</p></details>)}
       {lessons.length > 0 && <details><summary>All {lessons.length} short lessons</summary><ul>{lessons.map((l) => <li key={l.slug}><Link href={`${root}${l.slug}/`}>{l.title}</Link></li>)}</ul></details>}
     </section>
   );
@@ -34,7 +34,8 @@ export function QuickSkill({ k }: { k: Skill }) {
   ]} />;
 }
 export function QuickBranch({ b }: { b: Branch }) {
-  return <Quick root={`/tech/${b.slug}/`} lessons={libraries[b.slug]?.reads ?? []} asks={[
+  return <Quick root={`/tech/${b.slug}/`} lessons={libraries[b.slug]?.reads ?? []} open={b.asks ? 2 : 0} asks={[
+    ...(b.asks ?? []),
     [`What is ${plain(b.name)} about?`, b.line],
     [`How do I learn ${plain(b.name)} for free?`, `Learn the keywords, then take these in order. ${order(b.steps)}.`],
   ]} />;

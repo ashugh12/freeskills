@@ -11,6 +11,8 @@ export type Branch = {
   steps: BranchStep[];
   /** Skills or branches that combine well with this one. */
   mix: [slug: string, why: string][];
+  /** Questions people type into a search box about this. They come first and stay open. */
+  asks?: [question: string, answer: string][];
   /** Our own pages that go further. */
   ours?: [href: string, title: string][];
 };
@@ -102,7 +104,13 @@ export const branches: Branch[] = [
       ["ROS 2 tutorials", "Open Robotics", "https://docs.ros.org/en/jazzy/Tutorials.html", "The official start for the software most robots use."],
       ["Modern Robotics", "Northwestern University", "https://modernrobotics.northwestern.edu/", "A free book with videos on motion and control."],
       ["Webots", "Cyberbotics", "https://cyberbotics.com/", "A free simulator. No robot needed."],
-      ["e-Yantra Robotics Competition", "IIT Bombay", "https://portal.e-yantra.org/", "A six-month project contest for college students in India.", "Registration for 2026-27 is closed. The last one opened in August."]),
+      ["Robotics Course", "Hugging Face", "https://huggingface.co/learn/robotics-course", "How robots learn from examples, with real data. Basic Python is enough, and no robot is needed.", "The first three units are open. The later ones are marked as coming soon."]),
+    asks: [
+      ["How do I learn robotics as a beginner?", "Learn enough Python to write a loop and a function. Then watch one robot being built from start to finish, so you know which part does what. After that, learn ROS 2, the software many robots use, and try it on a robot inside a free simulator. Leave the heavy maths until a real problem asks for it."],
+      ["How can I improve my robotics skills?", "A robot senses, decides and moves. Pick the one you are weakest at and build one small thing for it. For sensing, make a simulated robot stop before a wall. For deciding, make it find its way through a room. For moving, make an arm reach a point you choose. Write down what went wrong each time, because finding faults is a big part of the skill. Then do it again with noise in the sensor."],
+      ["Do I need to buy a robot?", "No. Webots is a free simulator, and the Hugging Face course works with simulation and ready data. Buy parts when something works on the screen and you want to see it move."],
+      ["Which skills does robotics need?", "Python first, then C++ when speed matters. Linux, because most ROS 2 guides use it. Some linear algebra for positions and turns. Basic electronics if you want to build the machine yourself. Nobody starts with all of them."],
+    ],
     mix: [["ai", "Perception and planning"], ["mechanical", "Good robots start with good parts"]],
   },
   {

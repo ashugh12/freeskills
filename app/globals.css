@@ -1315,3 +1315,8 @@ html[data-focus] .grid-bg { visibility: hidden; }
   .course header.path-top .path-name { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 6px; } .course header.path-top .path-name > :first-child:not(:only-child) { width: 104px; height: 104px; } .course header.path-top .path-name h1 { font-size: clamp(36px, 11vw, 44px); line-height: 1.02; }
 }
 @media (max-width: 560px) and (max-height: 720px) { .course header.path-top .path-name > :first-child:not(:only-child) { width: 72px; height: 72px; } .course header.path-top .path-name { gap: 12px; } .course .path-facts { margin-top: 16px; } .course .path-facts > div { padding-block: 2px; } }
+.job-places { display: block; margin-top: 44px; } .job-places h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 12px; }
+.job-places ul, .country-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.job-places a, .country-skills a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 18px; border-radius: 14px; background: #f2f0fa; color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none; }
+.job-places a:hover, .country-skills a:hover { background: #e6e2f5; } .country-skills small { font-size: 15px; font-weight: 400; color: #55565f; }
+.country section { margin-top: 40px; } .country section > h2 { font-size: 30px; letter-spacing: -.03em; margin: 0 0 14px; } .country section > p { margin: 0 0 14px; }

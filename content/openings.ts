@@ -1,4 +1,5 @@
 import type { FieldId } from "@/content/jobs";
+import { mixed } from "@/lib/country";
 import data from "@/content/open-jobs.json";
 
 /** One opening from a company's own job board. Filled in by scripts/read-openings.ts each time the site is published. */
@@ -9,4 +10,4 @@ export const openings = data.jobs as Opening[];
 /** The day the boards were read, or null in a copy that was never published. */
 export const openingsRead = data.read as string | null;
 export const boards = ((data as { boards?: unknown }).boards ?? []) as Board[];
-export const fullTime = openings.filter((o) => o.type === "full"), interns = openings.filter((o) => o.type === "intern");
+export const fullTime = mixed(openings.filter((o) => o.type === "full")), interns = mixed(openings.filter((o) => o.type === "intern"));
