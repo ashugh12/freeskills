@@ -6,6 +6,7 @@ import { fields } from "@/content/fields";
 import { packs } from "@/content/people/humanities";
 import { subjects } from "@/content/people/subjects";
 import { picks } from "@/content/picks";
+import { basics } from "@/content/basics";
 import { skills } from "@/content/skills";
 import { site } from "@/lib/site";
 
@@ -20,6 +21,8 @@ export const cards: Record<string, Card> = {
   "ai-skills": { name: "Skill library", line: "Free skills for your AI app" },
   ...Object.fromEntries(aiGroups.map((g) => [`ai-${g.id}`, { name: g.name, line: "AI skills. Free, one line to copy" }])),
   ...Object.fromEntries(aiJobs.map((j) => [`for-${j.id}`, { name: `AI skills: ${j.name.replace(/^I /, "I ")}`, line: "Free and checked. Then learn, build, earn" }])),
+  basics: { name: "Interview basics", line: "Seven topics. 140 ideas in plain words" },
+  ...Object.fromEntries(basics.map((b) => [`basics-${b.id}`, { name: b.full, line: "20 ideas, 20 questions, short answers" }])),
   build: { name: "Build something to show", line: "Three projects, step by step" },
   "build-first-ai-helper": { name: "Your first AI helper", line: "One hour. No code" },
   "build-internship-portfolio": { name: "An internship portfolio", line: "One project, one clear page" },

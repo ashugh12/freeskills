@@ -4,6 +4,13 @@ import type { FieldId } from "@/content/jobs";
 /* One pen for every icon: a dark line, one soft shape that moves, and a pale disc behind them. */
 const art: Record<string, [line: string, fill: string]> = {
   "ai-system-design": ["M6 9h14v11H6zM28 9h14v11H28zM17 31h14v11H17zM13 20v5h22v-5M24 25v6", "M24 34a2.500 2.500 0 1 0 .1 0z"],
+  "basics-dsa": ["M24 6a5 5 0 1 0 .1 0zM12 22a5 5 0 1 0 .1 0zM36 22a5 5 0 1 0 .1 0zM21 15l-6 8M27 15l6 8M12 32v4", "M12 36a4 4 0 1 0 .1 0z"],
+  "basics-system": ["M17 5h14v10H17zM5 33h12v10H5zM31 33h12v10H31zM24 15v9M11 33v-9h26v9", "M24 21a3 3 0 1 0 .1 0z"],
+  "basics-sql": ["M8 11c0-3 7-5 16-5s16 2 16 5-7 5-16 5-16-2-16-5zM8 11v26c0 3 7 5 16 5s16-2 16-5V11", "M8 24c0 3 7 5 16 5s16-2 16-5"],
+  "basics-api": ["M16 14L6 24l10 10M32 14l10 10-10 10", "M28 10l-8 28"],
+  "basics-services": ["M6 6h14v14H6zM28 6h14v14H28zM6 28h14v14H6z", "M28 28h14v14H28z"],
+  "basics-networks": ["M24 6a18 18 0 1 0 .1 0zM6 24h36M24 6c-14 12-14 24 0 36", "M24 6c14 12 14 24 0 36"],
+  "basics-linux": ["M5 8h38v32H5zM5 16h38", "M12 23l6 5-6 5M22 33h9"],
   "ai-training": ["M8 9h32v24H26l-8 7v-7H8zM15 21l5 5 12-11", "M30 29a7 7 0 1 0 .1 0z"],
   "forward-deployed-engineer": ["M6 40V18l14-8v30M20 22h22v18M4 40h40M12 20v.1M12 27v.1M12 34v.1M27 29h.1M35 29h.1", "M31 6a4.500 4.500 0 1 0 .1 0zM25 20c0-4 2.500-6 6-6s6 2 6 6z"],
   accessibility: ["M24 5a19 19 0 1 0 .1 0M13 19l11 3 11-3M24 22v8M24 30l-5 9M24 30l5 9", "M24 11a3.500 3.500 0 1 0 .1 0z"],
